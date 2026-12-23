@@ -1,0 +1,429 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Graphics:trashman:Trashman]
+The sprites at #R$9A32: standing, taking a step and bending down.
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ =h Right | =h Down | =h Left | =h Up }
+{ #UDGARRAY1,$38($9B38-$9B48-$08)(trashman-1)
+| #UDGARRAY1,$38($9B80-$9B90-$08)(trashman-2)
+| #UDGARRAY1,$38($9BB8-$9BC8-$08)(trashman-3)
+| #UDGARRAY1,$38($9C00-$9C10-$08)(trashman-4) }
+{ #UDGARRAY2,$38($9B50;$9B68;$9B58;$9B70;$9B60;$9B78)(trashman-5)
+| #UDGARRAY1,$38($9B98-$9BB0-$08)(trashman-6)
+| #UDGARRAY2,$38($9BD0;$9BE8;$9BD8;$9BF0;$9BE0;$9BF8)(trashman-7)
+| #UDGARRAY1,$38($9C18-$9C30-$08)(trashman-8) }
+{ #UDGARRAY2,$38($9C38;$9C48;$9C40;$9C50)(trashman-9)
+| #UDGARRAY1,$38($9C58-$9C60-$08)(trashman-10)
+| #UDGARRAY2,$38($9C78;$9C88;$9C80;$9C90)(trashman-11)
+| #UDGARRAY1,$38($9C68-$9C70-$08)(trashman-12) }
+UDGTABLE#
+
+[Graphics:trashman-munich:Trashman In Munich]
+The version at #R$9A32(#N$9A92), which is only used in
+#LINK(Locations#munich)(Munich). Only the bending down frames are different.
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ =h Right | =h Down | =h Left | =h Up }
+{ #UDGARRAY1,$38($9B38-$9B48-$08)(trashman-munich-1)
+| #UDGARRAY1,$38($9B80-$9B90-$08)(trashman-munich-2)
+| #UDGARRAY1,$38($9BB8-$9BC8-$08)(trashman-munich-3)
+| #UDGARRAY1,$38($9C00-$9C10-$08)(trashman-munich-4) }
+{ #UDGARRAY2,$38($9B50;$9B68;$9B58;$9B70;$9B60;$9B78)(trashman-munich-5)
+| #UDGARRAY1,$38($9B98-$9BB0-$08)(trashman-munich-6)
+| #UDGARRAY2,$38($9BD0;$9BE8;$9BD8;$9BF0;$9BE0;$9BF8)(trashman-munich-7)
+| #UDGARRAY1,$38($9C18-$9C30-$08)(trashman-munich-8) }
+{ #UDGARRAY2,$38($9C98;$9CB0;$9CA0;$9CB8;$9CA8;$9CC0)(trashman-munich-9)
+| #UDGARRAY1,$38($9CC8-$9CD0-$08)(trashman-munich-10)
+| #UDGARRAY2,$38($9CD8;$9CF0;$9CE0;$9CF8;$9CE8;$9D00)(trashman-munich-11)
+| #UDGARRAY1,$38($9C00-$9C10-$08)(trashman-munich-12) }
+UDGTABLE#
+
+[Graphics:bull:Bull]
+The sprites at #R$B83A, standing and taking a step. It is moved by #R$B6BC.
+Found in:
+#LIST
+{ #LINK(Locations#madrid)(Madrid) }
+LIST#
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ =h Right | =h Down | =h Left | =h Up }
+{ #UDGARRAY4,$38($B87A-$B8AA-$10;$B882-$B8B2-$10)(bull-1)
+| #UDGARRAY1,$38($B90A-$B922-$08)(bull-2)
+| #UDGARRAY4,$38($B94A-$B97A-$10;$B952-$B982-$10)(bull-3)
+| #UDGARRAY1,$38($B9DA-$B9F2-$08)(bull-4) }
+{ #UDGARRAY5,$38($B8BA-$B8FA-$10;$B8C2-$B902-$10)(bull-5)
+| #UDGARRAY1,$38($B92A-$B942-$08)(bull-6)
+| #UDGARRAY5,$38($B98A-$B9CA-$10;$B992-$B9D2-$10)(bull-7)
+| #UDGARRAY1,$38($B9FA-$BA12-$08)(bull-8) }
+UDGTABLE#
+
+[Graphics:dragon-head:Dragon]
+The head of the dragon, at #R$C4EF. The body is made by #R$C172, and the whole
+dragon is moved by #R$C21A.
+Found in:
+#LIST
+{ #LINK(Locations#hong-kong)(Hong Kong) }
+LIST#
+
+#UDGTABLE { #UDGARRAY3,$38($C4EF;$C4FF;$C50F;$C4F7;$C507;$C517)(dragon-head) } UDGTABLE#
+
+[Graphics:sheep:Sheep]
+The sprites at #R$D00F, which are moved by #R$CAD7.
+Found in:
+#LIST
+{ #LINK(Locations#alice-springs)(Alice Springs) }
+LIST#
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ =h Right | =h Down | =h Left | =h Up }
+{ #UDGARRAY2,$38($D00F;$D017)(sheep-1)
+| #UDGARRAY1,$38($D02F-$D03F-$08)(sheep-2)
+| #UDGARRAY2,$38($D057;$D05F)(sheep-3)
+| #UDGARRAY1,$38($D077-$D087-$08)(sheep-4) }
+{ #UDGARRAY2,$38($D01F;$D027)(sheep-5)
+| #UDGARRAY1,$38($D047-$D04F-$08)(sheep-6)
+| #UDGARRAY2,$38($D067;$D06F)(sheep-7)
+| #UDGARRAY1,$38($D08F-$D097-$08)(sheep-8) }
+UDGTABLE#
+
+[Graphics:shearers:Shearers]
+The sprites at #R$D09F, which are moved by #R$CBA7.
+Found in:
+#LIST
+{ #LINK(Locations#alice-springs)(Alice Springs) }
+LIST#
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ =h Shearing | =h Walking | =h Finished | =h With Sheep }
+{ #UDGARRAY2,$38($D09F;$D0B7;$D0A7;$D0BF;$D0AF;$D0C7)(shearer-1)
+| #UDGARRAY1,$38($D0FF-$D10F-$08)(shearer-2)
+| #UDGARRAY2,$38($D167;$D17F;$D16F;$D187;$D177;$D18F)(shearer-3)
+| #UDGARRAY2,$38($D167;$D17F;$D16F;$D187;$D177;$D18F)(shearer-4) }
+{ #UDGARRAY2,$38($D0CF;$D0E7;$D0D7;$D0EF;$D0DF;$D0F7)(shearer-5)
+| #UDGARRAY1,$38($D117-$D12F-$08)(shearer-6)
+| #UDGARRAY2,$38($D137;$D14F;$D13F;$D157;$D147;$D15F)(shearer-7)
+| #UDGARRAY2,$38($D197;$D1B7;$D19F;$D1BF;$D1A7;$D1C7;$D1AF;$D1CF)(shearer-8) }
+UDGTABLE#
+
+[Graphics:paris-character:Paris Characters]
+The sprites at #R$9D08, which are moved by #R$AB17 in Paris. They are
+also used in Chichen Itza and New Orleans.
+Found in:
+#LIST
+{ #LINK(Locations#paris)(Paris) }
+{ #LINK(Locations#chichen-itza)(Chichen Itza) }
+{ #LINK(Locations#new-orleans)(New Orleans) }
+LIST#
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ =h Right | =h Down | =h Left | =h Up }
+{ #UDGARRAY1,$38($9D08-$9D18-$08)(paris-character-1)
+| #UDGARRAY1,$38($9D50-$9D60-$08)(paris-character-2)
+| #UDGARRAY1,$38($9D88-$9D98-$08)(paris-character-3)
+| #UDGARRAY1,$38($9DD0-$9DE0-$08)(paris-character-4) }
+{ #UDGARRAY2,$38($9D20;$9D38;$9D28;$9D40;$9D30;$9D48)(paris-character-5)
+| #UDGARRAY1,$38($9D68-$9D80-$08)(paris-character-6)
+| #UDGARRAY2,$38($9DA0;$9DB8;$9DA8;$9DC0;$9DB0;$9DC8)(paris-character-7)
+| #UDGARRAY1,$38($9DE8-$9E00-$08)(paris-character-8) }
+UDGTABLE#
+
+[Graphics:munich-character:Munich Waitresses]
+The sprites at #R$A139, which are moved by #R$BB05.
+Found in:
+#LIST
+{ #LINK(Locations#munich)(Munich) }
+LIST#
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ =h Right | =h Down | =h Left | =h Up }
+{ #UDGARRAY2,$38($A139;$A151;$A141;$A159;$A149;$A161)(munich-character-1)
+| #UDGARRAY1,$38($A1C9-$A1D9-$08)(munich-character-2)
+| #UDGARRAY2,$38($A215;$A22D;$A21D;$A235;$A225;$A23D)(munich-character-3)
+| #UDGARRAY1,$38($A2A5-$A2B5-$08)(munich-character-4) }
+{ #UDGARRAY2,$38($A169;$A181;$A171;$A189;$A179;$A191)(munich-character-5)
+| #UDGARRAY1,$38($A1E1-$A1F9-$08)(munich-character-6)
+| #UDGARRAY2,$38($A245;$A25D;$A24D;$A265;$A255;$A26D)(munich-character-7)
+| #UDGARRAY1,$38($A2BD-$A2D5-$08)(munich-character-8) }
+{ #UDGARRAY2,$38($A199;$A1B1;$A1A1;$A1B9;$A1A9;$A1C1)(munich-character-9)
+| #UDGARRAY1,$38($A1FD-$A20D-$08)(munich-character-10)
+| #UDGARRAY2,$38($A275;$A28D;$A27D;$A295;$A285;$A29D)(munich-character-11)
+| #UDGARRAY1,$38($A2DD-$A2ED-$08)(munich-character-12) }
+UDGTABLE#
+
+[Graphics:moscow-character:Moscow Characters]
+The sprites at #R$A039, which are moved by #R$C7B6.
+Found in:
+#LIST
+{ #LINK(Locations#moscow)(Moscow) }
+LIST#
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ =h Right | =h Down | =h Left | =h Up }
+{ #UDGARRAY1,$38($A039-$A049-$08)(moscow-character-1)
+| #UDGARRAY1,$38($A081-$A091-$08)(moscow-character-2)
+| #UDGARRAY1,$38($A0B9-$A0C9-$08)(moscow-character-3)
+| #UDGARRAY1,$38($A101-$A111-$08)(moscow-character-4) }
+{ #UDGARRAY2,$38($A051;$A069;$A059;$A071;$A061;$A079)(moscow-character-5)
+| #UDGARRAY1,$38($A099-$A0B1-$08)(moscow-character-6)
+| #UDGARRAY2,$38($A0D1;$A0E9;$A0D9;$A0F1;$A0E1;$A0F9)(moscow-character-7)
+| #UDGARRAY1,$38($A119-$A131-$08)(moscow-character-8) }
+UDGTABLE#
+
+[Graphics:jerusalem-character:Jerusalem And Chichen Itza Characters]
+The sprites at #R$A589, which are moved by #R$B113 in Jerusalem and by #R$DAE2
+in Chichen Itza. They are also used in New Orleans.
+Found in:
+#LIST
+{ #LINK(Locations#jerusalem)(Jerusalem) }
+{ #LINK(Locations#chichen-itza)(Chichen Itza) }
+{ #LINK(Locations#new-orleans)(New Orleans) }
+LIST#
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ =h Right | =h Down | =h Left | =h Up }
+{ #UDGARRAY2,$38($A5EF;$A607;$A5F7;$A60F;$A5FF;$A617)(jerusalem-1)
+| #UDGARRAY1,$38($A64F-$A65F-$08)(jerusalem-character-2)
+| #UDGARRAY2,$38($A687;$A69F;$A68F;$A6A7;$A697;$A6AF)(jerusalem-3)
+| #UDGARRAY1,$38($A6E7-$A6F7-$08)(jerusalem-character-4) }
+{ #UDGARRAY2,$38($A61F;$A637;$A627;$A63F;$A62F;$A647)(jerusalem-5)
+| #UDGARRAY1,$38($A667-$A67F-$08)(jerusalem-character-6)
+| #UDGARRAY2,$38($A6B7;$A6CF;$A6BF;$A6D7;$A6C7;$A6DF)(jerusalem-7)
+| #UDGARRAY1,$38($A6FF-$A717-$08)(jerusalem-character-8) }
+UDGTABLE#
+
+[Graphics:benares-character:Benares Characters]
+The sprites at #R$A71F, which are moved by #R$D6E2.
+Found in:
+#LIST
+{ #LINK(Locations#benares)(Benares) }
+LIST#
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ =h Right | =h Down | =h Left | =h Up }
+{ #UDGARRAY1,$38($A767-$A777-$08)(benares-character-1)
+| #UDGARRAY1,$38($A7AF-$A7BF-$08)(benares-character-2)
+| #UDGARRAY1,$38($A7E7-$A7F7-$08)(benares-character-3)
+| #UDGARRAY1,$38($A82F-$A83F-$08)(benares-character-4) }
+{ #UDGARRAY2,$38($A77F;$A797;$A787;$A79F;$A78F;$A7A7)(benares-character-5)
+| #UDGARRAY1,$38($A7C7-$A7DF-$08)(benares-character-6)
+| #UDGARRAY2,$38($A7FF;$A817;$A807;$A81F;$A80F;$A827)(benares-character-7)
+| #UDGARRAY1,$38($A847-$A85F-$08)(benares-character-8) }
+{ =h,c4 Getting Dressed Or Undressed }
+{ =c4 #UDGARRAY1,$38($A867-$A877-$08)(benares-character-9) }
+UDGTABLE#
+
+[Graphics:hong-kong-character:Hong Kong Characters]
+The sprites at #R$A309, which are moved by #R$C36B in Hong Kong. They are
+also used in Chichen Itza and New Orleans.
+Found in:
+#LIST
+{ #LINK(Locations#hong-kong)(Hong Kong) }
+{ #LINK(Locations#chichen-itza)(Chichen Itza) }
+{ #LINK(Locations#new-orleans)(New Orleans) }
+LIST#
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ =h Right | =h Down | =h Left | =h Up }
+{ #UDGARRAY1,$38($A349-$A359-$08)(hong-kong-character-1)
+| #UDGARRAY1,$38($A391-$A3A1-$08)(hong-kong-character-2)
+| #UDGARRAY1,$38($A3C9-$A3D9-$08)(hong-kong-character-3)
+| #UDGARRAY1,$38($A411-$A421-$08)(hong-kong-character-4) }
+{ #UDGARRAY2,$38($A361;$A379;$A369;$A381;$A371;$A389)(hong-5)
+| #UDGARRAY1,$38($A3A9-$A3C1-$08)(hong-kong-character-6)
+| #UDGARRAY2,$38($A3E1;$A3F9;$A3E9;$A401;$A3F1;$A409)(hong-7)
+| #UDGARRAY1,$38($A429-$A441-$08)(hong-kong-character-8) }
+UDGTABLE#
+
+[Graphics:tourist:Tourists]
+The sprites at #R$9E08, which are moved by #R$DAE2 in Chichen Itza. They are
+also used in New Orleans.
+Found in:
+#LIST
+{ #LINK(Locations#chichen-itza)(Chichen Itza) }
+{ #LINK(Locations#new-orleans)(New Orleans) }
+LIST#
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ =h Right | =h Down | =h Left | =h Up }
+{ #UDGARRAY1,$38($9E08-$9E18-$08)(tourist-1)
+| #UDGARRAY1,$38($9E50-$9E60-$08)(tourist-2)
+| #UDGARRAY1,$38($9E88-$9E98-$08)(tourist-3)
+| #UDGARRAY1,$38($9ED0-$9EE0-$08)(tourist-4) }
+{ #UDGARRAY2,$38($9E20;$9E38;$9E28;$9E40;$9E30;$9E48)(tourist-5)
+| #UDGARRAY1,$38($9E68-$9E80-$08)(tourist-6)
+| #UDGARRAY2,$38($9EA0;$9EB8;$9EA8;$9EC0;$9EB0;$9EC8)(tourist-7)
+| #UDGARRAY1,$38($9EE8-$9F00-$08)(tourist-8) }
+UDGTABLE#
+
+[Graphics:new-orleans-character:New Orleans Characters]
+The sprites at #R$A87F, which are moved by #R$DEB2. The columns are the
+instrument which they are playing, rather than a direction.
+Found in:
+#LIST
+{ #LINK(Locations#new-orleans)(New Orleans) }
+LIST#
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ #UDGARRAY2,$38($A8C8;$A8E0;$A8D0;$A8E8;$A8D8;$A8F0)(orleans-character-1)
+| #UDGARRAY2,$38($A928;$A940;$A930;$A948;$A938;$A950)(orleans-character-2)
+| #UDGARRAY2,$38($A988;$A9A0;$A990;$A9A8;$A998;$A9B0)(orleans-character-3)
+| #UDGARRAY2,$38($A9E8;$AA00;$A9F0;$AA08;$A9F8;$AA10)(orleans-character-4) }
+{ #UDGARRAY2,$38($A8F8;$A910;$A900;$A918;$A908;$A920)(orleans-character-5)
+| #UDGARRAY2,$38($A958;$A970;$A960;$A978;$A968;$A980)(orleans-character-6)
+| #UDGARRAY2,$38($A9B8;$A9D0;$A9C0;$A9D8;$A9C8;$A9E0)(orleans-character-7)
+| #UDGARRAY2,$38($AA18;$AA30;$AA20;$AA38;$AA28;$AA40)(orleans-character-8) }
+UDGTABLE#
+
+[Graphics:kanyu-character:Kanyu Character]
+The sprites at #R$A449, which are moved by #R$E259.
+Found in:
+#LIST
+{ #LINK(Locations#kanyu)(Kanyu) }
+LIST#
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ =h Right | =h Down | =h Left | =h Up }
+{ #UDGARRAY1,$38($A489-$A499-$08)(kanyu-character-1)
+| #UDGARRAY1,$38($A4D1-$A4E1-$08)(kanyu-character-2)
+| #UDGARRAY1,$38($A509-$A519-$08)(kanyu-character-3)
+| #UDGARRAY1,$38($A551-$A561-$08)(kanyu-character-4) }
+{ #UDGARRAY2,$38($A4A1;$A4B9;$A4A9;$A4C1;$A4B1;$A4C9)(kanyu-character-5)
+| #UDGARRAY1,$38($A4E9-$A501-$08)(kanyu-character-6)
+| #UDGARRAY2,$38($A521;$A539;$A529;$A541;$A531;$A549)(kanyu-character-7)
+| #UDGARRAY1,$38($A569-$A581-$08)(kanyu-character-8) }
+UDGTABLE#
+
+[Graphics:sao-paulo-character:Sao Paulo Characters]
+The sprites at #R$EA94, which are moved by #R$E7C3.
+Found in:
+#LIST
+{ #LINK(Locations#sao-paulo)(Sao Paulo) }
+LIST#
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ =h Right | =h Down | =h Left | =h Up }
+{ #UDGARRAY2,$38($EAE2;$EAFA;$EAEA;$EB02;$EAF2;$EB0A)(sao-1)
+| #UDGARRAY1,$38($EB42-$EB52-$08)(sao-paulo-character-2)
+| #UDGARRAY2,$38($EB7A;$EB92;$EB82;$EB9A;$EB8A;$EBA2)(sao-3)
+| #UDGARRAY1,$38($EBDA-$EBF2-$08)(sao-paulo-character-4) }
+{ #UDGARRAY2,$38($EB12;$EB2A;$EB1A;$EB32;$EB22;$EB3A)(sao-5)
+| #UDGARRAY1,$38($EB5A-$EB72-$08)(sao-paulo-character-6)
+| #UDGARRAY2,$38($EBAA;$EBC2;$EBB2;$EBCA;$EBBA;$EBD2)(sao-7)
+| #UDGARRAY1,$38($EBFA-$EC12-$08)(sao-paulo-character-8) }
+UDGTABLE#
+
+[Graphics:paris-scenery:Paris Scenery]
+The scenery at #R$AE4A.
+Found in:
+#LIST
+{ #LINK(Locations#paris)(Paris) }
+LIST#
+
+#UDGTABLE(default,centre,centre,centre)
+{ #UDGARRAY4,$38($AF29-$AF71-$18;$AF31-$AF79-$18;$AF39-$AF81-$18)(paris-01)
+| #UDGARRAY2,$38($AE4A;$AE5A;$AE52;$AE62)(paris-scenery-02)
+| #UDGARRAY2,$38($AE6A;$AE7A;$AE72;$AE82)(paris-scenery-03) }
+UDGTABLE#
+
+[Graphics:madrid-scenery:Madrid Scenery]
+The scenery at #R$B668.
+Found in:
+#LIST
+{ #LINK(Locations#madrid)(Madrid) }
+LIST#
+
+#UDGTABLE(default,centre,centre,centre)
+{ #UDGARRAY2,$38($B668;$B678;$B670;$B680)(madrid-scenery-01)
+| #UDGARRAY1,$38($B688)(madrid-scenery-02)
+| #UDGARRAY1,$38($B690)(madrid-scenery-03) }
+UDGTABLE#
+
+[Graphics:munich-scenery:Munich Scenery]
+The scenery at #R$BF49.
+Found in:
+#LIST
+{ #LINK(Locations#munich)(Munich) }
+LIST#
+
+#UDGTABLE(default,centre,centre,centre)
+{ #UDGARRAY2,$38($BF49;$BF61;$BF51;$BF69;$BF59;$BF71)(munich-scenery-01)
+| #UDGARRAY2,$38($BF79;$BF91;$BF81;$BF99;$BF89;$BFA1)(munich-scenery-02)
+| #UDGARRAY1,$38($BFA9-$BFB9-$08)(munich-scenery-03) }
+UDGTABLE#
+
+[Graphics:kanyu-scenery:Kanyu Scenery]
+The scenery at #R$E3D6. Some of the tiles are at #R$E58D instead.
+Found in:
+#LIST
+{ #LINK(Locations#kanyu)(Kanyu) }
+LIST#
+
+#UDGTABLE(default,centre,centre,centre,centre,centre,centre)
+{ #UDGARRAY1,$38($E55D-$E565-$08)(kanyu-scenery-1)
+| #UDGARRAY1,$38($E5C5-$E5CD-$08)(kanyu-scenery-2)
+| #UDGARRAY4,$38($E585-$E5B5-$10;$E58D-$E5BD-$10)(kanyu-scenery-3)
+| #UDGARRAY1,$38($E585)(kanyu-scenery-4)
+| #UDGARRAY3,$38($E3D6-$E406-$18;$E3DE-$E40E-$18;$E3E6-$E416-$18)(kanyu-5)
+| #UDGARRAY2,$38($E436;$E44E;$E43E;$E456;$E446;$E45E)(kanyu-scenery-6) }
+UDGTABLE#
+
+[Graphics:rubbish:Rubbish]
+The rubbish in each location, apart from the
+#LINK(Graphics#paris-rubbish)(Paris Rubbish). The one in Sao Paulo is a blank
+tile, so it only shows as a square of colour.
+
+#UDGTABLE(default,centre,centre,centre)
+{ =h Found In | =h Data | =h Rubbish }
+{ Madrid | #R$B80F | #UDGARRAY1,$38($B828)(rubbish-madrid) }
+{ Munich | #R$C13D | #UDGARRAY1,$38($BF09)(rubbish-munich) }
+{ Jerusalem, Moscow and Chichen Itza | #R$AA73 | #UDGARRAY1,$38($AA8E)(rubbish-jerusalem) }
+{ Hong Kong and New Orleans | #R$AA48 | #UDGARRAY1,$38($AA58)(rubbish-hong-kong) }
+{ Benares | #R$AA9E | #UDGARRAY1,$38($AAA6)(rubbish-benares) }
+{ Alice Springs | #R$D1D7 | #UDGARRAY1,$38($D1E0)(rubbish-alice-springs) }
+{ Samoa | #R$D64A | #UDGARRAY1,$38($D65A)(rubbish-samoa) }
+{ Kanyu | #R$E48F | #UDGARRAY1,$38($E4AA)(rubbish-kanyu) }
+{ Sao Paulo | #R$E89B | #UDGARRAY1,$38($E902)(rubbish-sao-paulo) }
+UDGTABLE#
+
+[Graphics:paris-rubbish:Paris Rubbish]
+The five steps for each direction, from the table at #R$AD03. The animations are
+slower than they are in the game. The tiles are at #R$AD53, and the rubbish is
+moved by #R$AB17. See also the #LINK(Sounds#moving-rubbish)(Moving Rubbish)
+sound.
+Found in:
+#LIST
+{ #LINK(Locations#paris)(Paris) }
+LIST#
+
+#UDGTABLE(default,centre,centre,centre,centre,centre,centre,centre)
+{ =h | =h Step #N$01 | =h Step #N$02 | =h Step #N$03 | =h Step #N$04 | =h Step #N$05 | =h Animated }
+{ =h Right
+| #UDG$AD53,$38,$04(paris-rubbish-right-1*)
+| #UDG$AD5B,$38,$04(paris-rubbish-right-2*)
+| #UDG$AD63,$38,$04(paris-rubbish-right-3*)
+| #UDG$AD63,$38,$04(paris-rubbish-right-4*)
+| #UDG$AD6B,$38,$04(paris-rubbish-right-5*)
+| #FRAMES(paris-rubbish-right-1,$0C;paris-rubbish-right-2;paris-rubbish-right-3;paris-rubbish-right-4;paris-rubbish-right-5)(paris-rubbish-right) }
+{ =h Down
+| #UDG$AD53,$38,$04(paris-rubbish-down-1*)
+| #UDG$AD73,$38,$04(paris-rubbish-down-2*)
+| #UDG$AD7B,$38,$04(paris-rubbish-down-3*)
+| #UDG$AD7B,$38,$04(paris-rubbish-down-4*)
+| #UDG$AD7B,$38,$04(paris-rubbish-down-5*)
+| #FRAMES(paris-rubbish-down-1,$0C;paris-rubbish-down-2;paris-rubbish-down-3;paris-rubbish-down-4;paris-rubbish-down-5)(paris-rubbish-down) }
+{ =h Left
+| #UDG$AD53,$38,$04(paris-rubbish-left-1*)
+| #UDG$AD83,$38,$04(paris-rubbish-left-2*)
+| #UDG$AD8B,$38,$04(paris-rubbish-left-3*)
+| #UDG$AD8B,$38,$04(paris-rubbish-left-4*)
+| #UDG$AD93,$38,$04(paris-rubbish-left-5*)
+| #FRAMES(paris-rubbish-left-1,$0C;paris-rubbish-left-2;paris-rubbish-left-3;paris-rubbish-left-4;paris-rubbish-left-5)(paris-rubbish-left) }
+{ =h Up
+| #UDG$AD53,$38,$04(paris-rubbish-up-1*)
+| #UDG$AD9B,$38,$04(paris-rubbish-up-2*)
+| #UDG$AD9B,$38,$04(paris-rubbish-up-3*)
+| #UDG$AD9B,$38,$04(paris-rubbish-up-4*)
+| #UDG$ADA3,$38,$04(paris-rubbish-up-5*)
+| #FRAMES(paris-rubbish-up-1,$0C;paris-rubbish-up-2;paris-rubbish-up-3;paris-rubbish-up-4;paris-rubbish-up-5)(paris-rubbish-up) }
+UDGTABLE#

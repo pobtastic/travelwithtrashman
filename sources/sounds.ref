@@ -1,0 +1,47 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Audio:tune:Tune]
+The tune at #R$8FEB. It is started when the menu appears (see #R$8003), and
+again at the end of each sub-game (see #R$883C). It also plays over and over
+during a flight (see #R$899C).
+
+#AUDIO0(tune.wav)(#INCLUDE(Tune))
+
+[Audio:rubbish-collected:Rubbish Collected]
+Requested by #R$939D when Trashman picks up a piece of rubbish. This is one
+frame of noise.
+
+#AUDIO0(rubbish-collected.wav)(#INCLUDE(RubbishCollected))
+
+[Audio:rubbish-dropped:Rubbish Dropped]
+Requested by #R$9762 when a new piece of rubbish is dropped. This is one frame
+of noise, with a lower pitch than the noise for collecting it.
+
+#AUDIO0(rubbish-dropped.wav)(#INCLUDE(RubbishDropped))
+
+[Audio:moving-rubbish:Moving Rubbish]
+Requested by #R$ACCA in #LINK(Locations#paris)(Paris), with one tone for each
+step the rubbish takes. This is a single move.
+
+#AUDIO0(moving-rubbish.wav)(#INCLUDE(MovingRubbish))
+
+[Audio:crowd-cheering:Crowd Cheering]
+Requested by #R$B7A9 in #LINK(Locations#madrid)(Madrid), for as long as the bull
+is close to Trashman. It is the "rubbish dropped" noise, repeated for every
+frame. This is one second of it.
+
+#AUDIO0(crowd-cheering.wav)(#INCLUDE(CrowdCheering))
+
+[Audio:unsteady:Unsteady]
+Requested by #R$D5AC in #LINK(Locations#samoa)(Samoa), after a coconut has
+landed on Trashman's head. The tones follow the counter at #R$7238 as it runs
+down to zero.
+
+#AUDIO0(unsteady.wav)(#INCLUDE(Unsteady))
+
+[Audio:sao-paulo:Sao Paulo]
+Requested by #R$E7C3 in #LINK(Locations#sao-paulo)(Sao Paulo). It is the
+"rubbish dropped" noise, played for #N$08 frames in every #N$10. This repeats
+for the whole of the sub-game.
+
+#AUDIO0(sao-paulo.wav)(#INCLUDE(SaoPaulo))

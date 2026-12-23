@@ -3,6 +3,15 @@
 [Page:Changelog]
 SectionType=BulletPoints
 
+[Changelog:20261223]
+-
+
+- Documented the routines and data, and corrected the annotations throughout.
+- Added graphics and locations pages.
+- Added a sounds page, with playable versions of the tune and the sound effects.
+- Corrected the pokes page.
+- Added a page for the source code remnants.
+
 [Changelog:20240930]
 -
 

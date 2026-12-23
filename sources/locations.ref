@@ -1,0 +1,307 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Location:world-map:World Map]
+Drawn by #R$8146. All of the locations are in the table at #R$8E82(Table: Locations).
+
+#PUSHS #UDGTABLE
+{ #SIM(start=$8146,stop=$81AB)#SCR$02(world-map) }
+UDGTABLE# #POPS
+
+[Location:london:London]
+Every game starts here. This is not a "real" location, so there is no sub-game.
+
+#TABLE(default,centre,centre)
+{ =h Flies To | =h Cost }
+{ #LINK(Locations#paris)(Paris) | £100 }
+{ #LINK(Locations#munich)(Munich) | £150 }
+{ #LINK(Locations#madrid)(Madrid) | £150 }
+TABLE#
+
+[Location:madrid:Madrid]
+The data is at #R$B496, and the sub-game is run by #R$B69D. The crowd throws the
+rubbish into the bullring, where there is also a bull. They only cheer when it
+is close to Trashman; see #R$B7A9. Being hit by the bull ends the game.
+
+Graphics: #LINK(Graphics#bull)(bull), #LINK(Graphics#rubbish)(rubbish),
+#LINK(Graphics#madrid-scenery)(scenery).
+
+#PUSHS #UDGTABLE { #LOCATION($8E9A)(madrid) } UDGTABLE# #POPS
+
+#TABLE(default,centre,centre,centre,centre)
+{ =h Rubbish To Collect | =h Cash For Each | =h Points For Each | =h Fine }
+{ #N$37 | £15 | 20 | £50 }
+TABLE#
+
+#TABLE(default,centre,centre)
+{ =h Flies To | =h Cost }
+{ #LINK(Locations#paris)(Paris) | £100 }
+{ #LINK(Locations#new-orleans)(New Orleans) | £600 }
+{ #LINK(Locations#kanyu)(Kanyu) | £700 }
+TABLE#
+
+[Location:paris:Paris]
+The data is at #R$AAAE, and the sub-game is run by #R$AB17. The rubbish moves
+around by itself.
+
+Graphics: #LINK(Graphics#paris-character)(characters),
+#LINK(Graphics#paris-rubbish)(rubbish), #LINK(Graphics#paris-scenery)(scenery).
+
+#PUSHS #UDGTABLE { #LOCATION($8EB2)(paris) } UDGTABLE# #POPS
+
+#TABLE(default,centre,centre,centre,centre)
+{ =h Rubbish To Collect | =h Cash For Each | =h Points For Each | =h Fine }
+{ #N$32 | £15 | 20 | £30 }
+TABLE#
+
+#TABLE(default,centre,centre)
+{ =h Flies To | =h Cost }
+{ #LINK(Locations#madrid)(Madrid) | £100 }
+{ #LINK(Locations#munich)(Munich) | £100 }
+{ #LINK(Locations#jerusalem)(Jerusalem) | £300 }
+TABLE#
+
+[Location:munich:Munich]
+The data is at #R$BA76, and the sub-game is run by #R$BB05. The rubbish is the
+mugs on the tables. The waitresses put full ones down, and they are emptied at
+random. Collecting a full one makes Trashman unsteady.
+
+Graphics: #LINK(Graphics#trashman-munich)(Trashman),
+#LINK(Graphics#munich-character)(waitresses), #LINK(Graphics#rubbish)(rubbish),
+#LINK(Graphics#munich-scenery)(scenery).
+
+#PUSHS #UDGTABLE { #LOCATION($8EC9)(munich) } UDGTABLE# #POPS
+
+#TABLE(default,centre,centre,centre,centre)
+{ =h Rubbish To Collect | =h Cash For Each | =h Points For Each | =h Fine }
+{ #N$23 | £30 | 30 | £50 }
+TABLE#
+
+#TABLE(default,centre,centre)
+{ =h Flies To | =h Cost }
+{ #LINK(Locations#paris)(Paris) | £100 }
+{ #LINK(Locations#moscow)(Moscow) | £250 }
+{ #LINK(Locations#jerusalem)(Jerusalem) | £300 }
+TABLE#
+
+[Location:moscow:Moscow]
+The data is at #R$C753, and the sub-game is run by #R$C7B6. The characters
+follow Trashman, who is deported back to London if one of them catches up.
+Rubbish falls from the top of the playarea.
+
+Graphics: #LINK(Graphics#moscow-character)(characters),
+#LINK(Graphics#rubbish)(rubbish).
+
+#PUSHS #UDGTABLE { #LOCATION($8EE1)(moscow) } UDGTABLE# #POPS
+
+#TABLE(default,centre,centre,centre,centre)
+{ =h Rubbish To Collect | =h Cash For Each | =h Points For Each | =h Fine }
+{ #N$4B | £10 | 20 | - }
+TABLE#
+
+#TABLE(default,centre,centre)
+{ =h Flies To | =h Cost }
+{ #LINK(Locations#jerusalem)(Jerusalem) | £300 }
+{ #LINK(Locations#benares)(Benares) | £450 }
+{ #LINK(Locations#hong-kong)(Hong Kong) | £600 }
+TABLE#
+
+[Location:jerusalem:Jerusalem]
+The data is at #R$B0CA, and the sub-game is run by #R$B113. The characters walk
+to the wall and back, dropping rubbish on the way.
+
+Graphics: #LINK(Graphics#jerusalem-character)(characters),
+#LINK(Graphics#rubbish)(rubbish).
+
+#PUSHS #UDGTABLE { #LOCATION($8EF9)(jerusalem) } UDGTABLE# #POPS
+
+#TABLE(default,centre,centre,centre,centre)
+{ =h Rubbish To Collect | =h Cash For Each | =h Points For Each | =h Fine }
+{ #N$37 | £15 | 30 | £50 }
+TABLE#
+
+#TABLE(default,centre,centre)
+{ =h Flies To | =h Cost }
+{ #LINK(Locations#munich)(Munich) | £300 }
+{ #LINK(Locations#benares)(Benares) | £400 }
+{ #LINK(Locations#kanyu)(Kanyu) | £700 }
+TABLE#
+
+[Location:benares:Benares]
+The data is at #R$D67D, and the sub-game is run by #R$D6E2. The bathers walk to
+the river, take off their clothes, bathe, and then come back for them. Their
+clothes are the rubbish.
+
+Graphics: #LINK(Graphics#benares-character)(bathers),
+#LINK(Graphics#rubbish)(rubbish).
+
+#PUSHS #UDGTABLE { #LOCATION($8F14)(benares) } UDGTABLE# #POPS
+
+#TABLE(default,centre,centre,centre,centre)
+{ =h Rubbish To Collect | =h Cash For Each | =h Points For Each | =h Fine }
+{ #N$46 | £15 | 30 | £30 }
+TABLE#
+
+#TABLE(default,centre,centre)
+{ =h Flies To | =h Cost }
+{ #LINK(Locations#hong-kong)(Hong Kong) | £300 }
+{ #LINK(Locations#jerusalem)(Jerusalem) | £400 }
+{ #LINK(Locations#kanyu)(Kanyu) | £600 }
+TABLE#
+
+[Location:hong-kong:Hong Kong]
+The data is at #R$C146, and the sub-game is run by #R$C36B. A dragon, which is
+moved by #R$C21A, comes down the playarea again and again in a different column.
+
+Graphics: #LINK(Graphics#dragon-head)(dragon),
+#LINK(Graphics#hong-kong-character)(characters),
+#LINK(Graphics#rubbish)(rubbish).
+
+#PUSHS #UDGTABLE { #LOCATION($8F2D)(hong-kong) } UDGTABLE# #POPS
+
+#TABLE(default,centre,centre,centre,centre)
+{ =h Rubbish To Collect | =h Cash For Each | =h Points For Each | =h Fine }
+{ #N$64 | £10 | 20 | £40 }
+TABLE#
+
+#TABLE(default,centre,centre)
+{ =h Flies To | =h Cost }
+{ #LINK(Locations#benares)(Benares) | £300 }
+{ #LINK(Locations#alice-springs)(Alice Springs) | £400 }
+{ #LINK(Locations#chichen-itza)(Chichen Itza) | £600 }
+TABLE#
+
+[Location:alice-springs:Alice Springs]
+The data is at #R$C9DD, and the sub-game is run by #R$CBA7. There are #N$10
+sheep and #N$08 shearers. Each shearer leads a sheep out of a pen, and takes it
+to the wall to be sheared.
+
+Graphics: #LINK(Graphics#sheep)(sheep), #LINK(Graphics#shearers)(shearers),
+#LINK(Graphics#rubbish)(rubbish).
+
+#PUSHS #UDGTABLE { #LOCATION($8F48)(alice-springs) } UDGTABLE# #POPS
+
+#TABLE(default,centre,centre,centre,centre)
+{ =h Rubbish To Collect | =h Cash For Each | =h Points For Each | =h Fine }
+{ #N$28 | £20 | 50 | £50 }
+TABLE#
+
+#TABLE(default,centre,centre)
+{ =h Flies To | =h Cost }
+{ #LINK(Locations#hong-kong)(Hong Kong) | £400 }
+{ #LINK(Locations#samoa)(Samoa) | £400 }
+{ #LINK(Locations#kanyu)(Kanyu) | £700 }
+TABLE#
+
+[Location:samoa:Samoa]
+The data is at #R$D1E8, and the sub-game is run by #R$D5AC. Coconuts fall from
+the trees. One which lands on Trashman's head makes Trashman unsteady for a
+while.
+
+Graphics: #LINK(Graphics#rubbish)(rubbish).
+
+#PUSHS #UDGTABLE { #LOCATION($8F67)(samoa) } UDGTABLE# #POPS
+
+#TABLE(default,centre,centre,centre,centre)
+{ =h Rubbish To Collect | =h Cash For Each | =h Points For Each | =h Fine }
+{ #N$82 | £10 | 15 | £50 }
+TABLE#
+
+#TABLE(default,centre,centre)
+{ =h Flies To | =h Cost }
+{ #LINK(Locations#alice-springs)(Alice Springs) | £400 }
+{ #LINK(Locations#chichen-itza)(Chichen Itza) | £500 }
+{ #LINK(Locations#sao-paulo)(Sao Paulo) | £700 }
+TABLE#
+
+[Location:chichen-itza:Chichen Itza]
+The data is at #R$DA90, and the sub-game is run by #R$DAE2. The tourists drop
+the rubbish as they walk around.
+
+Graphics: #LINK(Graphics#tourist)(tourists),
+#LINK(Graphics#paris-character)(Paris characters),
+#LINK(Graphics#hong-kong-character)(Hong Kong characters),
+#LINK(Graphics#jerusalem-character)(Jerusalem characters),
+#LINK(Graphics#rubbish)(rubbish).
+
+#PUSHS #UDGTABLE { #LOCATION($8F7E)(chichen-itza) } UDGTABLE# #POPS
+
+#TABLE(default,centre,centre,centre,centre)
+{ =h Rubbish To Collect | =h Cash For Each | =h Points For Each | =h Fine }
+{ #N$3C | £15 | 25 | £50 }
+TABLE#
+
+#TABLE(default,centre,centre)
+{ =h Flies To | =h Cost }
+{ #LINK(Locations#new-orleans)(New Orleans) | £150 }
+{ #LINK(Locations#samoa)(Samoa) | £500 }
+{ #LINK(Locations#sao-paulo)(Sao Paulo) | £600 }
+TABLE#
+
+[Location:new-orleans:New Orleans]
+The data is at #R$DE4C, and the sub-game is run by #R$DEB2. A band marches from
+left to right, while people watch the parade. Rubbish falls from the top of the
+playarea.
+
+Graphics: #LINK(Graphics#new-orleans-character)(band),
+#LINK(Graphics#tourist)(tourists),
+#LINK(Graphics#paris-character)(Paris characters),
+#LINK(Graphics#hong-kong-character)(Hong Kong characters),
+#LINK(Graphics#jerusalem-character)(Jerusalem characters),
+#LINK(Graphics#rubbish)(rubbish).
+
+#PUSHS #UDGTABLE { #LOCATION($8F9C)(new-orleans) } UDGTABLE# #POPS
+
+#TABLE(default,centre,centre,centre,centre)
+{ =h Rubbish To Collect | =h Cash For Each | =h Points For Each | =h Fine }
+{ #N$64 | £10 | 20 | £10 }
+TABLE#
+
+#TABLE(default,centre,centre)
+{ =h Flies To | =h Cost }
+{ #LINK(Locations#chichen-itza)(Chichen Itza) | £150 }
+{ #LINK(Locations#madrid)(Madrid) | £600 }
+{ #LINK(Locations#samoa)(Samoa) | £600 }
+TABLE#
+
+[Location:kanyu:Kanyu]
+The data is at #R$E10B, and the sub-game is run by #R$E194. Four of the people
+throw rubbish into the air. One other character follows Trashman, but stops and
+starts at random; see #R$E259.
+
+Graphics: #LINK(Graphics#kanyu-character)(character),
+#LINK(Graphics#rubbish)(rubbish), #LINK(Graphics#kanyu-scenery)(scenery).
+
+#PUSHS #UDGTABLE { #LOCATION($8FB9)(kanyu) } UDGTABLE# #POPS
+
+#TABLE(default,centre,centre,centre,centre)
+{ =h Rubbish To Collect | =h Cash For Each | =h Points For Each | =h Fine }
+{ #N$82 | £10 | 15 | £10 }
+TABLE#
+
+#TABLE(default,centre,centre)
+{ =h Flies To | =h Cost }
+{ #LINK(Locations#benares)(Benares) | £600 }
+{ #LINK(Locations#sao-paulo)(Sao Paulo) | £600 }
+{ #LINK(Locations#jerusalem)(Jerusalem) | £700 }
+TABLE#
+
+[Location:sao-paulo:Sao Paulo]
+The data is at #R$E716, and the sub-game is run by #R$E7C3. The characters both
+drop rubbish and pick it up.
+
+Graphics: #LINK(Graphics#sao-paulo-character)(characters),
+#LINK(Graphics#rubbish)(rubbish).
+
+#PUSHS #UDGTABLE { #LOCATION($8FD0)(sao-paulo) } UDGTABLE# #POPS
+
+#TABLE(default,centre,centre,centre,centre)
+{ =h Rubbish To Collect | =h Cash For Each | =h Points For Each | =h Fine }
+{ #N$78 | £20 | 30 | £30 }
+TABLE#
+
+#TABLE(default,centre,centre)
+{ =h Flies To | =h Cost }
+{ #LINK(Locations#kanyu)(Kanyu) | £600 }
+{ #LINK(Locations#chichen-itza)(Chichen Itza) | £600 }
+{ #LINK(Locations#samoa)(Samoa) | £700 }
+TABLE#

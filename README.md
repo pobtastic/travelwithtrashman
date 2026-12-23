@@ -1,21 +1,23 @@
-Travel With Trashman
-====================
+Travel With Trashman disassembly
+================================
 
-A disassembly of the [Spectrum](https://en.wikipedia.org/wiki/ZX_Spectrum) game
-[Travel With Trashman](https://en.wikipedia.org/wiki/Trashman_(video_game)).
+A disassembly of the [Spectrum](https://en.wikipedia.org/wiki/ZX_Spectrum)
+version of
+[Travel With Trashman](https://en.wikipedia.org/wiki/Trashman_(video_game)),
+created using [SkoolKit](https://skoolkit.ca).
 
-Created using [SkoolKit](https://skoolkit.ca).
+Decide which number base you prefer and then click the corresponding link below
+to browse the latest release:
 
-Browse the latest release:
+* [Travel With Trashman disassembly](https://pobtastic.github.io/travelwithtrashman/) (hexadecimal; mirror [here](https://skoolkit.arcadegeek.co.uk/twt/))
+* [Travel With Trashman disassembly](https://pobtastic.github.io/travelwithtrashman/dec/) (decimal; mirror [here](https://skoolkit.arcadegeek.co.uk/twt/dec/))
 
-* [Travel With Trashman disassembly](https://pobtastic.github.io/travelwithtrashman/) (hexadecimal; mirror [here](http://skoolkit.arcadegeek.co.uk/twt/))
-* [Travel With Trashman disassembly](https://pobtastic.github.io/travelwithtrashman/dec/) (decimal; mirror [here](http://skoolkit.arcadegeek.co.uk/twt/dec/))
+To build the current development version of the disassembly, first obtain
+[SkoolKit](https://github.com/skoolkid/skoolkit). Then:
 
-To build the current development version, first either install SkoolKit, or
-make a clone of the [SkoolKit repository](https://github.com/skoolkid/skoolkit)
-and point the environment variable SKOOLKIT_HOME at it. Then:
+    $ skool2html.py -H sources/twt.skool
 
-    $ utils/mkhtml.py
+This builds the hexadecimal version. For decimal, use `-D` instead of `-H`.
 
 Disclaimer
 ----------

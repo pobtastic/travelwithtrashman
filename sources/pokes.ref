@@ -1,6 +1,6 @@
 ; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
 
-[Poke:dontspendmoney:Don't Spend Money]
+[Poke:dont_spend_money:Don't Spend Money]
 <code>POKE #R$9700,#N$8E</code>
 
 This alters the following line:
@@ -37,7 +37,7 @@ You've 9999 pounds (the max) -these pokes ONLY work while you're playing a city.
   <div>POKE #R$EFF7(#N$EFF8),#N$99</div>
 </code>
 
-[Poke:altdontspendmoney:Don't Spend Money (alt)]
+[Poke:dont_spend_money_alt:Don't Spend Money (alt)]
 <code>
   <div>POKE #R$9700,#N$1A</div>
   <div>POKE #R$9701,#N$00</div>
@@ -48,7 +48,7 @@ This alters the following line:
   <tbody>
     <tr>
       <td class="address-1">#R$9700(#N$9700)</td>
-      <td class="instruction">SUB #REGa,(#REGhl)</td>
+      <td class="instruction">SBC #REGa,(#REGhl)</td>
     </tr>
     <tr>
       <td class="address-1">#R$9701(#N$9701)</td>
@@ -72,7 +72,7 @@ decrease):
   </tbody>
 </table>
 
-[Poke:nocash:Game Doesn't End When Cash is £#N($00,$04,$04)]
+[Poke:game_doesnt_end_when_cash_is_0000:Game Doesn't End When Cash is £#N($00,$04,$04)]
 <code>
   <div>POKE #R$8895(#N$8896),#N$00</div>
   <div>POKE #R$8963(#N$8964),#N$62</div>
@@ -119,7 +119,7 @@ And also alters the following line:
     <tr>
       <td class="address-1">#R$8962(#N$8962)</td>
       <td class="instruction">AND #REGa</td>
-      <td class="comment-1" rowspan="2">Subtract the cost of the destination from the active players cash balance.</td>
+      <td class="comment-1" rowspan="2">Subtract the cost of the destination from the active player's cash balance.</td>
     </tr>
     <tr>
       <td class="address-1">#R$8963(#N$8963)</td>
@@ -138,11 +138,11 @@ To:
   </tbody>
 </table>
 
-Which means "subtract the the active players cash balance from itself", this
+Which means "subtract the active player's cash balance from itself", this
 means the player can then always afford the flight (as it's signified using the
 carry flag with <code>RET NC</code>).
 
-[Poke:bull:The Bull Doesn't Kill]
+[Poke:the_bull_doesnt_kill:The Bull Doesn't Kill]
 <code>POKE #R$B709,#N$3A</code>
 
 This alters the following line:
@@ -178,7 +178,7 @@ To:
 So the game flag for setting that the player has been struck by the bull is
 never set.
 
-[Poke:moscow:Not Deported From Moscow]
+[Poke:not_deported_from_moscow:Not Deported From Moscow]
 <code>POKE #R$C826,#N$18</code>
 
 This alters the following line:

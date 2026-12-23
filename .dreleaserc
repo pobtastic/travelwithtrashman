@@ -1,0 +1,7 @@
+# Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+GAME=twt
+SRCFILES=$(echo {twt,sourcecode}.skool {twt,analytics,bases,changelog,data,graphics,locations,pokes,sounds}.ref twt.py COPYING)
+DECCONFIG="-D -a --ini ListRefs=2 -T dark -T wide"
+HEXCONFIG="-H -a --ini ListRefs=2 -T dark -T wide"
+SKOOL2BINOPTS="-i -S 23698"
+WAVCONVERT="crowd-cheering.wav moving-rubbish.wav rubbish-collected.wav rubbish-dropped.wav sao-paulo.wav tune.wav unsteady.wav"
