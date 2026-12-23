@@ -2,6 +2,7 @@
 # Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
 import sys
 import os
+import re
 import argparse
 import datetime
 from collections import OrderedDict
@@ -26,6 +27,77 @@ BUILD_DIR = '{}/sources'.format(TWT_HOME)
 TWT_Z80 = '{}/TravelWithTrashman.z80'.format(TWT_HOME)
 
 
+LOCATIONS = 0x8E82
+LOCATION_COUNT = 14
+LOCATION_NAME = 0x11
+
+# Each <xx> is an offset from the start of the location, in hex.
+LOCATION = """\
+@ <00> label={label}_Location
+W <00>,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
+@ <02> label={label}_MapCoordinates
+  <02>,$02 Map co-ordinates.
+@ <04> label={label}_Destinations_1
+W <04>,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
+  <06>,$02 Cost: "#MONEY".
+@ <08> label={label}_Destinations_2
+W <08>,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
+  <0A>,$02 Cost: "#MONEY".
+@ <0C> label={label}_Destinations_3
+W <0C>,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
+  <0E>,$02 Cost: "#MONEY".
+@ <10> label={label}_State
+  <10>,$01 State: #STATE(#PEEK(#PC)).
+@ <11> label={label}_Name"""
+
+# London is the first location, and doesn't have a sub-game.
+LONDON = """\
+@ <00> label=London_Location
+N <00> Location #N$01: London (not a "real" location).
+W <00>,$02 Data: #N((#PEEK(#PC+$01)*$0100)+#PEEK(#PC),$04,$04) (not a level).
+"""
+
+# Each <xx> is an offset from the start of the sub-game data, in hex. A pointer
+# which is zero is marked as not being used, wherever there is an {unused_xx}.
+SUBGAME = """\
+b <00> Sub-Game Data: {name}
+@ <00> label={label}_Data
+D <00> #PUSHS #UDGTABLE {{ #LOCATION(${location:04X})({image}) }} UDGTABLE# #POPS
+W <00>,$02 Tile map: #R${tile_map:04X}.
+W <02>,$02 Tile graphics: #R${tiles:04X}.
+W <04>,$02 Attribute map: #R${attribute_map:04X}.
+W <06>,$02 Palette: #R${palette:04X}.
+  <08>,$01 Header and footer attribute: #COLOUR(#PEEK(#PC)).
+W <09>,$02 Collision map: #R${collision_map:04X}.
+W <0B>,$02 Rubbish sprite.
+@ <0D> label={label}_SubGame
+W <0D>,$02 Location subgame routine.
+@ <0F> label={label}_SetUp
+W <0F>,$02 Initialisation routine.
+W <11>,$02 Trashman's starting position.
+W <13>,$02 Message for bumping into someone.
+  <15>,$02 Running costs (in BCD).
+  <17>,$02 Cash earned for each piece of rubbish (in BCD).
+  <19>,$03 Points earned for each piece of rubbish (in BCD).
+  <1C>,$02 Fine for bumping into someone (in BCD).
+  <1E>,$01 Number of pieces of rubbish.
+W <1F>,$02 First character.
+W <21>,$02 Character sprites{unused_21}.
+W <23>,$02 Falling rubbish{unused_23}.
+W <25>,$02 Falling rubbish sprites{unused_25}.
+W <27>,$02 First position where falling rubbish can land{unused_27}.
+  <29>,$01 Mask for the random delay between falling rubbish.
+  <2A>,$01 Attribute for Trashman.
+  <2B>,$01 Number of frames between moves for Trashman.
+"""
+
+
+def set_addresses(template, start):
+    return re.sub('<([0-9A-F]{2})>',
+                  lambda m: '${:04X}'.format(start + int(m.group(1), 16)),
+                  template)
+
+
 class TravelWithTrashman:
     def __init__(self, snapshot):
         self.snapshot = snapshot
@@ -33,112 +105,62 @@ class TravelWithTrashman:
     def get_address(self, address):
         return (self.snapshot[address + 0x01] * 0x100) + self.snapshot[address]
 
+    def read_locations(self):
+        """Return the address, name and name length of each location."""
+        locations = []
+        addr = LOCATIONS
+        for _ in range(LOCATION_COUNT):
+            start = addr
+            addr += LOCATION_NAME
+            # Bit 7 is set on the last character of the name.
+            while self.snapshot[addr] < 0x80:
+                addr += 0x01
+            addr += 0x01
+            name = ''.join(
+                chr(b & 0x7F) for b in self.snapshot[start + LOCATION_NAME:addr])
+            locations.append(
+                (start, name.strip(), addr - start - LOCATION_NAME))
+        return locations
+
+    def get_locations(self):
+        lines = [f'b ${LOCATIONS:04X} Table: Locations']
+        for number, (start, name, length) in enumerate(self.read_locations(), 1):
+            entry = LOCATION.format(label=name.replace(' ', ''))
+            if number == 1:
+                entry = LONDON + entry.split('\n', 2)[2]
+            else:
+                lines.append(f'N ${start:04X} Location #N${number:02X}: {name}.')
+            lines.append(set_addresses(entry, start))
+            image = name.replace(' ', '-').lower()
+            text = (f'T ${start + LOCATION_NAME:04X},${length:02X},'
+                    f'${length - 1:02X}:$01')
+            font = f'#FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(location-{image})'
+            separator = ' ' if len(text) + len(font) < 80 else '\n. '
+            lines.append(text + separator + font)
+        return '\n'.join(lines) + '\n'
+
     def get_location_data(self):
-        lines = []
-
-        locations = {
-            0xAAAE: {
-                'Name': 'Paris',
-                'Data': 0x8EB2
-            },
-            0xB0CA: {
-                'Name': 'Jerusalem',
-                'Data': 0x8EF9
-            },
-            0xB496: {
-                'Name': 'Madrid',
-                'Data': 0x8E9A
-            },
-            0xBA76: {
-                'Name': 'Munich',
-                'Data': 0x8EC9
-            },
-            0xC146: {
-                'Name': 'Hong Kong',
-                'Data': 0x8F2D
-            },
-            0xC753: {
-                'Name': 'Moscow',
-                'Data': 0x8EE1
-            },
-            0xC9DD: {
-                'Name': 'Alice Springs',
-                'Data': 0x8F48
-            },
-            0xD1E8: {
-                'Name': 'Samoa',
-                'Data': 0x8F67
-            },
-            0xD67D: {
-                'Name': 'Benares',
-                'Data': 0x8F14
-            },
-            0xDA90: {
-                'Name': 'Chichen Itza',
-                'Data': 0x8F7E
-            },
-            0xDE4C: {
-                'Name': 'New Orleans',
-                'Data': 0x8F9C
-            },
-            0xE10B: {
-                'Name': 'Kanyu',
-                'Data': 0x8FB9
-            },
-            0xE716: {
-                'Name': 'Sao Paulo',
-                'Data': 0x8FD0
+        blocks = []
+        # Skip London, as it doesn't have a sub-game.
+        for location, name, _ in self.read_locations()[1:]:
+            start = self.get_address(location)
+            unused = {
+                f'unused_{offset:02X}':
+                    '' if self.get_address(start + offset) else ' (not used)'
+                for offset in (0x21, 0x23, 0x25, 0x27)
             }
-        }
-
-        for addr, location in locations.items():
-            machine_name = ''.join(location['Name'].split())
-            lines.append(f"g ${addr:04X} Sub-Game Data: {location['Name']}")
-            lines.append(f'@ ${addr:04X} label={machine_name}_Data')
-            lines.append(f"D ${addr:04X} #PUSHS #UDGTABLE {{ #LOCATION(${location['Data']:04X})({'-'.join(location['Name'].split()).lower()}) }} UDGTABLE# #POPS")
-
-            one = self.get_address(addr)
-            lines.append(f'W ${addr:04X},$02 #R${one:04X}')
-
-            addr = addr + 0x02
-            two = self.get_address(addr)
-            lines.append(f'W ${addr:04X},$02 #R${two:04X}')
-
-            addr = addr + 0x02
-            three = self.get_address(addr)
-            lines.append(f'W ${addr:04X},$02 #R${three:04X}')
-
-            addr = addr + 0x02
-            four = self.get_address(addr)
-            lines.append(f'W ${addr:04X},$02 #R${four:04X}')
-
-            addr = addr + 0x02
-            lines.append(f'B ${addr:04X},$01')
-
-            addr = addr + 0x01
-            five = self.get_address(addr)
-            lines.append(f'W ${addr:04X},$02 #R${five:04X}')
-
-            addr = addr + 0x02
-            lines.append(f'W ${addr:04X},$02')
-
-            addr = addr + 0x02
-            lines.append(f'W ${addr:04X},$02 Location subgame routine.')
-            lines.append(f'@ ${addr:04X} label={machine_name}_SubGame')
-
-            addr = addr + 0x02
-            lines.append(f'W ${addr:04X},$02 Initialisation routine.')
-            lines.append(f'@ ${addr:04X} label={machine_name}_SetUp')
-
-            lines.append('')
-
-            lines.append(f'b ${two:04X}')
-            lines.append('')
-
-            lines.append(f'b ${one:04X}')
-            lines.append('')
-
-        return '\n'.join(lines)
+            blocks.append((start, set_addresses(SUBGAME, start).format(
+                name=name,
+                label=name.replace(' ', ''),
+                image=name.replace(' ', '-').lower(),
+                location=location,
+                tile_map=self.get_address(start),
+                tiles=self.get_address(start + 0x02),
+                attribute_map=self.get_address(start + 0x04),
+                palette=self.get_address(start + 0x06),
+                collision_map=self.get_address(start + 0x09),
+                **unused)))
+        return '\n'.join(block for _, block in sorted(blocks))
 
     def get_source_code_data(self):
         lines = []
@@ -154,7 +176,7 @@ class TravelWithTrashman:
         lines.append('')
         lines.append(f't ${addr:04X} Source Code Remnants')
 
-        while addr <= end:
+        while addr < end:
             if self.snapshot[addr] == 0x0D:
                 lines.append(f'  ${start:04X},${count:02X} "#STR(#PC,$04,${count:02X})".')
                 lines.append(f'B ${addr:04X},$01 Newline.')
@@ -164,10 +186,14 @@ class TravelWithTrashman:
                 count+=0x01
             addr+=0x01
 
+        # The last line is cut short, so it has no newline.
+        if count:
+            lines.append(f'  ${start:04X},${count:02X} "#STR(#PC,$04,${count:02X})".')
+
         lines.append('')
         lines.append('i $8000')
 
-        return '\n'.join(lines)
+        return '\n'.join(lines) + '\n'
 
 def run(subcommand):
     if not os.path.isdir(BUILD_DIR):
@@ -183,6 +209,7 @@ def run(subcommand):
 # Begin
 ###############################################################################
 methods = OrderedDict((
+    ('locations', ('get_locations', 'Table: Locations')),
     ('location_data', ('get_location_data', 'Location Data')),
     ('source_code', ('get_source_code_data', 'Source Code Remnants'))
 ))
