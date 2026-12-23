@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Travel With Trashman: Data at EFDE</title>
+<title>Travel With Trashman: Game status buffer entry at EFDE</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Travel With Trashman: Data at EFDE. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="Travel With Trashman: Data at EFDE" />
-<meta property="og:description" content="Travel With Trashman: Data at EFDE. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="Travel With Trashman: Game status buffer entry at EFDE. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Game status buffer entry at EFDE" />
+<meta property="og:description" content="Travel With Trashman: Game status buffer entry at EFDE. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
 <link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/EFDE.html" />
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "Travel With Trashman: Data at EFDE",
-"name": "Travel With Trashman: Data at EFDE",
-"description": "Travel With Trashman: Data at EFDE. Complete ZX Spectrum RAM disassembly.",
+"headline": "Travel With Trashman: Game status buffer entry at EFDE",
+"name": "Travel With Trashman: Game status buffer entry at EFDE",
+"description": "Travel With Trashman: Game status buffer entry at EFDE. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -61,7 +61,7 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Data at EFDE"
+"name": "Game status buffer entry at EFDE"
 ,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/EFDE.html"
 }
 ]
@@ -73,13 +73,13 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
-<body class="Asm-b">
+<body class="Asm-g">
 <table class="header">
 <tr>
 <td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
-<td class="page-header">Data</td>
+<td class="page-header">Game status buffer</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -93,17 +93,21 @@ Next: <a href="EFE0.html">EFE0</a>
 </td>
 </tr>
 </table>
-<div class="description">EFDE: Data block at EFDE</div>
+<div class="description">EFDE: Sound: Tune Pointer</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Points to the next note in <a href="8FEB.html">Tune_Data</a>. Used by the routine at <a href="8079.html">Handler_Sound</a>.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Sound_TunePointer</td>
 <td class="address-1"><span id="efde"></span>EFDE</td>
-<td class="instruction">DEFB $00,$00</td>
+<td class="instruction">DEFW $0000</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 </table>
@@ -119,8 +123,8 @@ Next: <a href="EFE0.html">EFE0</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/61406.html">Switch to decimal</a>.</div>

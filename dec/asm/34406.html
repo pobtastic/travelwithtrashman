@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -122,12 +122,12 @@ Used by the routine at <a href="32771.html">GameInitialise</a>.
 <td class="asm-label">ChooseLocationOrTakeJob</td>
 <td class="address-2"><span id="34406"></span>34406</td>
 <td class="instruction">LD B,1</td>
-<td class="comment-1" rowspan="2">Call <a href="32853.html">32853</a> with a count of 1.</td>
+<td class="comment-1" rowspan="2">Call <a href="32853.html">WaitWhileUpdatingMap</a> with a count of 1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34408"></span>34408</td>
-<td class="instruction">CALL <a href="32853.html">32853</a></td>
+<td class="instruction">CALL <a href="32853.html">WaitWhileUpdatingMap</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -165,13 +165,13 @@ Prints "Destination   Fare".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34421"></span>34421</td>
 <td class="instruction">LD HL,35944</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="35944.html">Messaging_TravelHeader</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="35944.html">Messaging_TravelHeader</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34424"></span>34424</td>
 <td class="instruction">LD DE,20554</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=20554 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 20554 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -183,7 +183,7 @@ Prints "Destination   Fare".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34430"></span>34430</td>
 <td class="instruction">LD HL,20586</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=20586 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at where to draw the underline: 20586 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -200,7 +200,7 @@ Prints "Destination   Fare".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34438"></span>34438</td>
 <td class="instruction">LD HL,20600</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=20600 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at where to draw the underline: 20600 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -228,7 +228,7 @@ Prints "Destination   Fare".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34451"></span>34451</td>
 <td class="instruction">LD IX,(61426)</td>
-<td class="comment-1" rowspan="3">Loads the active players current location into <span class="register">BC</span> (using either *<a href="35880.html#35888">1UP_Location</a> or *<a href="35880.html#35904">2UP_Location</a>).</td>
+<td class="comment-1" rowspan="3">Load the active player's current location into <span class="register">BC</span> (using either *<a href="35880.html#35888">1UP_Location</a> or *<a href="35880.html#35904">2UP_Location</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -244,7 +244,7 @@ Prints "Destination   Fare".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34461"></span>34461</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash the active players current location on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the active player's current location on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -261,7 +261,7 @@ Prints "Destination   Fare".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34468"></span>34468</td>
 <td class="instruction">LD L,(IX+0)</td>
-<td class="comment-1" rowspan="2">Load the current locations map co-ordinates into <span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Load the current location's map co-ordinates into <span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -272,7 +272,7 @@ Prints "Destination   Fare".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34474"></span>34474</td>
 <td class="instruction">LD (30725),HL</td>
-<td class="comment-1" rowspan="1">Write the current locations map co-ordinates to *<a href="30725.html">CurrentLocationCoordinates</a>.</td>
+<td class="comment-1" rowspan="1">Write the current location's map co-ordinates to *<a href="30725.html">CurrentLocationCoordinates</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -348,25 +348,25 @@ Load the screen position for printing into <span class="register">DE</span>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34497"></span>34497</td>
 <td class="instruction">LD D,80</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=80.</td>
+<td class="comment-1" rowspan="1">Set the high byte of the screen buffer address.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34499"></span>34499</td>
 <td class="instruction">LD A,(30737)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="30737.html">TemporaryScreenLocation</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the current line from *<a href="30737.html">TemporaryScreenLocation</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34502"></span>34502</td>
 <td class="instruction">OR %00001001</td>
-<td class="comment-1" rowspan="1">Set bits 0 and 3.</td>
+<td class="comment-1" rowspan="1">Set bits 0 and 3 (column 9).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34504"></span>34504</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the low byte of the screen buffer address in <span class="register">E</span>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -398,55 +398,54 @@ Calculate where to print the cost.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34508"></span>34508</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the low byte of the screen buffer address.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34509"></span>34509</td>
 <td class="instruction">AND %11100000</td>
-<td class="comment-1" rowspan="1">Keep only bits 5-7.</td>
+<td class="comment-1" rowspan="1">Keep only bits 5-7 (the line).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34511"></span>34511</td>
 <td class="instruction">OR %00011000</td>
-<td class="comment-1" rowspan="1">Set bits 3-4.</td>
+<td class="comment-1" rowspan="1">Set bits 3-4 (column 24).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34513"></span>34513</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the low byte of the screen buffer address in <span class="register">E</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34514"></span>34514</td>
 <td class="instruction">AND %11100000</td>
-<td class="comment-1" rowspan="1">Keep only bits 5-7.</td>
+<td class="comment-1" rowspan="1">Keep only bits 5-7 (the line).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34516"></span>34516</td>
 <td class="instruction">ADD A,32</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=32.</td>
+<td class="comment-1" rowspan="2">Move down one line, and write this to *<a href="30737.html">TemporaryScreenLocation</a> for the next destination.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34518"></span>34518</td>
 <td class="instruction">LD (30737),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="30737.html">TemporaryScreenLocation</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34521"></span>34521</td>
 <td class="instruction">PUSH IX</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">IX</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the destination pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34523"></span>34523</td>
 <td class="instruction">PUSH IX</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>=<span class="register">IX</span> (using the stack).</td>
+<td class="comment-1" rowspan="2">Copy the destination pointer to <span class="register">HL</span> (using the stack).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -457,7 +456,7 @@ Calculate where to print the cost.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34526"></span>34526</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="3">Move <span class="register">HL</span> to the last digit of the cost, ready for printing.</td>
+<td class="comment-1" rowspan="3">Move <span class="register">HL</span> to the most significant byte of the cost, ready for printing.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -485,7 +484,7 @@ Calculate where to print the cost.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34535"></span>34535</td>
 <td class="instruction">POP IX</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">IX</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the destination pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -517,7 +516,7 @@ Now print "£".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34542"></span>34542</td>
 <td class="instruction">LD HL,35878</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="35878.html">Messaging_£</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="35878.html">Messaging_£</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -557,7 +556,7 @@ Now deduce if the current location has a playable game or not.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34554"></span>34554</td>
 <td class="instruction">LD DE,16</td>
-<td class="comment-1" rowspan="3">Move <span class="register">HL</span> to this locations "state" and load the state into <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="3">Move <span class="register">HL</span> to this location's "state" and load the state into <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -609,19 +608,19 @@ This is player two, so shift the location state right through two positions.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34570"></span>34570</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">Set the carry flag if 2UP has completed the sub-game at this location.</td>
+<td class="comment-1" rowspan="1">Move 2UP's bit down into bit 0.</td>
 </tr>
 <tr>
 <td class="asm-label">ShiftLocationState</td>
 <td class="address-2"><span id="34571"></span>34571</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">Set the carry flag if 1UP has completed the sub-game at this destination).</td>
+<td class="comment-1" rowspan="1">Set the carry flag if this player has completed the sub-game at this location.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34572"></span>34572</td>
 <td class="instruction">LD B,224</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=224.</td>
+<td class="comment-1" rowspan="1">There is no job to choose, so the last choice will be one line up.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -637,7 +636,7 @@ Decide which message to print; "Job completed" or "Accept job offered".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34574"></span>34574</td>
 <td class="instruction">LD HL,35962</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="35962.html">Messaging_JobComplete</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="35962.html">Messaging_JobComplete</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -649,13 +648,13 @@ Decide which message to print; "Job completed" or "Accept job offered".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34579"></span>34579</td>
 <td class="instruction">LD B,0</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=0.</td>
+<td class="comment-1" rowspan="1">The job is the last choice, so stay on this line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34581"></span>34581</td>
 <td class="instruction">LD HL,35975</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="35975.html">Messaging_AcceptJobOffered</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="35975.html">Messaging_AcceptJobOffered</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -671,49 +670,47 @@ Calculate where to print the messaging.
 <td class="asm-label">PrintJobMessaging</td>
 <td class="address-2"><span id="34584"></span>34584</td>
 <td class="instruction">LD A,(30737)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="30737.html">TemporaryScreenLocation</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the current line from *<a href="30737.html">TemporaryScreenLocation</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34587"></span>34587</td>
 <td class="instruction">OR %00001010</td>
-<td class="comment-1" rowspan="1">Set bits 1 and 3.</td>
+<td class="comment-1" rowspan="1">Set bits 1 and 3 (column 10).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34589"></span>34589</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Store the screen buffer address in <span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34590"></span>34590</td>
 <td class="instruction">LD D,80</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=80.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34592"></span>34592</td>
 <td class="instruction">AND %11100000</td>
-<td class="comment-1" rowspan="1">Keep only bits 5-7.</td>
+<td class="comment-1" rowspan="1">Keep only bits 5-7 (the line).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34594"></span>34594</td>
 <td class="instruction">ADD A,B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">B</span>.</td>
+<td class="comment-1" rowspan="2">Write the line of the last choice to *<a href="30737.html">TemporaryScreenLocation</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34595"></span>34595</td>
 <td class="instruction">LD (30737),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="30737.html">TemporaryScreenLocation</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34598"></span>34598</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the line adjustment on the stack.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -735,13 +732,13 @@ Print either "Job completed" or "Accept job offered" to the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34602"></span>34602</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">AF</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the line adjustment from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34603"></span>34603</td>
 <td class="instruction">CP 0</td>
-<td class="comment-1" rowspan="2">Return if <span class="register">A</span> is equal to 0.</td>
+<td class="comment-1" rowspan="2">Return if the player can choose the job.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -749,10 +746,20 @@ Print either "Job completed" or "Accept job offered" to the screen.
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="34606"></span>
+<div class="comments">
+<div class="paragraph">
+There isn't a job here, so the player has to be able to fly somewhere.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34606"></span>34606</td>
 <td class="instruction">LD IX,(61426)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="61426.html">Pointer_ActivePlayer</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active player's data, using *<a href="61426.html">Pointer_ActivePlayer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -780,18 +787,18 @@ The active player can't afford to fly anywhere.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34614"></span>34614</td>
 <td class="instruction">RES 7,(IX+15)</td>
-<td class="comment-1" rowspan="1">Reset bit 7 of *<span class="register">IX</span>+15.</td>
+<td class="comment-1" rowspan="1">Mark the player as being out of the game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34618"></span>34618</td>
 <td class="instruction">LD B,100</td>
-<td class="comment-1" rowspan="2">Call <a href="32853.html">32853</a> with a count of 100.</td>
+<td class="comment-1" rowspan="2">Call <a href="32853.html">WaitWhileUpdatingMap</a> with a count of 100.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34620"></span>34620</td>
-<td class="instruction">CALL <a href="32853.html">32853</a></td>
+<td class="instruction">CALL <a href="32853.html">WaitWhileUpdatingMap</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -809,13 +816,13 @@ The active player can't afford to fly anywhere.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34629"></span>34629</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Discard the return address, as this jumps back to the main loop instead.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34630"></span>34630</td>
-<td class="instruction">JP <a href="34876.html#35075">Handler_SubGame_6</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="34876.html#35075">Handler_SubGame_6</a>.</td>
+<td class="instruction">JP <a href="34876.html#35075">Handler_SubGame_ShowOutcome</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34876.html#35075">Handler_SubGame_ShowOutcome</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -830,8 +837,8 @@ Next: <a href="34633.html">34633</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/8666.html">Switch to hexadecimal</a>.</div>

@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Locations</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Locations. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Locations" />
+<meta property="og:description" content="Travel With Trashman: Locations. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/graphics/locations.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/graphics/locations.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Locations",
+"name": "Travel With Trashman: Locations",
+"description": "Travel With Trashman: Locations. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/graphics/locations.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Locations"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/graphics/locations.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Locations">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Locations</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#world-map">World Map</a></li>
+<li><a href="#london">London</a></li>
+<li><a href="#madrid">Madrid</a></li>
+<li><a href="#paris">Paris</a></li>
+<li><a href="#munich">Munich</a></li>
+<li><a href="#moscow">Moscow</a></li>
+<li><a href="#jerusalem">Jerusalem</a></li>
+<li><a href="#benares">Benares</a></li>
+<li><a href="#hong-kong">Hong Kong</a></li>
+<li><a href="#alice-springs">Alice Springs</a></li>
+<li><a href="#samoa">Samoa</a></li>
+<li><a href="#chichen-itza">Chichen Itza</a></li>
+<li><a href="#new-orleans">New Orleans</a></li>
+<li><a href="#kanyu">Kanyu</a></li>
+<li><a href="#sao-paulo">Sao Paulo</a></li>
+</ul>
+<div><span id="world-map"></span></div>
+<div class="box box-1">
+<div class="box-title">World Map</div>
+<div class="paragraph">
+Drawn by <a href="../asm/8146.html">Print_WorldMap</a>. All of the locations are in the table at <a href="../asm/8E82.html">Table: Locations</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="world-map" src="../images/scr/world-map.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="london"></span></div>
+<div class="box box-2">
+<div class="box-title">London</div>
+<div class="paragraph">
+Every game starts here. This is not a "real" location, so there is no sub-game.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Flies To</th>
+<th colspan="1" rowspan="1">Cost</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#paris">Paris</a></td>
+<td class="centre" colspan="1" rowspan="1">£100</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#munich">Munich</a></td>
+<td class="centre" colspan="1" rowspan="1">£150</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#madrid">Madrid</a></td>
+<td class="centre" colspan="1" rowspan="1">£150</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="madrid"></span></div>
+<div class="box box-1">
+<div class="box-title">Madrid</div>
+<div class="paragraph">
+The data is at <a href="../asm/B496.html">Madrid_Data</a>, and the sub-game is run by <a href="../asm/B69D.html">Handler_Madrid</a>. The crowd throws the
+rubbish into the bullring, where there is also a bull. They only cheer when it
+is close to Trashman; see <a href="../asm/B7A9.html">Handler_Madrid_Crowd</a>. Being hit by the bull ends the game.
+</div>
+<div class="paragraph">
+Graphics: <a href="graphics.html#bull">bull</a>, <a href="graphics.html#rubbish">rubbish</a>,
+<a href="graphics.html#madrid-scenery">scenery</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="madrid" src="../images/scr/madrid.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Rubbish To Collect</th>
+<th colspan="1" rowspan="1">Cash For Each</th>
+<th colspan="1" rowspan="1">Points For Each</th>
+<th colspan="1" rowspan="1">Fine</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">37</td>
+<td class="centre" colspan="1" rowspan="1">£15</td>
+<td class="centre" colspan="1" rowspan="1">20</td>
+<td class="centre" colspan="1" rowspan="1">£50</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Flies To</th>
+<th colspan="1" rowspan="1">Cost</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#paris">Paris</a></td>
+<td class="centre" colspan="1" rowspan="1">£100</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#new-orleans">New Orleans</a></td>
+<td class="centre" colspan="1" rowspan="1">£600</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#kanyu">Kanyu</a></td>
+<td class="centre" colspan="1" rowspan="1">£700</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="paris"></span></div>
+<div class="box box-2">
+<div class="box-title">Paris</div>
+<div class="paragraph">
+The data is at <a href="../asm/AAAE.html">Paris_Data</a>, and the sub-game is run by <a href="../asm/AB17.html">Handler_Paris</a>. The rubbish moves
+around by itself.
+</div>
+<div class="paragraph">
+Graphics: <a href="graphics.html#paris-character">characters</a>,
+<a href="graphics.html#paris-rubbish">rubbish</a>, <a href="graphics.html#paris-scenery">scenery</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="paris" src="../images/scr/paris.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Rubbish To Collect</th>
+<th colspan="1" rowspan="1">Cash For Each</th>
+<th colspan="1" rowspan="1">Points For Each</th>
+<th colspan="1" rowspan="1">Fine</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">32</td>
+<td class="centre" colspan="1" rowspan="1">£15</td>
+<td class="centre" colspan="1" rowspan="1">20</td>
+<td class="centre" colspan="1" rowspan="1">£30</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Flies To</th>
+<th colspan="1" rowspan="1">Cost</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#madrid">Madrid</a></td>
+<td class="centre" colspan="1" rowspan="1">£100</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#munich">Munich</a></td>
+<td class="centre" colspan="1" rowspan="1">£100</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#jerusalem">Jerusalem</a></td>
+<td class="centre" colspan="1" rowspan="1">£300</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="munich"></span></div>
+<div class="box box-1">
+<div class="box-title">Munich</div>
+<div class="paragraph">
+The data is at <a href="../asm/BA76.html">Munich_Data</a>, and the sub-game is run by <a href="../asm/BB05.html">Handler_Munich</a>. The rubbish is the
+mugs on the tables. The waitresses put full ones down, and they are emptied at
+random. Collecting a full one makes Trashman unsteady.
+</div>
+<div class="paragraph">
+Graphics: <a href="graphics.html#trashman-munich">Trashman</a>,
+<a href="graphics.html#munich-character">waitresses</a>, <a href="graphics.html#rubbish">rubbish</a>,
+<a href="graphics.html#munich-scenery">scenery</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="munich" src="../images/scr/munich.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Rubbish To Collect</th>
+<th colspan="1" rowspan="1">Cash For Each</th>
+<th colspan="1" rowspan="1">Points For Each</th>
+<th colspan="1" rowspan="1">Fine</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">23</td>
+<td class="centre" colspan="1" rowspan="1">£30</td>
+<td class="centre" colspan="1" rowspan="1">30</td>
+<td class="centre" colspan="1" rowspan="1">£50</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Flies To</th>
+<th colspan="1" rowspan="1">Cost</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#paris">Paris</a></td>
+<td class="centre" colspan="1" rowspan="1">£100</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#moscow">Moscow</a></td>
+<td class="centre" colspan="1" rowspan="1">£250</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#jerusalem">Jerusalem</a></td>
+<td class="centre" colspan="1" rowspan="1">£300</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="moscow"></span></div>
+<div class="box box-2">
+<div class="box-title">Moscow</div>
+<div class="paragraph">
+The data is at <a href="../asm/C753.html">Moscow_Data</a>, and the sub-game is run by <a href="../asm/C7B6.html">Handler_Moscow</a>. The characters
+follow Trashman, who is deported back to London if one of them catches up.
+Rubbish falls from the top of the playarea.
+</div>
+<div class="paragraph">
+Graphics: <a href="graphics.html#moscow-character">characters</a>,
+<a href="graphics.html#rubbish">rubbish</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="moscow" src="../images/scr/moscow.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Rubbish To Collect</th>
+<th colspan="1" rowspan="1">Cash For Each</th>
+<th colspan="1" rowspan="1">Points For Each</th>
+<th colspan="1" rowspan="1">Fine</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4B</td>
+<td class="centre" colspan="1" rowspan="1">£10</td>
+<td class="centre" colspan="1" rowspan="1">20</td>
+<td class="centre" colspan="1" rowspan="1">-</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Flies To</th>
+<th colspan="1" rowspan="1">Cost</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#jerusalem">Jerusalem</a></td>
+<td class="centre" colspan="1" rowspan="1">£300</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#benares">Benares</a></td>
+<td class="centre" colspan="1" rowspan="1">£450</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#hong-kong">Hong Kong</a></td>
+<td class="centre" colspan="1" rowspan="1">£600</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="jerusalem"></span></div>
+<div class="box box-1">
+<div class="box-title">Jerusalem</div>
+<div class="paragraph">
+The data is at <a href="../asm/B0CA.html">Jerusalem_Data</a>, and the sub-game is run by <a href="../asm/B113.html">Handler_Jerusalem</a>. The characters walk
+to the wall and back, dropping rubbish on the way.
+</div>
+<div class="paragraph">
+Graphics: <a href="graphics.html#jerusalem-character">characters</a>,
+<a href="graphics.html#rubbish">rubbish</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="jerusalem" src="../images/scr/jerusalem.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Rubbish To Collect</th>
+<th colspan="1" rowspan="1">Cash For Each</th>
+<th colspan="1" rowspan="1">Points For Each</th>
+<th colspan="1" rowspan="1">Fine</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">37</td>
+<td class="centre" colspan="1" rowspan="1">£15</td>
+<td class="centre" colspan="1" rowspan="1">30</td>
+<td class="centre" colspan="1" rowspan="1">£50</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Flies To</th>
+<th colspan="1" rowspan="1">Cost</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#munich">Munich</a></td>
+<td class="centre" colspan="1" rowspan="1">£300</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#benares">Benares</a></td>
+<td class="centre" colspan="1" rowspan="1">£400</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#kanyu">Kanyu</a></td>
+<td class="centre" colspan="1" rowspan="1">£700</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="benares"></span></div>
+<div class="box box-2">
+<div class="box-title">Benares</div>
+<div class="paragraph">
+The data is at <a href="../asm/D67D.html">Benares_Data</a>, and the sub-game is run by <a href="../asm/D6E2.html">Handler_Benares</a>. The bathers walk to
+the river, take off their clothes, bathe, and then come back for them. Their
+clothes are the rubbish.
+</div>
+<div class="paragraph">
+Graphics: <a href="graphics.html#benares-character">bathers</a>,
+<a href="graphics.html#rubbish">rubbish</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="benares" src="../images/scr/benares.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Rubbish To Collect</th>
+<th colspan="1" rowspan="1">Cash For Each</th>
+<th colspan="1" rowspan="1">Points For Each</th>
+<th colspan="1" rowspan="1">Fine</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">46</td>
+<td class="centre" colspan="1" rowspan="1">£15</td>
+<td class="centre" colspan="1" rowspan="1">30</td>
+<td class="centre" colspan="1" rowspan="1">£30</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Flies To</th>
+<th colspan="1" rowspan="1">Cost</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#hong-kong">Hong Kong</a></td>
+<td class="centre" colspan="1" rowspan="1">£300</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#jerusalem">Jerusalem</a></td>
+<td class="centre" colspan="1" rowspan="1">£400</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#kanyu">Kanyu</a></td>
+<td class="centre" colspan="1" rowspan="1">£600</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="hong-kong"></span></div>
+<div class="box box-1">
+<div class="box-title">Hong Kong</div>
+<div class="paragraph">
+The data is at <a href="../asm/C146.html">HongKong_Data</a>, and the sub-game is run by <a href="../asm/C36B.html">Handler_HongKong</a>. A dragon, which is
+moved by <a href="../asm/C21A.html">Handler_Dragon</a>, comes down the playarea again and again in a different column.
+</div>
+<div class="paragraph">
+Graphics: <a href="graphics.html#dragon-head">dragon</a>,
+<a href="graphics.html#hong-kong-character">characters</a>,
+<a href="graphics.html#rubbish">rubbish</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="hong-kong" src="../images/scr/hong-kong.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Rubbish To Collect</th>
+<th colspan="1" rowspan="1">Cash For Each</th>
+<th colspan="1" rowspan="1">Points For Each</th>
+<th colspan="1" rowspan="1">Fine</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">64</td>
+<td class="centre" colspan="1" rowspan="1">£10</td>
+<td class="centre" colspan="1" rowspan="1">20</td>
+<td class="centre" colspan="1" rowspan="1">£40</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Flies To</th>
+<th colspan="1" rowspan="1">Cost</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#benares">Benares</a></td>
+<td class="centre" colspan="1" rowspan="1">£300</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#alice-springs">Alice Springs</a></td>
+<td class="centre" colspan="1" rowspan="1">£400</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#chichen-itza">Chichen Itza</a></td>
+<td class="centre" colspan="1" rowspan="1">£600</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="alice-springs"></span></div>
+<div class="box box-2">
+<div class="box-title">Alice Springs</div>
+<div class="paragraph">
+The data is at <a href="../asm/C9DD.html">AliceSprings_Data</a>, and the sub-game is run by <a href="../asm/CBA7.html">Handler_AliceSprings</a>. There are 10
+sheep and 08 shearers. Each shearer leads a sheep out of a pen, and takes it
+to the wall to be sheared.
+</div>
+<div class="paragraph">
+Graphics: <a href="graphics.html#sheep">sheep</a>, <a href="graphics.html#shearers">shearers</a>,
+<a href="graphics.html#rubbish">rubbish</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="alice-springs" src="../images/scr/alice-springs.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Rubbish To Collect</th>
+<th colspan="1" rowspan="1">Cash For Each</th>
+<th colspan="1" rowspan="1">Points For Each</th>
+<th colspan="1" rowspan="1">Fine</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">28</td>
+<td class="centre" colspan="1" rowspan="1">£20</td>
+<td class="centre" colspan="1" rowspan="1">50</td>
+<td class="centre" colspan="1" rowspan="1">£50</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Flies To</th>
+<th colspan="1" rowspan="1">Cost</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#hong-kong">Hong Kong</a></td>
+<td class="centre" colspan="1" rowspan="1">£400</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#samoa">Samoa</a></td>
+<td class="centre" colspan="1" rowspan="1">£400</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#kanyu">Kanyu</a></td>
+<td class="centre" colspan="1" rowspan="1">£700</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="samoa"></span></div>
+<div class="box box-1">
+<div class="box-title">Samoa</div>
+<div class="paragraph">
+The data is at <a href="../asm/D1E8.html">Samoa_Data</a>, and the sub-game is run by <a href="../asm/D5AC.html">Handler_Samoa</a>. Coconuts fall from
+the trees. One which lands on Trashman's head makes Trashman unsteady for a
+while.
+</div>
+<div class="paragraph">
+Graphics: <a href="graphics.html#rubbish">rubbish</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="samoa" src="../images/scr/samoa.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Rubbish To Collect</th>
+<th colspan="1" rowspan="1">Cash For Each</th>
+<th colspan="1" rowspan="1">Points For Each</th>
+<th colspan="1" rowspan="1">Fine</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">82</td>
+<td class="centre" colspan="1" rowspan="1">£10</td>
+<td class="centre" colspan="1" rowspan="1">15</td>
+<td class="centre" colspan="1" rowspan="1">£50</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Flies To</th>
+<th colspan="1" rowspan="1">Cost</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#alice-springs">Alice Springs</a></td>
+<td class="centre" colspan="1" rowspan="1">£400</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#chichen-itza">Chichen Itza</a></td>
+<td class="centre" colspan="1" rowspan="1">£500</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#sao-paulo">Sao Paulo</a></td>
+<td class="centre" colspan="1" rowspan="1">£700</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="chichen-itza"></span></div>
+<div class="box box-2">
+<div class="box-title">Chichen Itza</div>
+<div class="paragraph">
+The data is at <a href="../asm/DA90.html">ChichenItza_Data</a>, and the sub-game is run by <a href="../asm/DAE2.html">Handler_ChichenItza</a>. The tourists drop
+the rubbish as they walk around.
+</div>
+<div class="paragraph">
+Graphics: <a href="graphics.html#tourist">tourists</a>,
+<a href="graphics.html#paris-character">Paris characters</a>,
+<a href="graphics.html#hong-kong-character">Hong Kong characters</a>,
+<a href="graphics.html#jerusalem-character">Jerusalem characters</a>,
+<a href="graphics.html#rubbish">rubbish</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="chichen-itza" src="../images/scr/chichen-itza.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Rubbish To Collect</th>
+<th colspan="1" rowspan="1">Cash For Each</th>
+<th colspan="1" rowspan="1">Points For Each</th>
+<th colspan="1" rowspan="1">Fine</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">3C</td>
+<td class="centre" colspan="1" rowspan="1">£15</td>
+<td class="centre" colspan="1" rowspan="1">25</td>
+<td class="centre" colspan="1" rowspan="1">£50</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Flies To</th>
+<th colspan="1" rowspan="1">Cost</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#new-orleans">New Orleans</a></td>
+<td class="centre" colspan="1" rowspan="1">£150</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#samoa">Samoa</a></td>
+<td class="centre" colspan="1" rowspan="1">£500</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#sao-paulo">Sao Paulo</a></td>
+<td class="centre" colspan="1" rowspan="1">£600</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="new-orleans"></span></div>
+<div class="box box-1">
+<div class="box-title">New Orleans</div>
+<div class="paragraph">
+The data is at <a href="../asm/DE4C.html">NewOrleans_Data</a>, and the sub-game is run by <a href="../asm/DEB2.html">Handler_NewOrleans</a>. A band marches from
+left to right, while people watch the parade. Rubbish falls from the top of the
+playarea.
+</div>
+<div class="paragraph">
+Graphics: <a href="graphics.html#new-orleans-character">band</a>,
+<a href="graphics.html#tourist">tourists</a>,
+<a href="graphics.html#paris-character">Paris characters</a>,
+<a href="graphics.html#hong-kong-character">Hong Kong characters</a>,
+<a href="graphics.html#jerusalem-character">Jerusalem characters</a>,
+<a href="graphics.html#rubbish">rubbish</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="new-orleans" src="../images/scr/new-orleans.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Rubbish To Collect</th>
+<th colspan="1" rowspan="1">Cash For Each</th>
+<th colspan="1" rowspan="1">Points For Each</th>
+<th colspan="1" rowspan="1">Fine</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">64</td>
+<td class="centre" colspan="1" rowspan="1">£10</td>
+<td class="centre" colspan="1" rowspan="1">20</td>
+<td class="centre" colspan="1" rowspan="1">£10</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Flies To</th>
+<th colspan="1" rowspan="1">Cost</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#chichen-itza">Chichen Itza</a></td>
+<td class="centre" colspan="1" rowspan="1">£150</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#madrid">Madrid</a></td>
+<td class="centre" colspan="1" rowspan="1">£600</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#samoa">Samoa</a></td>
+<td class="centre" colspan="1" rowspan="1">£600</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="kanyu"></span></div>
+<div class="box box-2">
+<div class="box-title">Kanyu</div>
+<div class="paragraph">
+The data is at <a href="../asm/E10B.html">Kanyu_Data</a>, and the sub-game is run by <a href="../asm/E194.html">Handler_Kanyu</a>. Four of the people
+throw rubbish into the air. One other character follows Trashman, but stops and
+starts at random; see <a href="../asm/E259.html">Handler_Kanyu_Character</a>.
+</div>
+<div class="paragraph">
+Graphics: <a href="graphics.html#kanyu-character">character</a>,
+<a href="graphics.html#rubbish">rubbish</a>, <a href="graphics.html#kanyu-scenery">scenery</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="kanyu" src="../images/scr/kanyu.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Rubbish To Collect</th>
+<th colspan="1" rowspan="1">Cash For Each</th>
+<th colspan="1" rowspan="1">Points For Each</th>
+<th colspan="1" rowspan="1">Fine</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">82</td>
+<td class="centre" colspan="1" rowspan="1">£10</td>
+<td class="centre" colspan="1" rowspan="1">15</td>
+<td class="centre" colspan="1" rowspan="1">£10</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Flies To</th>
+<th colspan="1" rowspan="1">Cost</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#benares">Benares</a></td>
+<td class="centre" colspan="1" rowspan="1">£600</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#sao-paulo">Sao Paulo</a></td>
+<td class="centre" colspan="1" rowspan="1">£600</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#jerusalem">Jerusalem</a></td>
+<td class="centre" colspan="1" rowspan="1">£700</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="sao-paulo"></span></div>
+<div class="box box-1">
+<div class="box-title">Sao Paulo</div>
+<div class="paragraph">
+The data is at <a href="../asm/E716.html">SaoPaulo_Data</a>, and the sub-game is run by <a href="../asm/E7C3.html">Handler_SaoPaulo</a>. The characters both
+drop rubbish and pick it up.
+</div>
+<div class="paragraph">
+Graphics: <a href="graphics.html#sao-paulo-character">characters</a>,
+<a href="graphics.html#rubbish">rubbish</a>.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="sao-paulo" src="../images/scr/sao-paulo.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Rubbish To Collect</th>
+<th colspan="1" rowspan="1">Cash For Each</th>
+<th colspan="1" rowspan="1">Points For Each</th>
+<th colspan="1" rowspan="1">Fine</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">78</td>
+<td class="centre" colspan="1" rowspan="1">£20</td>
+<td class="centre" colspan="1" rowspan="1">30</td>
+<td class="centre" colspan="1" rowspan="1">£30</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Flies To</th>
+<th colspan="1" rowspan="1">Cost</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#kanyu">Kanyu</a></td>
+<td class="centre" colspan="1" rowspan="1">£600</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#chichen-itza">Chichen Itza</a></td>
+<td class="centre" colspan="1" rowspan="1">£600</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="locations.html#samoa">Samoa</a></td>
+<td class="centre" colspan="1" rowspan="1">£700</td>
+</tr>
+</table>
+</div>
+</div>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../dec/graphics/locations.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

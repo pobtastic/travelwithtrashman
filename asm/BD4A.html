@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Data at BD4A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Data at BD4A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Data at BD4A" />
+<meta property="og:description" content="Travel With Trashman: Data at BD4A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/BD4A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/BD4A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Data at BD4A",
+"name": "Travel With Trashman: Data at BD4A",
+"description": "Travel With Trashman: Data at BD4A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/BD4A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at BD4A"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/BD4A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BD36.html">BD36</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#bd4a">Map</a></td>
+<td class="next">
+Next: <a href="BD92.html">BD92</a>
+</td>
+</tr>
+</table>
+<div class="description">BD4A: Munich Cell Flags</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+One bit for each cell of the playarea, in 12 rows of 20. Used by the routine at <a href="BAB5.html">Initialise_Munich</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Munich_CellFlags</td>
+<td class="address-1"><span id="bd4a"></span>BD4A</td>
+<td class="instruction">DEFB %00011000,%00000000,%00000000,%00000000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd4e"></span>BD4E</td>
+<td class="instruction">DEFB %00010000,%00000000,%00000000,%00000000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd52"></span>BD52</td>
+<td class="instruction">DEFB %00001000,%00000000,%00000000,%00000000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd56"></span>BD56</td>
+<td class="instruction">DEFB %00011000,%01001010,%10101001,%01010000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd5a"></span>BD5A</td>
+<td class="instruction">DEFB %00011000,%01010110,%01100110,%10101000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd5e"></span>BD5E</td>
+<td class="instruction">DEFB %00000000,%00000000,%00000000,%00000000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd62"></span>BD62</td>
+<td class="instruction">DEFB %00000000,%00000000,%00000000,%00000000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd66"></span>BD66</td>
+<td class="instruction">DEFB %00000000,%00000000,%00000000,%00000000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd6a"></span>BD6A</td>
+<td class="instruction">DEFB %01000010,%01101010,%10001010,%01010110</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd6e"></span>BD6E</td>
+<td class="instruction">DEFB %01000010,%10010101,%01000110,%01100100</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd72"></span>BD72</td>
+<td class="instruction">DEFB %00000000,%00000000,%00000000,%00000000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd76"></span>BD76</td>
+<td class="instruction">DEFB %01000000,%00000000,%00000000,%00000000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd7a"></span>BD7A</td>
+<td class="instruction">DEFB %01000000,%00000000,%00000000,%00000000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd7e"></span>BD7E</td>
+<td class="instruction">DEFB %00000001,%00100101,%01100101,%01000110</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd82"></span>BD82</td>
+<td class="instruction">DEFB %01000010,%01011010,%10101001,%01000100</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd86"></span>BD86</td>
+<td class="instruction">DEFB %00000000,%00000000,%00000000,%00000000</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd8a"></span>BD8A</td>
+<td class="instruction">DEFB %01000000,%00000000,%00000000,%00000100</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="bd8e"></span>BD8E</td>
+<td class="instruction">DEFB %01000000,%00000000,%00000000,%00000100</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BD36.html">BD36</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#bd4a">Map</a></td>
+<td class="next">
+Next: <a href="BD92.html">BD92</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../dec/asm/48458.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

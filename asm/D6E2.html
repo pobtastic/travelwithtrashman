@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Routine at D6E2</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Routine at D6E2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Routine at D6E2" />
+<meta property="og:description" content="Travel With Trashman: Routine at D6E2. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/D6E2.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/D6E2.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Routine at D6E2",
+"name": "Travel With Trashman: Routine at D6E2",
+"description": "Travel With Trashman: Routine at D6E2. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/D6E2.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at D6E2"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/D6E2.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D6CE.html">D6CE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d6e2">Map</a></td>
+<td class="next">
+Next: <a href="D91F.html">D91F</a>
+</td>
+</tr>
+</table>
+<div class="description">D6E2: Handler: Benares</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The bathers walk to the river, take off their clothes, bathe, and then come back for them. Their clothes are the rubbish. The lower bits of a bather's state are: <table class="default">
+<tr>
+<th colspan="1" rowspan="1">State</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">00</td>
+<td class="centre" colspan="1" rowspan="1">Walking along the top</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">01</td>
+<td class="centre" colspan="1" rowspan="1">Walking down to the river</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">02</td>
+<td class="centre" colspan="1" rowspan="1">Undressed, and going into the river</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">03</td>
+<td class="centre" colspan="1" rowspan="1">Going back to find some clothes</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">04</td>
+<td class="centre" colspan="1" rowspan="1">Dressed, and leaving</td>
+</tr>
+</table> Bit 7 is set while the bather is moving. No more than 08 can move at once, so they wait for a turn between each state.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Benares</td>
+<td class="address-2"><span id="d6e2"></span>D6E2</td>
+<td class="instruction">LD A,($7207)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="6000.html#7207">Trashman_DelayCounter</a> is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6e5"></span>D6E5</td>
+<td class="instruction">CP $00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6e7"></span>D6E7</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d6e8"></span>
+<div class="comments">
+<div class="paragraph">
+Move to the next bather, going back to the start after the last one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6e8"></span>D6E8</td>
+<td class="instruction">LD HL,($99E3)</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>, and set <span class="register">DE</span> to the length of each bather's data (0038 bytes).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6eb"></span>D6EB</td>
+<td class="instruction">LD DE,$0038</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Bather_Next</td>
+<td class="address-2"><span id="d6ee"></span>D6EE</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move to the next bather.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6ef"></span>D6EF</td>
+<td class="instruction">LD A,$F0</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D6E2.html#d6f7">Benares_Bather_Check</a> if this isn't past the last bather.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6f1"></span>D6F1</td>
+<td class="instruction">CP L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6f2"></span>D6F2</td>
+<td class="instruction">JR NZ,<a href="D6E2.html#d6f7">Benares_Bather_Check</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6f4"></span>D6F4</td>
+<td class="instruction">LD HL,$7240</td>
+<td class="comment-1" rowspan="1">Go back to the first bather: <a href="6000.html#7240">SubGame_Sprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Bather_Check</td>
+<td class="address-2"><span id="d6f7"></span>D6F7</td>
+<td class="instruction">LD ($99E3),HL</td>
+<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6fa"></span>D6FA</td>
+<td class="instruction">BIT 7,(HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D6E2.html#d78f">Benares_Bather_Move</a> if this bather is already moving.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6fc"></span>D6FC</td>
+<td class="instruction">JP NZ,<a href="D6E2.html#d78f">Benares_Bather_Move</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d6ff"></span>D6FF</td>
+<td class="instruction">LD A,($77FF)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D6E2.html#d6ee">Benares_Bather_Next</a> if 08 bathers are already moving.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d702"></span>D702</td>
+<td class="instruction">CP $08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d704"></span>D704</td>
+<td class="instruction">JR Z,<a href="D6E2.html#d6ee">Benares_Bather_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d706"></span>D706</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Increase the number of moving bathers by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d707"></span>D707</td>
+<td class="instruction">LD ($77FF),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d70a"></span>D70A</td>
+<td class="instruction">SET 7,(HL)</td>
+<td class="comment-1" rowspan="1">Start moving this bather.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d70c"></span>D70C</td>
+<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d70f"></span>D70F</td>
+<td class="instruction">LD IX,($99E3)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d713"></span>D713</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D6E2.html#d761">Benares_Bather_Resume</a> if the bather is already on the playarea.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d716"></span>D716</td>
+<td class="instruction">CP $80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d718"></span>D718</td>
+<td class="instruction">JR NZ,<a href="D6E2.html#d761">Benares_Bather_Resume</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d71a"></span>
+<div class="comments">
+<div class="paragraph">
+Bring in a new bather from the left or the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d71a"></span>D71A</td>
+<td class="instruction">CALL <a href="9619.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9619.html">Get_RandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d71d"></span>D71D</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">Keep a copy of the random number in <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d71e"></span>D71E</td>
+<td class="instruction">LD D,$40</td>
+<td class="comment-1" rowspan="1">Set <span class="register">D</span> to 40, the length of one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d720"></span>D720</td>
+<td class="instruction">AND %01000000</td>
+<td class="comment-1" rowspan="1">Keep only bit 6, to choose between two rows.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d722"></span>D722</td>
+<td class="instruction">ADD A,D</td>
+<td class="comment-1" rowspan="1">Add one more row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d723"></span>D723</td>
+<td class="instruction">LD D,$20</td>
+<td class="comment-1" rowspan="1">Face right, and take a step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d725"></span>D725</td>
+<td class="instruction">BIT 7,E</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D6E2.html#d72d">Benares_Bather_Enter</a> to start from the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d727"></span>D727</td>
+<td class="instruction">JR Z,<a href="D6E2.html#d72d">Benares_Bather_Enter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d729"></span>D729</td>
+<td class="instruction">ADD A,$3E</td>
+<td class="comment-1" rowspan="1">Start from the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d72b"></span>D72B</td>
+<td class="instruction">LD D,$30</td>
+<td class="comment-1" rowspan="1">Face left, and take a step.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d72d"></span>
+<div class="comments">
+<div class="paragraph">
+Set up the bather at the chosen edge.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Bather_Enter</td>
+<td class="address-2"><span id="d72d"></span>D72D</td>
+<td class="instruction">LD IX,($99E3)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d731"></span>D731</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">Store the low byte of the position in <span class="register">L</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d732"></span>D732</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">Fetch the random number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d733"></span>D733</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d735"></span>D735</td>
+<td class="instruction">ADD A,$06</td>
+<td class="comment-1" rowspan="2">Add 06 and write it as the distance to walk.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d737"></span>D737</td>
+<td class="instruction">LD (IX+$07),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d73a"></span>D73A</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">Fetch the random number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d73b"></span>D73B</td>
+<td class="instruction">AND %00000001</td>
+<td class="comment-1" rowspan="1">Keep only bit 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d73d"></span>D73D</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Write either 
+
+
+BLUE or 
+
+
+RED as the bather's attribute, using an unused byte in the sprite cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d73e"></span>D73E</td>
+<td class="instruction">LD (IX+$0F),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d741"></span>D741</td>
+<td class="instruction">LD ($99AA),A</td>
+<td class="comment-1" rowspan="1">Write the attribute to *<a href="99A3.html#99aa">Sprite_Attribute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d744"></span>D744</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1">Fetch the frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d745"></span>D745</td>
+<td class="instruction">LD H,$79</td>
+<td class="comment-1" rowspan="1">Set the high byte of the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d747"></span>D747</td>
+<td class="instruction">CALL <a href="9375.html#9378">Get_NextCell_InDirection</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9375.html#9378">Get_NextCell_InDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d74a"></span>D74A</td>
+<td class="instruction">LD (IX+$04),L</td>
+<td class="comment-1" rowspan="2">Write the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d74d"></span>D74D</td>
+<td class="instruction">LD (IX+$05),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d750"></span>D750</td>
+<td class="instruction">LD (IX+$06),D</td>
+<td class="comment-1" rowspan="1">Write the frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d753"></span>D753</td>
+<td class="instruction">AND %01100010</td>
+<td class="comment-1" rowspan="1">Keep only bits 1 and 5-6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d755"></span>D755</td>
+<td class="instruction">JP Z,<a href="9926.html#9929">Draw_ActiveCharacter</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9926.html#9929">Draw_ActiveCharacter</a> if nothing is in the way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d758"></span>D758</td>
+<td class="instruction">LD HL,$77FF</td>
+<td class="comment-1" rowspan="2">Decrease the number of moving bathers by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d75b"></span>D75B</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d75c"></span>D75C</td>
+<td class="instruction">LD (IX+$00),$00</td>
+<td class="comment-1" rowspan="1">Mark this bather as not in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d760"></span>D760</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d761"></span>
+<div class="comments">
+<div class="paragraph">
+Carry on with a bather which was waiting for a turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Bather_Resume</td>
+<td class="address-2"><span id="d761"></span>D761</td>
+<td class="instruction">LD HL,$99AA</td>
+<td class="comment-1" rowspan="3">Write the bather's attribute to *<a href="99A3.html#99aa">Sprite_Attribute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d764"></span>D764</td>
+<td class="instruction">LD E,(IX+$0F)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d767"></span>D767</td>
+<td class="instruction">LD (HL),E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d768"></span>D768</td>
+<td class="instruction">LD (IX+$07),$00</td>
+<td class="comment-1" rowspan="1">Clear the distance to walk.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d76c"></span>D76C</td>
+<td class="instruction">CP $82</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D6E2.html#d777">Benares_Bather_Resume_Back</a> if the bather isn't undressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d76e"></span>D76E</td>
+<td class="instruction">JR NZ,<a href="D6E2.html#d777">Benares_Bather_Resume_Back</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d770"></span>D770</td>
+<td class="instruction">LD (IX+$06),$08</td>
+<td class="comment-1" rowspan="1">Write the frame: facing down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d774"></span>D774</td>
+<td class="instruction">JP <a href="9926.html">Redraw_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9926.html">Redraw_Character</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d777"></span>
+<div class="comments">
+<div class="paragraph">
+Is the bather going back?
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Bather_Resume_Back</td>
+<td class="address-2"><span id="d777"></span>D777</td>
+<td class="instruction">CP $83</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D6E2.html#d782">Benares_Bather_Resume_Leave</a> if not.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d779"></span>D779</td>
+<td class="instruction">JR NZ,<a href="D6E2.html#d782">Benares_Bather_Resume_Leave</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d77b"></span>D77B</td>
+<td class="instruction">LD (IX+$06),$18</td>
+<td class="comment-1" rowspan="1">Write the frame: facing up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d77f"></span>D77F</td>
+<td class="instruction">JP <a href="9926.html">Redraw_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9926.html">Redraw_Character</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d782"></span>
+<div class="comments">
+<div class="paragraph">
+Is the bather leaving?
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Bather_Resume_Leave</td>
+<td class="address-2"><span id="d782"></span>D782</td>
+<td class="instruction">CP $84</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D6E2.html#d78d">Benares_Bather_Resume_Unknown</a> if not.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d784"></span>D784</td>
+<td class="instruction">JR NZ,<a href="D6E2.html#d78d">Benares_Bather_Resume_Unknown</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d786"></span>D786</td>
+<td class="instruction">LD (IX+$06),$18</td>
+<td class="comment-1" rowspan="1">Write the frame: facing up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d78a"></span>D78A</td>
+<td class="instruction">JP <a href="9926.html">Redraw_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9926.html">Redraw_Character</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d78d"></span>
+<div class="comments">
+<div class="paragraph">
+This should never happen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Bather_Resume_Unknown</td>
+<td class="address-2"><span id="d78d"></span>D78D</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Discard the return address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d78e"></span>D78E</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d78f"></span>
+<div class="comments">
+<div class="paragraph">
+Move this bather.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Bather_Move</td>
+<td class="address-2"><span id="d78f"></span>D78F</td>
+<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d792"></span>D792</td>
+<td class="instruction">LD IX,($99E3)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d796"></span>D796</td>
+<td class="instruction">LD A,(IX+$0F)</td>
+<td class="comment-1" rowspan="2">Write the bather's attribute to *<a href="99A3.html#99aa">Sprite_Attribute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d799"></span>D799</td>
+<td class="instruction">LD ($99AA),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d79c"></span>D79C</td>
+<td class="instruction">BIT 5,(IX+$06)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D6E2.html#d809">Benares_Bather_StartStep</a> if they aren't in the middle of a step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7a0"></span>D7A0</td>
+<td class="instruction">JR Z,<a href="D6E2.html#d809">Benares_Bather_StartStep</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7a2"></span>D7A2</td>
+<td class="instruction">LD L,(IX+$04)</td>
+<td class="comment-1" rowspan="2">Fetch the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7a5"></span>D7A5</td>
+<td class="instruction">LD H,(IX+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7a8"></span>D7A8</td>
+<td class="instruction">CALL <a href="9604.html">Check_PlayareaEdge</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9604.html">Check_PlayareaEdge</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7ab"></span>D7AB</td>
+<td class="instruction">JR NZ,<a href="D6E2.html#d7b8">Benares_Bather_FinishStep</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D6E2.html#d7b8">Benares_Bather_FinishStep</a> if they are still on the playarea.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7ad"></span>D7AD</td>
+<td class="instruction">LD HL,$77FF</td>
+<td class="comment-1" rowspan="2">Decrease the number of moving bathers by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7b0"></span>D7B0</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7b1"></span>D7B1</td>
+<td class="instruction">LD (IX+$00),$00</td>
+<td class="comment-1" rowspan="1">Mark this bather as not in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7b5"></span>D7B5</td>
+<td class="instruction">JP <a href="9942.html">Erase_ActiveCharacter</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9942.html">Erase_ActiveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d7b8"></span>
+<div class="comments">
+<div class="paragraph">
+Finish the step.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Bather_FinishStep</td>
+<td class="address-2"><span id="d7b8"></span>D7B8</td>
+<td class="instruction">RES 5,(IX+$06)</td>
+<td class="comment-1" rowspan="1">Clear the "taking a step" bit from the frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7bc"></span>D7BC</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9926.html">Redraw_Character</a> unless the bather is going back for some clothes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7bf"></span>D7BF</td>
+<td class="instruction">CP $83</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7c1"></span>D7C1</td>
+<td class="instruction">JP NZ,<a href="9926.html">Redraw_Character</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7c4"></span>D7C4</td>
+<td class="instruction">LD L,(IX+$04)</td>
+<td class="comment-1" rowspan="6">Fetch the flags for this position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7c7"></span>D7C7</td>
+<td class="instruction">LD H,(IX+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7ca"></span>D7CA</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7cb"></span>D7CB</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7cc"></span>D7CC</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7cd"></span>D7CD</td>
+<td class="instruction">LD A,(DE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7ce"></span>D7CE</td>
+<td class="instruction">AND %01110010</td>
+<td class="comment-1" rowspan="1">Keep only bits 1 and 4-6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7d0"></span>D7D0</td>
+<td class="instruction">CP $30</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9926.html">Redraw_Character</a> if there are no clothes here.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7d2"></span>D7D2</td>
+<td class="instruction">JP NZ,<a href="9926.html">Redraw_Character</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d7d5"></span>
+<div class="comments">
+<div class="paragraph">
+The bather gets dressed. They don't have to be the same clothes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7d5"></span>D7D5</td>
+<td class="instruction">LD (IX+$06),$40</td>
+<td class="comment-1" rowspan="1">Write the frame for getting dressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7d9"></span>D7D9</td>
+<td class="instruction">LD (IX+$00),$04</td>
+<td class="comment-1" rowspan="1">Set the state to "dressed", and wait for a turn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7dd"></span>D7DD</td>
+<td class="instruction">LD HL,$99AD</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="99A3.html#99ad">Rubbish_LeftToCollect</a> by one and jump to <a href="D6E2.html#d7f5">Benares_Complete</a> if it is now zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7e0"></span>D7E0</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7e1"></span>D7E1</td>
+<td class="instruction">JR Z,<a href="D6E2.html#d7f5">Benares_Complete</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7e3"></span>D7E3</td>
+<td class="instruction">LD L,(IX+$04)</td>
+<td class="comment-1" rowspan="2">Fetch the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7e6"></span>D7E6</td>
+<td class="instruction">LD H,(IX+$05)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d7e9"></span>
+<div class="comments">
+<div class="paragraph">
+The player isn't paid for these clothes, so make sure that the "rubbish collected" bit isn't left set (unless it was set already).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7e9"></span>D7E9</td>
+<td class="instruction">LD A,($7200)</td>
+<td class="comment-1" rowspan="1">Fetch Trashman's state from *<a href="6000.html#7200">Trashman_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7ec"></span>D7EC</td>
+<td class="instruction">AND %00000001</td>
+<td class="comment-1" rowspan="1">Keep only bit 0.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7ee"></span>D7EE</td>
+<td class="instruction">JR Z,<a href="D6E2.html#d7ff">Benares_RemoveClothes</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D6E2.html#d7ff">Benares_RemoveClothes</a> if it wasn't set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7f0"></span>D7F0</td>
+<td class="instruction">CALL <a href="939D.html">Collect_Rubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="939D.html">Collect_Rubbish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7f3"></span>D7F3</td>
+<td class="instruction">JR <a href="D6E2.html#d858">Benares_Bather_Stop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D6E2.html#d858">Benares_Bather_Stop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d7f5"></span>
+<div class="comments">
+<div class="paragraph">
+There is no rubbish left, so this location is complete.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Complete</td>
+<td class="address-2"><span id="d7f5"></span>D7F5</td>
+<td class="instruction">LD SP,($99AE)</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer from *<a href="99A3.html#99ae">SubGame_StackPointer</a>, to leave the sub-game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7f9"></span>D7F9</td>
+<td class="instruction">LD HL,$EFFA</td>
+<td class="comment-1" rowspan="2">Set bit 0 ("Location Cleaned Up") of *<a href="EFFA.html">GameState_1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7fc"></span>D7FC</td>
+<td class="instruction">SET 0,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d7fe"></span>D7FE</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d7ff"></span>
+<div class="comments">
+<div class="paragraph">
+Remove the clothes without paying the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_RemoveClothes</td>
+<td class="address-2"><span id="d7ff"></span>D7FF</td>
+<td class="instruction">CALL <a href="939D.html">Collect_Rubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="939D.html">Collect_Rubbish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d802"></span>D802</td>
+<td class="instruction">LD HL,$7200</td>
+<td class="comment-1" rowspan="2">Reset bit 0 of *<a href="6000.html#7200">Trashman_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d805"></span>D805</td>
+<td class="instruction">RES 0,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d807"></span>D807</td>
+<td class="instruction">JR <a href="D6E2.html#d858">Benares_Bather_Stop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D6E2.html#d858">Benares_Bather_Stop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d809"></span>
+<div class="comments">
+<div class="paragraph">
+Start the next step.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Bather_StartStep</td>
+<td class="address-2"><span id="d809"></span>D809</td>
+<td class="instruction">SET 5,(IX+$06)</td>
+<td class="comment-1" rowspan="1">Set the "taking a step" bit in the frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d80d"></span>D80D</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D6E2.html#d833">Benares_Bather_ToRiver</a> if they aren't walking along the top.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d810"></span>D810</td>
+<td class="instruction">CP $80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d812"></span>D812</td>
+<td class="instruction">JR NZ,<a href="D6E2.html#d833">Benares_Bather_ToRiver</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d814"></span>D814</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="1">Fetch the frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d817"></span>D817</td>
+<td class="instruction">CALL <a href="D6E2.html#d8ae">Benares_TryDirection</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D6E2.html#d8ae">Benares_TryDirection</a>, which only returns if they can't go any further.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d81a"></span>D81A</td>
+<td class="instruction">CALL <a href="9619.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9619.html">Get_RandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d81d"></span>D81D</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d81f"></span>D81F</td>
+<td class="instruction">ADD A,$03</td>
+<td class="comment-1" rowspan="1">Add 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d821"></span>D821</td>
+<td class="instruction">LD IX,($99E3)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d825"></span>D825</td>
+<td class="instruction">LD (IX+$07),A</td>
+<td class="comment-1" rowspan="1">Write it as the distance to walk down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d828"></span>D828</td>
+<td class="instruction">LD (IX+$06),$08</td>
+<td class="comment-1" rowspan="1">Write the frame: facing down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d82c"></span>D82C</td>
+<td class="instruction">LD (IX+$00),$81</td>
+<td class="comment-1" rowspan="1">Set the state to "walking down to the river".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d830"></span>D830</td>
+<td class="instruction">JP <a href="9926.html">Redraw_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9926.html">Redraw_Character</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d833"></span>
+<div class="comments">
+<div class="paragraph">
+Are they walking down to the river?
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Bather_ToRiver</td>
+<td class="address-2"><span id="d833"></span>D833</td>
+<td class="instruction">CP $81</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D6E2.html#d864">Benares_Bather_IntoRiver</a> if not.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d835"></span>D835</td>
+<td class="instruction">JR NZ,<a href="D6E2.html#d864">Benares_Bather_IntoRiver</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d837"></span>D837</td>
+<td class="instruction">LD A,$28</td>
+<td class="comment-1" rowspan="1">Face down, and take a step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d839"></span>D839</td>
+<td class="instruction">CALL <a href="D6E2.html#d8ae">Benares_TryDirection</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D6E2.html#d8ae">Benares_TryDirection</a>, which only returns if they can't go any further.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d83c"></span>D83C</td>
+<td class="instruction">JR NC,<a href="D6E2.html#d85f">Benares_Bather_ToRiver_Blocked</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D6E2.html#d85f">Benares_Bather_ToRiver_Blocked</a> if something is in the way.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d83e"></span>
+<div class="comments">
+<div class="paragraph">
+This is far enough, so take off the clothes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d83e"></span>D83E</td>
+<td class="instruction">LD (IX+$00),$02</td>
+<td class="comment-1" rowspan="1">Set the state to "undressed", and wait for a turn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d842"></span>D842</td>
+<td class="instruction">LD (IX+$06),$40</td>
+<td class="comment-1" rowspan="1">Write the frame for getting undressed.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d846"></span>D846</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="2">Set the attribute to 
+
+
+BLACK, using *<a href="99A3.html#99aa">Sprite_Attribute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d848"></span>D848</td>
+<td class="instruction">LD ($99AA),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d84b"></span>D84B</td>
+<td class="instruction">CALL <a href="994D.html">CharacterDropsRubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="994D.html">CharacterDropsRubbish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d84e"></span>D84E</td>
+<td class="instruction">LD IX,($99E3)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d852"></span>D852</td>
+<td class="instruction">LD A,(IX+$0F)</td>
+<td class="comment-1" rowspan="2">Write the bather's attribute to *<a href="99A3.html#99aa">Sprite_Attribute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d855"></span>D855</td>
+<td class="instruction">LD ($99AA),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d858"></span>
+<div class="comments">
+<div class="paragraph">
+Stop moving this bather, so that another one can have a turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Bather_Stop</td>
+<td class="address-2"><span id="d858"></span>D858</td>
+<td class="instruction">LD HL,$77FF</td>
+<td class="comment-1" rowspan="2">Decrease the number of moving bathers by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d85b"></span>D85B</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d85c"></span>D85C</td>
+<td class="instruction">JP <a href="9926.html">Redraw_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9926.html">Redraw_Character</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d85f"></span>
+<div class="comments">
+<div class="paragraph">
+Find a way around.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Bather_ToRiver_Blocked</td>
+<td class="address-2"><span id="d85f"></span>D85F</td>
+<td class="instruction">LD A,$28</td>
+<td class="comment-1" rowspan="1">They want to go down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d861"></span>D861</td>
+<td class="instruction">JP <a href="D6E2.html#d8d6">Benares_GoAround</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D6E2.html#d8d6">Benares_GoAround</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d864"></span>
+<div class="comments">
+<div class="paragraph">
+Are they going into the river?
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Bather_IntoRiver</td>
+<td class="address-2"><span id="d864"></span>D864</td>
+<td class="instruction">CP $82</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D6E2.html#d883">Benares_Bather_GoBack</a> if not.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d866"></span>D866</td>
+<td class="instruction">JR NZ,<a href="D6E2.html#d883">Benares_Bather_GoBack</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d868"></span>D868</td>
+<td class="instruction">LD A,$28</td>
+<td class="comment-1" rowspan="1">Face down, and take a step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d86a"></span>D86A</td>
+<td class="instruction">CALL <a href="D6E2.html#d8ae">Benares_TryDirection</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D6E2.html#d8ae">Benares_TryDirection</a>, which only returns if they can't go any further.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d86d"></span>D86D</td>
+<td class="instruction">LD A,(IX+$05)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="D6E2.html#d87e">Benares_Bather_IntoRiver_Blocked</a> if they aren't in the river yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d870"></span>D870</td>
+<td class="instruction">CP $7C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d872"></span>D872</td>
+<td class="instruction">JR NZ,<a href="D6E2.html#d87e">Benares_Bather_IntoRiver_Blocked</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d874"></span>D874</td>
+<td class="instruction">RES 5,(IX+$06)</td>
+<td class="comment-1" rowspan="1">Clear the "taking a step" bit from the frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d878"></span>D878</td>
+<td class="instruction">LD (IX+$00),$03</td>
+<td class="comment-1" rowspan="1">Set the state to "going back", and wait for a turn.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d87c"></span>D87C</td>
+<td class="instruction">JR <a href="D6E2.html#d858">Benares_Bather_Stop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D6E2.html#d858">Benares_Bather_Stop</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d87e"></span>
+<div class="comments">
+<div class="paragraph">
+Find a way around.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Bather_IntoRiver_Blocked</td>
+<td class="address-2"><span id="d87e"></span>D87E</td>
+<td class="instruction">LD A,$28</td>
+<td class="comment-1" rowspan="1">They want to go down.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d880"></span>D880</td>
+<td class="instruction">JP <a href="D6E2.html#d8d6">Benares_GoAround</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D6E2.html#d8d6">Benares_GoAround</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d883"></span>
+<div class="comments">
+<div class="paragraph">
+Are they going back to find some clothes?
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Bather_GoBack</td>
+<td class="address-2"><span id="d883"></span>D883</td>
+<td class="instruction">CP $83</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D6E2.html#d89e">Benares_Bather_Leave</a> if not.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d885"></span>D885</td>
+<td class="instruction">JR NZ,<a href="D6E2.html#d89e">Benares_Bather_Leave</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d887"></span>D887</td>
+<td class="instruction">LD A,$38</td>
+<td class="comment-1" rowspan="1">Face up, and take a step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d889"></span>D889</td>
+<td class="instruction">CALL <a href="D6E2.html#d8ae">Benares_TryDirection</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D6E2.html#d8ae">Benares_TryDirection</a>, which only returns if they can't go any further.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d88c"></span>D88C</td>
+<td class="instruction">CP $10</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D6E2.html#d895">Benares_Bather_FoundClothes</a> if there are some clothes in the way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d88e"></span>D88E</td>
+<td class="instruction">JR Z,<a href="D6E2.html#d895">Benares_Bather_FoundClothes</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d890"></span>D890</td>
+<td class="instruction">LD A,$38</td>
+<td class="comment-1" rowspan="1">They want to go up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d892"></span>D892</td>
+<td class="instruction">JP <a href="D6E2.html#d8d6">Benares_GoAround</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D6E2.html#d8d6">Benares_GoAround</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d895"></span>
+<div class="comments">
+<div class="paragraph">
+Step onto the clothes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Bather_FoundClothes</td>
+<td class="address-2"><span id="d895"></span>D895</td>
+<td class="instruction">LD (IX+$04),L</td>
+<td class="comment-1" rowspan="2">Write the new position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d898"></span>D898</td>
+<td class="instruction">LD (IX+$05),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d89b"></span>D89B</td>
+<td class="instruction">JP <a href="9926.html">Redraw_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9926.html">Redraw_Character</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d89e"></span>
+<div class="comments">
+<div class="paragraph">
+Are they leaving?
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Bather_Leave</td>
+<td class="address-2"><span id="d89e"></span>D89E</td>
+<td class="instruction">CP $84</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D6E2.html#d8ac">Benares_Bather_Unknown</a> if not.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8a0"></span>D8A0</td>
+<td class="instruction">JR NZ,<a href="D6E2.html#d8ac">Benares_Bather_Unknown</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8a2"></span>D8A2</td>
+<td class="instruction">LD A,$38</td>
+<td class="comment-1" rowspan="1">Face up, and take a step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8a4"></span>D8A4</td>
+<td class="instruction">CALL <a href="D6E2.html#d8ae">Benares_TryDirection</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D6E2.html#d8ae">Benares_TryDirection</a>, which only returns if they can't go any further.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8a7"></span>D8A7</td>
+<td class="instruction">LD A,$38</td>
+<td class="comment-1" rowspan="1">They want to go up.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8a9"></span>D8A9</td>
+<td class="instruction">JP <a href="D6E2.html#d8d6">Benares_GoAround</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D6E2.html#d8d6">Benares_GoAround</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d8ac"></span>
+<div class="comments">
+<div class="paragraph">
+This should never happen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Bather_Unknown</td>
+<td class="address-2"><span id="d8ac"></span>D8AC</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Discard the return address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8ad"></span>D8AD</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d8ae"></span>
+<div class="comments">
+<div class="paragraph">
+Take a step in this direction, if there is nothing in the way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_TryDirection</td>
+<td class="address-2"><span id="d8ae"></span>D8AE</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the frame on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8af"></span>D8AF</td>
+<td class="instruction">LD L,(IX+$04)</td>
+<td class="comment-1" rowspan="2">Fetch the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8b2"></span>D8B2</td>
+<td class="instruction">LD H,(IX+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8b5"></span>D8B5</td>
+<td class="instruction">CALL <a href="9375.html#9378">Get_NextCell_InDirection</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9375.html#9378">Get_NextCell_InDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8b8"></span>D8B8</td>
+<td class="instruction">AND %01110010</td>
+<td class="comment-1" rowspan="1">Keep only bits 1 and 4-6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8ba"></span>D8BA</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the frame from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8bb"></span>D8BB</td>
+<td class="instruction">JR Z,<a href="D6E2.html#d8cb">Benares_TryDirection_Clear</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D6E2.html#d8cb">Benares_TryDirection_Clear</a> if nothing is in the way.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d8bd"></span>
+<div class="comments">
+<div class="paragraph">
+Is Trashman in the way?
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_CheckTrashman</td>
+<td class="address-2"><span id="d8bd"></span>D8BD</td>
+<td class="instruction">BIT 6,A</td>
+<td class="comment-1" rowspan="2">Return if not.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8bf"></span>D8BF</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8c0"></span>D8C0</td>
+<td class="instruction">LD BC,($7200)</td>
+<td class="comment-1" rowspan="3">Set bit 4 ("bumped into a character") of *<a href="6000.html#7200">Trashman_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8c4"></span>D8C4</td>
+<td class="instruction">SET 4,C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8c6"></span>D8C6</td>
+<td class="instruction">LD ($7200),BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8ca"></span>D8CA</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d8cb"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing is in the way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_TryDirection_Clear</td>
+<td class="address-2"><span id="d8cb"></span>D8CB</td>
+<td class="instruction">LD (IX+$06),D</td>
+<td class="comment-1" rowspan="1">Write the new frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8ce"></span>D8CE</td>
+<td class="instruction">DEC (IX+$07)</td>
+<td class="comment-1" rowspan="3">Decrease the distance to walk by one, and return with the carry flag set if it is now zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8d1"></span>D8D1</td>
+<td class="instruction">SCF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8d2"></span>D8D2</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8d3"></span>D8D3</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Discard the return address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8d4"></span>D8D4</td>
+<td class="instruction">JR <a href="D6E2.html#d8f7">Benares_Step</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D6E2.html#d8f7">Benares_Step</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d8d6"></span>
+<div class="comments">
+<div class="paragraph">
+Find a way around something.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_GoAround</td>
+<td class="address-2"><span id="d8d6"></span>D8D6</td>
+<td class="instruction">CP (IX+$06)</td>
+<td class="comment-1" rowspan="1">Are they facing this way already?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8d9"></span>D8D9</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="1">Fetch the current frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8dc"></span>D8DC</td>
+<td class="instruction">JR NZ,<a href="D6E2.html#d8e9">Benares_GoAround_Try</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D6E2.html#d8e9">Benares_GoAround_Try</a> if not, as they are already going around it.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8de"></span>D8DE</td>
+<td class="instruction">CALL <a href="9619.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9619.html">Get_RandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8e1"></span>D8E1</td>
+<td class="instruction">AND %00010000</td>
+<td class="comment-1" rowspan="1">Keep only bit 4, for either right or left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8e3"></span>D8E3</td>
+<td class="instruction">OR %00100000</td>
+<td class="comment-1" rowspan="1">Set bit 5, to take a step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8e5"></span>D8E5</td>
+<td class="instruction">LD IX,($99E3)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d8e9"></span>
+<div class="comments">
+<div class="paragraph">
+See if the bather can go this way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_GoAround_Try</td>
+<td class="address-2"><span id="d8e9"></span>D8E9</td>
+<td class="instruction">LD L,(IX+$04)</td>
+<td class="comment-1" rowspan="2">Fetch the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8ec"></span>D8EC</td>
+<td class="instruction">LD H,(IX+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8ef"></span>D8EF</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">Keep the frame in <span class="register">D</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8f0"></span>D8F0</td>
+<td class="instruction">CALL <a href="9375.html#9378">Get_NextCell_InDirection</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9375.html#9378">Get_NextCell_InDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8f3"></span>D8F3</td>
+<td class="instruction">AND %01110010</td>
+<td class="comment-1" rowspan="1">Keep only bits 1 and 4-6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8f5"></span>D8F5</td>
+<td class="instruction">JR NZ,<a href="D6E2.html#d903">Benares_GoAround_Opposite</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D6E2.html#d903">Benares_GoAround_Opposite</a> if something is in the way.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d8f7"></span>
+<div class="comments">
+<div class="paragraph">
+There is nothing in the way, so take the step.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_Step</td>
+<td class="address-2"><span id="d8f7"></span>D8F7</td>
+<td class="instruction">LD (IX+$06),D</td>
+<td class="comment-1" rowspan="1">Write the new frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8fa"></span>D8FA</td>
+<td class="instruction">LD (IX+$04),L</td>
+<td class="comment-1" rowspan="2">Write the new position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d8fd"></span>D8FD</td>
+<td class="instruction">LD (IX+$05),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d900"></span>D900</td>
+<td class="instruction">JP <a href="9926.html">Redraw_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9926.html">Redraw_Character</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d903"></span>
+<div class="comments">
+<div class="paragraph">
+Try the opposite direction.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Benares_GoAround_Opposite</td>
+<td class="address-2"><span id="d903"></span>D903</td>
+<td class="instruction">CALL <a href="D6E2.html#d8bd">Benares_CheckTrashman</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D6E2.html#d8bd">Benares_CheckTrashman</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d906"></span>D906</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1">Fetch the frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d907"></span>D907</td>
+<td class="instruction">XOR %00010000</td>
+<td class="comment-1" rowspan="1">Use the opposite direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d909"></span>D909</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">Keep the new frame in <span class="register">D</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d90a"></span>D90A</td>
+<td class="instruction">LD H,(IX+$05)</td>
+<td class="comment-1" rowspan="2">Fetch the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d90d"></span>D90D</td>
+<td class="instruction">LD L,(IX+$04)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d910"></span>D910</td>
+<td class="instruction">CALL <a href="9375.html#9378">Get_NextCell_InDirection</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9375.html#9378">Get_NextCell_InDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d913"></span>D913</td>
+<td class="instruction">AND %01110010</td>
+<td class="comment-1" rowspan="1">Keep only bits 1 and 4-6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d915"></span>D915</td>
+<td class="instruction">JR Z,<a href="D6E2.html#d8f7">Benares_Step</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D6E2.html#d8f7">Benares_Step</a> if nothing is in the way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d917"></span>D917</td>
+<td class="instruction">CALL <a href="D6E2.html#d8bd">Benares_CheckTrashman</a></td>
+<td class="comment-1" rowspan="1">Call <a href="D6E2.html#d8bd">Benares_CheckTrashman</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d91a"></span>D91A</td>
+<td class="instruction">RES 5,(IX+$06)</td>
+<td class="comment-1" rowspan="1">Stand still.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d91e"></span>D91E</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D6CE.html">D6CE</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d6e2">Map</a></td>
+<td class="next">
+Next: <a href="D91F.html">D91F</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../dec/asm/55010.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

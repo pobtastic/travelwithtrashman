@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Data at 40840</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Data at 40840. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Data at 40840" />
+<meta property="og:description" content="Travel With Trashman: Data at 40840. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/40840.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/40840.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Data at 40840",
+"name": "Travel With Trashman: Data at 40840",
+"description": "Travel With Trashman: Data at 40840. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/40840.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 40840"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/40840.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="40776.html">40776</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#40840">Map</a></td>
+<td class="next">
+Next: <a href="40936.html">40936</a>
+</td>
+</tr>
+</table>
+<div class="description">40840: Munich Character Sprites</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Munich_CharacterSprites</td>
+<td class="address-1"><span id="40840"></span>40840</td>
+<td class="instruction">DEFW <a href="41273.html">Graphics_Munich_CharacterTiles</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40842"></span>40842</td>
+<td class="instruction">DEFB 2,3</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40844"></span>40844</td>
+<td class="instruction">DEFW 41718</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40846"></span>40846</td>
+<td class="instruction">DEFW <a href="65368.html#65472">65472</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40848"></span>40848</td>
+<td class="instruction">DEFW <a href="41273.html#41417">41417</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40850"></span>40850</td>
+<td class="instruction">DEFB 1,3</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40852"></span>40852</td>
+<td class="instruction">DEFW 41718</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40854"></span>40854</td>
+<td class="instruction">DEFW <a href="65368.html#65472">65472</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40856"></span>40856</td>
+<td class="instruction">DEFW <a href="41273.html#41493">41493</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40858"></span>40858</td>
+<td class="instruction">DEFB 2,3</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40860"></span>40860</td>
+<td class="instruction">DEFW 41721</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40862"></span>40862</td>
+<td class="instruction">DEFW 65470</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40864"></span>40864</td>
+<td class="instruction">DEFW <a href="41273.html#41637">41637</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40866"></span>40866</td>
+<td class="instruction">DEFB 1,3</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40868"></span>40868</td>
+<td class="instruction">DEFW 41718</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40870"></span>40870</td>
+<td class="instruction">DEFW <a href="65368.html#65472">65472</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40872"></span>40872</td>
+<td class="instruction">DEFW <a href="41273.html#41321">41321</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40874"></span>40874</td>
+<td class="instruction">DEFB 2,3</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40876"></span>40876</td>
+<td class="instruction">DEFW 41727</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40878"></span>40878</td>
+<td class="instruction">DEFW 65470</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40880"></span>40880</td>
+<td class="instruction">DEFW <a href="41273.html#41441">41441</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40882"></span>40882</td>
+<td class="instruction">DEFB 1,4</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40884"></span>40884</td>
+<td class="instruction">DEFW <a href="41717.html">Munich_CharacterFlagsAndPriorities</a></td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40886"></span>40886</td>
+<td class="instruction">DEFW <a href="65368.html#65408">65408</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40888"></span>40888</td>
+<td class="instruction">DEFW <a href="41273.html#41541">41541</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40890"></span>40890</td>
+<td class="instruction">DEFB 2,3</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40892"></span>40892</td>
+<td class="instruction">DEFW 41724</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40894"></span>40894</td>
+<td class="instruction">DEFW <a href="65368.html#65472">65472</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40896"></span>40896</td>
+<td class="instruction">DEFW <a href="41273.html#41661">41661</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40898"></span>40898</td>
+<td class="instruction">DEFB 1,4</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40900"></span>40900</td>
+<td class="instruction">DEFW <a href="41717.html#41733">41733</a></td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40902"></span>40902</td>
+<td class="instruction">DEFW <a href="65368.html#65472">65472</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40904"></span>40904</td>
+<td class="instruction">DEFW <a href="41273.html#41369">41369</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40906"></span>40906</td>
+<td class="instruction">DEFB 2,3</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40908"></span>40908</td>
+<td class="instruction">DEFW 41724</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40910"></span>40910</td>
+<td class="instruction">DEFW <a href="65368.html#65472">65472</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40912"></span>40912</td>
+<td class="instruction">DEFW <a href="41273.html#41469">41469</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40914"></span>40914</td>
+<td class="instruction">DEFB 1,3</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40916"></span>40916</td>
+<td class="instruction">DEFW 41718</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40918"></span>40918</td>
+<td class="instruction">DEFW <a href="65368.html#65472">65472</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40920"></span>40920</td>
+<td class="instruction">DEFW <a href="41273.html#41589">41589</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40922"></span>40922</td>
+<td class="instruction">DEFB 2,3</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40924"></span>40924</td>
+<td class="instruction">DEFW 41721</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40926"></span>40926</td>
+<td class="instruction">DEFW 65470</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40928"></span>40928</td>
+<td class="instruction">DEFW <a href="41273.html#41693">41693</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40930"></span>40930</td>
+<td class="instruction">DEFB 1,3</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40932"></span>40932</td>
+<td class="instruction">DEFW 41718</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40934"></span>40934</td>
+<td class="instruction">DEFW <a href="65368.html#65472">65472</a></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="40776.html">40776</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#40840">Map</a></td>
+<td class="next">
+Next: <a href="40936.html">40936</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../../asm/9F88.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

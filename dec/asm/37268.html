@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -93,7 +93,7 @@ Next: <a href="37414.html">37414</a>
 </td>
 </tr>
 </table>
-<div class="description">37268: Routine at 9194</div>
+<div class="description">37268: Build Playarea Collisions</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -101,314 +101,431 @@ Next: <a href="37414.html">37414</a>
 <div class="paragraph">
 Used by the routine at <a href="36946.html">Initialise_SubGame</a>.
 </div>
+<div class="paragraph">
+Unpacks the location's collision map into the playarea cells. In each byte of the map, bits 2-7 are the repeat count, bit 1 is set for scenery which can hide a sprite and bit 0 is set for scenery which is solid.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Build_PlayareaCollisions</td>
 <td class="address-2"><span id="37268"></span>37268</td>
 <td class="instruction">LD DE,6</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0006.</td>
+<td class="comment-1" rowspan="1">Each cell is 0006 bytes long.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37271"></span>37271</td>
 <td class="instruction">LD HL,(39373)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="39364.html#39373">39373</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the collision map, using *<a href="39364.html#39373">ActiveSubGameCollisionMap</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37274"></span>37274</td>
 <td class="instruction">LD IX,25152</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="24576.html#25152">25152</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first playarea cell in <a href="24576.html#25152">Playarea_Cells</a>.</td>
 </tr>
 <tr>
+<td class="asm-label">Build_PlayareaCollisions_Loop</td>
 <td class="address-2"><span id="37278"></span>37278</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch a byte of the collision map.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37279"></span>37279</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="3">Store the repeat count in <span class="register">B</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37280"></span>37280</td>
 <td class="instruction">SRL B</td>
-<td class="comment-1" rowspan="2">Shift <span class="register">B</span> right two positions.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37282"></span>37282</td>
 <td class="instruction">SRL B</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37284"></span>37284</td>
-<td class="instruction">JR Z,<a href="37268.html#37302">37302</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="37268.html#37302">37302</a> if <span class="register">HL</span> is zero.</td>
+<td class="instruction">JR Z,<a href="37268.html#37302">Build_PlayareaEdges</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37268.html#37302">Build_PlayareaEdges</a> if this is the terminator.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37286"></span>37286</td>
 <td class="instruction">AND %00000011</td>
 <td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37288"></span>37288</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Move bit 1 into <span class="register">C</span>, and bit 0 into the carry flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37289"></span>37289</td>
 <td class="instruction">SRL C</td>
-<td class="comment-1" rowspan="1">Shift <span class="register">C</span> right.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37291"></span>37291</td>
 <td class="instruction">RLA</td>
-<td class="comment-1" rowspan="1">RLA.</td>
+<td class="comment-1" rowspan="1">Copy bit 0 into both of the lowest bits of <span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37292"></span>37292</td>
 <td class="instruction">AND %00000011</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1 (solid to Trashman, and to everyone else).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37294"></span>37294</td>
 <td class="instruction">OR %00000100</td>
-<td class="comment-1" rowspan="1">Set bits 2.</td>
+<td class="comment-1" rowspan="1">Set bit 2, so that the cell will be drawn.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37296"></span>37296</td>
-<td class="instruction">CALL <a href="37268.html#37403">37403</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37268.html#37403">37403</a>.</td>
+<td class="instruction">CALL <a href="37268.html#37403">Fill_Cells</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37268.html#37403">Fill_Cells</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37299"></span>37299</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next byte of the collision map.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37300"></span>37300</td>
-<td class="instruction">JR <a href="37268.html#37278">37278</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="37268.html#37278">37278</a>.</td>
+<td class="instruction">JR <a href="37268.html#37278">Build_PlayareaCollisions_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37268.html#37278">Build_PlayareaCollisions_Loop</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37302"></span>
+<div class="comments">
+<div class="paragraph">
+Make the rows above and below the playarea solid to Trashman, and hide any part of a sprite which overlaps them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Build_PlayareaEdges</td>
 <td class="address-2"><span id="37302"></span>37302</td>
 <td class="instruction">LD IX,24576</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="24576.html">ShadowBuffer</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first row of cells (<a href="24576.html">ShadowBuffer</a>).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37306"></span>37306</td>
 <td class="instruction">LD C,7</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=7.</td>
+<td class="comment-1" rowspan="1">Use the highest priority, 7.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37308"></span>37308</td>
 <td class="instruction">LD A,1</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=1.</td>
+<td class="comment-1" rowspan="1">Set only the "solid to Trashman" flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37310"></span>37310</td>
 <td class="instruction">LD B,96</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=96.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for three rows of cells.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37312"></span>37312</td>
-<td class="instruction">CALL <a href="37268.html#37403">37403</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37268.html#37403">37403</a>.</td>
+<td class="instruction">CALL <a href="37268.html#37403">Fill_Cells</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37268.html#37403">Fill_Cells</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37315"></span>37315</td>
 <td class="instruction">LD IX,28608</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="24576.html#28608">28608</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first row below the playarea (<a href="24576.html#28608">28608</a>).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37319"></span>37319</td>
 <td class="instruction">LD B,96</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=96.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for three rows of cells.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37321"></span>37321</td>
-<td class="instruction">CALL <a href="37268.html#37403">37403</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37268.html#37403">37403</a>.</td>
+<td class="instruction">CALL <a href="37268.html#37403">Fill_Cells</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37268.html#37403">Fill_Cells</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37324"></span>
+<div class="comments">
+<div class="paragraph">
+Do the same for the leftmost and rightmost columns of the playarea.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37324"></span>37324</td>
 <td class="instruction">LD B,18</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=18.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the playarea height: 18.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37326"></span>37326</td>
 <td class="instruction">LD IX,25152</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="24576.html#25152">25152</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first playarea cell in <a href="24576.html#25152">Playarea_Cells</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37330"></span>37330</td>
 <td class="instruction">LD DE,192</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0192.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">DE</span> to 0192, the length of one row of cells.</td>
 </tr>
 <tr>
+<td class="asm-label">Build_PlayareaEdges_Loop</td>
 <td class="address-2"><span id="37333"></span>37333</td>
 <td class="instruction">LD (IX+0),5</td>
-<td class="comment-1" rowspan="1">Write 5 to *<span class="register">IX</span>+0.</td>
+<td class="comment-1" rowspan="2">Set the flags and the priority of the leftmost cell.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37337"></span>37337</td>
 <td class="instruction">LD (IX+1),7</td>
-<td class="comment-1" rowspan="1">Write 7 to *<span class="register">IX</span>+1.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37341"></span>37341</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Move to the next row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37343"></span>37343</td>
 <td class="instruction">LD (IX-6),5</td>
-<td class="comment-1" rowspan="1">Write 5 to *<span class="register">IX</span>+250.</td>
+<td class="comment-1" rowspan="2">Set the flags and the priority of the rightmost cell of the row above.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37347"></span>37347</td>
 <td class="instruction">LD (IX-5),7</td>
-<td class="comment-1" rowspan="1">Write 7 to *<span class="register">IX</span>+251.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37351"></span>37351</td>
-<td class="instruction">DJNZ <a href="37268.html#37333">37333</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="37268.html#37333">37333</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="37268.html#37333">Build_PlayareaEdges_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="37268.html#37333">Build_PlayareaEdges_Loop</a> until all of the rows are done.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37353"></span>
+<div class="comments">
+<div class="paragraph">
+Work out how the scenery hides the sprites. Going up each column, the priority of the scenery goes up by one for every cell from its base. The cells of a character also have higher priorities from the feet to the head, so this decides if the character is in front of the scenery or behind it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37353"></span>37353</td>
 <td class="instruction">LD IX,28422</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=28422.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the last playarea row, column 1.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37357"></span>37357</td>
 <td class="instruction">LD BC,4638</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=4638.</td>
+<td class="comment-1" rowspan="1">Set counters for the rows (<span class="register">B</span>=18) and the columns (<span class="register">C</span>=30).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37360"></span>37360</td>
 <td class="instruction">LD DE,65344</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="63552.html#65344">65344</a>.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">DE</span> to minus 0192, to move up one row of cells.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37363"></span>
+<div class="comments">
+<div class="paragraph">
+Work up each column in turn, starting from the bottom.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Build_Priorities_Column</td>
 <td class="address-2"><span id="37363"></span>37363</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the counters and the column pointer on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37364"></span>37364</td>
 <td class="instruction">PUSH IX</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">IX</span> on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37366"></span>37366</td>
 <td class="instruction">LD A,6</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=6.</td>
+<td class="comment-1" rowspan="1">Start with a priority of 6, as the scenery at the bottom has its base off the playarea.</td>
 </tr>
 <tr>
+<td class="asm-label">Build_Priorities_Loop</td>
 <td class="address-2"><span id="37368"></span>37368</td>
 <td class="instruction">BIT 0,(IX+1)</td>
-<td class="comment-1" rowspan="1">Test bit 0 of *<span class="register">IX</span>+1.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37268.html#37395">Build_Priorities_Increase</a> if this scenery can hide a sprite.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37372"></span>37372</td>
-<td class="instruction">JR NZ,<a href="37268.html#37395">37395</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="37268.html#37395">37395</a> if <span class="register">HL</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="37268.html#37395">Build_Priorities_Increase</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37374"></span>37374</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=0.</td>
+<td class="comment-1" rowspan="1">Reset the priority to 0.</td>
 </tr>
 <tr>
+<td class="asm-label">Build_Priorities_Write</td>
 <td class="address-2"><span id="37376"></span>37376</td>
 <td class="instruction">LD (IX+1),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">IX</span>+1.</td>
+<td class="comment-1" rowspan="1">Write the priority to the cell.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37379"></span>37379</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Move up one row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37381"></span>37381</td>
-<td class="instruction">DJNZ <a href="37268.html#37368">37368</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="37268.html#37368">37368</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="37268.html#37368">Build_Priorities_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="37268.html#37368">Build_Priorities_Loop</a> until the column is done.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37383"></span>37383</td>
 <td class="instruction">POP IX</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">IX</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the column pointer from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37385"></span>37385</td>
 <td class="instruction">LD BC,6</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0006.</td>
+<td class="comment-1" rowspan="2">Move to the next column.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37388"></span>37388</td>
 <td class="instruction">ADD IX,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37390"></span>37390</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the counters from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37391"></span>37391</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the column counter by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37392"></span>37392</td>
-<td class="instruction">JR NZ,<a href="37268.html#37363">37363</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="37268.html#37363">37363</a> if <span class="register">C</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="37268.html#37363">Build_Priorities_Column</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37268.html#37363">Build_Priorities_Column</a> until all of the columns are done.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37394"></span>37394</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37395"></span>
+<div class="comments">
+<div class="paragraph">
+Increase the priority, up to a maximum of 6.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Build_Priorities_Increase</td>
 <td class="address-2"><span id="37395"></span>37395</td>
 <td class="instruction">CP 6</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 6.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37268.html#37376">Build_Priorities_Write</a> if the priority is already 6.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37397"></span>37397</td>
-<td class="instruction">JR Z,<a href="37268.html#37376">37376</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="37268.html#37376">37376</a> if <span class="register">A</span> is zero.</td>
+<td class="instruction">JR Z,<a href="37268.html#37376">Build_Priorities_Write</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37399"></span>37399</td>
 <td class="instruction">ADD A,1</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=1.</td>
+<td class="comment-1" rowspan="1">Increase the priority by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37401"></span>37401</td>
-<td class="instruction">JR <a href="37268.html#37376">37376</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="37268.html#37376">37376</a>.</td>
+<td class="instruction">JR <a href="37268.html#37376">Build_Priorities_Write</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37268.html#37376">Build_Priorities_Write</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37403"></span>
+<div class="comments">
+<div class="paragraph">
+Write the same flags and priority to a run of cells.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Fill_Cells</td>
 <td class="address-2"><span id="37403"></span>37403</td>
 <td class="instruction">LD (IX+0),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">IX</span>+0.</td>
+<td class="comment-1" rowspan="1">Write the flags to the cell.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37406"></span>37406</td>
 <td class="instruction">LD (IX+1),C</td>
-<td class="comment-1" rowspan="1">Write <span class="register">C</span> to *<span class="register">IX</span>+1.</td>
+<td class="comment-1" rowspan="1">Write the priority to the cell.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37409"></span>37409</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Move to the next cell.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37411"></span>37411</td>
-<td class="instruction">DJNZ <a href="37268.html#37403">37403</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="37268.html#37403">37403</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="37268.html#37403">Fill_Cells</a></td>
+<td class="comment-1" rowspan="1">Decrease the cell counter by one and loop back to <a href="37268.html#37403">Fill_Cells</a> until it is zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37413"></span>37413</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -426,8 +543,8 @@ Next: <a href="37414.html">37414</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/9194.html">Switch to hexadecimal</a>.</div>

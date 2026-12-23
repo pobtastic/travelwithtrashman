@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -109,7 +109,7 @@ Used by the routine at <a href="B69D.html">Handler_Madrid</a>.
 <span id="b6bc"></span>
 <div class="comments">
 <div class="paragraph">
-See <a href="../reference/pokes.html#bull">The Bull Doesn't Kill</a>.
+See <a href="../reference/pokes.html#the_bull_doesnt_kill">The Bull Doesn't Kill</a>.
 </div>
 </div>
 </td>
@@ -134,7 +134,7 @@ See <a href="../reference/pokes.html#bull">The Bull Doesn't Kill</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b6c3"></span>B6C3</td>
 <td class="instruction">LD SP,($99AE)</td>
-<td class="comment-1" rowspan="1"><span class="register">SP</span>=*<a href="9969.html#99ae">99AE</a>.</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer from *<a href="99A3.html#99ae">SubGame_StackPointer</a>, to leave the sub-game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -156,7 +156,10 @@ The player is still alive!
 <td class="asm-label">Handler_Bull_Play</td>
 <td class="address-2"><span id="b6c8"></span>B6C8</td>
 <td class="instruction">LD A,$00</td>
-<td class="comment-1" rowspan="2">Write 00 to *<a href="9969.html#99aa">99AA</a>.</td>
+<td class="comment-1" rowspan="2">Set the attribute to 
+
+
+BLACK, using *<a href="99A3.html#99aa">Sprite_Attribute</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -167,13 +170,13 @@ The player is still alive!
 <td class="asm-label"></td>
 <td class="address-1"><span id="b6cd"></span>B6CD</td>
 <td class="instruction">LD IX,$7258</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="6000.html#7258">7258</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the bull's state: <a href="6000.html#7258">Bull_State</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b6d1"></span>B6D1</td>
 <td class="instruction">LD A,($7207)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="B6BC.html#b6db">Handler_Bull_0</a> if *<a href="6000.html#7207">7207</a> is equal to 01.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B6BC.html#b6db">Handler_Bull_Active</a> if *<a href="6000.html#7207">Trashman_DelayCounter</a> is equal to 01.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -183,13 +186,13 @@ The player is still alive!
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b6d6"></span>B6D6</td>
-<td class="instruction">JR Z,<a href="B6BC.html#b6db">Handler_Bull_0</a></td>
+<td class="instruction">JR Z,<a href="B6BC.html#b6db">Handler_Bull_Active</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b6d8"></span>B6D8</td>
 <td class="instruction">CP $05</td>
-<td class="comment-1" rowspan="2">Return if *<a href="6000.html#7207">7207</a> is not equal to 05.</td>
+<td class="comment-1" rowspan="2">Return if *<a href="6000.html#7207">Trashman_DelayCounter</a> is not equal to 05.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -197,76 +200,82 @@ The player is still alive!
 <td class="instruction">RET NZ</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bull_0</td>
+<td class="routine-comment" colspan="5">
+<span id="b6db"></span>
+<div class="comments">
+<div class="paragraph">
+It's the bull's turn to move.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Bull_Active</td>
 <td class="address-2"><span id="b6db"></span>B6DB</td>
 <td class="instruction">DEC (IX+$00)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">IX</span>+00 by one.</td>
+<td class="comment-1" rowspan="2">Decrease the bull's standing timer by one and jump to <a href="B6BC.html#b77e">Handler_Bull_SwapFeet</a> if it is not zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b6de"></span>B6DE</td>
-<td class="instruction">JP NZ,<a href="B6BC.html#b77e">Handler_Bull_8</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="B6BC.html#b77e">Handler_Bull_8</a> if <span class="register">A</span> is not zero.</td>
+<td class="instruction">JP NZ,<a href="B6BC.html#b77e">Handler_Bull_SwapFeet</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b6e1"></span>B6E1</td>
 <td class="instruction">LD (IX+$00),$01</td>
-<td class="comment-1" rowspan="1">Write 01 to *<span class="register">IX</span>+00.</td>
+<td class="comment-1" rowspan="1">Reset the timer to 01, as the bull isn't standing still.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b6e5"></span>B6E5</td>
 <td class="instruction">LD HL,$7258</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="6000.html#7258">7258</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the bull's state: <a href="6000.html#7258">Bull_State</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b6e8"></span>B6E8</td>
-<td class="instruction">CALL <a href="9439.html">$9439</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">9439</a>.</td>
+<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b6eb"></span>B6EB</td>
 <td class="instruction">BIT 5,(IX+$06)</td>
-<td class="comment-1" rowspan="1">Test bit 5 of *<span class="register">IX</span>+06.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B6BC.html#b721">Handler_Bull_FinishStep</a> if the bull is in the middle of a step.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b6ef"></span>B6EF</td>
-<td class="instruction">JR NZ,<a href="B6BC.html#b721">Handler_Bull_3</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="B6BC.html#b721">Handler_Bull_3</a> if <span class="register">A</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="B6BC.html#b721">Handler_Bull_FinishStep</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b6f1"></span>B6F1</td>
 <td class="instruction">DEC (IX+$07)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">IX</span>+07 by one.</td>
+<td class="comment-1" rowspan="2">Decrease the delay by one and jump to <a href="B6BC.html#b727">Handler_Bull_Turn</a> if it is now zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b6f4"></span>B6F4</td>
-<td class="instruction">JR Z,<a href="B6BC.html#b727">Handler_Bull_4</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="B6BC.html#b727">Handler_Bull_4</a> if <span class="register">A</span> is zero.</td>
+<td class="instruction">JR Z,<a href="B6BC.html#b727">Handler_Bull_Turn</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b6f6"></span>B6F6</td>
 <td class="instruction">LD L,(IX+$01)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+01.</td>
+<td class="comment-1" rowspan="2">Fetch the position of the bull.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b6f9"></span>B6F9</td>
 <td class="instruction">LD H,(IX+$02)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+02.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b6fc"></span>B6FC</td>
-<td class="instruction">CALL <a href="9375.html">$9375</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9375.html">9375</a>.</td>
+<td class="instruction">CALL <a href="9375.html">Get_NextCell</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9375.html">Get_NextCell</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -277,26 +286,26 @@ The player is still alive!
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b701"></span>B701</td>
-<td class="instruction">JR Z,<a href="B6BC.html#b70f">Handler_Bull_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="B6BC.html#b70f">Handler_Bull_1</a> if <span class="register">A</span> is zero.</td>
+<td class="instruction">JR Z,<a href="B6BC.html#b70f">Handler_Bull_Step</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6BC.html#b70f">Handler_Bull_Step</a> if there is nothing in the way.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b703"></span>B703</td>
 <td class="instruction">CP $01</td>
-<td class="comment-1" rowspan="2">Jump to <a href="B6BC.html#b727">Handler_Bull_4</a> if <span class="register">A</span> is equal to 01.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B6BC.html#b727">Handler_Bull_Turn</a> if it's only the scenery.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b705"></span>B705</td>
-<td class="instruction">JR Z,<a href="B6BC.html#b727">Handler_Bull_4</a></td>
+<td class="instruction">JR Z,<a href="B6BC.html#b727">Handler_Bull_Turn</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="b707"></span>
 <div class="comments">
 <div class="paragraph">
-See <a href="../reference/pokes.html#bull">The Bull Doesn't Kill</a>.
+See <a href="../reference/pokes.html#the_bull_doesnt_kill">The Bull Doesn't Kill</a>.
 </div>
 </div>
 </td>
@@ -315,14 +324,24 @@ See <a href="../reference/pokes.html#bull">The Bull Doesn't Kill</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b70c"></span>B70C</td>
-<td class="instruction">JP <a href="9926.html">$9926</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9926.html">9926</a>.</td>
+<td class="instruction">JP <a href="9926.html">Redraw_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9926.html">Redraw_Character</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bull_1</td>
+<td class="routine-comment" colspan="5">
+<span id="b70f"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing is in the way, so take a step forward.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Bull_Step</td>
 <td class="address-2"><span id="b70f"></span>B70F</td>
 <td class="instruction">LD A,$7A</td>
-<td class="comment-1" rowspan="3">Jump to <a href="B6BC.html#b727">Handler_Bull_4</a> if 7A is equal to <span class="register">H</span>.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B6BC.html#b727">Handler_Bull_Turn</a> if the high byte of the new position is equal to 7A, as this is too close to the top.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -332,55 +351,74 @@ See <a href="../reference/pokes.html#bull">The Bull Doesn't Kill</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b712"></span>B712</td>
-<td class="instruction">JR Z,<a href="B6BC.html#b727">Handler_Bull_4</a></td>
+<td class="instruction">JR Z,<a href="B6BC.html#b727">Handler_Bull_Turn</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b714"></span>B714</td>
 <td class="instruction">LD (IX+$04),L</td>
-<td class="comment-1" rowspan="1">Write <span class="register">L</span> to *<span class="register">IX</span>+04.</td>
+<td class="comment-1" rowspan="2">Write the new position to the bull.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b717"></span>B717</td>
 <td class="instruction">LD (IX+$05),H</td>
-<td class="comment-1" rowspan="1">Write <span class="register">H</span> to *<span class="register">IX</span>+05.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b71a"></span>B71A</td>
 <td class="instruction">SET 5,(IX+$06)</td>
-<td class="comment-1" rowspan="1">Set bit 5 of *<span class="register">IX</span>+06.</td>
+<td class="comment-1" rowspan="1">Set the "taking a step" bit in the bull's frame.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bull_2</td>
+<td class="asm-label">Handler_Bull_Redraw</td>
 <td class="address-2"><span id="b71e"></span>B71E</td>
-<td class="instruction">JP <a href="9926.html">$9926</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9926.html">9926</a>.</td>
+<td class="instruction">JP <a href="9926.html">Redraw_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9926.html">Redraw_Character</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bull_3</td>
+<td class="routine-comment" colspan="5">
+<span id="b721"></span>
+<div class="comments">
+<div class="paragraph">
+Finish the step which the bull was taking.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Bull_FinishStep</td>
 <td class="address-2"><span id="b721"></span>B721</td>
 <td class="instruction">RES 5,(IX+$06)</td>
-<td class="comment-1" rowspan="1">Reset bit 5 of *<span class="register">IX</span>+06.</td>
+<td class="comment-1" rowspan="1">Clear the "taking a step" bit in the bull's frame.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b725"></span>B725</td>
-<td class="instruction">JR <a href="B6BC.html#b71e">Handler_Bull_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="B6BC.html#b71e">Handler_Bull_2</a>.</td>
+<td class="instruction">JR <a href="B6BC.html#b71e">Handler_Bull_Redraw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6BC.html#b71e">Handler_Bull_Redraw</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bull_4</td>
+<td class="routine-comment" colspan="5">
+<span id="b727"></span>
+<div class="comments">
+<div class="paragraph">
+Turn the bull towards Trashman.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Bull_Turn</td>
 <td class="address-2"><span id="b727"></span>B727</td>
-<td class="instruction">CALL <a href="97D7.html">$97D7</a></td>
-<td class="comment-1" rowspan="1">Call <a href="97D7.html">97D7</a>.</td>
+<td class="instruction">CALL <a href="97D7.html">Get_DirectionToTrashman</a></td>
+<td class="comment-1" rowspan="1">Call <a href="97D7.html">Get_DirectionToTrashman</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b72a"></span>B72A</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="3">Jump to <a href="B6BC.html#b731">Handler_Bull_5</a> if <span class="register">H</span> is higher than <span class="register">L</span>.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B6BC.html#b731">Handler_Bull_CheckBehind</a> if the vertical distance is equal to or higher than the horizontal distance.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -390,79 +428,96 @@ See <a href="../reference/pokes.html#bull">The Bull Doesn't Kill</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b72c"></span>B72C</td>
-<td class="instruction">JR NC,<a href="B6BC.html#b731">Handler_Bull_5</a></td>
+<td class="instruction">JR NC,<a href="B6BC.html#b731">Handler_Bull_CheckBehind</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b72e"></span>B72E</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">C</span>.</td>
+<td class="comment-1" rowspan="3">Swap the two directions, so that <span class="register">B</span> has the longer distance.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b72f"></span>B72F</td>
 <td class="instruction">LD C,B</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b730"></span>B730</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bull_5</td>
+<td class="routine-comment" colspan="5">
+<span id="b731"></span>
+<div class="comments">
+<div class="paragraph">
+The bull can't turn right around, so use the other direction if this one is behind it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Bull_CheckBehind</td>
 <td class="address-2"><span id="b731"></span>B731</td>
 <td class="instruction">LD A,(IX+$06)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">IX</span>+06.</td>
+<td class="comment-1" rowspan="1">Fetch the frame of the bull.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b734"></span>B734</td>
 <td class="instruction">AND %00011000</td>
-<td class="comment-1" rowspan="1">Keep only bits 3-4.</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-4 (the direction).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b736"></span>B736</td>
 <td class="instruction">XOR %00010000</td>
-<td class="comment-1" rowspan="1">Flip bit 4.</td>
+<td class="comment-1" rowspan="1">Flip bit 4, to give the opposite direction.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b738"></span>B738</td>
 <td class="instruction">CP B</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with <span class="register">B</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B6BC.html#b73c">Handler_Bull_SetDirection</a> if this isn't where the bull wants to go.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b739"></span>B739</td>
-<td class="instruction">JR NZ,<a href="B6BC.html#b73c">Handler_Bull_6</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="B6BC.html#b73c">Handler_Bull_6</a> if <span class="register">A</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="B6BC.html#b73c">Handler_Bull_SetDirection</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b73b"></span>B73B</td>
 <td class="instruction">LD B,C</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">C</span>.</td>
+<td class="comment-1" rowspan="1">Use the other direction.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bull_6</td>
+<td class="routine-comment" colspan="5">
+<span id="b73c"></span>
+<div class="comments">
+<div class="paragraph">
+Choose how long to walk in this direction for.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Bull_SetDirection</td>
 <td class="address-2"><span id="b73c"></span>B73C</td>
 <td class="instruction">LD (IX+$06),B</td>
-<td class="comment-1" rowspan="1">Write <span class="register">B</span> to *<span class="register">IX</span>+06.</td>
+<td class="comment-1" rowspan="1">Write the direction to the bull's frame.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b73f"></span>B73F</td>
-<td class="instruction">CALL <a href="9619.html">$9619</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9619.html">9619</a>.</td>
+<td class="instruction">CALL <a href="9619.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9619.html">Get_RandomNumber</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b742"></span>B742</td>
 <td class="instruction">LD A,($99A5)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9969.html#99a5">99A5</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the random number from *<a href="99A3.html#99a5">RandomSeed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -473,44 +528,52 @@ See <a href="../reference/pokes.html#bull">The Bull Doesn't Kill</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b747"></span>B747</td>
-<td class="instruction">JR Z,<a href="B6BC.html#b755">Handler_Bull_7</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="B6BC.html#b755">Handler_Bull_7</a> if <span class="register">A</span> is zero.</td>
+<td class="instruction">JR Z,<a href="B6BC.html#b755">Handler_Bull_Stamp</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6BC.html#b755">Handler_Bull_Stamp</a> for one move in every four.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b749"></span>B749</td>
 <td class="instruction">ADD A,$05</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=05.</td>
+<td class="comment-1" rowspan="3">Write this plus 05 to the bull's delay.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b74b"></span>B74B</td>
 <td class="instruction">LD IX,$7258</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="6000.html#7258">7258</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b74f"></span>B74F</td>
 <td class="instruction">LD (IX+$07),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">IX</span>+07.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b752"></span>B752</td>
-<td class="instruction">JP <a href="B6BC.html#b71e">Handler_Bull_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="B6BC.html#b71e">Handler_Bull_2</a>.</td>
+<td class="instruction">JP <a href="B6BC.html#b71e">Handler_Bull_Redraw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6BC.html#b71e">Handler_Bull_Redraw</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bull_7</td>
+<td class="routine-comment" colspan="5">
+<span id="b755"></span>
+<div class="comments">
+<div class="paragraph">
+Make the bull stand still for a while, stamping its feet.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Bull_Stamp</td>
 <td class="address-2"><span id="b755"></span>B755</td>
-<td class="instruction">CALL <a href="9619.html">$9619</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9619.html">9619</a>.</td>
+<td class="instruction">CALL <a href="9619.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9619.html">Get_RandomNumber</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b758"></span>B758</td>
 <td class="instruction">LD A,($99A5)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9969.html#99a5">99A5</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the random number from *<a href="99A3.html#99a5">RandomSeed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -522,91 +585,94 @@ See <a href="../reference/pokes.html#bull">The Bull Doesn't Kill</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b75d"></span>B75D</td>
 <td class="instruction">ADD A,$0A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=0A.</td>
+<td class="comment-1" rowspan="2">Write this plus 0A to *<a href="6000.html#7258">Bull_State</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b75f"></span>B75F</td>
 <td class="instruction">LD ($7258),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="6000.html#7258">7258</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b762"></span>B762</td>
 <td class="instruction">LD IX,$7258</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="6000.html#7258">7258</a>.</td>
+<td class="comment-1" rowspan="2">Fetch the frame of the bull.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b766"></span>B766</td>
 <td class="instruction">LD A,(IX+$06)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">IX</span>+06.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b769"></span>B769</td>
 <td class="instruction">AND %00011000</td>
-<td class="comment-1" rowspan="1">Keep only bits 3-4.</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-4 (the direction).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b76b"></span>B76B</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="1">RRCA.</td>
+<td class="comment-1" rowspan="1">Divide the direction by two, to create an offset.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b76c"></span>B76C</td>
 <td class="instruction">LD HL,$BA4E</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="B80F.html#ba4e">BA4E</a>.</td>
+<td class="comment-1" rowspan="4">Point <span class="register">HL</span> at the entry for this direction in <a href="BA4E.html">Graphics_Bull_Feet</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b76f"></span>B76F</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b770"></span>B770</td>
 <td class="instruction">LD D,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b772"></span>B772</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b773"></span>B773</td>
 <td class="instruction">LD DE,$72B0</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="6000.html#72b0">72B0</a>.</td>
+<td class="comment-1" rowspan="3">Copy the sprite cell and graphic addresses to <a href="6000.html#72b0">Bull_FeetPointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b776"></span>B776</td>
 <td class="instruction">LD BC,$0004</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0004.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b779"></span>B779</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">LDIR.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b77b"></span>B77B</td>
-<td class="instruction">JP <a href="B6BC.html#b71e">Handler_Bull_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="B6BC.html#b71e">Handler_Bull_2</a>.</td>
+<td class="instruction">JP <a href="B6BC.html#b71e">Handler_Bull_Redraw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B6BC.html#b71e">Handler_Bull_Redraw</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bull_8</td>
+<td class="routine-comment" colspan="5">
+<span id="b77e"></span>
+<div class="comments">
+<div class="paragraph">
+The bull is standing still. Swap the graphics for its feet once every four times.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Bull_SwapFeet</td>
 <td class="address-2"><span id="b77e"></span>B77E</td>
 <td class="instruction">LD A,(IX+$00)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">IX</span>+00.</td>
+<td class="comment-1" rowspan="1">Fetch the time left for standing still.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -618,79 +684,73 @@ See <a href="../reference/pokes.html#bull">The Bull Doesn't Kill</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b783"></span>B783</td>
 <td class="instruction">RET NZ</td>
-<td class="comment-1" rowspan="1">Return if {} is not zero.</td>
+<td class="comment-1" rowspan="1">Return for three out of every four times.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b784"></span>B784</td>
 <td class="instruction">LD IX,($72B0)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=*<a href="6000.html#72b0">72B0</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the bull's feet, using *<a href="6000.html#72b0">Bull_FeetPointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b788"></span>B788</td>
 <td class="instruction">LD E,(IX+$00)</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=*<span class="register">IX</span>+00.</td>
+<td class="comment-1" rowspan="2">Fetch the graphic address which is being used.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b78b"></span>B78B</td>
 <td class="instruction">LD D,(IX+$01)</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=*<span class="register">IX</span>+01.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b78e"></span>B78E</td>
 <td class="instruction">LD HL,($72B2)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="6000.html#72b2">72B2</a>.</td>
+<td class="comment-1" rowspan="3">Swap this with the graphic address at *<a href="6000.html#72b2">Bull_FeetGraphic</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b791"></span>B791</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b792"></span>B792</td>
 <td class="instruction">LD ($72B2),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="6000.html#72b2">72B2</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b795"></span>B795</td>
 <td class="instruction">LD (IX+$00),E</td>
-<td class="comment-1" rowspan="1">Write <span class="register">E</span> to *<span class="register">IX</span>+00.</td>
+<td class="comment-1" rowspan="2">Write the other graphic address to the sprite cell.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b798"></span>B798</td>
 <td class="instruction">LD (IX+$01),D</td>
-<td class="comment-1" rowspan="1">Write <span class="register">D</span> to *<span class="register">IX</span>+01.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b79b"></span>B79B</td>
 <td class="instruction">LD IX,$7258</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="6000.html#7258">7258</a>.</td>
+<td class="comment-1" rowspan="3">Fetch the position of the bull.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b79f"></span>B79F</td>
 <td class="instruction">LD L,(IX+$04)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+04.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b7a2"></span>B7A2</td>
 <td class="instruction">LD H,(IX+$05)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+05.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b7a5"></span>B7A5</td>
-<td class="instruction">CALL <a href="9914.html">$9914</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9914.html">9914</a>.</td>
+<td class="instruction">CALL <a href="9914.html">MarkCellForRedrawing</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9914.html">MarkCellForRedrawing</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -711,8 +771,8 @@ Next: <a href="B7A9.html">B7A9</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/46780.html">Switch to decimal</a>.</div>

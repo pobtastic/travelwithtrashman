@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Game status buffer</td>
 </tr>
 </table>
@@ -93,25 +93,40 @@ Next: <a href="30725.html">30725</a>
 </td>
 </tr>
 </table>
-<div class="description">30721: Flightpath Movement Vectors</div>
+<div class="description">30721: Flightpath Counters And Directions</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The line-drawing counters and the step to take along each axis. Used by the routine at <a href="35228.html">Handler_FlightPath</a>.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Flightpath_X_MovementVector</td>
+<td class="asm-label">Flightpath_Counters</td>
 <td class="address-1"><span id="30721"></span>30721</td>
-<td class="instruction">DEFB 70,70</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 70</td>
+<td class="comment-1" rowspan="1">X counter.</td>
 </tr>
 <tr>
-<td class="asm-label">Flightpath_Y_MovementVector</td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30722"></span>30722</td>
+<td class="instruction">DEFB 70</td>
+<td class="comment-1" rowspan="1">Y counter.</td>
+</tr>
+<tr>
+<td class="asm-label">Flightpath_Directions</td>
 <td class="address-1"><span id="30723"></span>30723</td>
-<td class="instruction">DEFB 70,70</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 70</td>
+<td class="comment-1" rowspan="1">X direction (1 or 255).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="30724"></span>30724</td>
+<td class="instruction">DEFB 70</td>
+<td class="comment-1" rowspan="1">Y direction (1 or 255).</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -126,8 +141,8 @@ Next: <a href="30725.html">30725</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/7801.html">Switch to hexadecimal</a>.</div>

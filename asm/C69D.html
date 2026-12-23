@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Routine at C69D</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Routine at C69D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Routine at C69D" />
+<meta property="og:description" content="Travel With Trashman: Routine at C69D. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/C69D.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/C69D.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Routine at C69D",
+"name": "Travel With Trashman: Routine at C69D",
+"description": "Travel With Trashman: Routine at C69D. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/C69D.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at C69D"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/C69D.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C66D.html">C66D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c69d">Map</a></td>
+<td class="next">
+Next: <a href="C753.html">C753</a>
+</td>
+</tr>
+</table>
+<div class="description">C69D: Wriggle Dragon</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="C21A.html">Handler_Dragon</a>.
+</div>
+<div class="paragraph">
+Moves a random part of the dragon's body left or right by one pixel. The table at 7639 holds how far each of the 40 pixel lines has been moved, so that the lines next to each other never get too far apart.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Wriggle_Dragon</td>
+<td class="address-2"><span id="c69d"></span>C69D</td>
+<td class="instruction">CALL <a href="9619.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9619.html">Get_RandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6a0"></span>C6A0</td>
+<td class="instruction">AND %00111100</td>
+<td class="comment-1" rowspan="1">Keep only bits 2-5 (the first pixel line).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6a2"></span>C6A2</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="2">Store it in <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6a3"></span>C6A3</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6a5"></span>C6A5</td>
+<td class="instruction">LD HL,$7530</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at this line in the left column of graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6a8"></span>C6A8</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6a9"></span>C6A9</td>
+<td class="instruction">CALL <a href="9619.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9619.html">Get_RandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6ac"></span>C6AC</td>
+<td class="instruction">AND %00011100</td>
+<td class="comment-1" rowspan="1">Keep only bits 2-4 (the number of pixel lines).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6ae"></span>C6AE</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Store the pixel line counter in <span class="register">B</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6af"></span>C6AF</td>
+<td class="instruction">LD IX,$7639</td>
+<td class="comment-1" rowspan="2">Point <span class="register">IX</span> at the offset for this line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6b3"></span>C6B3</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6b5"></span>C6B5</td>
+<td class="instruction">ADD A,E</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C69D.html#c6be">Wriggle_Dragon_ChooseSide</a> if the last line is lower than 70.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6b6"></span>C6B6</td>
+<td class="instruction">CP $70</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6b8"></span>C6B8</td>
+<td class="instruction">JR C,<a href="C69D.html#c6be">Wriggle_Dragon_ChooseSide</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6ba"></span>C6BA</td>
+<td class="instruction">LD A,$70</td>
+<td class="comment-1" rowspan="3">Limit the counter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6bc"></span>C6BC</td>
+<td class="instruction">SUB E</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6bd"></span>C6BD</td>
+<td class="instruction">LD B,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c6be"></span>
+<div class="comments">
+<div class="paragraph">
+Move the lines to either the left or the right at random.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Wriggle_Dragon_ChooseSide</td>
+<td class="address-2"><span id="c6be"></span>C6BE</td>
+<td class="instruction">LD A,($99A5)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C69D.html#c70e">Wriggle_Dragon_ToRight</a> to move to the right, depending on another random bit.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6c1"></span>C6C1</td>
+<td class="instruction">BIT 7,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6c3"></span>C6C3</td>
+<td class="instruction">JR Z,<a href="C69D.html#c70e">Wriggle_Dragon_ToRight</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c6c5"></span>
+<div class="comments">
+<div class="paragraph">
+Move to the left, starting with the right column of graphics.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6c5"></span>C6C5</td>
+<td class="instruction">LD DE,$00B0</td>
+<td class="comment-1" rowspan="2">Move to the right column of graphics.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6c8"></span>C6C8</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6c9"></span>C6C9</td>
+<td class="instruction">LD DE,$FFA8</td>
+<td class="comment-1" rowspan="1">Set <span class="register">DE</span> to minus 0058, the distance to the previous column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6cc"></span>C6CC</td>
+<td class="instruction">LD A,(IX-$01)</td>
+<td class="comment-1" rowspan="4">Return if this line is already further left than the line above.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6cf"></span>C6CF</td>
+<td class="instruction">SUB (IX+$00)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6d2"></span>C6D2</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6d4"></span>C6D4</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label">Wriggle_Dragon_Left</td>
+<td class="address-2"><span id="c6d5"></span>C6D5</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C69D.html#c6ed">Wriggle_Dragon_Left_Next</a> if this line can't move any further to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6d8"></span>C6D8</td>
+<td class="instruction">CP $F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6da"></span>C6DA</td>
+<td class="instruction">JR Z,<a href="C69D.html#c6ed">Wriggle_Dragon_Left_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6dc"></span>C6DC</td>
+<td class="instruction">DEC (IX+$00)</td>
+<td class="comment-1" rowspan="1">Decrease the offset by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6df"></span>C6DF</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the graphics pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6e0"></span>C6E0</td>
+<td class="instruction">SLA (HL)</td>
+<td class="comment-1" rowspan="9">Rotate all three bytes of the pixel line left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6e2"></span>C6E2</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6e3"></span>C6E3</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6e4"></span>C6E4</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6e5"></span>C6E5</td>
+<td class="instruction">RL (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6e7"></span>C6E7</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6e8"></span>C6E8</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6e9"></span>C6E9</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6ea"></span>C6EA</td>
+<td class="instruction">RL (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6ec"></span>C6EC</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the graphics pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label">Wriggle_Dragon_Left_Next</td>
+<td class="address-2"><span id="c6ed"></span>C6ED</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move to the next pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6ee"></span>C6EE</td>
+<td class="instruction">INC IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6f0"></span>C6F0</td>
+<td class="instruction">LD A,$20</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C69D.html#c704">Wriggle_Dragon_Left_Head</a> if this is the start of the head.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6f2"></span>C6F2</td>
+<td class="instruction">CP L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6f3"></span>C6F3</td>
+<td class="instruction">JR Z,<a href="C69D.html#c704">Wriggle_Dragon_Left_Head</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6f5"></span>C6F5</td>
+<td class="instruction">DJNZ <a href="C69D.html#c6d5">Wriggle_Dragon_Left</a></td>
+<td class="comment-1" rowspan="1">Decrease the pixel line counter by one and loop back to <a href="C69D.html#c6d5">Wriggle_Dragon_Left</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6f7"></span>C6F7</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="4">Return unless the next line has been left two pixels behind.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6fa"></span>C6FA</td>
+<td class="instruction">SUB (IX-$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6fd"></span>C6FD</td>
+<td class="instruction">CP $02</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c6ff"></span>C6FF</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c700"></span>C700</td>
+<td class="instruction">LD B,$01</td>
+<td class="comment-1" rowspan="1">Move one more line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c702"></span>C702</td>
+<td class="instruction">JR <a href="C69D.html#c6d5">Wriggle_Dragon_Left</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C69D.html#c6d5">Wriggle_Dragon_Left</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c704"></span>
+<div class="comments">
+<div class="paragraph">
+The next lines are the head, which has to move as one piece.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Wriggle_Dragon_Left_Head</td>
+<td class="address-2"><span id="c704"></span>C704</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Return if the head can't move any further to the left.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c707"></span>C707</td>
+<td class="instruction">CP $FA</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c709"></span>C709</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c70a"></span>C70A</td>
+<td class="instruction">LD B,$10</td>
+<td class="comment-1" rowspan="1">The head has 10 pixel lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c70c"></span>C70C</td>
+<td class="instruction">JR <a href="C69D.html#c6d5">Wriggle_Dragon_Left</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C69D.html#c6d5">Wriggle_Dragon_Left</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c70e"></span>
+<div class="comments">
+<div class="paragraph">
+Move to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Wriggle_Dragon_ToRight</td>
+<td class="address-2"><span id="c70e"></span>C70E</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="4">Return if this line is already further right than the line above.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c711"></span>C711</td>
+<td class="instruction">SUB (IX-$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c714"></span>C714</td>
+<td class="instruction">CP $01</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c716"></span>C716</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c717"></span>C717</td>
+<td class="instruction">LD DE,$0058</td>
+<td class="comment-1" rowspan="1">Set <span class="register">DE</span> to 0058, the distance to the next column.</td>
+</tr>
+<tr>
+<td class="asm-label">Wriggle_Dragon_Right</td>
+<td class="address-2"><span id="c71a"></span>C71A</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C69D.html#c732">Wriggle_Dragon_Right_Next</a> if this line can't move any further to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c71d"></span>C71D</td>
+<td class="instruction">CP $08</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c71f"></span>C71F</td>
+<td class="instruction">JR Z,<a href="C69D.html#c732">Wriggle_Dragon_Right_Next</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c721"></span>C721</td>
+<td class="instruction">INC (IX+$00)</td>
+<td class="comment-1" rowspan="1">Increase the offset by one.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c724"></span>C724</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the graphics pointer on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c725"></span>C725</td>
+<td class="instruction">SRL (HL)</td>
+<td class="comment-1" rowspan="9">Rotate all three bytes of the pixel line right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c727"></span>C727</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c728"></span>C728</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c729"></span>C729</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c72a"></span>C72A</td>
+<td class="instruction">RR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c72c"></span>C72C</td>
+<td class="instruction">PUSH AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c72d"></span>C72D</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c72e"></span>C72E</td>
+<td class="instruction">POP AF</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c72f"></span>C72F</td>
+<td class="instruction">RR (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c731"></span>C731</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the graphics pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label">Wriggle_Dragon_Right_Next</td>
+<td class="address-2"><span id="c732"></span>C732</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="2">Move to the next pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c733"></span>C733</td>
+<td class="instruction">INC IX</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c735"></span>C735</td>
+<td class="instruction">LD A,$70</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C69D.html#c749">Wriggle_Dragon_Right_Head</a> if this is the start of the head.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c737"></span>C737</td>
+<td class="instruction">CP L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c738"></span>C738</td>
+<td class="instruction">JR Z,<a href="C69D.html#c749">Wriggle_Dragon_Right_Head</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c73a"></span>C73A</td>
+<td class="instruction">DJNZ <a href="C69D.html#c71a">Wriggle_Dragon_Right</a></td>
+<td class="comment-1" rowspan="1">Decrease the pixel line counter by one and loop back to <a href="C69D.html#c71a">Wriggle_Dragon_Right</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c73c"></span>C73C</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="4">Return unless the next line has been left two pixels behind.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c73f"></span>C73F</td>
+<td class="instruction">SUB (IX-$01)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c742"></span>C742</td>
+<td class="instruction">CP $FE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c744"></span>C744</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c745"></span>C745</td>
+<td class="instruction">LD B,$01</td>
+<td class="comment-1" rowspan="1">Move one more line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c747"></span>C747</td>
+<td class="instruction">JR <a href="C69D.html#c71a">Wriggle_Dragon_Right</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C69D.html#c71a">Wriggle_Dragon_Right</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c749"></span>
+<div class="comments">
+<div class="paragraph">
+The next lines are the head, which has to move as one piece.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Wriggle_Dragon_Right_Head</td>
+<td class="address-2"><span id="c749"></span>C749</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="3">Return if the head can't move any further to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c74c"></span>C74C</td>
+<td class="instruction">CP $06</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c74e"></span>C74E</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c74f"></span>C74F</td>
+<td class="instruction">LD B,$10</td>
+<td class="comment-1" rowspan="1">The head has 10 pixel lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c751"></span>C751</td>
+<td class="instruction">JR <a href="C69D.html#c71a">Wriggle_Dragon_Right</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C69D.html#c71a">Wriggle_Dragon_Right</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C66D.html">C66D</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c69d">Map</a></td>
+<td class="next">
+Next: <a href="C753.html">C753</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../dec/asm/50845.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

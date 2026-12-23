@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Data at BE69</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Data at BE69. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Data at BE69" />
+<meta property="og:description" content="Travel With Trashman: Data at BE69. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/BE69.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/BE69.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Data at BE69",
+"name": "Travel With Trashman: Data at BE69",
+"description": "Travel With Trashman: Data at BE69. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/BE69.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at BE69"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/BE69.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BD92.html">BD92</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#be69">Map</a></td>
+<td class="next">
+Next: <a href="BE90.html">BE90</a>
+</td>
+</tr>
+</table>
+<div class="description">BE69: Munich Scenery Sprites</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Munich_ScenerySprites</td>
+<td class="address-1"><span id="be69"></span>BE69</td>
+<td class="instruction">DEFW <a href="BF49.html#bfa9">$BFA9</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be6b"></span>BE6B</td>
+<td class="instruction">DEFB $01,$03</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be6d"></span>BE6D</td>
+<td class="instruction">DEFW <a href="BE69.html#be71">$BE71</a></td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be6f"></span>BE6F</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be71"></span>BE71</td>
+<td class="instruction">DEFB $05,$04,$03</td>
+<td class="comment-1" rowspan="1">Flags and priorities.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be74"></span>BE74</td>
+<td class="instruction">DEFW <a href="BF49.html">Graphics_Munich_SceneryTiles</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be76"></span>BE76</td>
+<td class="instruction">DEFB $02,$03</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be78"></span>BE78</td>
+<td class="instruction">DEFW <a href="BE69.html#be7c">$BE7C</a></td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be7a"></span>BE7A</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be7c"></span>BE7C</td>
+<td class="instruction">DEFB $04,$03,$02,$04,$03,$02</td>
+<td class="comment-1" rowspan="1">Flags and priorities.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be82"></span>BE82</td>
+<td class="instruction">DEFW <a href="BF49.html#bf79">$BF79</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be84"></span>BE84</td>
+<td class="instruction">DEFB $02,$03</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be86"></span>BE86</td>
+<td class="instruction">DEFW <a href="BE69.html#be8a">$BE8A</a></td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be88"></span>BE88</td>
+<td class="instruction">DEFW $FFFE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="be8a"></span>BE8A</td>
+<td class="instruction">DEFB $04,$03,$02,$04,$03,$02</td>
+<td class="comment-1" rowspan="1">Flags and priorities.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="BD92.html">BD92</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#be69">Map</a></td>
+<td class="next">
+Next: <a href="BE90.html">BE90</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../dec/asm/48745.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

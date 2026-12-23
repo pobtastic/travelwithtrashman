@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,7 @@ Next: <a href="38674.html">38674</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="34876.html">Handler_SubGame</a> and <a href="38452.html">38452</a>.
+Used by the routines at <a href="34876.html">Handler_SubGame</a> and <a href="38452.html">Handler_CashAndScore</a>.
 </div>
 </div>
 <table class="input">
@@ -108,15 +108,15 @@ Used by the routines at <a href="34876.html">Handler_SubGame</a> and <a href="38
 </tr>
 <tr>
 <td class="register">B</td>
-<td class="register-desc">Number of digits</td>
+<td class="register-desc">Number of bytes</td>
 </tr>
 <tr>
 <td class="register">DE</td>
-<td class="register-desc">Pointer to players cash</td>
+<td class="register-desc">Pointer to the player's cash or score</td>
 </tr>
 <tr>
 <td class="register">HL</td>
-<td class="register-desc">Pointer to cost to add</td>
+<td class="register-desc">Pointer to the amount to add</td>
 </tr>
 </table>
 </td>
@@ -125,49 +125,48 @@ Used by the routines at <a href="34876.html">Handler_SubGame</a> and <a href="38
 <td class="asm-label">AddMoney</td>
 <td class="address-2"><span id="38664"></span>38664</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
+<td class="comment-1" rowspan="1">Clear the carry flag ready for the addition.</td>
 </tr>
 <tr>
 <td class="asm-label">AddMoney_Loop</td>
 <td class="address-2"><span id="38665"></span>38665</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the next two digits of the player's cash or score.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38666"></span>38666</td>
 <td class="instruction">ADC A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Add the two digits of the amount (with the carry flag).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38667"></span>38667</td>
 <td class="instruction">DAA</td>
-<td class="comment-1" rowspan="1">Digital to analogue conversion.</td>
+<td class="comment-1" rowspan="1">Decimal adjust the result, as the values are stored as BCD.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38668"></span>38668</td>
 <td class="instruction">LD (DE),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Write the result back to the player's cash or score.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38669"></span>38669</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="2">Move both of the pointers to the next byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38670"></span>38670</td>
 <td class="instruction">INC DE</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">DE</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38671"></span>38671</td>
 <td class="instruction">DJNZ <a href="38664.html#38665">AddMoney_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease number of digits counter by one and loop back to <a href="38664.html#38665">AddMoney_Loop</a> until all digits have been processed.</td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="38664.html#38665">AddMoney_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -188,8 +187,8 @@ Next: <a href="38674.html">38674</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/9708.html">Switch to hexadecimal</a>.</div>

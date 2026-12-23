@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -93,79 +93,131 @@ Next: <a href="9619.html">9619</a>
 </td>
 </tr>
 </table>
-<div class="description">9604: Routine at 9604</div>
+<div class="description">9604: Check Playarea Edge</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="AB17.html">Handler_Paris</a>, <a href="B113.html">Handler_Jerusalem</a>, <a href="BB05.html">Handler_Munich</a> and <a href="C36B.html">Handler_HongKong</a>.
+Used by the routines at <a href="AB17.html">Handler_Paris</a>, <a href="B113.html">Handler_Jerusalem</a>, <a href="BB05.html">Handler_Munich</a>, <a href="C36B.html">Handler_HongKong</a>, <a href="D6E2.html">Handler_Benares</a>, <a href="DAE2.html">Handler_ChichenItza</a> and <a href="DEB2.html">Handler_NewOrleans</a>.
+</div>
+<div class="paragraph">
+Used to remove the characters which have walked off the playarea.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Position</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">F</td>
+<td class="register-desc">Zero flag set if the position is at an edge</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_PlayareaEdge</td>
+<td class="address-2"><span id="9604"></span>9604</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9604.html#960f">Check_PlayareaEdge_Bottom</a> if the position could be on the bottom row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9605"></span>9605</td>
+<td class="instruction">CP $C0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9607"></span>9607</td>
+<td class="instruction">JR NC,<a href="9604.html#960f">Check_PlayareaEdge_Bottom</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9609"></span>9609</td>
+<td class="instruction">LD A,$78</td>
+<td class="comment-1" rowspan="3">Return if this is above the playarea.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="960b"></span>960B</td>
+<td class="instruction">CP H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="960c"></span>960C</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="960d"></span>960D</td>
+<td class="instruction">JR <a href="9604.html#9613">Check_PlayareaEdge_Sides</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9604.html#9613">Check_PlayareaEdge_Sides</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="960f"></span>
+<div class="comments">
+<div class="paragraph">
+Check the bottom row.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="address-2"><span id="9604"></span>9604</td>
-<td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">L</span>.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="9605"></span>9605</td>
-<td class="instruction">CP $C0</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with C0.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="9607"></span>9607</td>
-<td class="instruction">JR NC,<a href="9604.html#960f">$960F</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9604.html#960f">960F</a> if <span class="register">A</span> is higher.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="9609"></span>9609</td>
-<td class="instruction">LD A,$78</td>
-<td class="comment-1" rowspan="3">Return if 78 is equal to <span class="register">H</span>.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="960b"></span>960B</td>
-<td class="instruction">CP H</td>
-</tr>
-<tr>
-<td class="address-1"><span id="960c"></span>960C</td>
-<td class="instruction">RET Z</td>
-</tr>
-<tr>
-<td class="address-1"><span id="960d"></span>960D</td>
-<td class="instruction">JR <a href="9604.html#9613">$9613</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9604.html#9613">9613</a>.</td>
-</tr>
-<tr>
+<td class="asm-label">Check_PlayareaEdge_Bottom</td>
 <td class="address-2"><span id="960f"></span>960F</td>
 <td class="instruction">LD A,$7D</td>
-<td class="comment-1" rowspan="3">Return if 7D is equal to <span class="register">H</span>.</td>
+<td class="comment-1" rowspan="3">Return if this is below the playarea.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9611"></span>9611</td>
 <td class="instruction">CP H</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9612"></span>9612</td>
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="9613"></span>
+<div class="comments">
+<div class="paragraph">
+Check the leftmost and the rightmost columns.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Check_PlayareaEdge_Sides</td>
 <td class="address-2"><span id="9613"></span>9613</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">L</span>.</td>
+<td class="comment-1" rowspan="2">Add 02, so that the rightmost column wraps around to zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9614"></span>9614</td>
 <td class="instruction">ADD A,$02</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=02.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9616"></span>9616</td>
 <td class="instruction">AND %00111100</td>
-<td class="comment-1" rowspan="1">Keep only bits 2-5.</td>
+<td class="comment-1" rowspan="1">Keep only bits 2-5, which are all zero for both of the edges.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9618"></span>9618</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -183,8 +235,8 @@ Next: <a href="9619.html">9619</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/38404.html">Switch to decimal</a>.</div>

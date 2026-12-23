@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Data at 42057</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Data at 42057. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Data at 42057" />
+<meta property="og:description" content="Travel With Trashman: Data at 42057. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/42057.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/42057.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Data at 42057",
+"name": "Travel With Trashman: Data at 42057",
+"description": "Travel With Trashman: Data at 42057. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/42057.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 42057"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/42057.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41737.html">41737</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42057">Map</a></td>
+<td class="next">
+Next: <a href="42377.html">42377</a>
+</td>
+</tr>
+</table>
+<div class="description">42057: Graphics: Kanyu Characters</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42057"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-1" src="../../images/udgs/kanyu-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-2" src="../../images/udgs/kanyu-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-3" src="../../images/udgs/kanyu-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-4" src="../../images/udgs/kanyu-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-5" src="../../images/udgs/kanyu-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-6" src="../../images/udgs/kanyu-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-7" src="../../images/udgs/kanyu-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-8" src="../../images/udgs/kanyu-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Kanyu_Characters</td>
+<td class="address-1"><span id="42057"></span>42057</td>
+<td class="instruction">DEFW <a href="42057.html#42121">42121</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42059"></span>42059</td>
+<td class="instruction">DEFB 1,3</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42061"></span>42061</td>
+<td class="instruction">DEFW 41007</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42063"></span>42063</td>
+<td class="instruction">DEFW <a href="65368.html#65408">65408</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42065"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-1" src="../../images/udgs/kanyu-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-2" src="../../images/udgs/kanyu-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-3" src="../../images/udgs/kanyu-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-4" src="../../images/udgs/kanyu-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-5" src="../../images/udgs/kanyu-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-6" src="../../images/udgs/kanyu-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-7" src="../../images/udgs/kanyu-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-8" src="../../images/udgs/kanyu-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42065"></span>42065</td>
+<td class="instruction">DEFW <a href="42057.html#42193">42193</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42067"></span>42067</td>
+<td class="instruction">DEFB 1,3</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42069"></span>42069</td>
+<td class="instruction">DEFW 41007</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42071"></span>42071</td>
+<td class="instruction">DEFW <a href="65368.html#65408">65408</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42073"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-1" src="../../images/udgs/kanyu-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-2" src="../../images/udgs/kanyu-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-3" src="../../images/udgs/kanyu-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-4" src="../../images/udgs/kanyu-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-5" src="../../images/udgs/kanyu-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-6" src="../../images/udgs/kanyu-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-7" src="../../images/udgs/kanyu-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-8" src="../../images/udgs/kanyu-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42073"></span>42073</td>
+<td class="instruction">DEFW <a href="42057.html#42249">42249</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42075"></span>42075</td>
+<td class="instruction">DEFB 1,3</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42077"></span>42077</td>
+<td class="instruction">DEFW 41007</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42079"></span>42079</td>
+<td class="instruction">DEFW <a href="65368.html#65408">65408</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42081"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-1" src="../../images/udgs/kanyu-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-2" src="../../images/udgs/kanyu-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-3" src="../../images/udgs/kanyu-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-4" src="../../images/udgs/kanyu-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-5" src="../../images/udgs/kanyu-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-6" src="../../images/udgs/kanyu-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-7" src="../../images/udgs/kanyu-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-8" src="../../images/udgs/kanyu-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42081"></span>42081</td>
+<td class="instruction">DEFW <a href="42057.html#42321">42321</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42083"></span>42083</td>
+<td class="instruction">DEFB 1,3</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42085"></span>42085</td>
+<td class="instruction">DEFW 41007</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42087"></span>42087</td>
+<td class="instruction">DEFW <a href="65368.html#65408">65408</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42089"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-1" src="../../images/udgs/kanyu-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-2" src="../../images/udgs/kanyu-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-3" src="../../images/udgs/kanyu-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-4" src="../../images/udgs/kanyu-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-5" src="../../images/udgs/kanyu-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-6" src="../../images/udgs/kanyu-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-7" src="../../images/udgs/kanyu-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-8" src="../../images/udgs/kanyu-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42089"></span>42089</td>
+<td class="instruction">DEFW <a href="42057.html#42145">42145</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42091"></span>42091</td>
+<td class="instruction">DEFB 2,3</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42093"></span>42093</td>
+<td class="instruction">DEFW 41004</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42095"></span>42095</td>
+<td class="instruction">DEFW 65406</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42097"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-1" src="../../images/udgs/kanyu-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-2" src="../../images/udgs/kanyu-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-3" src="../../images/udgs/kanyu-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-4" src="../../images/udgs/kanyu-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-5" src="../../images/udgs/kanyu-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-6" src="../../images/udgs/kanyu-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-7" src="../../images/udgs/kanyu-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-8" src="../../images/udgs/kanyu-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42097"></span>42097</td>
+<td class="instruction">DEFW <a href="42057.html#42217">42217</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42099"></span>42099</td>
+<td class="instruction">DEFB 1,4</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42101"></span>42101</td>
+<td class="instruction">DEFW <a href="41000.html">Character_FlagsAndPriorities</a></td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42103"></span>42103</td>
+<td class="instruction">DEFW <a href="65304.html#65344">65344</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42105"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-1" src="../../images/udgs/kanyu-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-2" src="../../images/udgs/kanyu-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-3" src="../../images/udgs/kanyu-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-4" src="../../images/udgs/kanyu-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-5" src="../../images/udgs/kanyu-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-6" src="../../images/udgs/kanyu-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-7" src="../../images/udgs/kanyu-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-8" src="../../images/udgs/kanyu-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42105"></span>42105</td>
+<td class="instruction">DEFW <a href="42057.html#42273">42273</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42107"></span>42107</td>
+<td class="instruction">DEFB 2,3</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42109"></span>42109</td>
+<td class="instruction">DEFW 41001</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42111"></span>42111</td>
+<td class="instruction">DEFW <a href="65368.html#65408">65408</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42113"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-1" src="../../images/udgs/kanyu-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-2" src="../../images/udgs/kanyu-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-3" src="../../images/udgs/kanyu-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-4" src="../../images/udgs/kanyu-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-5" src="../../images/udgs/kanyu-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-6" src="../../images/udgs/kanyu-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-7" src="../../images/udgs/kanyu-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-character-8" src="../../images/udgs/kanyu-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42113"></span>42113</td>
+<td class="instruction">DEFW <a href="42057.html#42345">42345</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42115"></span>42115</td>
+<td class="instruction">DEFB 1,4</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42117"></span>42117</td>
+<td class="instruction">DEFW 41013</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42119"></span>42119</td>
+<td class="instruction">DEFW <a href="65368.html#65408">65408</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42121"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42121"></span>42121</td>
+<td class="instruction">DEFB 16,56,113,121,121,61,109,117</td>
+<td class="comment-1" rowspan="1"><img alt="udg42121_56x4" src="../../images/udgs/udg42121_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42129"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42129"></span>42129</td>
+<td class="instruction">DEFB 209,233,247,249,125,29,60,108</td>
+<td class="comment-1" rowspan="1"><img alt="udg42129_56x4" src="../../images/udgs/udg42129_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42137"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42137"></span>42137</td>
+<td class="instruction">DEFB 200,152,216,16,24,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg42137_56x4" src="../../images/udgs/udg42137_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42145"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42145"></span>42145</td>
+<td class="instruction">DEFB 1,3,7,7,7,3,6,7</td>
+<td class="comment-1" rowspan="1"><img alt="udg42145_56x4" src="../../images/udgs/udg42145_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42153"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42153"></span>42153</td>
+<td class="instruction">DEFB 13,14,15,15,7,0,0,1</td>
+<td class="comment-1" rowspan="1"><img alt="udg42153_56x4" src="../../images/udgs/udg42153_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42161"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42161"></span>42161</td>
+<td class="instruction">DEFB 3,6,4,8,4,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg42161_56x4" src="../../images/udgs/udg42161_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42169"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42169"></span>42169</td>
+<td class="instruction">DEFB 0,128,16,144,144,208,208,48</td>
+<td class="comment-1" rowspan="1"><img alt="udg42169_56x4" src="../../images/udgs/udg42169_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42177"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42177"></span>42177</td>
+<td class="instruction">DEFB 16,144,112,144,208,208,192,192</td>
+<td class="comment-1" rowspan="1"><img alt="udg42177_56x4" src="../../images/udgs/udg42177_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42185"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42185"></span>42185</td>
+<td class="instruction">DEFB 192,128,192,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg42185_56x4" src="../../images/udgs/udg42185_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42193"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42193"></span>42193</td>
+<td class="instruction">DEFB 0,0,188,252,218,254,218,230</td>
+<td class="comment-1" rowspan="1"><img alt="udg42193_56x4" src="../../images/udgs/udg42193_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42201"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42201"></span>42201</td>
+<td class="instruction">DEFB 188,254,191,191,223,102,255,189</td>
+<td class="comment-1" rowspan="1"><img alt="udg42201_56x4" src="../../images/udgs/udg42201_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42209"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42209"></span>42209</td>
+<td class="instruction">DEFB 219,66,66,65,64,64,64,128</td>
+<td class="comment-1" rowspan="1"><img alt="udg42209_56x4" src="../../images/udgs/udg42209_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42217"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42217"></span>42217</td>
+<td class="instruction">DEFB 0,0,0,0,0,188,254,218</td>
+<td class="comment-1" rowspan="1"><img alt="udg42217_56x4" src="../../images/udgs/udg42217_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42225"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42225"></span>42225</td>
+<td class="instruction">DEFB 254,218,230,188,254,191,191,95</td>
+<td class="comment-1" rowspan="1"><img alt="udg42225_56x4" src="../../images/udgs/udg42225_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42233"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42233"></span>42233</td>
+<td class="instruction">DEFB 230,255,255,189,217,67,66,130</td>
+<td class="comment-1" rowspan="1"><img alt="udg42233_56x4" src="../../images/udgs/udg42233_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42241"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42241"></span>42241</td>
+<td class="instruction">DEFB 2,2,2,1,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg42241_56x4" src="../../images/udgs/udg42241_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42249"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42249"></span>42249</td>
+<td class="instruction">DEFB 8,28,142,158,158,188,182,174</td>
+<td class="comment-1" rowspan="1"><img alt="udg42249_56x4" src="../../images/udgs/udg42249_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42257"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42257"></span>42257</td>
+<td class="instruction">DEFB 139,151,239,159,190,184,60,54</td>
+<td class="comment-1" rowspan="1"><img alt="udg42257_56x4" src="../../images/udgs/udg42257_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42265"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42265"></span>42265</td>
+<td class="instruction">DEFB 19,25,27,8,24,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg42265_56x4" src="../../images/udgs/udg42265_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42273"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42273"></span>42273</td>
+<td class="instruction">DEFB 0,1,8,9,9,11,11,10</td>
+<td class="comment-1" rowspan="1"><img alt="udg42273_56x4" src="../../images/udgs/udg42273_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42281"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42281"></span>42281</td>
+<td class="instruction">DEFB 8,9,14,9,11,11,3,3</td>
+<td class="comment-1" rowspan="1"><img alt="udg42281_56x4" src="../../images/udgs/udg42281_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42289"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42289"></span>42289</td>
+<td class="instruction">DEFB 3,1,3,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg42289_56x4" src="../../images/udgs/udg42289_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42297"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42297"></span>42297</td>
+<td class="instruction">DEFB 128,192,224,224,224,192,96,224</td>
+<td class="comment-1" rowspan="1"><img alt="udg42297_56x4" src="../../images/udgs/udg42297_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42305"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42305"></span>42305</td>
+<td class="instruction">DEFB 176,112,240,240,224,0,0,128</td>
+<td class="comment-1" rowspan="1"><img alt="udg42305_56x4" src="../../images/udgs/udg42305_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42313"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42313"></span>42313</td>
+<td class="instruction">DEFB 192,96,32,16,32,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg42313_56x4" src="../../images/udgs/udg42313_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42321"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42321"></span>42321</td>
+<td class="instruction">DEFB 25,61,61,61,61,25,127,255</td>
+<td class="comment-1" rowspan="1"><img alt="udg42321_56x4" src="../../images/udgs/udg42321_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42329"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42329"></span>42329</td>
+<td class="instruction">DEFB 255,255,255,127,127,254,255,255</td>
+<td class="comment-1" rowspan="1"><img alt="udg42329_56x4" src="../../images/udgs/udg42329_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42337"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42337"></span>42337</td>
+<td class="instruction">DEFB 157,67,66,2,2,3,2,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg42337_56x4" src="../../images/udgs/udg42337_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42345"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42345"></span>42345</td>
+<td class="instruction">DEFB 0,0,0,0,25,61,61,61</td>
+<td class="comment-1" rowspan="1"><img alt="udg42345_56x4" src="../../images/udgs/udg42345_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42353"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42353"></span>42353</td>
+<td class="instruction">DEFB 61,25,127,255,255,255,255,127</td>
+<td class="comment-1" rowspan="1"><img alt="udg42353_56x4" src="../../images/udgs/udg42353_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42361"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42361"></span>42361</td>
+<td class="instruction">DEFB 127,127,255,255,158,130,131,194</td>
+<td class="comment-1" rowspan="1"><img alt="udg42361_56x4" src="../../images/udgs/udg42361_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42369"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="42369"></span>42369</td>
+<td class="instruction">DEFB 64,192,64,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg42369_56x4" src="../../images/udgs/udg42369_56x4.png" /></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="41737.html">41737</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#42057">Map</a></td>
+<td class="next">
+Next: <a href="42377.html">42377</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../../asm/A449.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -73,24 +73,24 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Pokes">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Pokes</td>
 </tr>
 </table>
 <ul class="contents">
-<li><a href="#dontspendmoney">Don't Spend Money</a></li>
+<li><a href="#dont_spend_money">Don't Spend Money</a></li>
 <li><a href="#9999">£9999</a></li>
-<li><a href="#altdontspendmoney">Don't Spend Money (alt)</a></li>
-<li><a href="#nocash">Game Doesn't End When Cash is £0000</a></li>
-<li><a href="#bull">The Bull Doesn't Kill</a></li>
-<li><a href="#moscow">Not Deported From Moscow</a></li>
+<li><a href="#dont_spend_money_alt">Don't Spend Money (alt)</a></li>
+<li><a href="#game_doesnt_end_when_cash_is_0000">Game Doesn't End When Cash is £0000</a></li>
+<li><a href="#the_bull_doesnt_kill">The Bull Doesn't Kill</a></li>
+<li><a href="#not_deported_from_moscow">Not Deported From Moscow</a></li>
 </ul>
-<div><span id="dontspendmoney"></span></div>
+<div><span id="dont_spend_money"></span></div>
 <div class="box box-1">
 <div class="box-title">Don't Spend Money</div>
 <div class="paragraph">
@@ -139,7 +139,7 @@ You've 9999 pounds (the max) -these pokes ONLY work while you're playing a city.
 </code>
 </div>
 </div>
-<div><span id="altdontspendmoney"></span></div>
+<div><span id="dont_spend_money_alt"></span></div>
 <div class="box box-1">
 <div class="box-title">Don't Spend Money (alt)</div>
 <div class="paragraph">
@@ -154,7 +154,7 @@ This alters the following line:
 <tbody>
 <tr>
 <td class="address-1"><a href="../asm/38654.html#38656">38656</a></td>
-<td class="instruction">SUB <span class="register">A</span>,(<span class="register">HL</span>)</td>
+<td class="instruction">SBC <span class="register">A</span>,(<span class="register">HL</span>)</td>
 </tr>
 <tr>
 <td class="address-1"><a href="../asm/38654.html#38657">38657</a></td>
@@ -180,7 +180,7 @@ decrease):
 </table>
 </div>
 </div>
-<div><span id="nocash"></span></div>
+<div><span id="game_doesnt_end_when_cash_is_0000"></span></div>
 <div class="box box-2">
 <div class="box-title">Game Doesn't End When Cash is £0000</div>
 <div class="paragraph">
@@ -234,7 +234,7 @@ And also alters the following line:
 <tr>
 <td class="address-1"><a href="../asm/35151.html#35170">35170</a></td>
 <td class="instruction">AND <span class="register">A</span></td>
-<td class="comment-1" rowspan="2">Subtract the cost of the destination from the active players cash balance.</td>
+<td class="comment-1" rowspan="2">Subtract the cost of the destination from the active player's cash balance.</td>
 </tr>
 <tr>
 <td class="address-1"><a href="../asm/35151.html#35171">35171</a></td>
@@ -255,12 +255,12 @@ To:
 </table>
 </div>
 <div class="paragraph">
-Which means "subtract the the active players cash balance from itself", this
+Which means "subtract the active player's cash balance from itself", this
 means the player can then always afford the flight (as it's signified using the
 carry flag with <code>RET NC</code>).
 </div>
 </div>
-<div><span id="bull"></span></div>
+<div><span id="the_bull_doesnt_kill"></span></div>
 <div class="box box-1">
 <div class="box-title">The Bull Doesn't Kill</div>
 <div class="paragraph">
@@ -282,7 +282,7 @@ This alters the following line:
 <tr>
 <td class="address-1"><a href="../asm/46780.html#46860">46860</a></td>
 <td class="instruction">JP <a href="../asm/39206.html">39206</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="../asm/39206.html">39206</a>.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="../asm/39206.html">Redraw_Character</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -303,23 +303,23 @@ So the game flag for setting that the player has been struck by the bull is
 never set.
 </div>
 </div>
-<div><span id="moscow"></span></div>
+<div><span id="not_deported_from_moscow"></span></div>
 <div class="box box-2">
 <div class="box-title">Not Deported From Moscow</div>
 <div class="paragraph">
-<code>POKE <a href="../asm/51236.html#51238">51238</a>,24</code>
+<code>POKE <a href="../asm/51126.html#51238">51238</a>,24</code>
 </div>
 <div class="paragraph">
 This alters the following line:
 <table>
 <tbody>
 <tr>
-<td class="address-1"><a href="../asm/51236.html">51236</a></td>
+<td class="address-1"><a href="../asm/51126.html#51236">51236</a></td>
 <td class="instruction">CP 64</td>
 </tr>
 <tr>
-<td class="address-1"><a href="../asm/51236.html#51238">51238</a></td>
-<td class="instruction">JR NZ,<a href="../asm/51236.html#51250">51250</a></td>
+<td class="address-1"><a href="../asm/51126.html#51238">51238</a></td>
+<td class="instruction">JR NZ,<a href="../asm/51126.html#51250">51250</a></td>
 </tr>
 </tbody>
 </table>
@@ -329,20 +329,20 @@ To jump regardless of the result of the comparison:
 <table>
 <tbody>
 <tr>
-<td class="address-1"><a href="../asm/51236.html">51236</a></td>
+<td class="address-1"><a href="../asm/51126.html#51236">51236</a></td>
 <td class="instruction">CP 64</td>
 </tr>
 <tr>
-<td class="address-1"><a href="../asm/51236.html#51238">51238</a></td>
-<td class="instruction">JR <a href="../asm/51236.html#51250">51250</a></td>
+<td class="address-1"><a href="../asm/51126.html#51238">51238</a></td>
+<td class="instruction">JR <a href="../asm/51126.html#51250">51250</a></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../reference/pokes.html">Switch to hexadecimal</a>.</div>

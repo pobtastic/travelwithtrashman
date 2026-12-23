@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Data at E2D4</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Data at E2D4. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Data at E2D4" />
+<meta property="og:description" content="Travel With Trashman: Data at E2D4. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/E2D4.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/E2D4.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Data at E2D4",
+"name": "Travel With Trashman: Data at E2D4",
+"description": "Travel With Trashman: Data at E2D4. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/E2D4.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at E2D4"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/E2D4.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E259.html">E259</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e2d4">Map</a></td>
+<td class="next">
+Next: <a href="E2F2.html">E2F2</a>
+</td>
+</tr>
+</table>
+<div class="description">E2D4: Kanyu Throwers</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+One entry for each group of columns that rubbish can land in; the fourth isn't used. See <a href="E194.html">Handler_Kanyu</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Kanyu_Throwers</td>
+<td class="address-1"><span id="e2d4"></span>E2D4</td>
+<td class="instruction">DEFW <a href="78C0.html#7a40">$7A40</a></td>
+<td class="comment-1" rowspan="1">Starting position (without the column).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2d6"></span>E2D6</td>
+<td class="instruction">DEFB $30</td>
+<td class="comment-1" rowspan="1">The height of the starting position (in pixels).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2d7"></span>E2D7</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Offset to the sprite cells of the person.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2d8"></span>E2D8</td>
+<td class="instruction">DEFW <a href="78C0.html#7a5a">$7A5A</a></td>
+<td class="comment-1" rowspan="1">Position of their arms.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2da"></span>E2DA</td>
+<td class="instruction">DEFW <a href="78C0.html#79c0">$79C0</a></td>
+<td class="comment-1" rowspan="1">Starting position (without the column).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2dc"></span>E2DC</td>
+<td class="instruction">DEFB $20</td>
+<td class="comment-1" rowspan="1">The height of the starting position (in pixels).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2dd"></span>E2DD</td>
+<td class="instruction">DEFB $30</td>
+<td class="comment-1" rowspan="1">Offset to the sprite cells of the person.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2de"></span>E2DE</td>
+<td class="instruction">DEFW <a href="78C0.html#79de">$79DE</a></td>
+<td class="comment-1" rowspan="1">Position of their arms.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2e0"></span>E2E0</td>
+<td class="instruction">DEFW <a href="78C0.html#79c0">$79C0</a></td>
+<td class="comment-1" rowspan="1">Starting position (without the column).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2e2"></span>E2E2</td>
+<td class="instruction">DEFB $20</td>
+<td class="comment-1" rowspan="1">The height of the starting position (in pixels).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2e3"></span>E2E3</td>
+<td class="instruction">DEFB $60</td>
+<td class="comment-1" rowspan="1">Offset to the sprite cells of the person.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2e4"></span>E2E4</td>
+<td class="instruction">DEFW <a href="78C0.html#79e2">$79E2</a></td>
+<td class="comment-1" rowspan="1">Position of their arms.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2e6"></span>E2E6</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Starting position (without the column).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2e8"></span>E2E8</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">The height of the starting position (in pixels).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2e9"></span>E2E9</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Offset to the sprite cells of the person.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2ea"></span>E2EA</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position of their arms.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2ec"></span>E2EC</td>
+<td class="instruction">DEFW <a href="78C0.html#7a00">$7A00</a></td>
+<td class="comment-1" rowspan="1">Starting position (without the column).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2ee"></span>E2EE</td>
+<td class="instruction">DEFB $28</td>
+<td class="comment-1" rowspan="1">The height of the starting position (in pixels).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2ef"></span>E2EF</td>
+<td class="instruction">DEFB $90</td>
+<td class="comment-1" rowspan="1">Offset to the sprite cells of the person.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2f0"></span>E2F0</td>
+<td class="instruction">DEFW <a href="78C0.html#7a2a">$7A2A</a></td>
+<td class="comment-1" rowspan="1">Position of their arms.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E259.html">E259</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e2d4">Map</a></td>
+<td class="next">
+Next: <a href="E2F2.html">E2F2</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../dec/asm/58068.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

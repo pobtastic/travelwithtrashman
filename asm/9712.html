@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,7 @@ Next: <a href="9754.html">9754</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="8600.html">Print_Header</a>, <a href="8666.html">ChooseLocationOrTakeJob</a>, <a href="8749.html">Handler_LocationChoice</a>, <a href="8A84.html">HighScoreTable</a> and <a href="9634.html">9634</a>.
+Used by the routines at <a href="8600.html">Print_Header</a>, <a href="8666.html">ChooseLocationOrTakeJob</a>, <a href="8749.html">Handler_LocationChoice</a>, <a href="8A84.html">HighScoreTable</a> and <a href="9634.html">Handler_CashAndScore</a>.
 </div>
 </div>
 <table class="input">
@@ -107,12 +107,20 @@ Used by the routines at <a href="8600.html">Print_Header</a>, <a href="8666.html
 <th colspan="2">Input</th>
 </tr>
 <tr>
-<td class="register">HL</td>
-<td class="register-desc"></td>
+<td class="register">B</td>
+<td class="register-desc">Number of digits per byte</td>
 </tr>
 <tr>
-<td class="register">BC</td>
-<td class="register-desc"></td>
+<td class="register">C</td>
+<td class="register-desc">Number of bytes</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Screen buffer address</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to the most significant byte of the number</td>
 </tr>
 </table>
 </td>
@@ -121,43 +129,43 @@ Used by the routines at <a href="8600.html">Print_Header</a>, <a href="8666.html
 <td class="asm-label">PrintNumbers</td>
 <td class="address-2"><span id="9712"></span>9712</td>
 <td class="instruction">LD IX,$7200</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="6000.html#7200">7200</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at Trashman's state: <a href="6000.html#7200">Trashman_State</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9716"></span>9716</td>
 <td class="instruction">SET 3,(IX+$00)</td>
-<td class="comment-1" rowspan="1">Set bit 3 of *<span class="register">IX</span>+00.</td>
+<td class="comment-1" rowspan="1">Set bit 3 of *<a href="6000.html#7200">Trashman_State</a>, to skip the leading zeroes.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintNumbers_0</td>
+<td class="asm-label">PrintNumbers_Byte</td>
 <td class="address-2"><span id="971a"></span>971A</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the digit and byte counters on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="971b"></span>971B</td>
 <td class="instruction">LD A,$30</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=30.</td>
+<td class="comment-1" rowspan="1">Set the upper four bits of <span class="register">A</span> so that each digit becomes its character code.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintNumbers_1</td>
+<td class="asm-label">PrintNumbers_Digit_Loop</td>
 <td class="address-2"><span id="971d"></span>971D</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the digit and byte counters on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="971e"></span>971E</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
+<td class="comment-1" rowspan="1">Fetch the next digit from *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9720"></span>9720</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="2">Stash <span class="register">HL</span> and <span class="register">AF</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the number pointer and the digit on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -168,24 +176,24 @@ Used by the routines at <a href="8600.html">Print_Header</a>, <a href="8666.html
 <td class="asm-label"></td>
 <td class="address-1"><span id="9722"></span>9722</td>
 <td class="instruction">CP $30</td>
-<td class="comment-1" rowspan="2">Jump to <a href="9712.html#9732">PrintNumbers_2</a> if <span class="register">A</span> is equal to 30.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9712.html#9732">PrintNumbers_Zero</a> if the digit is "0".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9724"></span>9724</td>
-<td class="instruction">JR Z,<a href="9712.html#9732">PrintNumbers_2</a></td>
+<td class="instruction">JR Z,<a href="9712.html#9732">PrintNumbers_Zero</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9726"></span>9726</td>
 <td class="instruction">RES 3,(IX+$00)</td>
-<td class="comment-1" rowspan="1">Reset bit 3 of *<span class="register">IX</span>+00.</td>
+<td class="comment-1" rowspan="1">Reset bit 3 of *<a href="6000.html#7200">Trashman_State</a>, as any more zeroes must be printed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="972a"></span>972A</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="2">Create an offset using <span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="5">Multiply the character code by 08, to give the offset into the font.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -196,7 +204,6 @@ Used by the routines at <a href="8600.html">Print_Header</a>, <a href="8666.html
 <td class="asm-label"></td>
 <td class="address-1"><span id="972d"></span>972D</td>
 <td class="instruction">ADD HL,HL</td>
-<td class="comment-1" rowspan="3"><span class="register">HL</span>*=08.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -211,38 +218,48 @@ Used by the routines at <a href="8600.html">Print_Header</a>, <a href="8666.html
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9730"></span>9730</td>
-<td class="instruction">JR <a href="9712.html#973d">PrintNumbers_3</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9712.html#973d">PrintNumbers_3</a>.</td>
+<td class="instruction">JR <a href="9712.html#973d">PrintNumbers_PrintDigit</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9712.html#973d">PrintNumbers_PrintDigit</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintNumbers_2</td>
+<td class="routine-comment" colspan="5">
+<span id="9732"></span>
+<div class="comments">
+<div class="paragraph">
+This digit is a zero. Print a space instead if nothing but zeroes have been printed so far.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintNumbers_Zero</td>
 <td class="address-2"><span id="9732"></span>9732</td>
 <td class="instruction">BIT 3,(IX+$00)</td>
-<td class="comment-1" rowspan="1">Test bit 3 of *<span class="register">IX</span>+00.</td>
+<td class="comment-1" rowspan="1">Are the leading zeroes still being skipped?</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9736"></span>9736</td>
 <td class="instruction">LD HL,$0100</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=0100.</td>
+<td class="comment-1" rowspan="1">Use the font offset for a space.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9739"></span>9739</td>
-<td class="instruction">JR NZ,<a href="9712.html#973d">PrintNumbers_3</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9712.html#973d">PrintNumbers_3</a> if <span class="register">A</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="9712.html#973d">PrintNumbers_PrintDigit</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9712.html#973d">PrintNumbers_PrintDigit</a> if this is a leading zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="973b"></span>973B</td>
 <td class="instruction">LD L,$80</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=80.</td>
+<td class="comment-1" rowspan="1">Use the font offset for "0" instead.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintNumbers_3</td>
+<td class="asm-label">PrintNumbers_PrintDigit</td>
 <td class="address-2"><span id="973d"></span>973D</td>
 <td class="instruction">LD BC,$F740</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=<a href="F840.html">F740</a>.</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at this digit in the font at <a href="F840.html">F740</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -253,7 +270,7 @@ Used by the routines at <a href="8600.html">Print_Header</a>, <a href="8666.html
 <td class="asm-label"></td>
 <td class="address-1"><span id="9741"></span>9741</td>
 <td class="instruction">PUSH DE</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">DE</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the screen buffer address on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -265,19 +282,19 @@ Used by the routines at <a href="8600.html">Print_Header</a>, <a href="8666.html
 <td class="asm-label"></td>
 <td class="address-1"><span id="9745"></span>9745</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">DE</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the screen buffer address from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9746"></span>9746</td>
 <td class="instruction">INC DE</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">DE</span> by one.</td>
+<td class="comment-1" rowspan="1">Move one character to the right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9747"></span>9747</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="3">Restore <span class="register">AF</span>, <span class="register">HL</span> and <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="3">Restore the digit, the number pointer and the counters from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -292,38 +309,37 @@ Used by the routines at <a href="8600.html">Print_Header</a>, <a href="8666.html
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="974a"></span>974A</td>
-<td class="instruction">DJNZ <a href="9712.html#971d">PrintNumbers_1</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="9712.html#971d">PrintNumbers_1</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="9712.html#971d">PrintNumbers_Digit_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the digit counter by one and loop back to <a href="9712.html#971d">PrintNumbers_Digit_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="974c"></span>974C</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
+<td class="comment-1" rowspan="1">Finish restoring *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="974e"></span>974E</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the digit and byte counters from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="974f"></span>974F</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next byte, which has the lower digits.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9750"></span>9750</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="2">Decrease the byte counter by one and jump back to <a href="9712.html#971a">PrintNumbers_Byte</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9751"></span>9751</td>
-<td class="instruction">JR NZ,<a href="9712.html#971a">PrintNumbers_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9712.html#971a">PrintNumbers_0</a> if <span class="register">C</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="9712.html#971a">PrintNumbers_Byte</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -344,8 +360,8 @@ Next: <a href="9754.html">9754</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/38674.html">Switch to decimal</a>.</div>

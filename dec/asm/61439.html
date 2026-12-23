@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Travel With Trashman: Data at 61439</title>
+<title>Travel With Trashman: Game status buffer entry at 61439</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Travel With Trashman: Data at 61439. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="Travel With Trashman: Data at 61439" />
-<meta property="og:description" content="Travel With Trashman: Data at 61439. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="Travel With Trashman: Game status buffer entry at 61439. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Game status buffer entry at 61439" />
+<meta property="og:description" content="Travel With Trashman: Game status buffer entry at 61439. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
 <link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/61439.html" />
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "Travel With Trashman: Data at 61439",
-"name": "Travel With Trashman: Data at 61439",
-"description": "Travel With Trashman: Data at 61439. Complete ZX Spectrum RAM disassembly.",
+"headline": "Travel With Trashman: Game status buffer entry at 61439",
+"name": "Travel With Trashman: Game status buffer entry at 61439",
+"description": "Travel With Trashman: Game status buffer entry at 61439. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -61,7 +61,7 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Data at 61439"
+"name": "Game status buffer entry at 61439"
 ,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/61439.html"
 }
 ]
@@ -73,13 +73,13 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
-<body class="Asm-b">
+<body class="Asm-g">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
-<td class="page-header">Data</td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -93,15 +93,56 @@ Next: <a href="61440.html">61440</a>
 </td>
 </tr>
 </table>
-<div class="description">61439: Data block at EFFF</div>
+<div class="description">61439: Sound: Requests</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Set one of these bits to make a sound. If more than one is set, the first in this table is played. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Bit</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">1</td>
+<td class="centre" colspan="1" rowspan="1">The tune is playing</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="centre" colspan="1" rowspan="1">Start the tune</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="centre" colspan="1" rowspan="1">Rubbish dropped</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">3</td>
+<td class="centre" colspan="1" rowspan="1">Rubbish collected</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="centre" colspan="1" rowspan="1">Tone (lowest pitch)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">5</td>
+<td class="centre" colspan="1" rowspan="1">Tone</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">6</td>
+<td class="centre" colspan="1" rowspan="1">Tone</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">7</td>
+<td class="centre" colspan="1" rowspan="1">Tone (highest pitch)</td>
+</tr>
+</table>
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Sound_Requests</td>
 <td class="address-1"><span id="61439"></span>61439</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-0" rowspan="1"></td>
@@ -119,8 +160,8 @@ Next: <a href="61440.html">61440</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/EFFF.html">Switch to hexadecimal</a>.</div>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Routine at 39245</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Routine at 39245. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Routine at 39245" />
+<meta property="og:description" content="Travel With Trashman: Routine at 39245. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/39245.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/39245.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Routine at 39245",
+"name": "Travel With Trashman: Routine at 39245",
+"description": "Travel With Trashman: Routine at 39245. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/39245.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 39245"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/39245.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39234.html">39234</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39245">Map</a></td>
+<td class="next">
+Next: <a href="39273.html">39273</a>
+</td>
+</tr>
+</table>
+<div class="description">39245: Character Drops Rubbish</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="43799.html">Handler_Paris</a>, <a href="45331.html">Handler_Jerusalem</a>, <a href="47877.html">Handler_Munich</a>, <a href="50027.html">Handler_HongKong</a>, <a href="55010.html">Handler_Benares</a>, <a href="56034.html">Handler_ChichenItza</a> and <a href="59331.html">Handler_SaoPaulo</a>.
+</div>
+<div class="paragraph">
+Drops a piece of rubbish at the position of the active character, unless there is too much on the ground already or there is none left to drop.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CharacterDropsRubbish</td>
+<td class="address-2"><span id="39245"></span>39245</td>
+<td class="instruction">LD A,(39339)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="39331.html#39339">Rubbish_OnGround</a> is equal to 80.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39248"></span>39248</td>
+<td class="instruction">CP 80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39250"></span>39250</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39251"></span>39251</td>
+<td class="instruction">LD A,(39340)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="39331.html#39340">Rubbish_LeftToDrop</a> is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39254"></span>39254</td>
+<td class="instruction">CP 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39256"></span>39256</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39257"></span>39257</td>
+<td class="instruction">LD HL,(39352)</td>
+<td class="comment-1" rowspan="2">Stash *<a href="39331.html#39352">SpriteCells_Pointer</a> on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39260"></span>39260</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39261"></span>39261</td>
+<td class="instruction">LD IX,(39395)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39265"></span>39265</td>
+<td class="instruction">CALL <a href="38754.html">Drop_Rubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38754.html">Drop_Rubbish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39268"></span>39268</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="2">Restore *<a href="39331.html#39352">SpriteCells_Pointer</a> from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39269"></span>39269</td>
+<td class="instruction">LD (39352),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39272"></span>39272</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39234.html">39234</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#39245">Map</a></td>
+<td class="next">
+Next: <a href="39273.html">39273</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../../asm/994D.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

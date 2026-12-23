@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Routine at 57010</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Routine at 57010. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Routine at 57010" />
+<meta property="og:description" content="Travel With Trashman: Routine at 57010. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/57010.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/57010.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Routine at 57010",
+"name": "Travel With Trashman: Routine at 57010",
+"description": "Travel With Trashman: Routine at 57010. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/57010.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 57010"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/57010.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56971.html">56971</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57010">Map</a></td>
+<td class="next">
+Next: <a href="57192.html">57192</a>
+</td>
+</tr>
+</table>
+<div class="description">57010: Handler: New Orleans</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The band marches from left to right. The direction bits in the frame of a musician choose which instrument they are playing instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_NewOrleans</td>
+<td class="address-2"><span id="57010"></span>57010</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="2">Set the attribute to 
+
+
+BLACK, using *<a href="39331.html#39338">Sprite_Attribute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57012"></span>57012</td>
+<td class="instruction">LD (39338),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57015"></span>57015</td>
+<td class="instruction">CALL <a href="56971.html#56994">Handler_NewOrleans_FallingRubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="56971.html#56994">Handler_NewOrleans_FallingRubbish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57018"></span>57018</td>
+<td class="instruction">LD A,(29191)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="24576.html#29191">Trashman_DelayCounter</a> is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57021"></span>57021</td>
+<td class="instruction">CP 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57023"></span>57023</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57024"></span>57024</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="2">Set the attribute to 
+
+
+BLUE, using *<a href="39331.html#39338">Sprite_Attribute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57026"></span>57026</td>
+<td class="instruction">LD (39338),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="57029"></span>
+<div class="comments">
+<div class="paragraph">
+Move two musicians each frame, by calling this routine and then falling into it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57029"></span>57029</td>
+<td class="instruction">CALL <a href="57010.html#57032">Musician_Next</a></td>
+<td class="comment-1" rowspan="1">Call <a href="57010.html#57032">Musician_Next</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="57032"></span>
+<div class="comments">
+<div class="paragraph">
+Move to the next musician, going back to the start after the last one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Musician_Next</td>
+<td class="address-2"><span id="57032"></span>57032</td>
+<td class="instruction">LD HL,(39395)</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the musician 0056 bytes after *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57035"></span>57035</td>
+<td class="instruction">LD DE,56</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57038"></span>57038</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57039"></span>57039</td>
+<td class="instruction">LD A,120</td>
+<td class="comment-1" rowspan="3">Jump to <a href="57010.html#57047">Musician_Move</a> if this isn't past the last musician.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57041"></span>57041</td>
+<td class="instruction">CP H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57042"></span>57042</td>
+<td class="instruction">JR NZ,<a href="57010.html#57047">Musician_Move</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57044"></span>57044</td>
+<td class="instruction">LD HL,29432</td>
+<td class="comment-1" rowspan="1">Go back to the first musician: 29432.</td>
+</tr>
+<tr>
+<td class="asm-label">Musician_Move</td>
+<td class="address-2"><span id="57047"></span>57047</td>
+<td class="instruction">LD (39395),HL</td>
+<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57050"></span>57050</td>
+<td class="instruction">BIT 7,(HL)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="57010.html#57132">Musician_Enter</a> if this musician isn't in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57052"></span>57052</td>
+<td class="instruction">JR Z,<a href="57010.html#57132">Musician_Enter</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57054"></span>57054</td>
+<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57057"></span>57057</td>
+<td class="instruction">LD IX,(39395)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active musician, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57061"></span>57061</td>
+<td class="instruction">BIT 5,(IX+6)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="57010.html#57074">Musician_CheckEdge</a> if they aren't in the middle of a step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57065"></span>57065</td>
+<td class="instruction">JR Z,<a href="57010.html#57074">Musician_CheckEdge</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57067"></span>57067</td>
+<td class="instruction">RES 5,(IX+6)</td>
+<td class="comment-1" rowspan="1">Finish the step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57071"></span>57071</td>
+<td class="instruction">JP <a href="39206.html">Redraw_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39206.html">Redraw_Character</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="57074"></span>
+<div class="comments">
+<div class="paragraph">
+Has the musician reached the edge of the playarea?
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Musician_CheckEdge</td>
+<td class="address-2"><span id="57074"></span>57074</td>
+<td class="instruction">LD L,(IX+4)</td>
+<td class="comment-1" rowspan="2">Fetch the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57077"></span>57077</td>
+<td class="instruction">LD H,(IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57080"></span>57080</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the position on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57081"></span>57081</td>
+<td class="instruction">LD IX,43135</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the sprites for the musicians: <a href="43135.html">Graphics_NewOrleans_Characters</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57085"></span>57085</td>
+<td class="instruction">CALL <a href="38404.html">Check_PlayareaEdge</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38404.html">Check_PlayareaEdge</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57088"></span>57088</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the position from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57089"></span>57089</td>
+<td class="instruction">JR NZ,<a href="57010.html#57099">Musician_Step</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="57010.html#57099">Musician_Step</a> if they are still on the playarea.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57091"></span>57091</td>
+<td class="instruction">LD HL,(39395)</td>
+<td class="comment-1" rowspan="2">Mark this musician as not in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57094"></span>57094</td>
+<td class="instruction">LD (HL),0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57096"></span>57096</td>
+<td class="instruction">JP <a href="39234.html">Erase_ActiveCharacter</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39234.html">Erase_ActiveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="57099"></span>
+<div class="comments">
+<div class="paragraph">
+Take a step to the right. <span class="register">IX</span> is still pointing at <a href="43135.html">Graphics_NewOrleans_Characters</a>, where the byte used for the direction is always "right".
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Musician_Step</td>
+<td class="address-2"><span id="57099"></span>57099</td>
+<td class="instruction">CALL <a href="37749.html">Get_NextCell</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37749.html">Get_NextCell</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57102"></span>57102</td>
+<td class="instruction">LD IX,(39395)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active musician, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57106"></span>57106</td>
+<td class="instruction">AND %01100000</td>
+<td class="comment-1" rowspan="1">Keep only bits 5-6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57108"></span>57108</td>
+<td class="instruction">JR NZ,<a href="57010.html#57123">Musician_Blocked</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="57010.html#57123">Musician_Blocked</a> if someone is in the way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57110"></span>57110</td>
+<td class="instruction">LD (IX+4),L</td>
+<td class="comment-1" rowspan="2">Write the new position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57113"></span>57113</td>
+<td class="instruction">LD (IX+5),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57116"></span>57116</td>
+<td class="instruction">SET 5,(IX+6)</td>
+<td class="comment-1" rowspan="1">Set the "taking a step" bit in the frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57120"></span>57120</td>
+<td class="instruction">JP <a href="39206.html">Redraw_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39206.html">Redraw_Character</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="57123"></span>
+<div class="comments">
+<div class="paragraph">
+Is Trashman in the way?
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Musician_Blocked</td>
+<td class="address-2"><span id="57123"></span>57123</td>
+<td class="instruction">AND %01000000</td>
+<td class="comment-1" rowspan="1">Keep only bit 6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57125"></span>57125</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if not.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57126"></span>57126</td>
+<td class="instruction">LD HL,29184</td>
+<td class="comment-1" rowspan="2">Set bit 4 ("bumped into a character") of *<a href="24576.html#29184">Trashman_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57129"></span>57129</td>
+<td class="instruction">SET 4,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57131"></span>57131</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="57132"></span>
+<div class="comments">
+<div class="paragraph">
+This musician isn't in use, so they might join the parade on the left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Musician_Enter</td>
+<td class="address-2"><span id="57132"></span>57132</td>
+<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57135"></span>57135</td>
+<td class="instruction">CALL <a href="38425.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="2">Get a random number from <a href="38425.html">Get_RandomNumber</a>, and keep a copy in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57138"></span>57138</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57139"></span>57139</td>
+<td class="instruction">AND %11100000</td>
+<td class="comment-1" rowspan="1">Keep only bits 5-7 (the row).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57141"></span>57141</td>
+<td class="instruction">CP 160</td>
+<td class="comment-1" rowspan="2">Return if this isn't one of the five rows in the parade.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57143"></span>57143</td>
+<td class="instruction">RET NC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57144"></span>57144</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Store the row in <span class="register">L</span>, starting from column 1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57145"></span>57145</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57146"></span>57146</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="2">Test the lowest three bits of the random number.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57148"></span>57148</td>
+<td class="instruction">AND C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57149"></span>57149</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if they are not all zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57150"></span>57150</td>
+<td class="instruction">LD H,0</td>
+<td class="comment-1" rowspan="4">Double it and add 31744, to give the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57152"></span>57152</td>
+<td class="instruction">LD DE,31744</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57155"></span>57155</td>
+<td class="instruction">ADD HL,HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57156"></span>57156</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57157"></span>57157</td>
+<td class="instruction">LD IX,(39395)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active musician, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57161"></span>57161</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="5">Fetch the flags of the topmost item in this cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57162"></span>57162</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57163"></span>57163</td>
+<td class="instruction">LD C,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57164"></span>57164</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57165"></span>57165</td>
+<td class="instruction">LD A,(BC)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57166"></span>57166</td>
+<td class="instruction">AND %01100000</td>
+<td class="comment-1" rowspan="1">Keep only bits 5-6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57168"></span>57168</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if someone is in the way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57169"></span>57169</td>
+<td class="instruction">LD (IX+0),128</td>
+<td class="comment-1" rowspan="1">Mark this musician as in use.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57173"></span>57173</td>
+<td class="instruction">LD (IX+4),L</td>
+<td class="comment-1" rowspan="2">Write the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57176"></span>57176</td>
+<td class="instruction">LD (IX+5),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57179"></span>57179</td>
+<td class="instruction">LD A,(39333)</td>
+<td class="comment-1" rowspan="1">Fetch the random number from *<a href="39331.html#39333">RandomSeed</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57182"></span>57182</td>
+<td class="instruction">AND %00011000</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-4, for a random instrument.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57184"></span>57184</td>
+<td class="instruction">OR %00100000</td>
+<td class="comment-1" rowspan="1">Set bit 5, to take a step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57186"></span>57186</td>
+<td class="instruction">LD (IX+6),A</td>
+<td class="comment-1" rowspan="1">Write the frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57189"></span>57189</td>
+<td class="instruction">JP <a href="39206.html#39209">Draw_ActiveCharacter</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39206.html#39209">Draw_ActiveCharacter</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56971.html">56971</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57010">Map</a></td>
+<td class="next">
+Next: <a href="57192.html">57192</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../../asm/DEB2.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

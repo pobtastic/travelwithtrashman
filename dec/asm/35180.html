@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -108,20 +108,20 @@ Used by the routine at <a href="34633.html">Handler_LocationChoice</a>.
 <td class="asm-label">CalculateFlightPath</td>
 <td class="address-2"><span id="35180"></span>35180</td>
 <td class="instruction">LD HL,(30725)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="30725.html">CurrentLocationCoordinates</a>.</td>
+<td class="comment-1" rowspan="1">Load the current position into <span class="register">HL</span>, from *<a href="30725.html">CurrentLocationCoordinates</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35183"></span>35183</td>
 <td class="instruction">LD DE,(30727)</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=*<a href="30727.html">DestinationLocationCoordinates</a>.</td>
+<td class="comment-1" rowspan="1">Load the destination into <span class="register">DE</span>, from *<a href="30727.html">DestinationLocationCoordinates</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="35187"></span>
 <div class="comments">
 <div class="paragraph">
-Calculate X movement vector.
+Calculate the X distance and direction.
 </div>
 </div>
 </td>
@@ -130,7 +130,7 @@ Calculate X movement vector.
 <td class="asm-label"></td>
 <td class="address-1"><span id="35187"></span>35187</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="2"><span class="register">A</span>=current X - destination X.</td>
+<td class="comment-1" rowspan="2">Subtract the destination X from the current X.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -172,7 +172,7 @@ Calculate X movement vector.
 <span id="35199"></span>
 <div class="comments">
 <div class="paragraph">
-Calculate Y movement vector.
+Calculate the Y distance and direction.
 </div>
 </div>
 </td>
@@ -181,7 +181,7 @@ Calculate Y movement vector.
 <td class="asm-label"></td>
 <td class="address-1"><span id="35199"></span>35199</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="2"><span class="register">A</span>=current Y - destination Y.</td>
+<td class="comment-1" rowspan="2">Subtract the destination Y from the current Y.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -223,7 +223,7 @@ Calculate Y movement vector.
 <span id="35210"></span>
 <div class="comments">
 <div class="paragraph">
-Store calculated vectors and flags.
+Store the calculated distances and directions.
 </div>
 </div>
 </td>
@@ -232,19 +232,19 @@ Store calculated vectors and flags.
 <td class="asm-label"></td>
 <td class="address-1"><span id="35210"></span>35210</td>
 <td class="instruction">LD (30721),BC</td>
-<td class="comment-1" rowspan="1">Write <span class="register">BC</span> to *<a href="30721.html">Flightpath_X_MovementVector</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">BC</span> to *<a href="30721.html">Flightpath_Counters</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35214"></span>35214</td>
 <td class="instruction">LD (30729),BC</td>
-<td class="comment-1" rowspan="1">Write <span class="register">BC</span> to *<a href="30729.html">Flightpath_Minimum_Y_Coordinate</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">BC</span> to *<a href="30729.html">Flightpath_X_Distance</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35218"></span>35218</td>
 <td class="instruction">LD (30723),DE</td>
-<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="30721.html#30723">Flightpath_Y_MovementVector</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="30721.html#30723">Flightpath_Directions</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -276,8 +276,8 @@ Next: <a href="35228.html">35228</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/896C.html">Switch to hexadecimal</a>.</div>

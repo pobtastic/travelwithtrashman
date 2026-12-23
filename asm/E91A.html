@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Data at E91A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Data at E91A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Data at E91A" />
+<meta property="og:description" content="Travel With Trashman: Data at E91A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/E91A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/E91A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Data at E91A",
+"name": "Travel With Trashman: Data at E91A",
+"description": "Travel With Trashman: Data at E91A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/E91A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at E91A"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/E91A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E8C2.html">E8C2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e91a">Map</a></td>
+<td class="next">
+Next: <a href="E9C7.html">E9C7</a>
+</td>
+</tr>
+</table>
+<div class="description">E91A: Sao Paulo Tile Map</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Unpacked by <a href="90A2.html">Build_PlayareaTiles</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SaoPaulo_TileMap</td>
+<td class="address-1"><span id="e91a"></span>E91A</td>
+<td class="instruction">DEFB $28,$C0,$38,$12,$77,$1A,$28,$12</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e922"></span>E922</td>
+<td class="instruction">DEFB $27,$38,$11,$13,$A4,$15,$28,$12</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e92a"></span>E92A</td>
+<td class="instruction">DEFB $77,$1A,$28,$12,$27,$48,$12,$B7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e932"></span>E932</td>
+<td class="instruction">DEFB $28,$97,$28,$37,$48,$12,$A7,$1A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e93a"></span>E93A</td>
+<td class="instruction">DEFB $29,$12,$77,$1A,$29,$12,$27,$48</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e942"></span>E942</td>
+<td class="instruction">DEFB $12,$A7,$1A,$28,$12,$77,$1A,$28</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e94a"></span>E94A</td>
+<td class="instruction">DEFB $12,$27,$48,$12,$A7,$1A,$28,$12</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e952"></span>E952</td>
+<td class="instruction">DEFB $77,$1A,$28,$12,$27,$48,$12,$A7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e95a"></span>E95A</td>
+<td class="instruction">DEFB $1A,$28,$12,$77,$1A,$28,$30,$48</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e962"></span>E962</td>
+<td class="instruction">DEFB $20,$18,$90,$28,$60,$18,$20,$28</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e96a"></span>E96A</td>
+<td class="instruction">DEFB $31,$38,$13,$24,$17,$74,$15,$11</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e972"></span>E972</td>
+<td class="instruction">DEFB $18,$13,$64,$17,$15,$11,$88,$12</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e97a"></span>E97A</td>
+<td class="instruction">DEFB $A7,$1A,$28,$12,$77,$1A,$28,$13</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e982"></span>E982</td>
+<td class="instruction">DEFB $34,$38,$12,$A7,$1A,$28,$12,$87</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e98a"></span>E98A</td>
+<td class="instruction">DEFB $28,$47,$38,$12,$A7,$1A,$28,$12</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e992"></span>E992</td>
+<td class="instruction">DEFB $77,$1A,$29,$12,$37,$38,$12,$B7</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e99a"></span>E99A</td>
+<td class="instruction">DEFB $28,$87,$1A,$28,$12,$37,$38,$12</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e9a2"></span>E9A2</td>
+<td class="instruction">DEFB $A7,$1A,$29,$12,$77,$1A,$28,$12</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e9aa"></span>E9AA</td>
+<td class="instruction">DEFB $37,$38,$12,$A7,$1A,$28,$90,$28</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e9b2"></span>E9B2</td>
+<td class="instruction">DEFB $12,$37,$38,$10,$26,$90,$28,$91</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e9ba"></span>E9BA</td>
+<td class="instruction">DEFB $28,$40,$38,$11,$26,$91,$D8,$41</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e9c2"></span>E9C2</td>
+<td class="instruction">DEFB $48,$26,$F8,$C8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e9c6"></span>E9C6</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Terminator.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E8C2.html">E8C2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e91a">Map</a></td>
+<td class="next">
+Next: <a href="E9C7.html">E9C7</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../dec/asm/59674.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

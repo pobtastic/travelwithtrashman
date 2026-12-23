@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Sounds</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Sounds. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Sounds" />
+<meta property="og:description" content="Travel With Trashman: Sounds. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/sound/sounds.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/sound/sounds.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Sounds",
+"name": "Travel With Trashman: Sounds",
+"description": "Travel With Trashman: Sounds. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/sound/sounds.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Sounds"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/sound/sounds.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Sounds">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Sounds</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#tune">Tune</a></li>
+<li><a href="#rubbish-collected">Rubbish Collected</a></li>
+<li><a href="#rubbish-dropped">Rubbish Dropped</a></li>
+<li><a href="#moving-rubbish">Moving Rubbish</a></li>
+<li><a href="#crowd-cheering">Crowd Cheering</a></li>
+<li><a href="#unsteady">Unsteady</a></li>
+<li><a href="#sao-paulo">Sao Paulo</a></li>
+</ul>
+<div><span id="tune"></span></div>
+<div class="box box-1">
+<div class="box-title">Tune</div>
+<div class="paragraph">
+The tune at <a href="../asm/36843.html">Tune_Data</a>. It is started when the menu appears (see <a href="../asm/32771.html">GameInitialise</a>), and
+again at the end of each sub-game (see <a href="../asm/34876.html">Handler_SubGame</a>). It also plays over and over
+during a flight (see <a href="../asm/35228.html">Handler_FlightPath</a>).
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/tune.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/tune.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="rubbish-collected"></span></div>
+<div class="box box-2">
+<div class="box-title">Rubbish Collected</div>
+<div class="paragraph">
+Requested by <a href="../asm/37789.html">Collect_Rubbish</a> when Trashman picks up a piece of rubbish. This is one
+frame of noise.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/rubbish-collected.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/rubbish-collected.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="rubbish-dropped"></span></div>
+<div class="box box-1">
+<div class="box-title">Rubbish Dropped</div>
+<div class="paragraph">
+Requested by <a href="../asm/38754.html">Drop_Rubbish</a> when a new piece of rubbish is dropped. This is one frame
+of noise, with a lower pitch than the noise for collecting it.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/rubbish-dropped.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/rubbish-dropped.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="moving-rubbish"></span></div>
+<div class="box box-2">
+<div class="box-title">Moving Rubbish</div>
+<div class="paragraph">
+Requested by <a href="../asm/43799.html#44234">Paris_Rubbish_SetGraphic</a> in <a href="../graphics/locations.html#paris">Paris</a>, with one tone for each
+step the rubbish takes. This is a single move.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/moving-rubbish.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/moving-rubbish.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="crowd-cheering"></span></div>
+<div class="box box-1">
+<div class="box-title">Crowd Cheering</div>
+<div class="paragraph">
+Requested by <a href="../asm/47017.html">Handler_Madrid_Crowd</a> in <a href="../graphics/locations.html#madrid">Madrid</a>, for as long as the bull
+is close to Trashman. It is the "rubbish dropped" noise, repeated for every
+frame. This is one second of it.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/crowd-cheering.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/crowd-cheering.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="unsteady"></span></div>
+<div class="box box-2">
+<div class="box-title">Unsteady</div>
+<div class="paragraph">
+Requested by <a href="../asm/54700.html">Handler_Samoa</a> in <a href="../graphics/locations.html#samoa">Samoa</a>, after a coconut has
+landed on Trashman's head. The tones follow the counter at <a href="../asm/24576.html#29240">Trashman_UnsteadyCounter</a> as it runs
+down to zero.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/unsteady.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/unsteady.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<div><span id="sao-paulo"></span></div>
+<div class="box box-1">
+<div class="box-title">Sao Paulo</div>
+<div class="paragraph">
+Requested by <a href="../asm/59331.html">Handler_SaoPaulo</a> in <a href="../graphics/locations.html#sao-paulo">Sao Paulo</a>. It is the
+"rubbish dropped" noise, played for 8 frames in every 16. This repeats
+for the whole of the sub-game.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/sao-paulo.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/sao-paulo.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../../sound/sounds.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

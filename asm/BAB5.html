@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -85,7 +85,7 @@
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="BA76.html">BA76</a>
+Prev: <a href="BAA2.html">BAA2</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#bab5">Map</a></td>
 <td class="next">
@@ -102,94 +102,103 @@ Next: <a href="BB05.html">BB05</a>
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bab5"></span>
+<div class="comments">
+<div class="paragraph">
+Set bit 7 of the flags for some of the cells, using a bitmap. This does the same as <a href="B0AE.html">Set_CellFlags</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Initialise_Munich</td>
 <td class="address-2"><span id="bab5"></span>BAB5</td>
 <td class="instruction">LD C,$48</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=48.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> for the 48 bytes in the bitmap.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bab7"></span>BAB7</td>
 <td class="instruction">LD IX,$6240</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="6000.html#6240">6240</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first playarea cell: <a href="6000.html#6240">Playarea_Cells</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="babb"></span>BABB</td>
 <td class="instruction">LD DE,$0006</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0006.</td>
+<td class="comment-1" rowspan="1">Each cell is 0006 bytes long.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="babe"></span>BABE</td>
 <td class="instruction">LD HL,$BD4A</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="BB05.html#bd4a">BD4A</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the bitmap: <a href="BD4A.html">Munich_CellFlags</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Initialise_Munich_0</td>
+<td class="asm-label">Initialise_Munich_Byte</td>
 <td class="address-2"><span id="bac1"></span>BAC1</td>
 <td class="instruction">LD B,$08</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=08.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 08 cells in each byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bac3"></span>BAC3</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the next byte of the bitmap.</td>
 </tr>
 <tr>
-<td class="asm-label">Initialise_Munich_1</td>
+<td class="asm-label">Initialise_Munich_Loop</td>
 <td class="address-2"><span id="bac4"></span>BAC4</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1">RLCA.</td>
+<td class="comment-1" rowspan="1">Rotate the next bit into the carry flag.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bac5"></span>BAC5</td>
-<td class="instruction">JR NC,<a href="BAB5.html#bacb">Initialise_Munich_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="BAB5.html#bacb">Initialise_Munich_2</a> if  is higher.</td>
+<td class="instruction">JR NC,<a href="BAB5.html#bacb">Initialise_Munich_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="BAB5.html#bacb">Initialise_Munich_Next</a> if this cell shouldn't be marked.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bac7"></span>BAC7</td>
 <td class="instruction">SET 7,(IX+$00)</td>
-<td class="comment-1" rowspan="1">Set bit 7 of *<span class="register">IX</span>+00.</td>
+<td class="comment-1" rowspan="1">Set bit 7 of the cell's flags.</td>
 </tr>
 <tr>
-<td class="asm-label">Initialise_Munich_2</td>
+<td class="asm-label">Initialise_Munich_Next</td>
 <td class="address-2"><span id="bacb"></span>BACB</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Move to the next cell.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bacd"></span>BACD</td>
-<td class="instruction">DJNZ <a href="BAB5.html#bac4">Initialise_Munich_1</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="BAB5.html#bac4">Initialise_Munich_1</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="BAB5.html#bac4">Initialise_Munich_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the cell counter by one and loop back to <a href="BAB5.html#bac4">Initialise_Munich_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bacf"></span>BACF</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next byte of the bitmap.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bad0"></span>BAD0</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="2">Decrease the byte counter by one and jump back to <a href="BAB5.html#bac1">Initialise_Munich_Byte</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bad1"></span>BAD1</td>
-<td class="instruction">JR NZ,<a href="BAB5.html#bac1">Initialise_Munich_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="BAB5.html#bac1">Initialise_Munich_0</a> if <span class="register">C</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="BAB5.html#bac1">Initialise_Munich_Byte</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bad3"></span>BAD3</td>
 <td class="instruction">LD HL,$9A92</td>
-<td class="comment-1" rowspan="2">Write <a href="9A32.html#9a92">9A92</a> to *<a href="9969.html#99ba">99BA</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="9A32.html#9a92">Trashman_Sprites_Munich</a> to *<a href="99A3.html#99ba">Trashman_Sprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -197,22 +206,32 @@ Next: <a href="BB05.html">BB05</a>
 <td class="instruction">LD ($99BA),HL</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bad9"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the scenery.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bad9"></span>BAD9</td>
 <td class="instruction">LD B,$22</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=22.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 22 sprites.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="badb"></span>BADB</td>
 <td class="instruction">LD IX,$BD92</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="BB05.html#bd92">BD92</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the list of scenery: <a href="BD92.html">Munich_Scenery</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="badf"></span>BADF</td>
 <td class="instruction">LD DE,$0018</td>
-<td class="comment-1" rowspan="2">Write 0018 to *<a href="9226.html#926e">926E</a>.</td>
+<td class="comment-1" rowspan="2">Write the length of each sprite (0018 bytes) to *<a href="926E.html">ScenerySpriteLength</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -223,7 +242,7 @@ Next: <a href="BB05.html">BB05</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="bae6"></span>BAE6</td>
 <td class="instruction">LD DE,$7240</td>
-<td class="comment-1" rowspan="2">Write <a href="6000.html#7240">7240</a> to *<a href="9969.html#99b8">99B8</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="6000.html#7240">SubGame_Sprites</a> to *<a href="99A3.html#99b8">SpriteCells_Pointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -233,20 +252,20 @@ Next: <a href="BB05.html">BB05</a>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="baed"></span>BAED</td>
-<td class="instruction">CALL <a href="9226.html">$9226</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9226.html">9226</a>.</td>
+<td class="instruction">CALL <a href="9226.html">Draw_ScenerySprites</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9226.html">Draw_ScenerySprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="baf0"></span>BAF0</td>
 <td class="instruction">LD B,$09</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=09.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 09 more sprites.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="baf2"></span>BAF2</td>
 <td class="instruction">LD DE,$0030</td>
-<td class="comment-1" rowspan="2">Write 0030 to *<a href="9226.html#926e">926E</a>.</td>
+<td class="comment-1" rowspan="2">Write the length of each sprite (0030 bytes) to *<a href="926E.html">ScenerySpriteLength</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -256,8 +275,8 @@ Next: <a href="BB05.html">BB05</a>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="baf9"></span>BAF9</td>
-<td class="instruction">CALL <a href="9226.html">$9226</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9226.html">9226</a>.</td>
+<td class="instruction">CALL <a href="9226.html">Draw_ScenerySprites</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9226.html">Draw_ScenerySprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -288,7 +307,7 @@ Next: <a href="BB05.html">BB05</a>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="BA76.html">BA76</a>
+Prev: <a href="BAA2.html">BAA2</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#bab5">Map</a></td>
 <td class="next">
@@ -297,8 +316,8 @@ Next: <a href="BB05.html">BB05</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/47797.html">Switch to decimal</a>.</div>

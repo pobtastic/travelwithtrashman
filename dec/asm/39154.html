@@ -73,19 +73,19 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="38871.html">38871</a>
+Prev: <a href="39083.html">39083</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#39154">Map</a></td>
 <td class="next">
@@ -93,92 +93,115 @@ Next: <a href="39188.html">39188</a>
 </td>
 </tr>
 </table>
-<div class="description">39154: Routine at 98F2</div>
+<div class="description">39154: Launch Falling Rubbish</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="46759.html">46759</a>, <a href="51236.html">Handler_Moscow2</a>, <a href="54700.html">Handler_Samoa</a> and <a href="57748.html">Handler_Kanyu</a>.
+Used by the routines at <a href="46759.html">Handler_Madrid_FallingRubbish</a>, <a href="51126.html">Handler_Moscow</a>, <a href="54700.html">Handler_Samoa</a>, <a href="56971.html">NewOrleans_Initialise</a> and <a href="57748.html">Handler_Kanyu</a>.
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">BC</td>
+<td class="register-desc">Starting position</td>
+</tr>
+<tr>
+<td class="register">E</td>
+<td class="register-desc">Number of pixels to fall</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Launch_FallingRubbish</td>
 <td class="address-2"><span id="39154"></span>39154</td>
 <td class="instruction">LD IX,(39399)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=*<a href="39364.html#39399">39399</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish, using *<a href="39364.html#39399">ActiveSubGameFallingRubbish</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="39158"></span>39158</td>
 <td class="instruction">LD (IX+0),E</td>
-<td class="comment-1" rowspan="1">Write <span class="register">E</span> to *<span class="register">IX</span>+0.</td>
+<td class="comment-1" rowspan="1">Write the number of pixels to fall.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="39161"></span>39161</td>
 <td class="instruction">LD (IX+4),C</td>
-<td class="comment-1" rowspan="1">Write <span class="register">C</span> to *<span class="register">IX</span>+4.</td>
+<td class="comment-1" rowspan="2">Write the starting position.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="39164"></span>39164</td>
 <td class="instruction">LD (IX+5),B</td>
-<td class="comment-1" rowspan="1">Write <span class="register">B</span> to *<span class="register">IX</span>+5.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="39167"></span>39167</td>
-<td class="instruction">CALL <a href="38425.html">38425</a></td>
-<td class="comment-1" rowspan="1">Call <a href="38425.html">38425</a>.</td>
+<td class="instruction">CALL <a href="38425.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38425.html">Get_RandomNumber</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="39170"></span>39170</td>
 <td class="instruction">LD HL,39405</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="39364.html#39405">39405</a>.</td>
+<td class="comment-1" rowspan="2">Limit the random number using *<a href="39364.html#39405">ActiveSubGameFallingRubbishDelay</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="39173"></span>39173</td>
 <td class="instruction">AND (HL)</td>
-<td class="comment-1" rowspan="1">Merge the bits from *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="39174"></span>39174</td>
 <td class="instruction">LD HL,(39399)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="39364.html#39399">39399</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the falling rubbish, using *<a href="39364.html#39399">ActiveSubGameFallingRubbish</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="39177"></span>39177</td>
-<td class="instruction">CALL <a href="37945.html">37945</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37945.html">37945</a>.</td>
+<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="39180"></span>39180</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="3">Write the random number, plus one, as the delay before the next piece.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="39181"></span>39181</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="39182"></span>39182</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="39183"></span>39183</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=0.</td>
+<td class="comment-1" rowspan="1">Use the first frame.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="39185"></span>39185</td>
-<td class="instruction">JP <a href="38871.html#39003">39003</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="38871.html#39003">39003</a>.</td>
+<td class="instruction">JP <a href="38926.html#39003">Draw_FallingRubbish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="38926.html#39003">Draw_FallingRubbish</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="38871.html">38871</a>
+Prev: <a href="39083.html">39083</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#39154">Map</a></td>
 <td class="next">
@@ -187,8 +210,8 @@ Next: <a href="39188.html">39188</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/98F2.html">Switch to hexadecimal</a>.</div>

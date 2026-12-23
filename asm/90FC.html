@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -93,7 +93,7 @@ Next: <a href="9126.html">9126</a>
 </td>
 </tr>
 </table>
-<div class="description">90FC: Routine at 90FC</div>
+<div class="description">90FC: Build Playarea Attributes</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -101,118 +101,159 @@ Next: <a href="9126.html">9126</a>
 <div class="paragraph">
 Used by the routine at <a href="9052.html">Initialise_SubGame</a>.
 </div>
+<div class="paragraph">
+Unpacks the location's attribute map into the playarea cells. In each byte of the map, the upper four bits are the repeat count and the lower four bits are an index into the location's palette.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Build_PlayareaAttributes</td>
 <td class="address-2"><span id="90fc"></span>90FC</td>
 <td class="instruction">LD HL,($99C8)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="99C4.html#99c8">99C8</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the attribute map, using *<a href="99C4.html#99c8">ActiveSubGameAttributeMap</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="90ff"></span>90FF</td>
 <td class="instruction">LD IX,$6240</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="6000.html#6240">6240</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first playarea cell in <a href="6000.html#6240">Playarea_Cells</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="9103"></span>
+<div class="comments">
+<div class="paragraph">
+The three nibble rotations leave the attribute map unchanged.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Build_PlayareaAttributes_Loop</td>
 <td class="address-2"><span id="9103"></span>9103</td>
 <td class="instruction">LD A,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=00.</td>
+<td class="comment-1" rowspan="1">Start with 00 for the nibble rotations.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9105"></span>9105</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
+<td class="comment-1" rowspan="1">Fetch the repeat count from the upper four bits of *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9107"></span>9107</td>
 <td class="instruction">RET Z</td>
-<td class="comment-1" rowspan="1">Return if {} is zero.</td>
+<td class="comment-1" rowspan="1">Return if this is the terminator.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9108"></span>9108</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the repeat count in <span class="register">B</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9109"></span>9109</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
+<td class="comment-1" rowspan="1">Fetch the palette index from *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="910b"></span>910B</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the palette index in <span class="register">C</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="910c"></span>910C</td>
 <td class="instruction">RLD</td>
-<td class="comment-1" rowspan="1">RLD.</td>
+<td class="comment-1" rowspan="1">Finish restoring *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="910e"></span>910E</td>
 <td class="instruction">LD DE,($99CA)</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=*<a href="99C4.html#99ca">99CA</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the palette, using *<a href="99C4.html#99ca">ActiveSubGamePalette</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9112"></span>9112</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">C</span>.</td>
+<td class="comment-1" rowspan="4">Add the palette index, carrying into the high byte if needed.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9113"></span>9113</td>
 <td class="instruction">ADD A,E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">E</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9114"></span>9114</td>
-<td class="instruction">JR NC,<a href="90FC.html#9117">$9117</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="90FC.html#9117">9117</a> if <span class="register">D</span> is higher.</td>
+<td class="instruction">JR NC,<a href="90FC.html#9117">Build_PlayareaAttributes_Fetch</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9116"></span>9116</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">D</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label">Build_PlayareaAttributes_Fetch</td>
 <td class="address-2"><span id="9117"></span>9117</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Fetch the attribute byte from the palette.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9118"></span>9118</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9119"></span>9119</td>
 <td class="instruction">LD DE,$0006</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0006.</td>
+<td class="comment-1" rowspan="1">Each cell is 0006 bytes long.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="911c"></span>
+<div class="comments">
+<div class="paragraph">
+Write the same attribute to as many cells as the repeat count.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Build_PlayareaAttributes_Repeat</td>
 <td class="address-2"><span id="911c"></span>911C</td>
 <td class="instruction">LD (IX+$04),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">IX</span>+04.</td>
+<td class="comment-1" rowspan="1">Write the attribute byte to the cell.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="911f"></span>911F</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Move to the next cell.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9121"></span>9121</td>
-<td class="instruction">DJNZ <a href="90FC.html#911c">$911C</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="90FC.html#911c">911C</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="90FC.html#911c">Build_PlayareaAttributes_Repeat</a></td>
+<td class="comment-1" rowspan="1">Decrease the repeat count by one and loop back to <a href="90FC.html#911c">Build_PlayareaAttributes_Repeat</a> until it is zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9123"></span>9123</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next byte of the attribute map.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9124"></span>9124</td>
-<td class="instruction">JR <a href="90FC.html#9103">$9103</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="90FC.html#9103">9103</a>.</td>
+<td class="instruction">JR <a href="90FC.html#9103">Build_PlayareaAttributes_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="90FC.html#9103">Build_PlayareaAttributes_Loop</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -227,8 +268,8 @@ Next: <a href="9126.html">9126</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/37116.html">Switch to decimal</a>.</div>

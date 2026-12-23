@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,7 @@ Next: <a href="34304.html">34304</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="34073.html">Select_Yes/No</a>, <a href="34120.html">PlayerNameInput</a>, <a href="34633.html">Handler_LocationChoice</a>, <a href="35460.html">HighScoreTable</a> and <a href="37573.html">37573</a>.
+Used by the routines at <a href="34073.html">Select_Yes/No</a>, <a href="34120.html">PlayerNameInput</a>, <a href="34633.html">Handler_LocationChoice</a>, <a href="35460.html">HighScoreTable</a> and <a href="37573.html">Handler_Trashman</a>.
 </div>
 </div>
 <table class="output">
@@ -163,62 +163,62 @@ Used by the routines at <a href="34073.html">Select_Yes/No</a>, <a href="34120.h
 <td class="asm-label">Handler_Controls</td>
 <td class="address-2"><span id="34279"></span>34279</td>
 <td class="instruction">LD E,0</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=0.</td>
+<td class="comment-1" rowspan="1">Start with the control code for "right".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34281"></span>34281</td>
 <td class="instruction">LD HL,61408</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="61408.html">ActiveKeyMap</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the keys for the active controls in <a href="61408.html">ActiveKeyMap</a>.</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_Controls_Loop</td>
 <td class="address-2"><span id="34284"></span>34284</td>
 <td class="instruction">LD C,(HL)</td>
-<td class="comment-1" rowspan="1">Load the port into <span class="register">C</span>.</td>
+<td class="comment-1" rowspan="1">Load the low byte of the port into <span class="register">C</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34285"></span>34285</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the high byte of the port.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34286"></span>34286</td>
 <td class="instruction">LD B,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Load the high byte of the port into <span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34287"></span>34287</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the bit for this control.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34288"></span>34288</td>
 <td class="instruction">LD D,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Load the bit for this control into <span class="register">D</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34289"></span>34289</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next control in the list.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34290"></span>34290</td>
 <td class="instruction">IN A,(C)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=byte from port held by *<span class="register">C</span>.</td>
+<td class="comment-1" rowspan="1">Read from the port for this control.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="34292"></span>
 <div class="comments">
 <div class="paragraph">
-Self-modifying code. See; <a href="33706.html#33802">SetNoOperation</a>, <a href="33706.html#33804">SetActiveKeyMap</a> and <a href="33706.html#33816">SetKempstonJoystick</a>.
+Self-modifying code; see <a href="33706.html#33802">SetNoOperation</a>, <a href="33706.html#33804">SetActiveKeyMap</a> and <a href="33706.html#33816">SetKempstonJoystick</a>.
 </div>
 </div>
 </td>
@@ -233,19 +233,19 @@ Self-modifying code. See; <a href="33706.html#33802">SetNoOperation</a>, <a href
 <td class="asm-label"></td>
 <td class="address-1"><span id="34293"></span>34293</td>
 <td class="instruction">AND D</td>
-<td class="comment-1" rowspan="1">Merge the bits from <span class="register">D</span>.</td>
+<td class="comment-1" rowspan="1">Keep only the bit for this control.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34294"></span>34294</td>
 <td class="instruction">RET Z</td>
-<td class="comment-1" rowspan="1">Return if the result is zero.</td>
+<td class="comment-1" rowspan="1">Return if this control is being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34295"></span>34295</td>
 <td class="instruction">LD A,8</td>
-<td class="comment-1" rowspan="3"><span class="register">E</span>+=8.</td>
+<td class="comment-1" rowspan="3">Move on to the next control code.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -261,7 +261,7 @@ Self-modifying code. See; <a href="33706.html#33802">SetNoOperation</a>, <a href
 <td class="asm-label"></td>
 <td class="address-1"><span id="34299"></span>34299</td>
 <td class="instruction">CP 40</td>
-<td class="comment-1" rowspan="2">Return if there was no input.</td>
+<td class="comment-1" rowspan="2">Return if all of the controls have been checked, as there was no input.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -287,8 +287,8 @@ Next: <a href="34304.html">34304</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/85E7.html">Switch to hexadecimal</a>.</div>

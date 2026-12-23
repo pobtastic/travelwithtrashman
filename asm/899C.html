@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -118,13 +118,25 @@ This routine uses Bresenham's line algorithm to plot a point between the source 
 <td class="asm-label">Handler_FlightPath</td>
 <td class="address-2"><span id="899c"></span>899C</td>
 <td class="instruction">LD B,$01</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=01.</td>
+<td class="comment-1" rowspan="1">Wait for one frame at a time.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="899e"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/tune.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/tune.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="899e"></span>899E</td>
 <td class="instruction">LD HL,$EFFF</td>
-<td class="comment-1" rowspan="2">Set bit 0 of *<a href="EFFF.html">EFFF</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 0 ("start the tune") of *<a href="EFFF.html">Sound_Requests</a>, so that it plays again if it has finished.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -134,14 +146,14 @@ This routine uses Bresenham's line algorithm to plot a point between the source 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="89a3"></span>89A3</td>
-<td class="instruction">CALL <a href="8055.html">$8055</a></td>
-<td class="comment-1" rowspan="1">Call <a href="8055.html">8055</a>.</td>
+<td class="instruction">CALL <a href="8055.html">WaitWhileUpdatingMap</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8055.html">WaitWhileUpdatingMap</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="89a6"></span>89A6</td>
 <td class="instruction">LD A,($EFFC)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="EFFC.html">EFFC</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the frame count from *<a href="EFFC.html">CurrentFrame</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -153,7 +165,7 @@ This routine uses Bresenham's line algorithm to plot a point between the source 
 <td class="asm-label"></td>
 <td class="address-1"><span id="89ab"></span>89AB</td>
 <td class="instruction">CP $08</td>
-<td class="comment-1" rowspan="2">Jump to <a href="899C.html">Handler_FlightPath</a> if <span class="register">A</span> is not equal to 08.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="899C.html">Handler_FlightPath</a> until it's time to move, which is once every 10 frames.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -164,25 +176,25 @@ This routine uses Bresenham's line algorithm to plot a point between the source 
 <td class="asm-label"></td>
 <td class="address-1"><span id="89af"></span>89AF</td>
 <td class="instruction">LD BC,($7801)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="7801.html">Flightpath_X_MovementVector</a>.</td>
+<td class="comment-1" rowspan="1">Load the X and Y counters into <span class="register">C</span> and <span class="register">B</span>, from *<a href="7801.html">Flightpath_Counters</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="89b3"></span>89B3</td>
 <td class="instruction">LD DE,($7803)</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=*<a href="7801.html#7803">Flightpath_Y_MovementVector</a>.</td>
+<td class="comment-1" rowspan="1">Load the X and Y directions into <span class="register">E</span> and <span class="register">D</span>, from *<a href="7801.html#7803">Flightpath_Directions</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="89b7"></span>89B7</td>
 <td class="instruction">LD HL,($7805)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="7805.html">CurrentLocationCoordinates</a>.</td>
+<td class="comment-1" rowspan="1">Load the current position into <span class="register">HL</span>, from *<a href="7805.html">CurrentLocationCoordinates</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="89ba"></span>89BA</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="3">Compare <span class="register">C</span> and <span class="register">B</span> to determine the movement direction. Jump to <a href="899C.html#89d7">FlightPath_NegativeDirection</a> if <span class="register">C</span> is lower than <span class="register">B</span>.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="899C.html#89d7">FlightPath_Move_Y_Axis</a> if the X counter (<span class="register">C</span>) is lower than the Y counter (<span class="register">B</span>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -192,14 +204,14 @@ This routine uses Bresenham's line algorithm to plot a point between the source 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="89bc"></span>89BC</td>
-<td class="instruction">JR C,<a href="899C.html#89d7">FlightPath_NegativeDirection</a></td>
+<td class="instruction">JR C,<a href="899C.html#89d7">FlightPath_Move_Y_Axis</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="89be"></span>
 <div class="comments">
 <div class="paragraph">
-Handle movement in positive X direction.
+The X counter is the higher of the two, so move along the X axis.
 </div>
 </div>
 </td>
@@ -208,7 +220,7 @@ Handle movement in positive X direction.
 <td class="asm-label"></td>
 <td class="address-1"><span id="89be"></span>89BE</td>
 <td class="instruction">SUB B</td>
-<td class="comment-1" rowspan="2"><span class="register">C</span>-=<span class="register">B</span>.</td>
+<td class="comment-1" rowspan="2">Subtract the Y counter from the X counter.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -216,20 +228,10 @@ Handle movement in positive X direction.
 <td class="instruction">LD C,A</td>
 </tr>
 <tr>
-<td class="routine-comment" colspan="5">
-<span id="89c0"></span>
-<div class="comments">
-<div class="paragraph">
-Move in Y direction.
-</div>
-</div>
-</td>
-</tr>
-<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="89c0"></span>89C0</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3"><span class="register">L</span>+=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="3">Move one step in the X direction.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -245,7 +247,7 @@ Move in Y direction.
 <td class="asm-label"></td>
 <td class="address-1"><span id="89c3"></span>89C3</td>
 <td class="instruction">LD A,($780A)</td>
-<td class="comment-1" rowspan="2">Load *<a href="7809.html#780a">Flightpath_Maximum_Y_Coordinate</a> into <span class="register">B</span>.</td>
+<td class="comment-1" rowspan="2">Reset the Y counter to the Y distance, using *<a href="7809.html#780a">Flightpath_Y_Distance</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -257,7 +259,7 @@ Move in Y direction.
 <span id="89c7"></span>
 <div class="comments">
 <div class="paragraph">
-Compare with remaining X movement.
+Is a step in the Y direction due as well?
 </div>
 </div>
 </td>
@@ -266,7 +268,7 @@ Compare with remaining X movement.
 <td class="asm-label"></td>
 <td class="address-1"><span id="89c7"></span>89C7</td>
 <td class="instruction">CP C</td>
-<td class="comment-1" rowspan="2">Jump to <a href="899C.html#89f1">FlightPath_CheckArrived</a> if *<a href="7809.html#780a">Flightpath_Maximum_Y_Coordinate</a> is lower than <span class="register">C</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="899C.html#89f1">FlightPath_CheckArrived</a> if the Y counter is lower than the X counter.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -277,7 +279,7 @@ Compare with remaining X movement.
 <td class="asm-label"></td>
 <td class="address-1"><span id="89ca"></span>89CA</td>
 <td class="instruction">SUB C</td>
-<td class="comment-1" rowspan="2">Adjust Y co-ordinate.</td>
+<td class="comment-1" rowspan="2">Subtract the X counter from the Y counter.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -288,7 +290,7 @@ Compare with remaining X movement.
 <td class="asm-label"></td>
 <td class="address-1"><span id="89cc"></span>89CC</td>
 <td class="instruction">LD A,($7809)</td>
-<td class="comment-1" rowspan="2">Load *<a href="7809.html">Flightpath_Minimum_Y_Coordinate</a> into <span class="register">C</span>.</td>
+<td class="comment-1" rowspan="2">Reset the X counter to the X distance, using *<a href="7809.html">Flightpath_X_Distance</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -299,7 +301,7 @@ Compare with remaining X movement.
 <td class="asm-label"></td>
 <td class="address-1"><span id="89d0"></span>89D0</td>
 <td class="instruction">LD A,($7804)</td>
-<td class="comment-1" rowspan="3">Adjust X co-ordinate.</td>
+<td class="comment-1" rowspan="3">Move one step in the Y direction, using *<a href="7801.html#7804">7804</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -322,16 +324,16 @@ Compare with remaining X movement.
 <span id="89d7"></span>
 <div class="comments">
 <div class="paragraph">
-Handle movement in negative X direction.
+The Y counter is the higher of the two, so move along the Y axis.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">FlightPath_NegativeDirection</td>
+<td class="asm-label">FlightPath_Move_Y_Axis</td>
 <td class="address-2"><span id="89d7"></span>89D7</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="3"><span class="register">B</span>-=<span class="register">C</span> (remaining X movement).</td>
+<td class="comment-1" rowspan="3">Subtract the X counter from the Y counter.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -347,7 +349,7 @@ Handle movement in negative X direction.
 <td class="asm-label"></td>
 <td class="address-1"><span id="89da"></span>89DA</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="3">Move in Y direction.</td>
+<td class="comment-1" rowspan="3">Move one step in the Y direction.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -363,7 +365,7 @@ Handle movement in negative X direction.
 <td class="asm-label"></td>
 <td class="address-1"><span id="89dd"></span>89DD</td>
 <td class="instruction">LD A,($7809)</td>
-<td class="comment-1" rowspan="2">Load *<a href="7809.html">Flightpath_Minimum_Y_Coordinate</a> into <span class="register">C</span>.</td>
+<td class="comment-1" rowspan="2">Reset the X counter to the X distance, using *<a href="7809.html">Flightpath_X_Distance</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -374,7 +376,7 @@ Handle movement in negative X direction.
 <td class="asm-label"></td>
 <td class="address-1"><span id="89e1"></span>89E1</td>
 <td class="instruction">CP B</td>
-<td class="comment-1" rowspan="2">Jump to <a href="899C.html#89f1">FlightPath_CheckArrived</a> if <span class="register">C</span> is lower than <span class="register">B</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="899C.html#89f1">FlightPath_CheckArrived</a> if the X counter is lower than the Y counter.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -385,7 +387,7 @@ Handle movement in negative X direction.
 <td class="asm-label"></td>
 <td class="address-1"><span id="89e4"></span>89E4</td>
 <td class="instruction">SUB B</td>
-<td class="comment-1" rowspan="2">Adjust Y co-ordinate.</td>
+<td class="comment-1" rowspan="2">Subtract the Y counter from the X counter.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -396,7 +398,7 @@ Handle movement in negative X direction.
 <td class="asm-label"></td>
 <td class="address-1"><span id="89e6"></span>89E6</td>
 <td class="instruction">LD A,($780A)</td>
-<td class="comment-1" rowspan="2">Load *<a href="7809.html#780a">Flightpath_Maximum_Y_Coordinate</a> into <span class="register">B</span>.</td>
+<td class="comment-1" rowspan="2">Reset the Y counter to the Y distance, using *<a href="7809.html#780a">Flightpath_Y_Distance</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -407,7 +409,7 @@ Handle movement in negative X direction.
 <td class="asm-label"></td>
 <td class="address-1"><span id="89ea"></span>89EA</td>
 <td class="instruction">LD A,($7803)</td>
-<td class="comment-1" rowspan="3">Adjust X co-ordinate.</td>
+<td class="comment-1" rowspan="3">Move one step in the X direction, using *<a href="7801.html#7803">Flightpath_Directions</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -445,7 +447,7 @@ Update position and check if destination reached.
 <td class="asm-label"></td>
 <td class="address-1"><span id="89f4"></span>89F4</td>
 <td class="instruction">LD ($7801),BC</td>
-<td class="comment-1" rowspan="1">Write updated movement vector to *<a href="7801.html">Flightpath_X_MovementVector</a>.</td>
+<td class="comment-1" rowspan="1">Write the updated counters to *<a href="7801.html">Flightpath_Counters</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -499,8 +501,8 @@ Next: <a href="8A07.html">8A07</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/35228.html">Switch to decimal</a>.</div>

@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -119,26 +119,26 @@ Used by the routine at <a href="883C.html">Handler_SubGame</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9058"></span>9058</td>
-<td class="instruction">CALL <a href="90A2.html">$90A2</a></td>
-<td class="comment-1" rowspan="1">Call <a href="90A2.html">90A2</a>.</td>
+<td class="instruction">CALL <a href="90A2.html">Build_PlayareaTiles</a></td>
+<td class="comment-1" rowspan="1">Call <a href="90A2.html">Build_PlayareaTiles</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="905b"></span>905B</td>
-<td class="instruction">CALL <a href="90FC.html">$90FC</a></td>
-<td class="comment-1" rowspan="1">Call <a href="90FC.html">90FC</a>.</td>
+<td class="instruction">CALL <a href="90FC.html">Build_PlayareaAttributes</a></td>
+<td class="comment-1" rowspan="1">Call <a href="90FC.html">Build_PlayareaAttributes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="905e"></span>905E</td>
-<td class="instruction">CALL <a href="9194.html">$9194</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9194.html">9194</a>.</td>
+<td class="instruction">CALL <a href="9194.html">Build_PlayareaCollisions</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9194.html">Build_PlayareaCollisions</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9061"></span>9061</td>
 <td class="instruction">LD HL,($99D1)</td>
-<td class="comment-1" rowspan="2">Write *<a href="99C4.html#99d1">99D1</a> to *<a href="9270.html#92bd">92BE</a>.</td>
+<td class="comment-1" rowspan="2">Write *<a href="99C4.html#99d1">ActiveSubGameHandler</a> to *<a href="9270.html#92bd">92BE</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -149,7 +149,7 @@ Used by the routine at <a href="883C.html">Handler_SubGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="9067"></span>9067</td>
 <td class="instruction">LD HL,($99D5)</td>
-<td class="comment-1" rowspan="2">Write *<a href="99C4.html#99d5">99D5</a> to *<a href="6000.html#7204">7204</a>.</td>
+<td class="comment-1" rowspan="2">Write *<a href="99C4.html#99d5">ActiveSubGameStartPosition</a> to *<a href="6000.html#7204">Trashman_Position</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -160,7 +160,7 @@ Used by the routine at <a href="883C.html">Handler_SubGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="906d"></span>906D</td>
 <td class="instruction">LD HL,$9A32</td>
-<td class="comment-1" rowspan="2">Write <a href="9A32.html">9A32</a> to *<a href="9969.html#99ba">99BA</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="9A32.html">Graphics_Trashman</a> to *<a href="99A3.html#99ba">Trashman_Sprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -171,7 +171,7 @@ Used by the routine at <a href="883C.html">Handler_SubGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="9073"></span>9073</td>
 <td class="instruction">LD HL,$99F0</td>
-<td class="comment-1" rowspan="2">Write <a href="99C4.html#99f0">99F0</a> to *<a href="9969.html#99a7">99A7</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="99F0.html">RedrawList</a> to *<a href="99A3.html#99a7">RedrawList_Pointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -183,7 +183,7 @@ Used by the routine at <a href="883C.html">Handler_SubGame</a>.
 <span id="9079"></span>
 <div class="comments">
 <div class="paragraph">
-Self-modifying code; alters the <code>CALL</code> location target below.
+Self-modifying code; this alters the <code>CALL</code> below.
 </div>
 </div>
 </td>
@@ -219,8 +219,8 @@ Self-modifying code; alters the <code>CALL</code> location target below.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9088"></span>9088</td>
-<td class="instruction">JP <a href="9270.html">$9270</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9270.html">9270</a>.</td>
+<td class="instruction">JP <a href="9270.html">Play_SubGame</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9270.html">Play_SubGame</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -235,8 +235,8 @@ Next: <a href="908B.html">908B</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/36946.html">Switch to decimal</a>.</div>

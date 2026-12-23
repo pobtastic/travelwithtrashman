@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -93,113 +93,128 @@ Next: <a href="38242.html">38242</a>
 </td>
 </tr>
 </table>
-<div class="description">38207: Routine at 953F</div>
+<div class="description">38207: Redraw Changed Cells</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="37488.html">37488</a>.
+Used by the routine at <a href="37488.html">Play_SubGame</a>.
+</div>
+<div class="paragraph">
+Draws every cell in the redraw list at <a href="39408.html">RedrawList</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Redraw_ChangedCells</td>
 <td class="address-2"><span id="38207"></span>38207</td>
 <td class="instruction">LD BC,39408</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=<a href="39364.html#39408">39408</a>.</td>
+<td class="comment-1" rowspan="5">Return if the redraw list is empty.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38210"></span>38210</td>
 <td class="instruction">LD HL,(39335)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="39273.html#39335">39335</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38213"></span>38213</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38214"></span>38214</td>
 <td class="instruction">SBC HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">BC</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38216"></span>38216</td>
 <td class="instruction">RET Z</td>
-<td class="comment-1" rowspan="1">Return if {} is zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38217"></span>38217</td>
 <td class="instruction">SRL L</td>
-<td class="comment-1" rowspan="1">Shift <span class="register">L</span> right.</td>
+<td class="comment-1" rowspan="2">Divide the length of the list by two, to set a counter in <span class="register">B</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38219"></span>38219</td>
 <td class="instruction">LD B,L</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">L</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38220"></span>38220</td>
 <td class="instruction">LD HL,39408</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="39364.html#39408">39408</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the start of the redraw list: <a href="39408.html">RedrawList</a>.</td>
 </tr>
 <tr>
+<td class="asm-label">Redraw_ChangedCells_Loop</td>
 <td class="address-2"><span id="38223"></span>38223</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the cell counter on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38224"></span>38224</td>
 <td class="instruction">LD E,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="4">Fetch a position from the list.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38225"></span>38225</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38226"></span>38226</td>
 <td class="instruction">LD D,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38227"></span>38227</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38228"></span>38228</td>
 <td class="instruction">LD (39335),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="39273.html#39335">39335</a>.</td>
+<td class="comment-1" rowspan="1">Write the list pointer to *<a href="39331.html#39335">RedrawList_Pointer</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38231"></span>38231</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Move the position to <span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38232"></span>38232</td>
-<td class="instruction">CALL <a href="38242.html">38242</a></td>
-<td class="comment-1" rowspan="1">Call <a href="38242.html">38242</a>.</td>
+<td class="instruction">CALL <a href="38242.html">Draw_Cell</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38242.html">Draw_Cell</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38235"></span>38235</td>
 <td class="instruction">LD HL,(39335)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="39273.html#39335">39335</a>.</td>
+<td class="comment-1" rowspan="1">Restore the list pointer from *<a href="39331.html#39335">RedrawList_Pointer</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38238"></span>38238</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the cell counter from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38239"></span>38239</td>
-<td class="instruction">DJNZ <a href="38207.html#38223">38223</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="38207.html#38223">38223</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="38207.html#38223">Redraw_ChangedCells_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the cell counter by one and loop back to <a href="38207.html#38223">Redraw_ChangedCells_Loop</a> until the list is done.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38241"></span>38241</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -217,8 +232,8 @@ Next: <a href="38242.html">38242</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/953F.html">Switch to hexadecimal</a>.</div>

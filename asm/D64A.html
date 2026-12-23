@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Data at D64A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Data at D64A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Data at D64A" />
+<meta property="og:description" content="Travel With Trashman: Data at D64A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/D64A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/D64A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Data at D64A",
+"name": "Travel With Trashman: Data at D64A",
+"description": "Travel With Trashman: Data at D64A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/D64A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at D64A"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/D64A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D5AC.html">D5AC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d64a">Map</a></td>
+<td class="next">
+Next: <a href="D675.html">D675</a>
+</td>
+</tr>
+</table>
+<div class="description">D64A: Graphics: Samoa Rubbish</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d64a"></span>
+<div class="comments">
+<div class="paragraph">
+The version for falling rubbish is two cells tall, so that it can be scrolled down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Samoa_Rubbish</td>
+<td class="address-1"><span id="d64a"></span>D64A</td>
+<td class="instruction">DEFW <a href="D64A.html#d65a">$D65A</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d64c"></span>D64C</td>
+<td class="instruction">DEFB $01,$02</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d64e"></span>D64E</td>
+<td class="instruction">DEFW <a href="D64A.html#d66a">$D66A</a></td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d650"></span>D650</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d652"></span>D652</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg54866_56x4" src="../images/udgs/udg54866_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d65a"></span>D65A</td>
+<td class="instruction">DEFB $00,$00,$08,$3C,$78,$78,$30,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg54874_56x4" src="../images/udgs/udg54874_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d662"></span>D662</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg54882_56x4" src="../images/udgs/udg54882_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d66a"></span>D66A</td>
+<td class="instruction">DEFB $07,$07</td>
+<td class="comment-1" rowspan="1">Flags and priorities.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d66c"></span>
+<div class="comments">
+<div class="paragraph">
+<img alt="rubbish-samoa" src="../images/udgs/rubbish-samoa.png" />
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Samoa_RubbishSprite</td>
+<td class="address-1"><span id="d66c"></span>D66C</td>
+<td class="instruction">DEFW <a href="D64A.html#d65a">$D65A</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d66e"></span>D66E</td>
+<td class="instruction">DEFB $01,$01</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d670"></span>D670</td>
+<td class="instruction">DEFW <a href="D64A.html#d674">$D674</a></td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d672"></span>D672</td>
+<td class="instruction">DEFW $0000</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d674"></span>D674</td>
+<td class="instruction">DEFB $11</td>
+<td class="comment-1" rowspan="1">Flags and priority.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D5AC.html">D5AC</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d64a">Map</a></td>
+<td class="next">
+Next: <a href="D675.html">D675</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../dec/asm/54858.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

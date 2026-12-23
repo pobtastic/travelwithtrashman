@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -152,7 +152,7 @@ Keep moving forward one byte until the termination bit is found, signifying the 
 <td class="asm-label">FindEndCharacter_Loop</td>
 <td class="address-2"><span id="8044"></span>8044</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move forward one byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -175,7 +175,7 @@ Keep moving forward one byte until the termination bit is found, signifying the 
 <td class="asm-label"></td>
 <td class="address-1"><span id="804a"></span>804A</td>
 <td class="instruction">DJNZ <a href="803A.html#8042">Initialise_LocationState</a></td>
-<td class="comment-1" rowspan="1">Decrease the location counter by one and loop back to <a href="803A.html#8042">Initialise_LocationState</a> until all of the location states have been processeed.</td>
+<td class="comment-1" rowspan="1">Decrease the location counter by one and loop back to <a href="803A.html#8042">Initialise_LocationState</a> until all of the location states have been processed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -212,8 +212,8 @@ Next: <a href="8055.html">8055</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/32826.html">Switch to decimal</a>.</div>

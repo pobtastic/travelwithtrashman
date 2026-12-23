@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -93,58 +93,81 @@ Next: <a href="38452.html">38452</a>
 </td>
 </tr>
 </table>
-<div class="description">38425: Routine at 9619</div>
+<div class="description">38425: Get Random Number</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="32889.html">32889</a>, <a href="37573.html">37573</a>, <a href="38871.html">38871</a>, <a href="39154.html">39154</a>, <a href="43799.html">Handler_Paris</a>, <a href="45331.html">Handler_Jerusalem</a>, <a href="46503.html">Madrid_Initialise</a>, <a href="46780.html">Handler_Bull</a>, <a href="47017.html">47017</a>, <a href="47877.html">Handler_Munich</a>, <a href="49522.html">HongKong_Initialise</a>, <a href="50027.html">Handler_HongKong</a>, <a href="51236.html">Handler_Moscow2</a>, <a href="51721.html">51721</a>, <a href="57748.html">Handler_Kanyu</a> and <a href="59331.html">Handler_SaoPaulo</a>.
+Used by the routines at <a href="32889.html">Handler_Sound</a>, <a href="37573.html">Handler_Trashman</a>, <a href="39083.html">Choose_WhereRubbishLands</a>, <a href="39154.html">Launch_FallingRubbish</a>, <a href="43799.html">Handler_Paris</a>, <a href="45331.html">Handler_Jerusalem</a>, <a href="46503.html">Madrid_Initialise</a>, <a href="46780.html">Handler_Bull</a>, <a href="47017.html">Handler_Madrid_Crowd</a>, <a href="47877.html">Handler_Munich</a>, <a href="49690.html">Handler_Dragon</a>, <a href="50027.html">Handler_HongKong</a>, <a href="50845.html">Wriggle_Dragon</a>, <a href="51126.html">Handler_Moscow</a>, <a href="51927.html">Handler_Sheep</a>, <a href="55010.html">Handler_Benares</a>, <a href="56034.html">Handler_ChichenItza</a>, <a href="57010.html">Handler_NewOrleans</a>, <a href="57945.html">Handler_Kanyu_Character</a> and <a href="59331.html">Handler_SaoPaulo</a>.
+</div>
+<div class="paragraph">
+Rotates the 16-bit value at <a href="39331.html#39333">RandomSeed</a> left by one bit. The new bit 0 is bit 8 exclusive-ORed with bit 4.
 </div>
 </div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Random number</td>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Pointer to <a href="39331.html#39333">RandomSeed</a></td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Get_RandomNumber</td>
 <td class="address-2"><span id="38425"></span>38425</td>
 <td class="instruction">LD IX,39333</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="39273.html#39333">39333</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the random number: <a href="39331.html#39333">RandomSeed</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38429"></span>38429</td>
 <td class="instruction">RR (IX+1)</td>
-<td class="comment-1" rowspan="1">Rotate *<span class="register">IX</span>+1 right.</td>
+<td class="comment-1" rowspan="1">Rotate bit 0 of the high byte into the carry flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38433"></span>38433</td>
 <td class="instruction">BIT 4,(IX+0)</td>
-<td class="comment-1" rowspan="1">Test bit 4 of *<span class="register">IX</span>+0.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="38425.html#38440">Get_RandomNumber_Rotate</a> if bit 4 of the low byte is not set.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38437"></span>38437</td>
-<td class="instruction">JR Z,<a href="38425.html#38440">38440</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="38425.html#38440">38440</a> if <span class="register">A</span> is zero.</td>
+<td class="instruction">JR Z,<a href="38425.html#38440">Get_RandomNumber_Rotate</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38439"></span>38439</td>
 <td class="instruction">CCF</td>
 <td class="comment-1" rowspan="1">Invert the carry flag.</td>
 </tr>
 <tr>
+<td class="asm-label">Get_RandomNumber_Rotate</td>
 <td class="address-2"><span id="38440"></span>38440</td>
 <td class="instruction">RL (IX+0)</td>
-<td class="comment-1" rowspan="1">Rotate *<span class="register">IX</span>+0 left.</td>
+<td class="comment-1" rowspan="2">Rotate the seed left, with the carry flag becoming bit 0.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38444"></span>38444</td>
 <td class="instruction">RL (IX+1)</td>
-<td class="comment-1" rowspan="1">Rotate *<span class="register">IX</span>+1 left.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38448"></span>38448</td>
 <td class="instruction">LD A,(IX+0)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">IX</span>+0.</td>
+<td class="comment-1" rowspan="1">Fetch the low byte of the seed.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38451"></span>38451</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -162,8 +185,8 @@ Next: <a href="38452.html">38452</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/9619.html">Switch to hexadecimal</a>.</div>

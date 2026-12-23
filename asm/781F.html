@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
@@ -85,7 +85,7 @@
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="7816.html">7816</a>
+Prev: <a href="781E.html">781E</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#781f">Map</a></td>
 <td class="next">
@@ -93,15 +93,19 @@ Next: <a href="7820.html">7820</a>
 </td>
 </tr>
 </table>
-<div class="description">781F: Game status buffer entry at 781F</div>
+<div class="description">781F: Ticker Buffer Start</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The ticker pointer is increased before each character is read, so it starts here. Used by the routine at <a href="837F.html">AddSpacingFillTickerBuffer</a>.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Buffer_Ticker_Start</td>
 <td class="address-1"><span id="781f"></span>781F</td>
 <td class="instruction">DEFB $0D</td>
 <td class="comment-0" rowspan="1"></td>
@@ -110,7 +114,7 @@ Next: <a href="7820.html">7820</a>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="7816.html">7816</a>
+Prev: <a href="781E.html">781E</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#781f">Map</a></td>
 <td class="next">
@@ -119,8 +123,8 @@ Next: <a href="7820.html">7820</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/30751.html">Switch to decimal</a>.</div>

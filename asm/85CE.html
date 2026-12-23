@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -134,7 +134,7 @@ Start with comparing against 1UP.
 <td class="asm-label"></td>
 <td class="address-1"><span id="85d1"></span>85D1</td>
 <td class="instruction">LD DE,$8C28</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="8C28.html">1UP_Name</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at 1UP's data: <a href="8C28.html">1UP_Name</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -166,7 +166,7 @@ Else, set the active player to 2UP.
 <td class="asm-label"></td>
 <td class="address-1"><span id="85d9"></span>85D9</td>
 <td class="instruction">LD DE,$8C38</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="8C28.html#8c38">2UP_Name</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at 2UP's data: <a href="8C28.html#8c38">2UP_Name</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -199,7 +199,7 @@ Sets the active player to *<a href="EFF2.html">Pointer_ActivePlayer</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="85e4"></span>85E4</td>
 <td class="instruction">BIT 7,(HL)</td>
-<td class="comment-1" rowspan="1">Test bit 7 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Is this player still in the game?</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -220,8 +220,8 @@ Next: <a href="85E7.html">85E7</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/34254.html">Switch to decimal</a>.</div>

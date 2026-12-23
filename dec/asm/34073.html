@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -107,8 +107,8 @@ Used by the routines at <a href="34005.html">Select1Or2PlayerGame</a> and <a hre
 <tr>
 <td class="asm-label">Select_Yes/No</td>
 <td class="address-2"><span id="34073"></span>34073</td>
-<td class="instruction">CALL <a href="33913.html">PauseCheck</a></td>
-<td class="comment-1" rowspan="1">Call <a href="33913.html">PauseCheck</a>.</td>
+<td class="instruction">CALL <a href="33913.html">WaitForKeyRelease</a></td>
+<td class="comment-1" rowspan="1">Call <a href="33913.html">WaitForKeyRelease</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -124,7 +124,7 @@ Set up to print "No".
 <td class="asm-label">Select_No</td>
 <td class="address-2"><span id="34076"></span>34076</td>
 <td class="instruction">LD HL,35856</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="35856.html">Messaging_No</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="35856.html">Messaging_No</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -136,13 +136,13 @@ Set up to print "No".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34082"></span>34082</td>
 <td class="instruction">JR Z,<a href="34073.html#34086">Select_Yes</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="34073.html#34086">Select_Yes</a> if "Yes" was selected.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="34073.html#34086">Select_Yes</a> if the selection was changed to "Yes".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34084"></span>34084</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
+<td class="comment-1" rowspan="1">Clear the carry flag to show that "No" was selected.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -164,7 +164,7 @@ Set up to print "Yes".
 <td class="asm-label">Select_Yes</td>
 <td class="address-2"><span id="34086"></span>34086</td>
 <td class="instruction">LD HL,35875</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="35875.html">Messaging_Yes</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="35875.html">Messaging_Yes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -176,7 +176,7 @@ Set up to print "Yes".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34092"></span>34092</td>
 <td class="instruction">JR Z,<a href="34073.html#34076">Select_No</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="34073.html#34076">Select_No</a> if "No" was selected".</td>
+<td class="comment-1" rowspan="1">Jump to <a href="34073.html#34076">Select_No</a> if the selection was changed to "No".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -198,7 +198,7 @@ Prints the current choice, and handles the player input.
 <td class="asm-label">Select_GetInput</td>
 <td class="address-2"><span id="34095"></span>34095</td>
 <td class="instruction">LD DE,20635</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=20635 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 20635 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -220,12 +220,12 @@ Keep looping round until the player either chooses, or changes their choice.
 <td class="asm-label">Select_Yes/No_Loop</td>
 <td class="address-2"><span id="34101"></span>34101</td>
 <td class="instruction">LD B,10</td>
-<td class="comment-1" rowspan="2">Call <a href="32853.html">32853</a> with a count of 10.</td>
+<td class="comment-1" rowspan="2">Call <a href="32853.html">WaitWhileUpdatingMap</a> with a count of 10.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34103"></span>34103</td>
-<td class="instruction">CALL <a href="32853.html">32853</a></td>
+<td class="instruction">CALL <a href="32853.html">WaitWhileUpdatingMap</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -237,19 +237,19 @@ Keep looping round until the player either chooses, or changes their choice.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34109"></span>34109</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=the control byte.</td>
+<td class="comment-1" rowspan="1">Copy the control code into <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34110"></span>34110</td>
 <td class="instruction">AND %00101000</td>
-<td class="comment-1" rowspan="1">Keep only bits 3 ("down") and 5 ("fire").</td>
+<td class="comment-1" rowspan="1">Keep only bits 3 and 5.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34112"></span>34112</td>
 <td class="instruction">CP 8</td>
-<td class="comment-1" rowspan="2">Return if "down" was pressed.</td>
+<td class="comment-1" rowspan="2">Return if "up" or "down" was pressed, to change the selection.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -271,7 +271,7 @@ Keep looping round until the player either chooses, or changes their choice.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34119"></span>34119</td>
 <td class="instruction">RET</td>
-<td class="comment-1" rowspan="1">Else, "fire" was pressed - just return.</td>
+<td class="comment-1" rowspan="1">Else, "fire", "left" or "right" was pressed - just return.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -286,8 +286,8 @@ Next: <a href="34120.html">34120</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/8519.html">Switch to hexadecimal</a>.</div>

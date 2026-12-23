@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -108,13 +108,13 @@ Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 <td class="asm-label">Handler_SubGame</td>
 <td class="address-2"><span id="883c"></span>883C</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="1">Discard the last entry on the stack.</td>
+<td class="comment-1" rowspan="1">Discard the position of the bottom choice.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="883d"></span>883D</td>
 <td class="instruction">LD HL,($EFF2)</td>
-<td class="comment-1" rowspan="3">Loads a pointer to the current players score and cash balance into <span class="register">HL</span>. The active player reference is via *<a href="EFF2.html">Pointer_ActivePlayer</a>.</td>
+<td class="comment-1" rowspan="3">Load a pointer to the current player's score and cash balance into <span class="register">HL</span>. The active player reference is via *<a href="EFF2.html">Pointer_ActivePlayer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -146,19 +146,18 @@ Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="884c"></span>884C</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="EFF9.html">EFF9</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="884d"></span>884D</td>
 <td class="instruction">LD (HL),$00</td>
-<td class="comment-1" rowspan="1">Write 00 to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="884f"></span>884F</td>
 <td class="instruction">LD HL,$EFFF</td>
-<td class="comment-1" rowspan="2">Write 00 to *<a href="EFFF.html">EFFF</a>.</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="EFFF.html">Sound_Requests</a>, to stop the tune.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -172,10 +171,25 @@ Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 <td class="comment-1" rowspan="1">Call <a href="9052.html">Initialise_SubGame</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="8857"></span>
+<div class="comments">
+<div class="paragraph">
+The sub-game has finished.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/tune.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/tune.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8857"></span>8857</td>
 <td class="instruction">LD HL,$EFFF</td>
-<td class="comment-1" rowspan="2">Write 01 to *<a href="EFFF.html">EFFF</a>.</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="EFFF.html">Sound_Requests</a>, to start the tune again.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -186,13 +200,13 @@ Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="885c"></span>885C</td>
 <td class="instruction">LD IX,($EFF2)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="EFF2.html">Pointer_ActivePlayer</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active player's data, using *<a href="EFF2.html">Pointer_ActivePlayer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8860"></span>8860</td>
 <td class="instruction">LD A,($EFF4)</td>
-<td class="comment-1" rowspan="6">Copy the three bytes of *<a href="EFF4.html">ActivePlayerScore</a> to the current players score storage.</td>
+<td class="comment-1" rowspan="6">Copy the three bytes of *<a href="EFF4.html">ActivePlayerScore</a> to the current player's score storage.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -220,10 +234,20 @@ Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 <td class="instruction">LD (IX+$0C),A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="8872"></span>
+<div class="comments">
+<div class="paragraph">
+Work out the profit, by subtracting the cash which the player started with from the cash they have now.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8872"></span>8872</td>
 <td class="instruction">LD HL,($EFF2)</td>
-<td class="comment-1" rowspan="3">Loads a pointer to the current players cash balance into <span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="3">Load a pointer to the current player's cash balance into <span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -239,13 +263,13 @@ Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8879"></span>8879</td>
 <td class="instruction">LD DE,$EFF7</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="EFF7.html">ActivePlayerCash_01</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the cash they have now: <a href="EFF7.html">ActivePlayerCash_01</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="887c"></span>887C</td>
 <td class="instruction">LD BC,($EFF7)</td>
-<td class="comment-1" rowspan="2">Stash *<a href="EFF7.html">ActivePlayerCash_01</a> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the cash they have now on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -256,7 +280,7 @@ Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8881"></span>8881</td>
 <td class="instruction">LD B,$02</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=02.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 02 bytes.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -268,31 +292,40 @@ Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8886"></span>8886</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the cash they have now from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8887"></span>8887</td>
 <td class="instruction">LD (IX+$0D),C</td>
-<td class="comment-1" rowspan="1">Write <span class="register">C</span> to *<span class="register">IX</span>+0D.</td>
+<td class="comment-1" rowspan="2">Write it to the current player's cash balance.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="888a"></span>888A</td>
 <td class="instruction">LD (IX+$0E),B</td>
-<td class="comment-1" rowspan="1">Write <span class="register">B</span> to *<span class="register">IX</span>+0E.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="888d"></span>888D</td>
-<td class="instruction">JR C,<a href="883C.html#88ab">Handler_SubGame_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="883C.html#88ab">Handler_SubGame_0</a> if <span class="register">A</span> is lower.</td>
+<td class="instruction">JR C,<a href="883C.html#88ab">Handler_SubGame_CheckOutcome</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="883C.html#88ab">Handler_SubGame_CheckOutcome</a> if the sub-game cash is lower than the player's previous cash balance.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="888f"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#game_doesnt_end_when_cash_is_0000">Game Doesn't End When Cash is £0000</a>.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="888f"></span>888F</td>
 <td class="instruction">LD BC,($EFF7)</td>
-<td class="comment-1" rowspan="4">Jump to <a href="883C.html#88ab">Handler_SubGame_0</a> if *<a href="EFF7.html">ActivePlayerCash_01</a> is zero.</td>
+<td class="comment-1" rowspan="4">Jump to <a href="883C.html#88ab">Handler_SubGame_CheckOutcome</a> if the profit at *<a href="EFF7.html">ActivePlayerCash_01</a> is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -307,13 +340,23 @@ Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8895"></span>8895</td>
-<td class="instruction">JR Z,<a href="883C.html#88ab">Handler_SubGame_0</a></td>
+<td class="instruction">JR Z,<a href="883C.html#88ab">Handler_SubGame_CheckOutcome</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8897"></span>
+<div class="comments">
+<div class="paragraph">
+The player made a profit, so add it to their score as bonus points.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8897"></span>8897</td>
 <td class="instruction">LD DE,$FFFB</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=<a href="FFC7.html#fffb">FFFB</a>.</td>
+<td class="comment-1" rowspan="2">Move <span class="register">HL</span> back by 05 bytes, to the player's score.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -324,19 +367,18 @@ Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="889b"></span>889B</td>
 <td class="instruction">LD DE,$EFF7</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="EFF7.html">ActivePlayerCash_01</a>.</td>
+<td class="comment-1" rowspan="2">Set <span class="register">DE</span> to the player's score, and <span class="register">HL</span> to <a href="EFF7.html">ActivePlayerCash_01</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="889e"></span>889E</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="889f"></span>889F</td>
 <td class="instruction">LD B,$03</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=03.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 03 bytes.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -348,43 +390,51 @@ Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="88a4"></span>88A4</td>
 <td class="instruction">LD HL,$EFFA</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="EFFA.html">GameState_1</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 1 ("Has Bonus Points?") of *<a href="EFFA.html">GameState_1</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88a7"></span>88A7</td>
 <td class="instruction">SET 1,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 1 ("Has Bonus Points?") of *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88a9"></span>88A9</td>
 <td class="instruction">RES 0,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 0 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Reset bit 0 ("Location Cleaned Up"), as the message for the bonus points covers this too.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SubGame_0</td>
+<td class="routine-comment" colspan="5">
+<span id="88ab"></span>
+<div class="comments">
+<div class="paragraph">
+Did the player leave for any other reason than finishing the job?
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_SubGame_CheckOutcome</td>
 <td class="address-2"><span id="88ab"></span>88AB</td>
 <td class="instruction">LD HL,$EFFA</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="EFFA.html">GameState_1</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the game state: <a href="EFFA.html">GameState_1</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88ae"></span>88AE</td>
 <td class="instruction">BIT 4,(HL)</td>
-<td class="comment-1" rowspan="1">Test bit 4 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Call <a href="894F.html">Check_AffordToFly</a> if the player isn't "stranded".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88b0"></span>88B0</td>
 <td class="instruction">CALL Z,<a href="894F.html">Check_AffordToFly</a></td>
-<td class="comment-1" rowspan="1">Call <a href="894F.html">Check_AffordToFly</a> zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88b3"></span>88B3</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the game state.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -395,86 +445,104 @@ Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88b6"></span>88B6</td>
-<td class="instruction">JR Z,<a href="883C.html#88cd">Handler_SubGame_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="883C.html#88cd">Handler_SubGame_2</a> if <span class="register">A</span> is zero.</td>
+<td class="instruction">JR Z,<a href="883C.html#88cd">Handler_SubGame_Completed</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="883C.html#88cd">Handler_SubGame_Completed</a> if nothing went wrong.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88b8"></span>88B8</td>
 <td class="instruction">AND %00000100</td>
-<td class="comment-1" rowspan="1">Keep only bits 2.</td>
+<td class="comment-1" rowspan="1">Keep only bit 2.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88ba"></span>88BA</td>
-<td class="instruction">JR NZ,<a href="883C.html#88c2">Handler_SubGame_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="883C.html#88c2">Handler_SubGame_1</a> if <span class="register">A</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="883C.html#88c2">Handler_SubGame_Deported</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="883C.html#88c2">Handler_SubGame_Deported</a> if the player was deported.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88bc"></span>88BC</td>
 <td class="instruction">RES 7,(IX+$0F)</td>
-<td class="comment-1" rowspan="1">Reset bit 7 of *<span class="register">IX</span>+0F.</td>
+<td class="comment-1" rowspan="1">Mark the player as being out of the game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88c0"></span>88C0</td>
-<td class="instruction">JR <a href="883C.html#88fc">Handler_SubGame_5</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="883C.html#88fc">Handler_SubGame_5</a>.</td>
+<td class="instruction">JR <a href="883C.html#88fc">Handler_SubGame_ShowMap</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="883C.html#88fc">Handler_SubGame_ShowMap</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SubGame_1</td>
+<td class="routine-comment" colspan="5">
+<span id="88c2"></span>
+<div class="comments">
+<div class="paragraph">
+Trashman was deported, so send the player back to <a href="8E82.html">London_Location</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_SubGame_Deported</td>
 <td class="address-2"><span id="88c2"></span>88C2</td>
 <td class="instruction">LD BC,$8E82</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=<a href="8E82.html">London_Location</a>.</td>
+<td class="comment-1" rowspan="1">Load the address of the location, <a href="8E82.html">London_Location</a>, into <span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88c5"></span>88C5</td>
 <td class="instruction">LD (IX+$08),C</td>
-<td class="comment-1" rowspan="1">Write <span class="register">C</span> to *<span class="register">IX</span>+08.</td>
+<td class="comment-1" rowspan="2">Write this to the player's current location.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88c8"></span>88C8</td>
 <td class="instruction">LD (IX+$09),B</td>
-<td class="comment-1" rowspan="1">Write <span class="register">B</span> to *<span class="register">IX</span>+09.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88cb"></span>88CB</td>
-<td class="instruction">JR <a href="883C.html#88fc">Handler_SubGame_5</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="883C.html#88fc">Handler_SubGame_5</a>.</td>
+<td class="instruction">JR <a href="883C.html#88fc">Handler_SubGame_ShowMap</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="883C.html#88fc">Handler_SubGame_ShowMap</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SubGame_2</td>
+<td class="routine-comment" colspan="5">
+<span id="88cd"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing went wrong, so the location has been completed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_SubGame_Completed</td>
 <td class="address-2"><span id="88cd"></span>88CD</td>
 <td class="instruction">LD A,(IX+$0F)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">IX</span>+0F.</td>
+<td class="comment-1" rowspan="1">Fetch the player's state.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88d0"></span>88D0</td>
 <td class="instruction">AND %00000011</td>
-<td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1 (which player this is).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88d2"></span>88D2</td>
 <td class="instruction">LD L,(IX+$08)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+08.</td>
+<td class="comment-1" rowspan="2">Fetch the player's current location and store it in <span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88d5"></span>88D5</td>
 <td class="instruction">LD H,(IX+$09)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+09.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88d8"></span>88D8</td>
 <td class="instruction">LD BC,$0010</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=0010.</td>
+<td class="comment-1" rowspan="2">Move to the state of the location.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -485,109 +553,124 @@ Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="88dc"></span>88DC</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the player's bit in <span class="register">C</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88dd"></span>88DD</td>
 <td class="instruction">XOR (HL)</td>
-<td class="comment-1" rowspan="1">Flip the bits according to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Flip the player's bit in the state of the location.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88de"></span>88DE</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="88df"></span>
+<div class="comments">
+<div class="paragraph">
+Has this player completed every location now?
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88df"></span>88DF</td>
 <td class="instruction">LD HL,$8E92</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="8E82.html#8e92">London_State</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the state of the first location: <a href="8E82.html#8e92">London_State</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88e2"></span>88E2</td>
 <td class="instruction">LD DE,$0011</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0011.</td>
+<td class="comment-1" rowspan="1">The next state is 0011 bytes after the end of each name.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88e5"></span>88E5</td>
 <td class="instruction">LD B,$0E</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=0E.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 0E locations.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SubGame_3</td>
+<td class="asm-label">Handler_SubGame_CheckCompleted_Loop</td>
 <td class="address-2"><span id="88e7"></span>88E7</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">C</span>.</td>
+<td class="comment-1" rowspan="2">Test the player's bit in the state of this location.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88e8"></span>88E8</td>
 <td class="instruction">AND (HL)</td>
-<td class="comment-1" rowspan="1">Merge the bits from *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88e9"></span>88E9</td>
-<td class="instruction">JR Z,<a href="883C.html#88fc">Handler_SubGame_5</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="883C.html#88fc">Handler_SubGame_5</a> if <span class="register">A</span> is zero.</td>
+<td class="instruction">JR Z,<a href="883C.html#88fc">Handler_SubGame_ShowMap</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="883C.html#88fc">Handler_SubGame_ShowMap</a> if they haven't completed it.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SubGame_4</td>
+<td class="asm-label">Handler_SubGame_SkipName_Loop</td>
 <td class="address-2"><span id="88eb"></span>88EB</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="3">Move forward one byte at a time until the end of the location name (when bit 7 is set).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88ec"></span>88EC</td>
 <td class="instruction">BIT 7,(HL)</td>
-<td class="comment-1" rowspan="1">Test bit 7 of *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88ee"></span>88EE</td>
-<td class="instruction">JR Z,<a href="883C.html#88eb">Handler_SubGame_4</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="883C.html#88eb">Handler_SubGame_4</a> if <span class="register">HL</span> is zero.</td>
+<td class="instruction">JR Z,<a href="883C.html#88eb">Handler_SubGame_SkipName_Loop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88f0"></span>88F0</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Move to the state of the next location.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88f1"></span>88F1</td>
-<td class="instruction">DJNZ <a href="883C.html#88e7">Handler_SubGame_3</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="883C.html#88e7">Handler_SubGame_3</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="883C.html#88e7">Handler_SubGame_CheckCompleted_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the location counter by one and loop back to <a href="883C.html#88e7">Handler_SubGame_CheckCompleted_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88f3"></span>88F3</td>
 <td class="instruction">LD HL,$EFFA</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="EFFA.html">GameState_1</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 6 ("Completed All Locations") of *<a href="EFFA.html">GameState_1</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88f6"></span>88F6</td>
 <td class="instruction">SET 6,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 6 of *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88f8"></span>88F8</td>
 <td class="instruction">RES 7,(IX+$0F)</td>
-<td class="comment-1" rowspan="1">Reset bit 7 of *<span class="register">IX</span>+0F.</td>
+<td class="comment-1" rowspan="1">Mark the player as being out of the game.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SubGame_5</td>
+<td class="routine-comment" colspan="5">
+<span id="88fc"></span>
+<div class="comments">
+<div class="paragraph">
+The result is known now, so go back to the map.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_SubGame_ShowMap</td>
 <td class="address-2"><span id="88fc"></span>88FC</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Discard the return address, as this jumps back to the main loop instead.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -608,55 +691,66 @@ Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 <div class="paragraph">
 This entry point is used by the routine at <a href="8666.html">ChooseLocationOrTakeJob</a>.
 </div>
+<div class="paragraph">
+Tell the player what happened, and wait for the ticker to finish.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SubGame_6</td>
+<td class="asm-label">Handler_SubGame_ShowOutcome</td>
 <td class="address-2"><span id="8903"></span>8903</td>
 <td class="instruction">CALL <a href="823B.html">Messaging_GenerateTicker</a></td>
 <td class="comment-1" rowspan="1">Call <a href="823B.html">Messaging_GenerateTicker</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_SubGame_7</td>
+<td class="asm-label">Handler_SubGame_Ticker_Loop</td>
 <td class="address-2"><span id="8906"></span>8906</td>
 <td class="instruction">LD B,$01</td>
-<td class="comment-1" rowspan="2">Call <a href="8055.html">8055</a> with a count of 01.</td>
+<td class="comment-1" rowspan="2">Call <a href="8055.html">WaitWhileUpdatingMap</a> with a count of 01.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8908"></span>8908</td>
-<td class="instruction">CALL <a href="8055.html">$8055</a></td>
+<td class="instruction">CALL <a href="8055.html">WaitWhileUpdatingMap</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="890b"></span>890B</td>
 <td class="instruction">LD HL,$EFFB</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="EFFB.html">GameState_2</a>.</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="883C.html#8906">Handler_SubGame_Ticker_Loop</a> while the ticker is still on.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="890e"></span>890E</td>
 <td class="instruction">BIT 0,(HL)</td>
-<td class="comment-1" rowspan="1">Test bit 0 ("Ticker On/ Off") of *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8910"></span>8910</td>
-<td class="instruction">JR NZ,<a href="883C.html#8906">Handler_SubGame_7</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="883C.html#8906">Handler_SubGame_7</a> if <span class="register">HL</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="883C.html#8906">Handler_SubGame_Ticker_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8912"></span>
+<div class="comments">
+<div class="paragraph">
+It's the other player's turn, if they are still in the game.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8912"></span>8912</td>
 <td class="instruction">LD IX,($EFF2)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="EFF2.html">Pointer_ActivePlayer</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active player's data, using *<a href="EFF2.html">Pointer_ActivePlayer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8916"></span>8916</td>
 <td class="instruction">BIT 7,(IX+$0F)</td>
-<td class="comment-1" rowspan="2">Call <a href="8A84.html">HighScoreTable</a> if bit 7 of *<span class="register">IX</span>+0F is zero.</td>
+<td class="comment-1" rowspan="2">Call <a href="8A84.html">HighScoreTable</a> if this player is out of the game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -673,7 +767,7 @@ This entry point is used by the routine at <a href="8666.html">ChooseLocationOrT
 <td class="asm-label"></td>
 <td class="address-1"><span id="8920"></span>8920</td>
 <td class="instruction">JP NZ,<a href="8003.html#802c">GameLoop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="8003.html#802c">GameLoop</a> if <span class="register">HL</span> is not zero.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="8003.html#802c">GameLoop</a> if the newly active player is still in the game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -685,25 +779,33 @@ This entry point is used by the routine at <a href="8666.html">ChooseLocationOrT
 <td class="asm-label"></td>
 <td class="address-1"><span id="8926"></span>8926</td>
 <td class="instruction">JP NZ,<a href="8003.html#802c">GameLoop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="8003.html#802c">GameLoop</a> if <span class="register">HL</span> is not zero.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="8003.html#802c">GameLoop</a> if the newly active player is still in the game.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8929"></span>
+<div class="comments">
+<div class="paragraph">
+There is nobody left, so the game is over.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8929"></span>8929</td>
 <td class="instruction">LD HL,$EFFB</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="EFFB.html">GameState_2</a>.</td>
+<td class="comment-1" rowspan="3">Call <a href="8A84.html#8ae1">HighScoreTable_Display</a> if the high scores haven't just been shown (bit 6 of *<a href="EFFB.html">GameState_2</a> is not set).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="892c"></span>892C</td>
 <td class="instruction">BIT 6,(HL)</td>
-<td class="comment-1" rowspan="1">Test bit 6 of *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="892e"></span>892E</td>
-<td class="instruction">CALL Z,<a href="8A84.html#8ae1">HighScoreTable_6</a></td>
-<td class="comment-1" rowspan="1">Call <a href="8A84.html#8ae1">HighScoreTable_6</a> zero.</td>
+<td class="instruction">CALL Z,<a href="8A84.html#8ae1">HighScoreTable_Display</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -725,13 +827,13 @@ Prints "Change of control".
 <td class="asm-label"></td>
 <td class="address-1"><span id="8934"></span>8934</td>
 <td class="instruction">LD HL,$8E34</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="8E34.html">Messaging_ChangeControls</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="8E34.html">Messaging_ChangeControls</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8937"></span>8937</td>
 <td class="instruction">LD DE,$5069</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=5069 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 5069 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -753,13 +855,13 @@ Prints "or players reqd.".
 <td class="asm-label"></td>
 <td class="address-1"><span id="893d"></span>893D</td>
 <td class="instruction">LD HL,$8E45</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="8E45.html">Messaging_ChangePlayers</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="8E45.html">Messaging_ChangePlayers</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8940"></span>8940</td>
 <td class="instruction">LD DE,$5089</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=5089 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 5089 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -777,7 +879,7 @@ Prints "or players reqd.".
 <td class="asm-label"></td>
 <td class="address-1"><span id="8949"></span>8949</td>
 <td class="instruction">JP C,<a href="8003.html#800f">ShowMenu</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="8003.html#800f">ShowMenu</a> if <span class="register">HL</span> is lower.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="8003.html#800f">ShowMenu</a> if "Yes" was selected.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -798,8 +900,8 @@ Next: <a href="894F.html">894F</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/34876.html">Switch to decimal</a>.</div>

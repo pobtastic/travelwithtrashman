@@ -73,19 +73,19 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-b">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Data</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="47877.html">47877</a>
+Prev: <a href="49469.html">49469</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#49478">Map</a></td>
 <td class="next">
@@ -111,62 +111,155 @@ Next: <a href="49522.html">49522</a>
 <tr>
 <td class="asm-label">HongKong_Data</td>
 <td class="address-1"><span id="49478"></span>49478</td>
-<td class="instruction">DEFB 35,197,111,196,18,198,8,198</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="50467.html">HongKong_TileMap</a></td>
+<td class="comment-1" rowspan="1">Tile map: <a href="50467.html">HongKong_TileMap</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49480"></span>49480</td>
+<td class="instruction">DEFW <a href="50287.html">Graphics_HongKong_Tiles</a></td>
+<td class="comment-1" rowspan="1">Tile graphics: <a href="50287.html">Graphics_HongKong_Tiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49482"></span>49482</td>
+<td class="instruction">DEFW <a href="50706.html">HongKong_AttributeMap</a></td>
+<td class="comment-1" rowspan="1">Attribute map: <a href="50706.html">HongKong_AttributeMap</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49484"></span>49484</td>
+<td class="instruction">DEFW <a href="50696.html">HongKong_Palette</a></td>
+<td class="comment-1" rowspan="1">Palette: <a href="50696.html">HongKong_Palette</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49486"></span>49486</td>
-<td class="instruction">DEFB 7,109,198</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 7</td>
+<td class="comment-1" rowspan="1">Header and footer attribute: INK:
+WHITE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49487"></span>49487</td>
+<td class="instruction">DEFW <a href="50797.html">HongKong_CollisionMap</a></td>
+<td class="comment-1" rowspan="1">Collision map: <a href="50797.html">HongKong_CollisionMap</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49489"></span>49489</td>
-<td class="instruction">DEFW <a href="39474.html#43626">43626</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="43592.html#43626">HongKong_RubbishSprite</a></td>
+<td class="comment-1" rowspan="1">Rubbish sprite.</td>
 </tr>
 <tr>
 <td class="asm-label">HongKong_SubGame</td>
 <td class="address-1"><span id="49491"></span>49491</td>
 <td class="instruction">DEFW <a href="50027.html">Handler_HongKong</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Location subgame routine.</td>
 </tr>
 <tr>
 <td class="asm-label">HongKong_SetUp</td>
 <td class="address-1"><span id="49493"></span>49493</td>
 <td class="instruction">DEFW <a href="49522.html">HongKong_Initialise</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Initialisation routine.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49495"></span>49495</td>
-<td class="instruction">DEFB 32,124,96,196,1,0,16,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="30912.html#31776">31776</a></td>
+<td class="comment-1" rowspan="1">Trashman's starting position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49497"></span>49497</td>
+<td class="instruction">DEFW <a href="50272.html">Messaging_HongKong_Greeting</a></td>
+<td class="comment-1" rowspan="1">Message for bumping into someone.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49499"></span>49499</td>
+<td class="instruction">DEFB 1,0</td>
+<td class="comment-1" rowspan="1">Running costs (in BCD).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49501"></span>49501</td>
+<td class="instruction">DEFB 16,0</td>
+<td class="comment-1" rowspan="1">Cash earned for each piece of rubbish (in BCD).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49503"></span>49503</td>
-<td class="instruction">DEFB 32,0,0,64,0,100,144,118</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 32,0,0</td>
+<td class="comment-1" rowspan="1">Points earned for each piece of rubbish (in BCD).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49506"></span>49506</td>
+<td class="instruction">DEFB 64,0</td>
+<td class="comment-1" rowspan="1">Fine for bumping into someone (in BCD).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49508"></span>49508</td>
+<td class="instruction">DEFB 100</td>
+<td class="comment-1" rowspan="1">Number of pieces of rubbish.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49509"></span>49509</td>
+<td class="instruction">DEFW <a href="24576.html#30352">30352</a></td>
+<td class="comment-1" rowspan="1">First character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49511"></span>49511</td>
-<td class="instruction">DEFB 9,163,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="41737.html">Graphics_HongKong_Characters</a></td>
+<td class="comment-1" rowspan="1">Character sprites.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49513"></span>49513</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Falling rubbish (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49515"></span>49515</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Falling rubbish sprites (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49517"></span>49517</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">First position where falling rubbish can land (not used).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="49519"></span>49519</td>
-<td class="instruction">DEFB 255,5,7</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 255</td>
+<td class="comment-1" rowspan="1">Mask for the random delay between falling rubbish.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49520"></span>49520</td>
+<td class="instruction">DEFB 5</td>
+<td class="comment-1" rowspan="1">Attribute for Trashman.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="49521"></span>49521</td>
+<td class="instruction">DEFB 7</td>
+<td class="comment-1" rowspan="1">Number of frames between moves for Trashman.</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="47877.html">47877</a>
+Prev: <a href="49469.html">49469</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#49478">Map</a></td>
 <td class="next">
@@ -175,8 +268,8 @@ Next: <a href="49522.html">49522</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/C146.html">Switch to hexadecimal</a>.</div>

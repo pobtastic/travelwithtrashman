@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Routine at 58098</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Routine at 58098. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Routine at 58098" />
+<meta property="og:description" content="Travel With Trashman: Routine at 58098. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/58098.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/58098.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Routine at 58098",
+"name": "Travel With Trashman: Routine at 58098",
+"description": "Travel With Trashman: Routine at 58098. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/58098.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 58098"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/58098.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58068.html">58068</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58098">Map</a></td>
+<td class="next">
+Next: <a href="58159.html">58159</a>
+</td>
+</tr>
+</table>
+<div class="description">58098: Animate Pounding</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="57748.html">Handler_Kanyu</a>.
+</div>
+<div class="paragraph">
+Animates the two people who are pounding at the bottom left, by changing the middle column of their sprite.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Animate_Pounding</td>
+<td class="address-2"><span id="58098"></span>58098</td>
+<td class="instruction">LD HL,29242</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="24576.html#29242">29242</a> by one, and return if it is not zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58101"></span>58101</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58102"></span>58102</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58103"></span>58103</td>
+<td class="instruction">LD (HL),25</td>
+<td class="comment-1" rowspan="1">Write 25 to *<a href="24576.html#29242">29242</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58105"></span>58105</td>
+<td class="instruction">LD HL,58398</td>
+<td class="comment-1" rowspan="1">Use the graphics for the first frame: <a href="58326.html#58398">58398</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58108"></span>58108</td>
+<td class="instruction">LD A,(29241)</td>
+<td class="comment-1" rowspan="1">Fetch the current frame from *<a href="24576.html#29241">SubGame_Workspace</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58111"></span>58111</td>
+<td class="instruction">XOR %00000001</td>
+<td class="comment-1" rowspan="1">Flip bit 0, to use the other frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58113"></span>58113</td>
+<td class="instruction">LD (29241),A</td>
+<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="24576.html#29241">SubGame_Workspace</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58116"></span>58116</td>
+<td class="instruction">JR Z,<a href="58098.html#58121">Animate_Pounding_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="58098.html#58121">Animate_Pounding_Draw</a> if it's time for the first frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58118"></span>58118</td>
+<td class="instruction">LD HL,58350</td>
+<td class="comment-1" rowspan="1">Use the graphics for the second frame: <a href="58326.html#58350">58350</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Animate_Pounding_Draw</td>
+<td class="address-2"><span id="58121"></span>58121</td>
+<td class="instruction">LD B,3</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for three cells.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58123"></span>58123</td>
+<td class="instruction">LD DE,8</td>
+<td class="comment-1" rowspan="1">Both the graphics and the sprite cells are 8 bytes long.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58126"></span>58126</td>
+<td class="instruction">LD IX,29656</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the middle column of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label">Animate_Pounding_Loop</td>
+<td class="address-2"><span id="58130"></span>58130</td>
+<td class="instruction">LD (IX+2),L</td>
+<td class="comment-1" rowspan="2">Write the graphic address to the sprite cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58133"></span>58133</td>
+<td class="instruction">LD (IX+3),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58136"></span>58136</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="2">Move to the next graphic and the next sprite cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58137"></span>58137</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58139"></span>58139</td>
+<td class="instruction">DJNZ <a href="58098.html#58130">Animate_Pounding_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the cell counter by one and loop back to <a href="58098.html#58130">Animate_Pounding_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="58141"></span>
+<div class="comments">
+<div class="paragraph">
+Redraw all three cells.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58141"></span>58141</td>
+<td class="instruction">LD HL,31752</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the position of the top cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58144"></span>58144</td>
+<td class="instruction">CALL <a href="39188.html">MarkCellForRedrawing</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39188.html">MarkCellForRedrawing</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58147"></span>58147</td>
+<td class="instruction">LD HL,31816</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the position of the middle cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58150"></span>58150</td>
+<td class="instruction">CALL <a href="39188.html">MarkCellForRedrawing</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39188.html">MarkCellForRedrawing</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58153"></span>58153</td>
+<td class="instruction">LD HL,31880</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the position of the bottom cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="58156"></span>58156</td>
+<td class="instruction">JP <a href="39188.html">MarkCellForRedrawing</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39188.html">MarkCellForRedrawing</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58068.html">58068</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58098">Map</a></td>
+<td class="next">
+Next: <a href="58159.html">58159</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../../asm/E2F2.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

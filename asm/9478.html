@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -93,226 +93,306 @@ Next: <a href="94CC.html">94CC</a>
 </td>
 </tr>
 </table>
-<div class="description">9478: Routine at 9478</div>
+<div class="description">9478: Erase Sprite Cell</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Removes a sprite cell from the chain of items at a position. Every item above it has a copy of its flags, so these are removed as well.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Pointer to the sprite cell</td>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Position (address in the cell pointer table)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Erase_SpriteCell</td>
+<td class="address-2"><span id="9478"></span>9478</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="3">Fetch the flags and the priority of the sprite cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9479"></span>9479</td>
+<td class="instruction">LD A,(DE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="947a"></span>947A</td>
+<td class="instruction">DEC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="947b"></span>947B</td>
+<td class="instruction">AND %11111000</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-7 (the flags).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="947d"></span>947D</td>
+<td class="instruction">LD ($99A9),A</td>
+<td class="comment-1" rowspan="1">Write the flags to *<a href="99A3.html#99a9">Sprite_TemporaryByte</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9480"></span>9480</td>
+<td class="instruction">LD BC,$0005</td>
+<td class="comment-1" rowspan="1">Set <span class="register">BC</span> to 0005, the distance to the "item below" pointer.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9483"></span>
+<div class="comments">
+<div class="paragraph">
+Work down through the items in the chain.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="address-2"><span id="9478"></span>9478</td>
-<td class="instruction">INC DE</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">DE</span> by one.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="9479"></span>9479</td>
-<td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="947a"></span>947A</td>
-<td class="instruction">DEC DE</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">DE</span> by one.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="947b"></span>947B</td>
-<td class="instruction">AND %11111000</td>
-<td class="comment-1" rowspan="1">Keep only bits 3-7.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="947d"></span>947D</td>
-<td class="instruction">LD ($99A9),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="9969.html#99a9">99A9</a>.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="9480"></span>9480</td>
-<td class="instruction">LD BC,$0005</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0005.</td>
-</tr>
-<tr>
+<td class="asm-label">Erase_SpriteCell_Loop</td>
 <td class="address-2"><span id="9483"></span>9483</td>
 <td class="instruction">LD L,(IX+$01)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+01.</td>
+<td class="comment-1" rowspan="2">Fetch the address of the next item in the chain.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9486"></span>9486</td>
 <td class="instruction">LD H,(IX+$00)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+00.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9489"></span>9489</td>
 <td class="instruction">SET 2,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 2 of *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Mark the item as needing to be redrawn.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="948b"></span>948B</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the item address on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="948c"></span>948C</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9478.html#94aa">Erase_SpriteCell_Remove</a> if this is the sprite cell to remove.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="948d"></span>948D</td>
 <td class="instruction">SBC HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">DE</span> (with carry).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="948f"></span>948F</td>
-<td class="instruction">JR Z,<a href="9478.html#94aa">$94AA</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9478.html#94aa">94AA</a> if <span class="register">DE</span> is zero.</td>
+<td class="instruction">JR Z,<a href="9478.html#94aa">Erase_SpriteCell_Remove</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9491"></span>9491</td>
 <td class="instruction">POP IX</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">IX</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the item address from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9493"></span>9493</td>
 <td class="instruction">LD A,($99A9)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9969.html#99a9">99A9</a>.</td>
+<td class="comment-1" rowspan="3">Remove the flags of the sprite cell from this item.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9496"></span>9496</td>
 <td class="instruction">XOR (IX+$00)</td>
-<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9499"></span>9499</td>
 <td class="instruction">LD (IX+$00),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">IX</span>+00.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="949c"></span>949C</td>
 <td class="instruction">LD A,(IX+$05)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="9478.html#94a7">94A7</a> if *<span class="register">IX</span>+05 is equal to 00.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9478.html#94a7">Erase_SpriteCell_Hidden</a> if this is the background, so there is nothing below.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="949f"></span>949F</td>
 <td class="instruction">CP $00</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94a1"></span>94A1</td>
-<td class="instruction">JR Z,<a href="9478.html#94a7">$94A7</a></td>
+<td class="instruction">JR Z,<a href="9478.html#94a7">Erase_SpriteCell_Hidden</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94a3"></span>94A3</td>
 <td class="instruction">ADD IX,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">BC</span>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the "item below" pointer.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94a5"></span>94A5</td>
-<td class="instruction">JR <a href="9478.html#9483">$9483</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9478.html#9483">9483</a>.</td>
+<td class="instruction">JR <a href="9478.html#9483">Erase_SpriteCell_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9478.html#9483">Erase_SpriteCell_Loop</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="94a7"></span>
+<div class="comments">
+<div class="paragraph">
+The sprite cell isn't in the chain, as it was completely hidden.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Erase_SpriteCell_Hidden</td>
 <td class="address-2"><span id="94a7"></span>94A7</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the position from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94a8"></span>94A8</td>
-<td class="instruction">JR <a href="9478.html#94c3">$94C3</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9478.html#94c3">94C3</a>.</td>
+<td class="instruction">JR <a href="9478.html#94c3">Erase_SpriteCell_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9478.html#94c3">Erase_SpriteCell_Next</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="94aa"></span>
+<div class="comments">
+<div class="paragraph">
+Take the sprite cell out of the chain.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Erase_SpriteCell_Remove</td>
 <td class="address-2"><span id="94aa"></span>94AA</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the item address from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94ab"></span>94AB</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
+<td class="comment-1" rowspan="6">Point the item above at the item below.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94ac"></span>94AC</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94ad"></span>94AD</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94ae"></span>94AE</td>
 <td class="instruction">LD L,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94af"></span>94AF</td>
 <td class="instruction">LD (IX+$00),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">IX</span>+00.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94b2"></span>94B2</td>
 <td class="instruction">LD (IX+$01),L</td>
-<td class="comment-1" rowspan="1">Write <span class="register">L</span> to *<span class="register">IX</span>+01.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94b5"></span>94B5</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Mark the item below as needing to be redrawn.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94b6"></span>94B6</td>
 <td class="instruction">SET 2,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 2 of *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94b8"></span>94B8</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the position from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94b9"></span>94B9</td>
 <td class="instruction">LD HL,($99A7)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="9969.html#99a7">99A7</a>.</td>
+<td class="comment-1" rowspan="6">Add the position to the redraw list.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94bc"></span>94BC</td>
 <td class="instruction">LD (HL),C</td>
-<td class="comment-1" rowspan="1">Write <span class="register">C</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94bd"></span>94BD</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94be"></span>94BE</td>
 <td class="instruction">LD (HL),B</td>
-<td class="comment-1" rowspan="1">Write <span class="register">B</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94bf"></span>94BF</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94c0"></span>94C0</td>
 <td class="instruction">LD ($99A7),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="9969.html#99a7">99A7</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="94c3"></span>
+<div class="comments">
+<div class="paragraph">
+Move down to the next row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Erase_SpriteCell_Next</td>
 <td class="address-2"><span id="94c3"></span>94C3</td>
 <td class="instruction">LD IX,$0040</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=0040.</td>
+<td class="comment-1" rowspan="2">Point <span class="register">IX</span> at the position of the cell below.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94c7"></span>94C7</td>
 <td class="instruction">ADD IX,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="94c9"></span>94C9</td>
-<td class="instruction">JP <a href="9465.html">$9465</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9465.html">9465</a>.</td>
+<td class="instruction">JP <a href="9465.html">Next_SpriteCell</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9465.html">Next_SpriteCell</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -327,8 +407,8 @@ Next: <a href="94CC.html">94CC</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/38008.html">Switch to decimal</a>.</div>

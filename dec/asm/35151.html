@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -117,7 +117,7 @@ Used by the routines at <a href="34406.html">ChooseLocationOrTakeJob</a> and <a 
 <td class="asm-label">Check_AffordToFly</td>
 <td class="address-2"><span id="35151"></span>35151</td>
 <td class="instruction">LD L,(IX+8)</td>
-<td class="comment-1" rowspan="2">Fetch the players current location and store it in <span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Fetch the player's current location and store it in <span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -155,7 +155,7 @@ Used by the routines at <a href="34406.html">ChooseLocationOrTakeJob</a> and <a 
 <td class="asm-label"></td>
 <td class="address-1"><span id="35164"></span>35164</td>
 <td class="instruction">LD L,(IX+13)</td>
-<td class="comment-1" rowspan="2">Loads the active players cash balance into <span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Load the active player's cash balance into <span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -163,10 +163,20 @@ Used by the routines at <a href="34406.html">ChooseLocationOrTakeJob</a> and <a 
 <td class="instruction">LD H,(IX+14)</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="35170"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#game_doesnt_end_when_cash_is_0000">Game Doesn't End When Cash is £0000</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35170"></span>35170</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Subtract the cost of the destination from the active players cash balance.</td>
+<td class="comment-1" rowspan="2">Subtract the cost of the destination from the active player's cash balance.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -219,8 +229,8 @@ Next: <a href="35180.html">35180</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/894F.html">Switch to hexadecimal</a>.</div>

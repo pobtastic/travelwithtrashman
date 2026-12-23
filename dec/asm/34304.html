@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -125,13 +125,13 @@ Prints "Score  Trashman           Cash".
 <td class="asm-label">Print_Header</td>
 <td class="address-2"><span id="34304"></span>34304</td>
 <td class="instruction">LD HL,35912</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="35912.html">Messaging_Header</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="35912.html">Messaging_Header</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34307"></span>34307</td>
 <td class="instruction">LD DE,16385</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=16385 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 16385 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -153,13 +153,13 @@ Prints the name of the current player.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34313"></span>34313</td>
 <td class="instruction">LD HL,(61426)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="61426.html">Pointer_ActivePlayer</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the active player's name, using *<a href="61426.html">Pointer_ActivePlayer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34316"></span>34316</td>
 <td class="instruction">LD DE,16401</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=16401 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 16401 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -172,7 +172,7 @@ Prints the name of the current player.
 <span id="34322"></span>
 <div class="comments">
 <div class="paragraph">
-Prints the players score.
+Prints the player's score.
 </div>
 </div>
 </td>
@@ -181,7 +181,7 @@ Prints the players score.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34322"></span>34322</td>
 <td class="instruction">LD DE,4</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=0004.</td>
+<td class="comment-1" rowspan="2">Move <span class="register">HL</span> to the most significant byte of the score.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -192,13 +192,13 @@ Prints the players score.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34326"></span>34326</td>
 <td class="instruction">LD DE,16417</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=16417 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 16417 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34329"></span>34329</td>
 <td class="instruction">LD BC,515</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0515.</td>
+<td class="comment-1" rowspan="1">Set the number format in <span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -220,13 +220,13 @@ Prints "in".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34335"></span>34335</td>
 <td class="instruction">LD HL,35942</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="35942.html">Messaging_In</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="35942.html">Messaging_In</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34338"></span>34338</td>
 <td class="instruction">LD DE,16425</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=16425 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 16425 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -248,25 +248,23 @@ Prepare to fetch and print the location name.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34344"></span>34344</td>
 <td class="instruction">LD IX,(61426)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="61426.html">Pointer_ActivePlayer</a>.</td>
+<td class="comment-1" rowspan="3">Fetch the player's current location and store it in <span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34348"></span>34348</td>
 <td class="instruction">LD L,(IX+8)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+8.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34351"></span>34351</td>
 <td class="instruction">LD H,(IX+9)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+9.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34354"></span>34354</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="2">Increment <span class="register">HL</span> by two.</td>
+<td class="comment-1" rowspan="2">Move to the map co-ordinates of the location.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -277,25 +275,23 @@ Prepare to fetch and print the location name.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34356"></span>34356</td>
 <td class="instruction">LD E,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="3">Load the map co-ordinates into <span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34357"></span>34357</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34358"></span>34358</td>
 <td class="instruction">LD D,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34359"></span>34359</td>
 <td class="instruction">LD (30725),DE</td>
-<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="30725.html">CurrentLocationCoordinates</a>.</td>
+<td class="comment-1" rowspan="1">Write them to *<a href="30725.html">CurrentLocationCoordinates</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -311,7 +307,7 @@ Point <span class="register">HL</span> to the location name, and print it.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34363"></span>34363</td>
 <td class="instruction">LD DE,14</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=0014.</td>
+<td class="comment-1" rowspan="2">Move to the location name.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -322,7 +318,7 @@ Point <span class="register">HL</span> to the location name, and print it.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34367"></span>34367</td>
 <td class="instruction">LD DE,16427</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=16427 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 16427 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -331,34 +327,43 @@ Point <span class="register">HL</span> to the location name, and print it.
 <td class="comment-1" rowspan="1">Call <a href="35389.html">Print_String</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="34373"></span>
+<div class="comments">
+<div class="paragraph">
+Clear anything left over from a longer name.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34373"></span>34373</td>
 <td class="instruction">LD A,58</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=58.</td>
+<td class="comment-1" rowspan="2">Count the characters between the end of the name and the cash.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34375"></span>34375</td>
 <td class="instruction">SUB E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=<span class="register">E</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34376"></span>34376</td>
 <td class="instruction">JR Z,<a href="34304.html#34383">Print_CashRemaining</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="34304.html#34383">Print_CashRemaining</a> if <span class="register">HL</span> is zero.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="34304.html#34383">Print_CashRemaining</a> if there aren't any.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34378"></span>34378</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Move the screen buffer address to <span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34379"></span>34379</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the number of characters in <span class="register">C</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -380,13 +385,13 @@ Prints "£".
 <td class="asm-label">Print_CashRemaining</td>
 <td class="address-2"><span id="34383"></span>34383</td>
 <td class="instruction">LD DE,16442</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=16442 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 16442 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34386"></span>34386</td>
 <td class="instruction">LD HL,35878</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="35878.html">Messaging_£</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="35878.html">Messaging_£</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -408,13 +413,12 @@ Prints the amount of cash remaining for the active player.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34392"></span>34392</td>
 <td class="instruction">LD HL,(61426)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="61426.html">Pointer_ActivePlayer</a>.</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the most significant byte of the player's cash.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34395"></span>34395</td>
 <td class="instruction">LD BC,14</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=0014.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -425,7 +429,7 @@ Prints the amount of cash remaining for the active player.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34399"></span>34399</td>
 <td class="instruction">LD BC,514</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0514.</td>
+<td class="comment-1" rowspan="1">Set the number format in <span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -452,8 +456,8 @@ Next: <a href="34406.html">34406</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/8600.html">Switch to hexadecimal</a>.</div>

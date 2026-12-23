@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Data at BA4E</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Data at BA4E. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Data at BA4E" />
+<meta property="og:description" content="Travel With Trashman: Data at BA4E. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/BA4E.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/BA4E.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Data at BA4E",
+"name": "Travel With Trashman: Data at BA4E",
+"description": "Travel With Trashman: Data at BA4E. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/BA4E.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at BA4E"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/BA4E.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B83A.html">B83A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ba4e">Map</a></td>
+<td class="next">
+Next: <a href="BA76.html">BA76</a>
+</td>
+</tr>
+</table>
+<div class="description">BA4E: Graphics: Bull's Feet</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ba4e"></span>
+<div class="comments">
+<div class="paragraph">
+For each direction, the sprite cell to change and the other graphic to use. These are swapped while the bull is standing still.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Bull_Feet</td>
+<td class="address-1"><span id="ba4e"></span>BA4E</td>
+<td class="instruction">DEFW $728A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba50"></span>BA50</td>
+<td class="instruction">DEFW <a href="BA4E.html#ba5e">$BA5E</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba52"></span>BA52</td>
+<td class="instruction">DEFW $727A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba54"></span>BA54</td>
+<td class="instruction">DEFW <a href="BA4E.html#ba66">$BA66</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba56"></span>BA56</td>
+<td class="instruction">DEFW $727A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba58"></span>BA58</td>
+<td class="instruction">DEFW <a href="BA4E.html#ba6e">$BA6E</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba5a"></span>BA5A</td>
+<td class="instruction">DEFW $726A</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba5c"></span>BA5C</td>
+<td class="instruction">DEFW <a href="B83A.html#b9e2">$B9E2</a></td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba5e"></span>BA5E</td>
+<td class="instruction">DEFB $FE,$7E,$1A,$32,$6E,$60,$30,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg47710_56x4" src="../images/udgs/udg47710_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba66"></span>BA66</td>
+<td class="instruction">DEFB $7A,$7A,$7A,$5A,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg47718_56x4" src="../images/udgs/udg47718_56x4.png" /></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba6e"></span>BA6E</td>
+<td class="instruction">DEFB $7F,$7E,$58,$4C,$76,$06,$0C,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg47726_56x4" src="../images/udgs/udg47726_56x4.png" /></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="B83A.html">B83A</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ba4e">Map</a></td>
+<td class="next">
+Next: <a href="BA76.html">BA76</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../dec/asm/47694.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

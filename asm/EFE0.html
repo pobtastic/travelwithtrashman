@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
@@ -98,6 +98,9 @@ Next: <a href="EFEF.html">EFEF</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Used by the routines at <a href="83AA.html">GameMenu</a> and <a href="85E7.html">Handler_Controls</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -115,19 +118,19 @@ Right.
 <td class="asm-label">ActiveKeyMap</td>
 <td class="address-1"><span id="efe0"></span>EFE0</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1">Port.</td>
+<td class="comment-1" rowspan="1">Low byte of the port.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efe1"></span>EFE1</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1">Key value.</td>
+<td class="comment-1" rowspan="1">High byte of the port.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efe2"></span>EFE2</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1">Modifier.</td>
+<td class="comment-1" rowspan="1">The bit for this control.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -143,19 +146,19 @@ Down.
 <td class="asm-label"></td>
 <td class="address-1"><span id="efe3"></span>EFE3</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1">Port.</td>
+<td class="comment-1" rowspan="1">Low byte of the port.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efe4"></span>EFE4</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1">Key value.</td>
+<td class="comment-1" rowspan="1">High byte of the port.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efe5"></span>EFE5</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1">Modifier.</td>
+<td class="comment-1" rowspan="1">The bit for this control.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -171,19 +174,19 @@ Left.
 <td class="asm-label"></td>
 <td class="address-1"><span id="efe6"></span>EFE6</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1">Port.</td>
+<td class="comment-1" rowspan="1">Low byte of the port.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efe7"></span>EFE7</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1">Key value.</td>
+<td class="comment-1" rowspan="1">High byte of the port.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efe8"></span>EFE8</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1">Modifier.</td>
+<td class="comment-1" rowspan="1">The bit for this control.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -199,19 +202,19 @@ Up.
 <td class="asm-label"></td>
 <td class="address-1"><span id="efe9"></span>EFE9</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1">Port.</td>
+<td class="comment-1" rowspan="1">Low byte of the port.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efea"></span>EFEA</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1">Key value.</td>
+<td class="comment-1" rowspan="1">High byte of the port.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efeb"></span>EFEB</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1">Modifier.</td>
+<td class="comment-1" rowspan="1">The bit for this control.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -227,19 +230,19 @@ Fire.
 <td class="asm-label"></td>
 <td class="address-1"><span id="efec"></span>EFEC</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1">Port.</td>
+<td class="comment-1" rowspan="1">Low byte of the port.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efed"></span>EFED</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1">Key value.</td>
+<td class="comment-1" rowspan="1">High byte of the port.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="efee"></span>EFEE</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1">Modifier.</td>
+<td class="comment-1" rowspan="1">The bit for this control.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -254,8 +257,8 @@ Next: <a href="EFEF.html">EFEF</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/61408.html">Switch to decimal</a>.</div>

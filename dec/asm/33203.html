@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,7 @@ Next: <a href="33236.html">33236</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="32853.html">32853</a>.
+Used by the routine at <a href="32853.html">WaitWhileUpdatingMap</a>.
 </div>
 </div>
 </td>
@@ -118,7 +118,7 @@ Starting with the first location, London.
 <td class="asm-label">FlashLocationMapPoints</td>
 <td class="address-2"><span id="33203"></span>33203</td>
 <td class="instruction">LD IX,36482</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="36482.html">London_Location</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first location: <a href="36482.html">London_Location</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -174,13 +174,13 @@ All locations end with the string for the location name, so now move through the
 <td class="asm-label">CheckTerminator_Loop</td>
 <td class="address-2"><span id="33224"></span>33224</td>
 <td class="instruction">BIT 7,(IX+0)</td>
-<td class="comment-1" rowspan="1">Test bit 7 of *<span class="register">IX</span>+0.</td>
+<td class="comment-1" rowspan="1">Is this the last character of the location name?</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33228"></span>33228</td>
 <td class="instruction">INC IX</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">IX</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next character of the location name.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -219,8 +219,8 @@ Next: <a href="33236.html">33236</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/81B3.html">Switch to hexadecimal</a>.</div>

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Routine at 38926</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Routine at 38926. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Routine at 38926" />
+<meta property="og:description" content="Travel With Trashman: Routine at 38926. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/38926.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/38926.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Routine at 38926",
+"name": "Travel With Trashman: Routine at 38926",
+"description": "Travel With Trashman: Routine at 38926. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/38926.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 38926"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/38926.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="38871.html">38871</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#38926">Map</a></td>
+<td class="next">
+Next: <a href="39083.html">39083</a>
+</td>
+</tr>
+</table>
+<div class="description">38926: Handler: Falling Rubbish</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routines at <a href="46759.html">Handler_Madrid_FallingRubbish</a>, <a href="49690.html">Handler_Dragon</a>, <a href="51126.html">Handler_Moscow</a>, <a href="54700.html">Handler_Samoa</a>, <a href="56971.html">NewOrleans_Initialise</a> and <a href="57748.html">Handler_Kanyu</a>.
+</div>
+<div class="paragraph">
+Moves the piece of rubbish which is falling into the playarea by two pixels. This only returns to the calling routine when it's time to launch another piece; at any other time it discards the return address, and so returns from the calling routine too.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_FallingRubbish</td>
+<td class="address-2"><span id="38926"></span>38926</td>
+<td class="instruction">LD HL,(39399)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the falling rubbish, using *<a href="39364.html#39399">ActiveSubGameFallingRubbish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38929"></span>38929</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="3">Jump to <a href="38926.html#38951">FallingRubbish_Move</a> if there is something falling.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38931"></span>38931</td>
+<td class="instruction">CP (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38932"></span>38932</td>
+<td class="instruction">JR NZ,<a href="38926.html#38951">FallingRubbish_Move</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38934"></span>38934</td>
+<td class="instruction">LD A,(39339)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="38926.html#39021">FallingRubbish_Return</a> if *<a href="39331.html#39339">Rubbish_OnGround</a> has reached the maximum of 80.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38937"></span>38937</td>
+<td class="instruction">CP 80</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38939"></span>38939</td>
+<td class="instruction">JR Z,<a href="38926.html#39021">FallingRubbish_Return</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38941"></span>38941</td>
+<td class="instruction">LD IX,(39399)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish, using *<a href="39364.html#39399">ActiveSubGameFallingRubbish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38945"></span>38945</td>
+<td class="instruction">DEC (IX+7)</td>
+<td class="comment-1" rowspan="2">Decrease the delay by one, and return if it's now zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38948"></span>38948</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38949"></span>38949</td>
+<td class="instruction">JR <a href="38926.html#39021">FallingRubbish_Return</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="38926.html#39021">FallingRubbish_Return</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38951"></span>
+<div class="comments">
+<div class="paragraph">
+Move the falling rubbish.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FallingRubbish_Move</td>
+<td class="address-2"><span id="38951"></span>38951</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="2">Decrease the number of pixels left to fall by two.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38952"></span>38952</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38953"></span>38953</td>
+<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38956"></span>38956</td>
+<td class="instruction">LD IX,(39399)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish, using *<a href="39364.html#39399">ActiveSubGameFallingRubbish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38960"></span>38960</td>
+<td class="instruction">LD A,(IX+0)</td>
+<td class="comment-1" rowspan="1">Fetch the number of pixels left to fall.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38963"></span>38963</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38965"></span>38965</td>
+<td class="instruction">JR NZ,<a href="38926.html#39023">FallingRubbish_Scroll</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="38926.html#39023">FallingRubbish_Scroll</a> if it's still within the same cell.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38967"></span>
+<div class="comments">
+<div class="paragraph">
+The rubbish has moved into the next cell down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38967"></span>38967</td>
+<td class="instruction">LD BC,(39401)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at the falling rubbish sprites, using *<a href="39364.html#39401">ActiveSubGameFallingRubbishSprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38971"></span>38971</td>
+<td class="instruction">CALL <a href="37891.html">Erase_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37891.html">Erase_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38974"></span>38974</td>
+<td class="instruction">LD IX,(39399)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish, using *<a href="39364.html#39399">ActiveSubGameFallingRubbish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38978"></span>38978</td>
+<td class="instruction">LD A,(IX+4)</td>
+<td class="comment-1" rowspan="5">Move the position down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38981"></span>38981</td>
+<td class="instruction">ADD A,64</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38983"></span>38983</td>
+<td class="instruction">LD (IX+4),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38986"></span>38986</td>
+<td class="instruction">JR NC,<a href="38926.html#38991">FallingRubbish_CheckLanded</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38988"></span>38988</td>
+<td class="instruction">INC (IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label">FallingRubbish_CheckLanded</td>
+<td class="address-2"><span id="38991"></span>38991</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="3">Jump to <a href="38926.html#39003">Draw_FallingRubbish</a> if the rubbish hasn't landed yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38993"></span>38993</td>
+<td class="instruction">CP (IX+0)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38996"></span>38996</td>
+<td class="instruction">JR NZ,<a href="38926.html#39003">Draw_FallingRubbish</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38998"></span>38998</td>
+<td class="instruction">CALL <a href="38754.html">Drop_Rubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38754.html">Drop_Rubbish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39001"></span>39001</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Discard the return address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39002"></span>39002</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39003"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="39154.html">Launch_FallingRubbish</a>.
+</div>
+<div class="paragraph">
+Draw the falling rubbish at its new position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Draw_FallingRubbish</td>
+<td class="address-2"><span id="39003"></span>39003</td>
+<td class="instruction">LD IX,(39401)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish sprites, using *<a href="39364.html#39401">ActiveSubGameFallingRubbishSprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39007"></span>39007</td>
+<td class="instruction">CALL <a href="38342.html">Build_Sprite</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38342.html">Build_Sprite</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39010"></span>39010</td>
+<td class="instruction">LD IX,(39399)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish, using *<a href="39364.html#39399">ActiveSubGameFallingRubbish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39014"></span>39014</td>
+<td class="instruction">LD BC,(39401)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at the falling rubbish sprites, using *<a href="39364.html#39401">ActiveSubGameFallingRubbishSprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39018"></span>39018</td>
+<td class="instruction">CALL <a href="37918.html">Draw_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37918.html">Draw_Character</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39021"></span>
+<div class="comments">
+<div class="paragraph">
+There is nothing more to do, so skip the rest of the calling routine.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FallingRubbish_Return</td>
+<td class="address-2"><span id="39021"></span>39021</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Discard the return address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39022"></span>39022</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="39023"></span>
+<div class="comments">
+<div class="paragraph">
+Scroll the graphics down by two pixels, by moving the graphic address of every sprite cell back by two bytes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FallingRubbish_Scroll</td>
+<td class="address-2"><span id="39023"></span>39023</td>
+<td class="instruction">LD IX,(39401)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish sprites, using *<a href="39364.html#39401">ActiveSubGameFallingRubbishSprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39027"></span>39027</td>
+<td class="instruction">LD B,(IX+3)</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the height of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39030"></span>39030</td>
+<td class="instruction">LD IX,(39399)</td>
+<td class="comment-1" rowspan="3">Point <span class="register">IX</span> at the graphic address of the first sprite cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39034"></span>39034</td>
+<td class="instruction">LD DE,10</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39037"></span>39037</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39039"></span>39039</td>
+<td class="instruction">LD E,8</td>
+<td class="comment-1" rowspan="1">Each sprite cell is 8 bytes long.</td>
+</tr>
+<tr>
+<td class="asm-label">FallingRubbish_Scroll_Loop</td>
+<td class="address-2"><span id="39041"></span>39041</td>
+<td class="instruction">LD L,(IX+0)</td>
+<td class="comment-1" rowspan="6">Move the graphic address back by two bytes.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39044"></span>39044</td>
+<td class="instruction">LD H,(IX+1)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39047"></span>39047</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39048"></span>39048</td>
+<td class="instruction">DEC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39049"></span>39049</td>
+<td class="instruction">LD (IX+0),L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39052"></span>39052</td>
+<td class="instruction">LD (IX+1),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39055"></span>39055</td>
+<td class="instruction">ADD IX,DE</td>
+<td class="comment-1" rowspan="1">Move to the next sprite cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39057"></span>39057</td>
+<td class="instruction">DJNZ <a href="38926.html#39041">FallingRubbish_Scroll_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the height counter by one and loop back to <a href="38926.html#39041">FallingRubbish_Scroll_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39059"></span>39059</td>
+<td class="instruction">LD IX,(39399)</td>
+<td class="comment-1" rowspan="3">Fetch the position of the falling rubbish.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39063"></span>39063</td>
+<td class="instruction">LD L,(IX+4)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39066"></span>39066</td>
+<td class="instruction">LD H,(IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39069"></span>39069</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the position on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39070"></span>39070</td>
+<td class="instruction">CALL <a href="39188.html">MarkCellForRedrawing</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39188.html">MarkCellForRedrawing</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39073"></span>39073</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the position from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39074"></span>39074</td>
+<td class="instruction">LD DE,64</td>
+<td class="comment-1" rowspan="2">Move down one row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39077"></span>39077</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39078"></span>39078</td>
+<td class="instruction">CALL <a href="39188.html">MarkCellForRedrawing</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39188.html">MarkCellForRedrawing</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39081"></span>39081</td>
+<td class="instruction">JR <a href="38926.html#39021">FallingRubbish_Return</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="38926.html#39021">FallingRubbish_Return</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="38871.html">38871</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#38926">Map</a></td>
+<td class="next">
+Next: <a href="39083.html">39083</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../../asm/980E.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

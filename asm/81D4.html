@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,7 @@ Next: <a href="823B.html">823B</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="8055.html">8055</a>.
+Used by the routine at <a href="8055.html">WaitWhileUpdatingMap</a>.
 </div>
 </div>
 </td>
@@ -135,22 +135,31 @@ Example messaging (note, this is two frames at a time - the game is smoother - p
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="81da"></span>
+<div class="comments">
+<div class="paragraph">
+Is the current character still being scrolled onto the screen?
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="81da"></span>81DA</td>
 <td class="instruction">LD HL,$7815</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="7815.html">Ticker_SpeedCounter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the count of pixels left to scroll: <a href="7815.html">Ticker_SpeedCounter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="81dd"></span>81DD</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<a href="7815.html">Ticker_SpeedCounter</a> by one.</td>
+<td class="comment-1" rowspan="2">Decrease *<a href="7815.html">Ticker_SpeedCounter</a> by one and jump to <a href="81D4.html#8220">TickerRotate</a> if it is not zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="81de"></span>81DE</td>
-<td class="instruction">JR NZ,<a href="81D4.html#8220">Handler_Ticker_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="81D4.html#8220">Handler_Ticker_2</a> if *<a href="7815.html">Ticker_SpeedCounter</a> is not zero.</td>
+<td class="instruction">JR NZ,<a href="81D4.html#8220">TickerRotate</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -159,28 +168,37 @@ Example messaging (note, this is two frames at a time - the game is smoother - p
 <td class="comment-1" rowspan="1">Reset *<a href="7815.html">Ticker_SpeedCounter</a> to 07.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="81e2"></span>
+<div class="comments">
+<div class="paragraph">
+Is there any more of the message left?
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="81e2"></span>81E2</td>
 <td class="instruction">LD HL,$7812</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="7812.html">Ticker_CharacterCounter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the count of characters left: <a href="7812.html">Ticker_CharacterCounter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="81e5"></span>81E5</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<a href="7812.html">Ticker_CharacterCounter</a> by one.</td>
+<td class="comment-1" rowspan="2">Decrease *<a href="7812.html">Ticker_CharacterCounter</a> by one and jump to <a href="81D4.html#8207">Handler_Ticker_NextCharacter</a> if it is not zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="81e6"></span>81E6</td>
-<td class="instruction">JR NZ,<a href="81D4.html#8207">Handler_Ticker_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="81D4.html#8207">Handler_Ticker_1</a> if *<a href="7812.html">Ticker_CharacterCounter</a> is not zero.</td>
+<td class="instruction">JR NZ,<a href="81D4.html#8207">Handler_Ticker_NextCharacter</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="81e8"></span>81E8</td>
 <td class="instruction">LD HL,$EFFB</td>
-<td class="comment-1" rowspan="3">Jump to <a href="81D4.html#81fe">Handler_Ticker_0</a> if bit 1 ("Flightpath In-Progress") of *<a href="EFFB.html">GameState_2</a> is set.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="81D4.html#81fe">Handler_Ticker_Repeat</a> if bit 1 ("Flightpath In-Progress") of *<a href="EFFB.html">GameState_2</a> is set.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -190,13 +208,13 @@ Example messaging (note, this is two frames at a time - the game is smoother - p
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="81ed"></span>81ED</td>
-<td class="instruction">JR NZ,<a href="81D4.html#81fe">Handler_Ticker_0</a></td>
+<td class="instruction">JR NZ,<a href="81D4.html#81fe">Handler_Ticker_Repeat</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="81ef"></span>81EF</td>
 <td class="instruction">LD A,($EFFA)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="81D4.html#81fb">TickerAnimation_Complete</a> if the ticker animation has completed.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="81D4.html#81fb">TickerAnimation_Complete</a> if there are no more messages to show (*<a href="EFFA.html">GameState_1</a> is zero).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -243,10 +261,20 @@ The ticker animation is complete, so reset the state flag.
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Ticker_0</td>
+<td class="routine-comment" colspan="5">
+<span id="81fe"></span>
+<div class="comments">
+<div class="paragraph">
+Flying, so repeat the same message until the flight is over.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Ticker_Repeat</td>
 <td class="address-2"><span id="81fe"></span>81FE</td>
 <td class="instruction">LD A,($781E)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*781E.</td>
+<td class="comment-1" rowspan="1">Fetch the length of the message from *<a href="781E.html">Ticker_Length</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -261,10 +289,20 @@ The ticker animation is complete, so reset the state flag.
 <td class="comment-1" rowspan="1">Jump to <a href="81D4.html">Handler_Ticker</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Ticker_1</td>
+<td class="routine-comment" colspan="5">
+<span id="8207"></span>
+<div class="comments">
+<div class="paragraph">
+Fetch the next character of the message.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Ticker_NextCharacter</td>
 <td class="address-2"><span id="8207"></span>8207</td>
 <td class="instruction">LD HL,($7813)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="7813.html">TickerCharacter_Pointer</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the pointer to the next character from *<a href="7813.html">TickerCharacter_Pointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -281,19 +319,17 @@ The ticker animation is complete, so reset the state flag.
 <td class="asm-label"></td>
 <td class="address-1"><span id="820e"></span>820E</td>
 <td class="instruction">LD L,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="5">Fetch the character code and multiply it by 08.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="820f"></span>820F</td>
 <td class="instruction">LD H,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8211"></span>8211</td>
 <td class="instruction">ADD HL,HL</td>
-<td class="comment-1" rowspan="3"><span class="register">HL</span>*=08.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -309,7 +345,7 @@ The ticker animation is complete, so reset the state flag.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8214"></span>8214</td>
 <td class="instruction">LD DE,$F740</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=<a href="F840.html">F740</a>.</td>
+<td class="comment-1" rowspan="2">Add this to <a href="F840.html">F740</a>, to point at the character in the font.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -343,7 +379,7 @@ Rotate the messaging left across the screen.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Ticker_2</td>
+<td class="asm-label">TickerRotate</td>
 <td class="address-2"><span id="8220"></span>8220</td>
 <td class="instruction">LD C,$08</td>
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> for the lines (bytes) in a character (08).</td>
@@ -352,31 +388,31 @@ Rotate the messaging left across the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8222"></span>8222</td>
 <td class="instruction">LD HL,$7816</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="7816.html">Buffer_TickerCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the character which is being scrolled: <a href="7816.html">Buffer_TickerCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8225"></span>8225</td>
 <td class="instruction">LD DE,$50DF</td>
-<td class="comment-1" rowspan="1">Set <span class="register">DE</span> to the screen buffer location 50DF.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the right-hand end of the ticker, 50DF (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label">TickerRotate_Loop</td>
 <td class="address-2"><span id="8228"></span>8228</td>
 <td class="instruction">RLC (HL)</td>
-<td class="comment-1" rowspan="1">Rotate *<span class="register">HL</span> left (with carry).</td>
+<td class="comment-1" rowspan="1">Rotate the next pixel of the character into the carry flag.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="822a"></span>822A</td>
 <td class="instruction">PUSH DE</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">DE</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the ticker address on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="822b"></span>822B</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Move the ticker address to <span class="register">HL</span>, and the character pointer to <span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -398,55 +434,54 @@ Rotate the current line.
 <td class="asm-label">TickerRotateLine_Loop</td>
 <td class="address-2"><span id="822e"></span>822E</td>
 <td class="instruction">RL (HL)</td>
-<td class="comment-1" rowspan="1">Rotate *<span class="register">HL</span> left.</td>
+<td class="comment-1" rowspan="1">Rotate the pixels left by one, bringing in the pixel from the right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8230"></span>8230</td>
 <td class="instruction">DEC HL</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move one character to the left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8231"></span>8231</td>
 <td class="instruction">DJNZ <a href="81D4.html#822e">TickerRotateLine_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="81D4.html#822e">TickerRotateLine_Loop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the character counter by one and loop back to <a href="81D4.html#822e">TickerRotateLine_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8233"></span>8233</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the ticker address from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8234"></span>8234</td>
 <td class="instruction">INC H</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">H</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one pixel line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8235"></span>8235</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Move the character pointer back to <span class="register">HL</span>, and the ticker address to <span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8236"></span>8236</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next line of the character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8237"></span>8237</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease the line counter by one.</td>
+<td class="comment-1" rowspan="2">Decrease the line counter by one and jump back to <a href="81D4.html#8228">TickerRotate_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8238"></span>8238</td>
 <td class="instruction">JR NZ,<a href="81D4.html#8228">TickerRotate_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="81D4.html#8228">TickerRotate_Loop</a> until the line counter is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -467,8 +502,8 @@ Next: <a href="823B.html">823B</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/33236.html">Switch to decimal</a>.</div>

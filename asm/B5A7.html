@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -89,7 +89,7 @@ Prev: <a href="B575.html">B575</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#b5a7">Map</a></td>
 <td class="next">
-Next: <a href="B69D.html">B69D</a>
+Next: <a href="B623.html">B623</a>
 </td>
 </tr>
 </table>
@@ -102,111 +102,131 @@ Next: <a href="B69D.html">B69D</a>
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="b5a7"></span>
+<div class="comments">
+<div class="paragraph">
+The crowd fills the top three rows of the playarea. Give each of them random colours.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Madrid_Initialise</td>
 <td class="address-2"><span id="b5a7"></span>B5A7</td>
 <td class="instruction">LD IX,$6240</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="6000.html#6240">6240</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first playarea cell: <a href="6000.html#6240">Playarea_Cells</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5ab"></span>B5AB</td>
 <td class="instruction">LD B,$60</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=60.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 60 cells.</td>
 </tr>
 <tr>
-<td class="asm-label">Madrid_Initialise_0</td>
+<td class="asm-label">Madrid_Initialise_Loop</td>
 <td class="address-2"><span id="b5ad"></span>B5AD</td>
 <td class="instruction">LD DE,$B4FA</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="B4C2.html#b4fa">B4FA</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the tile to look for: <a href="B4C2.html#b4fa">B4FA</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5b0"></span>B5B0</td>
 <td class="instruction">LD L,(IX+$02)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+02.</td>
+<td class="comment-1" rowspan="2">Fetch the graphic address of this cell.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5b3"></span>B5B3</td>
 <td class="instruction">LD H,(IX+$03)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5b6"></span>B5B6</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B5A7.html#b607">Madrid_Initialise_SwapColours</a> if the cell uses this tile.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5b7"></span>B5B7</td>
 <td class="instruction">SBC HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">DE</span> (with carry).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5b9"></span>B5B9</td>
-<td class="instruction">JR Z,<a href="B5A7.html#b607">Madrid_Initialise_3</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="B5A7.html#b607">Madrid_Initialise_3</a> if the result is zero.</td>
+<td class="instruction">JR Z,<a href="B5A7.html#b607">Madrid_Initialise_SwapColours</a></td>
 </tr>
 <tr>
-<td class="asm-label">Madrid_Initialise_1</td>
+<td class="routine-comment" colspan="5">
+<span id="b5bb"></span>
+<div class="comments">
+<div class="paragraph">
+Choose a random attribute, using only the bits which were set in the original one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Madrid_Initialise_RandomColours</td>
 <td class="address-2"><span id="b5bb"></span>B5BB</td>
 <td class="instruction">PUSH IX</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">IX</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the cell pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5bd"></span>B5BD</td>
-<td class="instruction">CALL <a href="9619.html">$9619</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9619.html">9619</a>.</td>
+<td class="instruction">CALL <a href="9619.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9619.html">Get_RandomNumber</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5c0"></span>B5C0</td>
 <td class="instruction">LD A,($99A5)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9969.html#99a5">99A5</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the random number from *<a href="99A3.html#99a5">RandomSeed</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5c3"></span>B5C3</td>
 <td class="instruction">POP IX</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">IX</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the cell pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5c5"></span>B5C5</td>
 <td class="instruction">AND (IX+$04)</td>
-<td class="comment-1" rowspan="1">Merge the bits of <span class="register">A</span> with *<span class="register">IX</span>+04.</td>
+<td class="comment-1" rowspan="1">Keep only the bits which are also set in the cell's attribute.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5c8"></span>B5C8</td>
-<td class="instruction">JR Z,<a href="B5A7.html#b5bb">Madrid_Initialise_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="B5A7.html#b5bb">Madrid_Initialise_1</a> if the result is zero.</td>
+<td class="instruction">JR Z,<a href="B5A7.html#b5bb">Madrid_Initialise_RandomColours</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="B5A7.html#b5bb">Madrid_Initialise_RandomColours</a> to try again if there are none left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5ca"></span>B5CA</td>
 <td class="instruction">CP $40</td>
-<td class="comment-1" rowspan="2">Jump to <a href="B5A7.html#b5bb">Madrid_Initialise_1</a> if <span class="register">A</span> is equal to 40.</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="B5A7.html#b5bb">Madrid_Initialise_RandomColours</a> to try again if this is INK:
+BLACK,
+PAPER:
+BLACK (BRIGHT).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5cc"></span>B5CC</td>
-<td class="instruction">JR Z,<a href="B5A7.html#b5bb">Madrid_Initialise_1</a></td>
+<td class="instruction">JR Z,<a href="B5A7.html#b5bb">Madrid_Initialise_RandomColours</a></td>
 </tr>
 <tr>
-<td class="asm-label">Madrid_Initialise_2</td>
+<td class="asm-label">Madrid_Initialise_WriteAttribute</td>
 <td class="address-2"><span id="b5ce"></span>B5CE</td>
 <td class="instruction">LD (IX+$04),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">IX</span>+04.</td>
+<td class="comment-1" rowspan="1">Write the new attribute to the cell.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5d1"></span>B5D1</td>
 <td class="instruction">LD DE,$0006</td>
-<td class="comment-1" rowspan="2"><span class="register">IX</span>+=0006.</td>
+<td class="comment-1" rowspan="2">Move to the next cell.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -216,14 +236,24 @@ Next: <a href="B69D.html">B69D</a>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5d6"></span>B5D6</td>
-<td class="instruction">DJNZ <a href="B5A7.html#b5ad">Madrid_Initialise_0</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="B5A7.html#b5ad">Madrid_Initialise_0</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="B5A7.html#b5ad">Madrid_Initialise_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the cell counter by one and loop back to <a href="B5A7.html#b5ad">Madrid_Initialise_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b5d8"></span>
+<div class="comments">
+<div class="paragraph">
+Set up the bull, and draw it.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5d8"></span>B5D8</td>
 <td class="instruction">LD HL,$7BA4</td>
-<td class="comment-1" rowspan="2">Write 7BA4 to *725C.</td>
+<td class="comment-1" rowspan="2">Write the bull's starting position (<a href="78C0.html#7ba4">7BA4</a>) to *<a href="6000.html#7258">725C</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -234,7 +264,7 @@ Next: <a href="B69D.html">B69D</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5de"></span>B5DE</td>
 <td class="instruction">LD HL,$7260</td>
-<td class="comment-1" rowspan="2">Write 7260 to *<a href="9969.html#99b8">99B8</a>.</td>
+<td class="comment-1" rowspan="2">Point *<a href="99A3.html#99b8">SpriteCells_Pointer</a> at the bull's sprite cells (<a href="6000.html#7258">7260</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -245,43 +275,54 @@ Next: <a href="B69D.html">B69D</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5e4"></span>B5E4</td>
 <td class="instruction">LD A,$01</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=01.</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="6000.html#7258">Bull_State</a>, so that the bull isn't standing still.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5e6"></span>B5E6</td>
 <td class="instruction">LD ($7258),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="6000.html#7258">7258</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5e9"></span>B5E9</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="2">Set the attribute to 
+
+
+BLACK, using *<a href="99A3.html#99aa">Sprite_Attribute</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5ea"></span>B5EA</td>
 <td class="instruction">LD ($99AA),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="9969.html#99aa">99AA</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5ed"></span>B5ED</td>
-<td class="instruction">CALL <a href="9926.html#9929">$9929</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9926.html#9929">9929</a>.</td>
+<td class="instruction">CALL <a href="9926.html#9929">Draw_ActiveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9926.html#9929">Draw_ActiveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b5f0"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the scenery.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5f0"></span>B5F0</td>
 <td class="instruction">LD IX,$B623</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="B5A7.html#b623">B623</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the list of scenery: <a href="B623.html">Madrid_Scenery</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5f4"></span>B5F4</td>
 <td class="instruction">LD DE,$0020</td>
-<td class="comment-1" rowspan="2">Write 0020 to *<a href="9226.html#926e">926E</a>.</td>
+<td class="comment-1" rowspan="2">Write the length of each sprite (0020 bytes) to *<a href="926E.html">ScenerySpriteLength</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -292,7 +333,7 @@ Next: <a href="B69D.html">B69D</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b5fb"></span>B5FB</td>
 <td class="instruction">LD DE,$7400</td>
-<td class="comment-1" rowspan="2">Write 7400 to *<a href="9969.html#99b8">99B8</a>.</td>
+<td class="comment-1" rowspan="2">Write 7400 to *<a href="99A3.html#99b8">SpriteCells_Pointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -303,43 +344,52 @@ Next: <a href="B69D.html">B69D</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b602"></span>B602</td>
 <td class="instruction">LD B,$09</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=09.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 09 sprites.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b604"></span>B604</td>
-<td class="instruction">JP <a href="9226.html">$9226</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9226.html">9226</a>.</td>
+<td class="instruction">JP <a href="9226.html">Draw_ScenerySprites</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9226.html">Draw_ScenerySprites</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Madrid_Initialise_3</td>
+<td class="routine-comment" colspan="5">
+<span id="b607"></span>
+<div class="comments">
+<div class="paragraph">
+This cell uses the same tile as <a href="B4C2.html#b4fa">B4FA</a>, so take the attribute from the cell above it and swap the INK with the PAPER.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Madrid_Initialise_SwapColours</td>
 <td class="address-2"><span id="b607"></span>B607</td>
 <td class="instruction">PUSH IX</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">IX</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the cell pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b609"></span>B609</td>
 <td class="instruction">LD DE,$FF44</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="F840.html#ff44">FF44</a>.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">DE</span> to minus 00BC, the distance to the attribute of the cell above.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b60c"></span>B60C</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the attribute of the cell above (using the stack).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b60d"></span>B60D</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b60e"></span>B60E</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the attribute.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -351,7 +401,7 @@ Next: <a href="B69D.html">B69D</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b611"></span>B611</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="3">RLCA.</td>
+<td class="comment-1" rowspan="3">Rotate the INK left into the PAPER bits.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -367,13 +417,13 @@ Next: <a href="B69D.html">B69D</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b614"></span>B614</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the new PAPER in <span class="register">C</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b615"></span>B615</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the attribute again.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -385,7 +435,7 @@ Next: <a href="B69D.html">B69D</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b618"></span>B618</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="3">RRCA.</td>
+<td class="comment-1" rowspan="3">Rotate the PAPER right into the INK bits.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -401,133 +451,36 @@ Next: <a href="B69D.html">B69D</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b61b"></span>B61B</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the new INK in <span class="register">E</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b61c"></span>B61C</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the attribute again.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b61d"></span>B61D</td>
 <td class="instruction">AND %01000000</td>
-<td class="comment-1" rowspan="1">Keep only bits 6.</td>
+<td class="comment-1" rowspan="1">Keep only bit 6 (BRIGHT).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b61f"></span>B61F</td>
 <td class="instruction">OR C</td>
-<td class="comment-1" rowspan="1">Set the bits from <span class="register">C</span>.</td>
+<td class="comment-1" rowspan="2">Merge in the new PAPER and the new INK.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b620"></span>B620</td>
 <td class="instruction">OR E</td>
-<td class="comment-1" rowspan="1">Set the bits from <span class="register">E</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b621"></span>B621</td>
-<td class="instruction">JR <a href="B5A7.html#b5ce">Madrid_Initialise_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="B5A7.html#b5ce">Madrid_Initialise_2</a>.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="b623"></span>B623</td>
-<td class="instruction">DEFB $50,$B6,$40,$7C,$00,$50,$B6,$88</td>
-<td class="comment-1" rowspan="1"></td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="b62b"></span>B62B</td>
-<td class="instruction">DEFB $7C,$00,$50,$B6,$BC,$7C,$00,$60</td>
-<td class="comment-1" rowspan="1"></td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="b633"></span>B633</td>
-<td class="instruction">DEFB $B6,$C4,$7C,$00,$58,$B6,$06,$7D</td>
-<td class="comment-1" rowspan="1"></td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="b63b"></span>B63B</td>
-<td class="instruction">DEFB $00,$60,$B6,$0C,$7D,$00,$50,$B6</td>
-<td class="comment-1" rowspan="1"></td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="b643"></span>B643</td>
-<td class="instruction">DEFB $0E,$7D,$00,$50,$B6,$36,$7D,$00</td>
-<td class="comment-1" rowspan="1"></td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="b64b"></span>B64B</td>
-<td class="instruction">DEFB $58,$B6,$3A,$7D,$00,$68,$B6,$02</td>
-<td class="comment-1" rowspan="1"></td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="b653"></span>B653</td>
-<td class="instruction">DEFB $02,$98,$B6,$00,$00,$88,$B6,$01</td>
-<td class="comment-1" rowspan="1"></td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="b65b"></span>B65B</td>
-<td class="instruction">DEFB $01,$98,$B6,$00,$00,$90,$B6,$01</td>
-<td class="comment-1" rowspan="1"></td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="b663"></span>B663</td>
-<td class="instruction">DEFB $01,$98,$B6,$00,$00,$07,$1F,$3F</td>
-<td class="comment-1" rowspan="1"></td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="b66b"></span>B66B</td>
-<td class="instruction">DEFB $3F,$7F,$7F,$FF,$FF,$FF,$7F,$3F</td>
-<td class="comment-1" rowspan="1"></td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="b673"></span>B673</td>
-<td class="instruction">DEFB $3F,$1F,$0F,$07,$07,$E0,$F8,$FC</td>
-<td class="comment-1" rowspan="1"></td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="b67b"></span>B67B</td>
-<td class="instruction">DEFB $FC,$FE,$FE,$FF,$FF,$FF,$FE,$FC</td>
-<td class="comment-1" rowspan="1"></td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="b683"></span>B683</td>
-<td class="instruction">DEFB $FC,$F8,$F0,$E0,$E0,$00,$03,$07</td>
-<td class="comment-1" rowspan="1"></td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="b68b"></span>B68B</td>
-<td class="instruction">DEFB $0F,$0F,$1F,$1F,$DF,$00,$C0,$E0</td>
-<td class="comment-1" rowspan="1"></td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="b693"></span>B693</td>
-<td class="instruction">DEFB $F0,$F0,$F8,$F8,$FE,$07,$07,$07</td>
-<td class="comment-1" rowspan="1"></td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="b69b"></span>B69B</td>
-<td class="instruction">DEFB $07,$A0</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">JR <a href="B5A7.html#b5ce">Madrid_Initialise_WriteAttribute</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="B5A7.html#b5ce">Madrid_Initialise_WriteAttribute</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -537,13 +490,13 @@ Prev: <a href="B575.html">B575</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#b5a7">Map</a></td>
 <td class="next">
-Next: <a href="B69D.html">B69D</a>
+Next: <a href="B623.html">B623</a>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/46503.html">Switch to decimal</a>.</div>

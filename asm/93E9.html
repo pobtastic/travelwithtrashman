@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -93,70 +93,93 @@ Next: <a href="9403.html">9403</a>
 </td>
 </tr>
 </table>
-<div class="description">93E9: Routine at 93E9</div>
+<div class="description">93E9: Erase Rubbish</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="939D.html">939D</a> and <a href="AB17.html">Handler_Paris</a>.
+Used by the routines at <a href="939D.html">Collect_Rubbish</a> and <a href="AB17.html">Handler_Paris</a>.
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">BC</td>
+<td class="register-desc">Position of the rubbish</td>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Pointer to the entry in the rubbish list</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Erase_Rubbish</td>
 <td class="address-2"><span id="93e9"></span>93E9</td>
 <td class="instruction">LD DE,$0003</td>
-<td class="comment-1" rowspan="2"><span class="register">IX</span>+=0003.</td>
+<td class="comment-1" rowspan="4">Point <span class="register">DE</span> at the sprite cells of this piece of rubbish.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93ec"></span>93EC</td>
 <td class="instruction">ADD IX,DE</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93ee"></span>93EE</td>
 <td class="instruction">PUSH IX</td>
-<td class="comment-1" rowspan="2"><span class="register">DE</span>=<span class="register">IX</span> (using the stack).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93f0"></span>93F0</td>
 <td class="instruction">POP DE</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93f1"></span>93F1</td>
 <td class="instruction">LD HL,$9478</td>
-<td class="comment-1" rowspan="2">Write <a href="9478.html">9478</a> to *<a href="9447.html#9462">9463</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="9478.html">Erase_SpriteCell</a> to *<a href="9447.html#9462">9463</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93f4"></span>93F4</td>
 <td class="instruction">LD ($9463),HL</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93f7"></span>93F7</td>
 <td class="instruction">LD L,C</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">C</span>.</td>
+<td class="comment-1" rowspan="2">Copy the position to <span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93f8"></span>93F8</td>
 <td class="instruction">LD H,B</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">B</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93f9"></span>93F9</td>
 <td class="instruction">LD IX,($99CF)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=*<a href="99C4.html#99cf">99CF</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the rubbish sprite, using *<a href="99C4.html#99cf">ActiveSubGameRubbishSprite</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93fd"></span>93FD</td>
 <td class="instruction">LD A,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=00.</td>
+<td class="comment-1" rowspan="1">Use the first frame.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93ff"></span>93FF</td>
-<td class="instruction">CALL <a href="9447.html">$9447</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9447.html">9447</a>.</td>
+<td class="instruction">CALL <a href="9447.html">Process_SpriteCells</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9447.html">Process_SpriteCells</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9402"></span>9402</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -174,8 +197,8 @@ Next: <a href="9403.html">9403</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/37865.html">Switch to decimal</a>.</div>

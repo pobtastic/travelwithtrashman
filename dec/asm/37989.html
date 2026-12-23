@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -93,73 +93,98 @@ Next: <a href="38008.html">38008</a>
 </td>
 </tr>
 </table>
-<div class="description">37989: Routine at 9465</div>
+<div class="description">37989: Next Sprite Cell</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="38008.html">38008</a> and <a href="38092.html">38092</a>.
+Used by the routines at <a href="38008.html">Erase_SpriteCell</a> and <a href="38092.html">Draw_SpriteCell</a>.
+</div>
+<div class="paragraph">
+The loop control for <a href="37959.html">Process_SpriteCells</a>.
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Pointer to the sprite cell</td>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Position of the cell below</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Next_SpriteCell</td>
 <td class="address-2"><span id="37989"></span>37989</td>
 <td class="instruction">LD HL,8</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=0008.</td>
+<td class="comment-1" rowspan="3">Move to the next sprite cell.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37992"></span>37992</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37993"></span>37993</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37994"></span>37994</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the counters from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37995"></span>37995</td>
-<td class="instruction">DJNZ <a href="37959.html#37983">37983</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="37959.html#37983">37983</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="37959.html#37983">Process_SpriteCells_Cell</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="37959.html#37983">Process_SpriteCells_Cell</a> until the column is done.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37997"></span>37997</td>
 <td class="instruction">POP IX</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">IX</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the top of this column from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37999"></span>37999</td>
 <td class="instruction">INC IX</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">IX</span> by one.</td>
+<td class="comment-1" rowspan="2">Move to the next column.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38001"></span>38001</td>
 <td class="instruction">INC IX</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">IX</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38003"></span>38003</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the counters from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38004"></span>38004</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the column counter by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38005"></span>38005</td>
-<td class="instruction">JR NZ,<a href="37959.html#37980">37980</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="37959.html#37980">37980</a> if <span class="register">C</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="37959.html#37980">Process_SpriteCells_Column</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37959.html#37980">Process_SpriteCells_Column</a> until all of the columns are done.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38007"></span>38007</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -177,8 +202,8 @@ Next: <a href="38008.html">38008</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/9465.html">Switch to hexadecimal</a>.</div>

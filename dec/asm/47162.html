@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Data at 47162</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Data at 47162. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Data at 47162" />
+<meta property="og:description" content="Travel With Trashman: Data at 47162. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/47162.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/47162.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Data at 47162",
+"name": "Travel With Trashman: Data at 47162",
+"description": "Travel With Trashman: Data at 47162. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/47162.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 47162"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/47162.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47119.html">47119</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47162">Map</a></td>
+<td class="next">
+Next: <a href="47694.html">47694</a>
+</td>
+</tr>
+</table>
+<div class="description">47162: Graphics: Bull</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47162"></span>
+<div class="comments">
+<div class="paragraph">
+The bull standing, and taking a step. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-1" src="../../images/udgs/bull-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-2" src="../../images/udgs/bull-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-3" src="../../images/udgs/bull-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-4" src="../../images/udgs/bull-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-5" src="../../images/udgs/bull-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-6" src="../../images/udgs/bull-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-7" src="../../images/udgs/bull-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-8" src="../../images/udgs/bull-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Bull</td>
+<td class="address-1"><span id="47162"></span>47162</td>
+<td class="instruction">DEFW <a href="47162.html#47226">47226</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47164"></span>47164</td>
+<td class="instruction">DEFB 4,2</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47166"></span>47166</td>
+<td class="instruction">DEFW <a href="47162.html#47642">47642</a></td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47168"></span>47168</td>
+<td class="instruction">DEFW 65468</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47170"></span>
+<div class="comments">
+<div class="paragraph">
+The bull standing, and taking a step. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-1" src="../../images/udgs/bull-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-2" src="../../images/udgs/bull-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-3" src="../../images/udgs/bull-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-4" src="../../images/udgs/bull-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-5" src="../../images/udgs/bull-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-6" src="../../images/udgs/bull-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-7" src="../../images/udgs/bull-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-8" src="../../images/udgs/bull-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47170"></span>47170</td>
+<td class="instruction">DEFW <a href="47162.html#47370">47370</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47172"></span>47172</td>
+<td class="instruction">DEFB 1,4</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47174"></span>47174</td>
+<td class="instruction">DEFW 47660</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47176"></span>47176</td>
+<td class="instruction">DEFW <a href="65304.html#65344">65344</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47178"></span>
+<div class="comments">
+<div class="paragraph">
+The bull standing, and taking a step. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-1" src="../../images/udgs/bull-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-2" src="../../images/udgs/bull-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-3" src="../../images/udgs/bull-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-4" src="../../images/udgs/bull-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-5" src="../../images/udgs/bull-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-6" src="../../images/udgs/bull-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-7" src="../../images/udgs/bull-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-8" src="../../images/udgs/bull-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47178"></span>47178</td>
+<td class="instruction">DEFW <a href="47162.html#47434">47434</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47180"></span>47180</td>
+<td class="instruction">DEFB 4,2</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47182"></span>47182</td>
+<td class="instruction">DEFW 47668</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47184"></span>47184</td>
+<td class="instruction">DEFW 65470</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47186"></span>
+<div class="comments">
+<div class="paragraph">
+The bull standing, and taking a step. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-1" src="../../images/udgs/bull-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-2" src="../../images/udgs/bull-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-3" src="../../images/udgs/bull-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-4" src="../../images/udgs/bull-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-5" src="../../images/udgs/bull-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-6" src="../../images/udgs/bull-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-7" src="../../images/udgs/bull-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-8" src="../../images/udgs/bull-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47186"></span>47186</td>
+<td class="instruction">DEFW <a href="47162.html#47578">47578</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47188"></span>47188</td>
+<td class="instruction">DEFB 1,4</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47190"></span>47190</td>
+<td class="instruction">DEFW 47686</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47192"></span>47192</td>
+<td class="instruction">DEFW <a href="65368.html#65472">65472</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47194"></span>
+<div class="comments">
+<div class="paragraph">
+The bull standing, and taking a step. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-1" src="../../images/udgs/bull-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-2" src="../../images/udgs/bull-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-3" src="../../images/udgs/bull-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-4" src="../../images/udgs/bull-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-5" src="../../images/udgs/bull-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-6" src="../../images/udgs/bull-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-7" src="../../images/udgs/bull-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-8" src="../../images/udgs/bull-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47194"></span>47194</td>
+<td class="instruction">DEFW <a href="47162.html#47290">47290</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47196"></span>47196</td>
+<td class="instruction">DEFB 5,2</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47198"></span>47198</td>
+<td class="instruction">DEFW <a href="47162.html#47650">47650</a></td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47200"></span>47200</td>
+<td class="instruction">DEFW 65466</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47202"></span>
+<div class="comments">
+<div class="paragraph">
+The bull standing, and taking a step. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-1" src="../../images/udgs/bull-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-2" src="../../images/udgs/bull-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-3" src="../../images/udgs/bull-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-4" src="../../images/udgs/bull-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-5" src="../../images/udgs/bull-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-6" src="../../images/udgs/bull-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-7" src="../../images/udgs/bull-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-8" src="../../images/udgs/bull-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47202"></span>47202</td>
+<td class="instruction">DEFW <a href="47162.html#47402">47402</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47204"></span>47204</td>
+<td class="instruction">DEFB 1,4</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47206"></span>47206</td>
+<td class="instruction">DEFW 47664</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47208"></span>47208</td>
+<td class="instruction">DEFW <a href="65304.html#65344">65344</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47210"></span>
+<div class="comments">
+<div class="paragraph">
+The bull standing, and taking a step. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-1" src="../../images/udgs/bull-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-2" src="../../images/udgs/bull-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-3" src="../../images/udgs/bull-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-4" src="../../images/udgs/bull-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-5" src="../../images/udgs/bull-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-6" src="../../images/udgs/bull-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-7" src="../../images/udgs/bull-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-8" src="../../images/udgs/bull-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47210"></span>47210</td>
+<td class="instruction">DEFW <a href="47162.html#47498">47498</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47212"></span>47212</td>
+<td class="instruction">DEFB 5,2</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47214"></span>47214</td>
+<td class="instruction">DEFW 47676</td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47216"></span>47216</td>
+<td class="instruction">DEFW 65470</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47218"></span>
+<div class="comments">
+<div class="paragraph">
+The bull standing, and taking a step. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-1" src="../../images/udgs/bull-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-2" src="../../images/udgs/bull-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-3" src="../../images/udgs/bull-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-4" src="../../images/udgs/bull-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-5" src="../../images/udgs/bull-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-6" src="../../images/udgs/bull-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-7" src="../../images/udgs/bull-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bull-8" src="../../images/udgs/bull-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47218"></span>47218</td>
+<td class="instruction">DEFW <a href="47162.html#47610">47610</a></td>
+<td class="comment-1" rowspan="1">Graphics address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47220"></span>47220</td>
+<td class="instruction">DEFB 1,4</td>
+<td class="comment-1" rowspan="1">Width and height.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47222"></span>47222</td>
+<td class="instruction">DEFW <a href="47162.html#47690">47690</a></td>
+<td class="comment-1" rowspan="2">Flags and priority address, and the offset.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47224"></span>47224</td>
+<td class="instruction">DEFW <a href="65368.html#65472">65472</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47226"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47226"></span>47226</td>
+<td class="instruction">DEFB 0,31,63,63,63,63,63,63</td>
+<td class="comment-1" rowspan="1"><img alt="udg47226_56x4" src="../../images/udgs/udg47226_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47234"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47234"></span>47234</td>
+<td class="instruction">DEFB 31,30,31,59,49,26,24,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg47234_56x4" src="../../images/udgs/udg47234_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47242"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47242"></span>47242</td>
+<td class="instruction">DEFB 0,255,255,255,255,255,255,255</td>
+<td class="comment-1" rowspan="1"><img alt="udg47242_56x4" src="../../images/udgs/udg47242_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47250"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47250"></span>47250</td>
+<td class="instruction">DEFB 3,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg47250_56x4" src="../../images/udgs/udg47250_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47258"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47258"></span>47258</td>
+<td class="instruction">DEFB 0,252,255,255,255,255,255,255</td>
+<td class="comment-1" rowspan="1"><img alt="udg47258_56x4" src="../../images/udgs/udg47258_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47266"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47266"></span>47266</td>
+<td class="instruction">DEFB 255,126,50,51,99,97,48,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg47266_56x4" src="../../images/udgs/udg47266_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47274"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47274"></span>47274</td>
+<td class="instruction">DEFB 0,98,244,248,248,252,252,28</td>
+<td class="comment-1" rowspan="1"><img alt="udg47274_56x4" src="../../images/udgs/udg47274_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47282"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47282"></span>47282</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg47282_56x4" src="../../images/udgs/udg47282_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47290"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47290"></span>47290</td>
+<td class="instruction">DEFB 0,0,1,2,2,2,2,2</td>
+<td class="comment-1" rowspan="1"><img alt="udg47290_56x4" src="../../images/udgs/udg47290_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47298"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47298"></span>47298</td>
+<td class="instruction">DEFB 0,0,0,0,1,3,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg47298_56x4" src="../../images/udgs/udg47298_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47306"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47306"></span>47306</td>
+<td class="instruction">DEFB 0,255,255,255,255,255,255,255</td>
+<td class="comment-1" rowspan="1"><img alt="udg47306_56x4" src="../../images/udgs/udg47306_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47314"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47314"></span>47314</td>
+<td class="instruction">DEFB 248,248,240,240,176,48,16,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg47314_56x4" src="../../images/udgs/udg47314_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47322"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47322"></span>47322</td>
+<td class="instruction">DEFB 0,255,255,255,255,255,255,255</td>
+<td class="comment-1" rowspan="1"><img alt="udg47322_56x4" src="../../images/udgs/udg47322_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47330"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47330"></span>47330</td>
+<td class="instruction">DEFB 31,7,1,3,3,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg47330_56x4" src="../../images/udgs/udg47330_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47338"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47338"></span>47338</td>
+<td class="instruction">DEFB 0,198,255,255,255,255,255,251</td>
+<td class="comment-1" rowspan="1"><img alt="udg47338_56x4" src="../../images/udgs/udg47338_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47346"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47346"></span>47346</td>
+<td class="instruction">DEFB 241,240,224,32,32,32,32,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg47346_56x4" src="../../images/udgs/udg47346_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47354"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47354"></span>47354</td>
+<td class="instruction">DEFB 0,16,96,128,128,128,192,192</td>
+<td class="comment-1" rowspan="1"><img alt="udg47354_56x4" src="../../images/udgs/udg47354_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47362"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47362"></span>47362</td>
+<td class="instruction">DEFB 192,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg47362_56x4" src="../../images/udgs/udg47362_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47370"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47370"></span>47370</td>
+<td class="instruction">DEFB 0,0,0,0,24,124,254,255</td>
+<td class="comment-1" rowspan="1"><img alt="udg47370_56x4" src="../../images/udgs/udg47370_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47378"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47378"></span>47378</td>
+<td class="instruction">DEFB 255,255,255,255,127,127,126,126</td>
+<td class="comment-1" rowspan="1"><img alt="udg47378_56x4" src="../../images/udgs/udg47378_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47386"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47386"></span>47386</td>
+<td class="instruction">DEFB 127,255,255,189,195,255,254,254</td>
+<td class="comment-1" rowspan="1"><img alt="udg47386_56x4" src="../../images/udgs/udg47386_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47394"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47394"></span>47394</td>
+<td class="instruction">DEFB 122,122,122,90,64,64,64,64</td>
+<td class="comment-1" rowspan="1"><img alt="udg47394_56x4" src="../../images/udgs/udg47394_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47402"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47402"></span>47402</td>
+<td class="instruction">DEFB 24,62,127,255,255,255,255,255</td>
+<td class="comment-1" rowspan="1"><img alt="udg47402_56x4" src="../../images/udgs/udg47402_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47410"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47410"></span>47410</td>
+<td class="instruction">DEFB 254,126,126,126,126,126,254,255</td>
+<td class="comment-1" rowspan="1"><img alt="udg47410_56x4" src="../../images/udgs/udg47410_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47418"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47418"></span>47418</td>
+<td class="instruction">DEFB 189,195,255,127,127,94,94,94</td>
+<td class="comment-1" rowspan="1"><img alt="udg47418_56x4" src="../../images/udgs/udg47418_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47426"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47426"></span>47426</td>
+<td class="instruction">DEFB 2,2,2,2,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg47426_56x4" src="../../images/udgs/udg47426_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47434"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47434"></span>47434</td>
+<td class="instruction">DEFB 0,70,47,31,31,63,63,56</td>
+<td class="comment-1" rowspan="1"><img alt="udg47434_56x4" src="../../images/udgs/udg47434_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47442"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47442"></span>47442</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg47442_56x4" src="../../images/udgs/udg47442_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47450"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47450"></span>47450</td>
+<td class="instruction">DEFB 0,63,255,255,255,255,255,255</td>
+<td class="comment-1" rowspan="1"><img alt="udg47450_56x4" src="../../images/udgs/udg47450_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47458"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47458"></span>47458</td>
+<td class="instruction">DEFB 127,126,76,204,198,134,12,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg47458_56x4" src="../../images/udgs/udg47458_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47466"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47466"></span>47466</td>
+<td class="instruction">DEFB 0,255,255,255,255,255,255,255</td>
+<td class="comment-1" rowspan="1"><img alt="udg47466_56x4" src="../../images/udgs/udg47466_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47474"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47474"></span>47474</td>
+<td class="instruction">DEFB 192,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg47474_56x4" src="../../images/udgs/udg47474_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47482"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47482"></span>47482</td>
+<td class="instruction">DEFB 0,248,252,252,252,252,252,252</td>
+<td class="comment-1" rowspan="1"><img alt="udg47482_56x4" src="../../images/udgs/udg47482_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47490"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47490"></span>47490</td>
+<td class="instruction">DEFB 248,120,248,220,140,88,24,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg47490_56x4" src="../../images/udgs/udg47490_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47498"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47498"></span>47498</td>
+<td class="instruction">DEFB 0,8,6,1,1,1,3,3</td>
+<td class="comment-1" rowspan="1"><img alt="udg47498_56x4" src="../../images/udgs/udg47498_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47506"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47506"></span>47506</td>
+<td class="instruction">DEFB 3,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg47506_56x4" src="../../images/udgs/udg47506_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47514"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47514"></span>47514</td>
+<td class="instruction">DEFB 0,99,255,255,255,255,255,223</td>
+<td class="comment-1" rowspan="1"><img alt="udg47514_56x4" src="../../images/udgs/udg47514_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47522"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47522"></span>47522</td>
+<td class="instruction">DEFB 15,15,7,4,4,4,4,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg47522_56x4" src="../../images/udgs/udg47522_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47530"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47530"></span>47530</td>
+<td class="instruction">DEFB 0,255,255,255,255,255,255,255</td>
+<td class="comment-1" rowspan="1"><img alt="udg47530_56x4" src="../../images/udgs/udg47530_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47538"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47538"></span>47538</td>
+<td class="instruction">DEFB 248,224,128,192,192,64,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg47538_56x4" src="../../images/udgs/udg47538_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47546"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47546"></span>47546</td>
+<td class="instruction">DEFB 0,255,255,255,255,255,255,255</td>
+<td class="comment-1" rowspan="1"><img alt="udg47546_56x4" src="../../images/udgs/udg47546_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47554"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47554"></span>47554</td>
+<td class="instruction">DEFB 31,31,15,15,13,8,8,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg47554_56x4" src="../../images/udgs/udg47554_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47562"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47562"></span>47562</td>
+<td class="instruction">DEFB 0,0,128,64,64,64,64,64</td>
+<td class="comment-1" rowspan="1"><img alt="udg47562_56x4" src="../../images/udgs/udg47562_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47570"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47570"></span>47570</td>
+<td class="instruction">DEFB 0,0,0,0,128,192,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg47570_56x4" src="../../images/udgs/udg47570_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47578"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47578"></span>47578</td>
+<td class="instruction">DEFB 129,94,62,62,62,28,60,126</td>
+<td class="comment-1" rowspan="1"><img alt="udg47578_56x4" src="../../images/udgs/udg47578_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47586"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47586"></span>47586</td>
+<td class="instruction">DEFB 255,255,255,255,255,127,126,254</td>
+<td class="comment-1" rowspan="1"><img alt="udg47586_56x4" src="../../images/udgs/udg47586_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47594"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47594"></span>47594</td>
+<td class="instruction">DEFB 255,255,255,255,255,255,127,110</td>
+<td class="comment-1" rowspan="1"><img alt="udg47594_56x4" src="../../images/udgs/udg47594_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47602"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47602"></span>47602</td>
+<td class="instruction">DEFB 6,6,6,6,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg47602_56x4" src="../../images/udgs/udg47602_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47610"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47610"></span>47610</td>
+<td class="instruction">DEFB 0,0,0,0,129,94,62,62</td>
+<td class="comment-1" rowspan="1"><img alt="udg47610_56x4" src="../../images/udgs/udg47610_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47618"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47618"></span>47618</td>
+<td class="instruction">DEFB 62,28,62,127,255,255,255,255</td>
+<td class="comment-1" rowspan="1"><img alt="udg47618_56x4" src="../../images/udgs/udg47618_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47626"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47626"></span>47626</td>
+<td class="instruction">DEFB 127,126,126,127,255,255,255,255</td>
+<td class="comment-1" rowspan="1"><img alt="udg47626_56x4" src="../../images/udgs/udg47626_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47634"></span>
+<div class="comments">
+<div class="paragraph">
+Tiles.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47634"></span>47634</td>
+<td class="instruction">DEFB 255,254,254,118,96,96,96,96</td>
+<td class="comment-1" rowspan="1"><img alt="udg47634_56x4" src="../../images/udgs/udg47634_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="47642"></span>
+<div class="comments">
+<div class="paragraph">
+Flags and priorities.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47642"></span>47642</td>
+<td class="instruction">DEFB 3,34,3,34,3,34,3,34</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47650"></span>47650</td>
+<td class="instruction">DEFB 3,2,3,34,3,34,3,34</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47658"></span>47658</td>
+<td class="instruction">DEFB 3,34,5,36,35,34,5,36</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47666"></span>47666</td>
+<td class="instruction">DEFB 35,34,3,34,3,34,3,34</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47674"></span>47674</td>
+<td class="instruction">DEFB 3,34,3,34,3,34,3,34</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47682"></span>47682</td>
+<td class="instruction">DEFB 3,34,3,34,5,36,35,2</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="47690"></span>47690</td>
+<td class="instruction">DEFB 5,36,35,34</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47119.html">47119</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47162">Map</a></td>
+<td class="next">
+Next: <a href="47694.html">47694</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../../asm/B83A.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

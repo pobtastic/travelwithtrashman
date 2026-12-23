@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -89,7 +89,7 @@ Prev: <a href="51071.html">51071</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#51126">Map</a></td>
 <td class="next">
-Next: <a href="51236.html">51236</a>
+Next: <a href="51305.html">51305</a>
 </td>
 </tr>
 </table>
@@ -98,272 +98,529 @@ Next: <a href="51236.html">51236</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The characters in Moscow follow Trashman, who is deported if one of them catches up.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="asm-label">Handler_Moscow</td>
 <td class="address-2"><span id="51126"></span>51126</td>
-<td class="instruction">CALL <a href="51236.html#51284">Handler_Moscow2_3</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">CALL <a href="51126.html#51284">Handler_Moscow_FallingRubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51126.html#51284">Handler_Moscow_FallingRubbish</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51129"></span>51129</td>
 <td class="instruction">LD A,(29191)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="5">Return unless *<a href="24576.html#29191">Trashman_DelayCounter</a> is either 2 or 4.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51132"></span>51132</td>
 <td class="instruction">CP 2</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51134"></span>51134</td>
-<td class="instruction">JR Z,<a href="51126.html#51139">Handler_Moscow_0</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR Z,<a href="51126.html#51139">Moscow_Character_Next</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51136"></span>51136</td>
 <td class="instruction">CP 4</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51138"></span>51138</td>
 <td class="instruction">RET NZ</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Moscow_0</td>
+<td class="routine-comment" colspan="5">
+<span id="51139"></span>
+<div class="comments">
+<div class="paragraph">
+Move to the next character, going back to the start after the last one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Moscow_Character_Next</td>
 <td class="address-2"><span id="51139"></span>51139</td>
 <td class="instruction">LD HL,(39395)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the character 0056 bytes after *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51142"></span>51142</td>
 <td class="instruction">LD DE,56</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51145"></span>51145</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51146"></span>51146</td>
 <td class="instruction">LD A,116</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Jump to <a href="51126.html#51154">Moscow_Character_Move</a> if this isn't past the last character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51148"></span>51148</td>
 <td class="instruction">CP H</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51149"></span>51149</td>
-<td class="instruction">JR NZ,<a href="51126.html#51154">Handler_Moscow_1</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR NZ,<a href="51126.html#51154">Moscow_Character_Move</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51151"></span>51151</td>
 <td class="instruction">LD HL,29472</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Go back to the first character: 29472.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Moscow_1</td>
+<td class="asm-label">Moscow_Character_Move</td>
 <td class="address-2"><span id="51154"></span>51154</td>
 <td class="instruction">LD (39395),HL</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51157"></span>51157</td>
-<td class="instruction">CALL <a href="37945.html">37945</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51160"></span>51160</td>
 <td class="instruction">LD IX,(39395)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51164"></span>51164</td>
 <td class="instruction">BIT 5,(IX+6)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Jump to <a href="51126.html#51177">Moscow_Character_CheckTurn</a> if the character isn't in the middle of a step.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51168"></span>51168</td>
-<td class="instruction">JR Z,<a href="51126.html#51177">Handler_Moscow_2</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR Z,<a href="51126.html#51177">Moscow_Character_CheckTurn</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51170"></span>51170</td>
 <td class="instruction">RES 5,(IX+6)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Finish the step.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51174"></span>51174</td>
-<td class="instruction">JP <a href="39206.html">39206</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JP <a href="39206.html">Redraw_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39206.html">Redraw_Character</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Moscow_2</td>
+<td class="routine-comment" colspan="5">
+<span id="51177"></span>
+<div class="comments">
+<div class="paragraph">
+Is it time to turn?
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Moscow_Character_CheckTurn</td>
 <td class="address-2"><span id="51177"></span>51177</td>
 <td class="instruction">DEC (IX+7)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Decrease the delay by one and jump to <a href="51126.html#51210">Moscow_Character_Step</a> if it is not zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51180"></span>51180</td>
-<td class="instruction">JR NZ,<a href="51126.html#51210">Handler_Moscow_5</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR NZ,<a href="51126.html#51210">Moscow_Character_Step</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51182"></span>51182</td>
-<td class="instruction">CALL <a href="38871.html">38871</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">CALL <a href="38871.html">Get_DirectionToTrashman</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38871.html">Get_DirectionToTrashman</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51185"></span>51185</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Compare the vertical distance with the horizontal distance.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51186"></span>51186</td>
 <td class="instruction">CP L</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51187"></span>51187</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Start with the horizontal direction.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51188"></span>51188</td>
-<td class="instruction">JR C,<a href="51126.html#51191">Handler_Moscow_3</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR C,<a href="51126.html#51191">Moscow_Character_Face</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51126.html#51191">Moscow_Character_Face</a> if the horizontal distance is higher.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51190"></span>51190</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Use the vertical direction instead.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Moscow_3</td>
+<td class="asm-label">Moscow_Character_Face</td>
 <td class="address-2"><span id="51191"></span>51191</td>
 <td class="instruction">CP (IX+6)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Jump to <a href="51126.html#51201">Moscow_Character_Turn</a> if the character isn't already facing this way.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51194"></span>51194</td>
-<td class="instruction">JR NZ,<a href="51126.html#51201">Handler_Moscow_4</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR NZ,<a href="51126.html#51201">Moscow_Character_Turn</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51196"></span>51196</td>
-<td class="instruction">CALL <a href="51236.html#51270">Handler_Moscow2_2</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">CALL <a href="51126.html#51270">Moscow_Character_SetDelay</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51126.html#51270">Moscow_Character_SetDelay</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51199"></span>51199</td>
-<td class="instruction">JR <a href="51126.html#51210">Handler_Moscow_5</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR <a href="51126.html#51210">Moscow_Character_Step</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51126.html#51210">Moscow_Character_Step</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Moscow_4</td>
+<td class="routine-comment" colspan="5">
+<span id="51201"></span>
+<div class="comments">
+<div class="paragraph">
+Turn towards Trashman.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Moscow_Character_Turn</td>
 <td class="address-2"><span id="51201"></span>51201</td>
 <td class="instruction">LD (IX+6),A</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Write the new direction to the character's frame.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51204"></span>51204</td>
-<td class="instruction">CALL <a href="51236.html#51270">Handler_Moscow2_2</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">CALL <a href="51126.html#51270">Moscow_Character_SetDelay</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51126.html#51270">Moscow_Character_SetDelay</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51207"></span>51207</td>
-<td class="instruction">JP <a href="39206.html">39206</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JP <a href="39206.html">Redraw_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39206.html">Redraw_Character</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Moscow_5</td>
+<td class="routine-comment" colspan="5">
+<span id="51210"></span>
+<div class="comments">
+<div class="paragraph">
+Take a step forward, if there is nothing in the way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Moscow_Character_Step</td>
 <td class="address-2"><span id="51210"></span>51210</td>
 <td class="instruction">LD L,(IX+1)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Fetch the position of the character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51213"></span>51213</td>
 <td class="instruction">LD H,(IX+2)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51216"></span>51216</td>
-<td class="instruction">CALL <a href="37749.html">37749</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">CALL <a href="37749.html">Get_NextCell</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37749.html">Get_NextCell</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51219"></span>51219</td>
-<td class="instruction">AND 97</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">AND %01100001</td>
+<td class="comment-1" rowspan="1">Keep only bits 0 and 5-6.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51221"></span>51221</td>
-<td class="instruction">JR NZ,<a href="51236.html">Handler_Moscow2</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JR NZ,<a href="51126.html#51236">Moscow_Character_Blocked</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51126.html#51236">Moscow_Character_Blocked</a> if something is in the way.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51223"></span>51223</td>
 <td class="instruction">LD (IX+4),L</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Write the new position to the character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51226"></span>51226</td>
 <td class="instruction">LD (IX+5),H</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51229"></span>51229</td>
 <td class="instruction">SET 5,(IX+6)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Set the "taking a step" bit in the character's frame.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51233"></span>51233</td>
-<td class="instruction">JP <a href="39206.html">39206</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">JP <a href="39206.html">Redraw_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39206.html">Redraw_Character</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51236"></span>
+<div class="comments">
+<div class="paragraph">
+Something is in the way. Was it Trashman?
+</div>
+<div class="paragraph">
+See <a href="../reference/pokes.html#not_deported_from_moscow">Not Deported From Moscow</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Moscow_Character_Blocked</td>
+<td class="address-2"><span id="51236"></span>51236</td>
+<td class="instruction">CP 64</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51126.html#51250">Moscow_Character_GoAround</a> if it wasn't Trashman.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51238"></span>51238</td>
+<td class="instruction">JR NZ,<a href="51126.html#51250">Moscow_Character_GoAround</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51240"></span>51240</td>
+<td class="instruction">LD HL,61434</td>
+<td class="comment-1" rowspan="2">Set bit 2 ("Deported From Russia") of *<a href="61434.html">GameState_1</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51243"></span>51243</td>
+<td class="instruction">SET 2,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51245"></span>51245</td>
+<td class="instruction">LD SP,(39342)</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer from *<a href="39331.html#39342">SubGame_StackPointer</a>, to leave the sub-game.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51249"></span>51249</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51250"></span>
+<div class="comments">
+<div class="paragraph">
+Choose the other direction which leads to Trashman.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Moscow_Character_GoAround</td>
+<td class="address-2"><span id="51250"></span>51250</td>
+<td class="instruction">CALL <a href="38871.html">Get_DirectionToTrashman</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38871.html">Get_DirectionToTrashman</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51253"></span>51253</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="1">Fetch the frame of the character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51256"></span>51256</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1">Compare it with the horizontal direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51257"></span>51257</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Start with the horizontal direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51258"></span>51258</td>
+<td class="instruction">JR NZ,<a href="51126.html#51261">Moscow_Character_SetDirection</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51126.html#51261">Moscow_Character_SetDirection</a> if the character wasn't already facing that way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51260"></span>51260</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Use the vertical direction instead.</td>
+</tr>
+<tr>
+<td class="asm-label">Moscow_Character_SetDirection</td>
+<td class="address-2"><span id="51261"></span>51261</td>
+<td class="instruction">LD (IX+6),A</td>
+<td class="comment-1" rowspan="1">Write the direction to the character's frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51264"></span>51264</td>
+<td class="instruction">CALL <a href="51126.html#51270">Moscow_Character_SetDelay</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51126.html#51270">Moscow_Character_SetDelay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51267"></span>51267</td>
+<td class="instruction">JP <a href="39206.html">Redraw_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39206.html">Redraw_Character</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51270"></span>
+<div class="comments">
+<div class="paragraph">
+Set a random delay before the character turns again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Moscow_Character_SetDelay</td>
+<td class="address-2"><span id="51270"></span>51270</td>
+<td class="instruction">CALL <a href="38425.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38425.html">Get_RandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51273"></span>51273</td>
+<td class="instruction">AND %00000011</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51275"></span>51275</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Add one, so that it's never zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51276"></span>51276</td>
+<td class="instruction">LD IX,(39395)</td>
+<td class="comment-1" rowspan="2">Write this to the character's delay.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51280"></span>51280</td>
+<td class="instruction">LD (IX+7),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51283"></span>51283</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51284"></span>
+<div class="comments">
+<div class="paragraph">
+Handle the rubbish which falls from the top of the playarea.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Moscow_FallingRubbish</td>
+<td class="address-2"><span id="51284"></span>51284</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="2">Set the attribute to 
+
+
+BLACK, using *<a href="39331.html#39338">Sprite_Attribute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51286"></span>51286</td>
+<td class="instruction">LD (39338),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51289"></span>51289</td>
+<td class="instruction">CALL <a href="38926.html">Handler_FallingRubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38926.html">Handler_FallingRubbish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51292"></span>51292</td>
+<td class="instruction">CALL <a href="39083.html">Choose_WhereRubbishLands</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39083.html">Choose_WhereRubbishLands</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51295"></span>51295</td>
+<td class="instruction">LD B,120</td>
+<td class="comment-1" rowspan="1">Set the high byte of the starting position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51297"></span>51297</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Fetch the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51298"></span>51298</td>
+<td class="instruction">OR %11000000</td>
+<td class="comment-1" rowspan="1">Set bits 6-7, to start from the top row of the playarea.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51300"></span>51300</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">Store the low byte of the starting position in <span class="register">C</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51301"></span>51301</td>
+<td class="instruction">CALL <a href="39154.html">Launch_FallingRubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39154.html">Launch_FallingRubbish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51304"></span>51304</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -373,13 +630,13 @@ Prev: <a href="51071.html">51071</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#51126">Map</a></td>
 <td class="next">
-Next: <a href="51236.html">51236</a>
+Next: <a href="51305.html">51305</a>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/C7B6.html">Switch to hexadecimal</a>.</div>

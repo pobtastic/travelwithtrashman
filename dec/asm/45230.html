@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -93,7 +93,7 @@ Next: <a href="45258.html">45258</a>
 </td>
 </tr>
 </table>
-<div class="description">45230: Paris</div>
+<div class="description">45230: Set Cell Flags</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -101,75 +101,100 @@ Next: <a href="45258.html">45258</a>
 <div class="paragraph">
 Used by the routine at <a href="43738.html">Initialise_Paris</a>.
 </div>
+<div class="paragraph">
+Sets bit 7 of the flags for some of the cells in the playarea.
 </div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to a bitmap, with one bit for each cell</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Set_CellFlags</td>
 <td class="address-2"><span id="45230"></span>45230</td>
 <td class="instruction">LD C,72</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=72.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> for the 72 bytes in the bitmap.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45232"></span>45232</td>
 <td class="instruction">LD IX,25152</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="24576.html#25152">25152</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first playarea cell: <a href="24576.html#25152">Playarea_Cells</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45236"></span>45236</td>
 <td class="instruction">LD DE,6</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0006.</td>
+<td class="comment-1" rowspan="1">Each cell is 0006 bytes long.</td>
 </tr>
 <tr>
+<td class="asm-label">Set_CellFlags_Byte</td>
 <td class="address-2"><span id="45239"></span>45239</td>
 <td class="instruction">LD B,8</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=8.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 8 cells in each byte.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45241"></span>45241</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the next byte of the bitmap.</td>
 </tr>
 <tr>
+<td class="asm-label">Set_CellFlags_Loop</td>
 <td class="address-2"><span id="45242"></span>45242</td>
 <td class="instruction">RLCA</td>
-<td class="comment-1" rowspan="1">RLCA.</td>
+<td class="comment-1" rowspan="1">Rotate the next bit into the carry flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45243"></span>45243</td>
-<td class="instruction">JR NC,<a href="45230.html#45249">45249</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="45230.html#45249">45249</a> if  is higher.</td>
+<td class="instruction">JR NC,<a href="45230.html#45249">Set_CellFlags_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="45230.html#45249">Set_CellFlags_Next</a> if this cell shouldn't be marked.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45245"></span>45245</td>
 <td class="instruction">SET 7,(IX+0)</td>
-<td class="comment-1" rowspan="1">Set bit 7 of *<span class="register">IX</span>+0.</td>
+<td class="comment-1" rowspan="1">Set bit 7 of the cell's flags.</td>
 </tr>
 <tr>
+<td class="asm-label">Set_CellFlags_Next</td>
 <td class="address-2"><span id="45249"></span>45249</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Move to the next cell.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45251"></span>45251</td>
-<td class="instruction">DJNZ <a href="45230.html#45242">45242</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="45230.html#45242">45242</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="45230.html#45242">Set_CellFlags_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the cell counter by one and loop back to <a href="45230.html#45242">Set_CellFlags_Loop</a> until it is zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45253"></span>45253</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next byte of the bitmap.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45254"></span>45254</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="2">Decrease the byte counter by one and jump back to <a href="45230.html#45239">Set_CellFlags_Byte</a> until it is zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45255"></span>45255</td>
-<td class="instruction">JR NZ,<a href="45230.html#45239">45239</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="45230.html#45239">45239</a> if <span class="register">C</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="45230.html#45239">Set_CellFlags_Byte</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="45257"></span>45257</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -187,8 +212,8 @@ Next: <a href="45258.html">45258</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/B0AE.html">Switch to hexadecimal</a>.</div>

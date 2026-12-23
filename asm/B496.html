@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-b">
 <table class="header">
@@ -85,7 +85,7 @@
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="B113.html">B113</a>
+Prev: <a href="B416.html">B416</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#b496">Map</a></td>
 <td class="next">
@@ -111,44 +111,47 @@ Next: <a href="B4C2.html">B4C2</a>
 <tr>
 <td class="asm-label">Madrid_Data</td>
 <td class="address-1"><span id="b496"></span>B496</td>
-<td class="instruction">DEFW <a href="B512.html">$B512</a></td>
-<td class="comment-1" rowspan="1"><a href="B512.html">B512</a></td>
+<td class="instruction">DEFW <a href="B512.html">Madrid_TileMap</a></td>
+<td class="comment-1" rowspan="1">Tile map: <a href="B512.html">Madrid_TileMap</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b498"></span>B498</td>
-<td class="instruction">DEFW <a href="B4C2.html">$B4C2</a></td>
-<td class="comment-1" rowspan="1"><a href="B4C2.html">B4C2</a></td>
+<td class="instruction">DEFW <a href="B4C2.html">Graphics_Madrid_Tiles</a></td>
+<td class="comment-1" rowspan="1">Tile graphics: <a href="B4C2.html">Graphics_Madrid_Tiles</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b49a"></span>B49A</td>
-<td class="instruction">DEFW <a href="B575.html">$B575</a></td>
-<td class="comment-1" rowspan="1"><a href="B575.html">B575</a></td>
+<td class="instruction">DEFW <a href="B575.html">Madrid_AttributeMap</a></td>
+<td class="comment-1" rowspan="1">Attribute map: <a href="B575.html">Madrid_AttributeMap</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b49c"></span>B49C</td>
-<td class="instruction">DEFW <a href="B570.html">$B570</a></td>
-<td class="comment-1" rowspan="1"><a href="B570.html">B570</a></td>
+<td class="instruction">DEFW <a href="B570.html">Madrid_Palette</a></td>
+<td class="comment-1" rowspan="1">Palette: <a href="B570.html">Madrid_Palette</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b49e"></span>B49E</td>
 <td class="instruction">DEFB $07</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Header and footer attribute: INK:
+WHITE,
+PAPER:
+BLACK.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b49f"></span>B49F</td>
-<td class="instruction">DEFW <a href="B559.html">$B559</a></td>
-<td class="comment-1" rowspan="1"><a href="B559.html">B559</a></td>
+<td class="instruction">DEFW <a href="B559.html">Madrid_CollisionMap</a></td>
+<td class="comment-1" rowspan="1">Collision map: <a href="B559.html">Madrid_CollisionMap</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b4a1"></span>B4A1</td>
-<td class="instruction">DEFW <a href="B80F.html">$B80F</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW <a href="B80F.html">Graphics_Madrid_Rubbish</a></td>
+<td class="comment-1" rowspan="1">Rubbish sprite.</td>
 </tr>
 <tr>
 <td class="asm-label">Madrid_SubGame</td>
@@ -165,32 +168,98 @@ Next: <a href="B4C2.html">B4C2</a>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b4a7"></span>B4A7</td>
-<td class="instruction">DEFB $20,$7C,$9C,$B6,$01,$00,$15,$00</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW <a href="78C0.html#7c20">$7C20</a></td>
+<td class="comment-1" rowspan="1">Trashman's starting position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4a9"></span>B4A9</td>
+<td class="instruction">DEFW $B69C</td>
+<td class="comment-1" rowspan="1">Message for bumping into someone.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4ab"></span>B4AB</td>
+<td class="instruction">DEFB $01,$00</td>
+<td class="comment-1" rowspan="1">Running costs (in BCD).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4ad"></span>B4AD</td>
+<td class="instruction">DEFB $15,$00</td>
+<td class="comment-1" rowspan="1">Cash earned for each piece of rubbish (in BCD).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b4af"></span>B4AF</td>
-<td class="instruction">DEFB $20,$00,$00,$50,$00,$37,$58,$72</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB $20,$00,$00</td>
+<td class="comment-1" rowspan="1">Points earned for each piece of rubbish (in BCD).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4b2"></span>B4B2</td>
+<td class="instruction">DEFB $50,$00</td>
+<td class="comment-1" rowspan="1">Fine for bumping into someone (in BCD).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4b4"></span>B4B4</td>
+<td class="instruction">DEFB $37</td>
+<td class="comment-1" rowspan="1">Number of pieces of rubbish.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4b5"></span>B4B5</td>
+<td class="instruction">DEFW <a href="6000.html#7258">Bull_State</a></td>
+<td class="comment-1" rowspan="1">First character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b4b7"></span>B4B7</td>
-<td class="instruction">DEFB $3A,$B8,$40,$72,$18,$B8,$C0,$7A</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW <a href="B83A.html">Graphics_Bull</a></td>
+<td class="comment-1" rowspan="1">Character sprites.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4b9"></span>B4B9</td>
+<td class="instruction">DEFW <a href="6000.html#7240">SubGame_Sprites</a></td>
+<td class="comment-1" rowspan="1">Falling rubbish.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4bb"></span>B4BB</td>
+<td class="instruction">DEFW <a href="B80F.html#b818">$B818</a></td>
+<td class="comment-1" rowspan="1">Falling rubbish sprites.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4bd"></span>B4BD</td>
+<td class="instruction">DEFW <a href="78C0.html#7ac0">$7AC0</a></td>
+<td class="comment-1" rowspan="1">First position where falling rubbish can land.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b4bf"></span>B4BF</td>
-<td class="instruction">DEFB $1F,$01,$08</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB $1F</td>
+<td class="comment-1" rowspan="1">Mask for the random delay between falling rubbish.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4c0"></span>B4C0</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Attribute for Trashman.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="b4c1"></span>B4C1</td>
+<td class="instruction">DEFB $08</td>
+<td class="comment-1" rowspan="1">Number of frames between moves for Trashman.</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="B113.html">B113</a>
+Prev: <a href="B416.html">B416</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#b496">Map</a></td>
 <td class="next">
@@ -199,8 +268,8 @@ Next: <a href="B4C2.html">B4C2</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/46230.html">Switch to decimal</a>.</div>

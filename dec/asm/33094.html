@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -122,38 +122,38 @@ Used by the routines at <a href="32771.html">GameInitialise</a> and <a href="348
 <td class="asm-label">Print_WorldMap</td>
 <td class="address-2"><span id="33094"></span>33094</td>
 <td class="instruction">LD IX,61440</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="61440.html">WorldMap_Data</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the world map data: <a href="61440.html">WorldMap_Data</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33098"></span>33098</td>
 <td class="instruction">LD HL,24576</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="24576.html">ShadowBuffer</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the shadow buffer: <a href="24576.html">ShadowBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33101"></span>33101</td>
 <td class="instruction">LD E,255</td>
-<td class="comment-1" rowspan="1">Set <span class="register">E</span> as a bit counter/ mask.</td>
+<td class="comment-1" rowspan="1">Start with <span class="register">E</span> as 255, so that the first run is clear pixels.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33103"></span>33103</td>
 <td class="instruction">LD D,128</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span> is used as a bit mask for the output.</td>
+<td class="comment-1" rowspan="1">Set a marker in <span class="register">D</span>, to count the eight pixels of each output byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33105"></span>33105</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="1">Initialise <span class="register">A</span> to 0 which is used for comparisons.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to 0, to test for the end of a run.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="33107"></span>
 <div class="comments">
 <div class="paragraph">
-Main loop, process the map data.
+Each byte of the map is the length of a run of pixels. The runs alternate between clear and set pixels.
 </div>
 </div>
 </td>
@@ -168,32 +168,32 @@ Main loop, process the map data.
 <td class="asm-label"></td>
 <td class="address-1"><span id="33109"></span>33109</td>
 <td class="instruction">LD B,(IX-1)</td>
-<td class="comment-1" rowspan="1">Load the current map data byte into <span class="register">B</span>.</td>
+<td class="comment-1" rowspan="1">Load the length of the next run into <span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33112"></span>33112</td>
 <td class="instruction">INC E</td>
-<td class="comment-1" rowspan="1">Increment the bit counter by one.</td>
+<td class="comment-1" rowspan="1">Switch <span class="register">E</span> from 255 to 0, for a run of clear pixels.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33113"></span>33113</td>
 <td class="instruction">JR Z,<a href="33094.html#33117">WorldMap_ExpandData</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="33094.html#33117">WorldMap_ExpandData</a> if the bit counter wrapped around to zero.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="33094.html#33117">WorldMap_ExpandData</a> if this is a run of clear pixels.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33115"></span>33115</td>
 <td class="instruction">LD E,255</td>
-<td class="comment-1" rowspan="1">Reset <span class="register">E</span> to 255 if it didn't wrap.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">E</span> to 255 instead, for a run of set pixels.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="33117"></span>
 <div class="comments">
 <div class="paragraph">
-Expand map data into pixels.
+Write the run one pixel at a time.
 </div>
 </div>
 </td>
@@ -202,37 +202,37 @@ Expand map data into pixels.
 <td class="asm-label">WorldMap_ExpandData</td>
 <td class="address-2"><span id="33117"></span>33117</td>
 <td class="instruction">RRC E</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">E</span> right (with carry).</td>
+<td class="comment-1" rowspan="1">Copy the pixel into the carry flag.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33119"></span>33119</td>
 <td class="instruction">RL (HL)</td>
-<td class="comment-1" rowspan="1">Rotate the byte at *<span class="register">HL</span> left one position, including the carry from the previous line.</td>
+<td class="comment-1" rowspan="1">Rotate the pixel into the output byte at *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33121"></span>33121</td>
 <td class="instruction">DEC B</td>
-<td class="comment-1" rowspan="1">Decrease bits remaining in the current map byte by one.</td>
+<td class="comment-1" rowspan="1">Decrease the number of pixels left in this run by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33122"></span>33122</td>
 <td class="instruction">SRL D</td>
-<td class="comment-1" rowspan="1">Shift the output bit mask right one position.</td>
+<td class="comment-1" rowspan="1">Move the marker right by one pixel.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33124"></span>33124</td>
 <td class="instruction">JR Z,<a href="33094.html#33131">WorldMap_NextByte</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="33094.html#33131">WorldMap_NextByte</a> if <span class="register">B</span> is zero (the byte is filled).</td>
+<td class="comment-1" rowspan="1">Jump to <a href="33094.html#33131">WorldMap_NextByte</a> if all eight pixels of the output byte are filled.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33126"></span>33126</td>
 <td class="instruction">CP B</td>
-<td class="comment-1" rowspan="2">Jump to <a href="33094.html#33117">WorldMap_ExpandData</a> if <span class="register">A</span> is not equal to <span class="register">B</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="33094.html#33117">WorldMap_ExpandData</a> if there are any pixels left in this run.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -244,7 +244,7 @@ Expand map data into pixels.
 <span id="33129"></span>
 <div class="comments">
 <div class="paragraph">
-Move to the next map data byte.
+This run is finished, so move on to the next one.
 </div>
 </div>
 </td>
@@ -260,7 +260,7 @@ Move to the next map data byte.
 <span id="33131"></span>
 <div class="comments">
 <div class="paragraph">
-Move to next shadow buffer byte.
+Move to the next byte of the shadow buffer.
 </div>
 </div>
 </td>
@@ -275,7 +275,7 @@ Move to next shadow buffer byte.
 <td class="asm-label"></td>
 <td class="address-1"><span id="33132"></span>33132</td>
 <td class="instruction">LD A,120</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=120 (high byte of the shadow buffer end address).</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to 120 (the high byte of the shadow buffer end address).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -292,13 +292,13 @@ Move to next shadow buffer byte.
 <td class="asm-label"></td>
 <td class="address-1"><span id="33137"></span>33137</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="1">Store the remaining bits from the current map byte in <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the number of pixels left in this run.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33138"></span>33138</td>
 <td class="instruction">CP 8</td>
-<td class="comment-1" rowspan="2">Jump to <a href="33094.html#33152">WorldMap_FullByte</a> if <span class="register">A</span> is equal to/ higher than 8.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="33094.html#33152">WorldMap_FullByte</a> if there are at least 8 pixels left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -309,25 +309,25 @@ Move to next shadow buffer byte.
 <td class="asm-label"></td>
 <td class="address-1"><span id="33142"></span>33142</td>
 <td class="instruction">CP 0</td>
-<td class="comment-1" rowspan="1">Check if we're done with current map byte.</td>
+<td class="comment-1" rowspan="1">Check if this run is finished.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33144"></span>33144</td>
 <td class="instruction">LD D,128</td>
-<td class="comment-1" rowspan="1">Reset the bit mask in <span class="register">D</span> to 128.</td>
+<td class="comment-1" rowspan="1">Reset the marker in <span class="register">D</span> for the next output byte.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33146"></span>33146</td>
 <td class="instruction">JR Z,<a href="33094.html#33107">WorldMap_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="33094.html#33107">WorldMap_Loop</a> if we are done with the current map byte.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="33094.html#33107">WorldMap_Loop</a> if this run is finished.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33148"></span>33148</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="1">Reset <span class="register">A</span> for comparison in bit manipulation loop.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> back to 0, to test for the end of a run.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -340,7 +340,7 @@ Move to next shadow buffer byte.
 <span id="33152"></span>
 <div class="comments">
 <div class="paragraph">
-Handle full byte remaining.
+There are enough pixels left to fill a whole byte at once.
 </div>
 </div>
 </td>
@@ -349,13 +349,13 @@ Handle full byte remaining.
 <td class="asm-label">WorldMap_FullByte</td>
 <td class="address-2"><span id="33152"></span>33152</td>
 <td class="instruction">LD (HL),E</td>
-<td class="comment-1" rowspan="1">Store the full byte in the shadow buffer.</td>
+<td class="comment-1" rowspan="1">Write eight pixels to the shadow buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33153"></span>33153</td>
 <td class="instruction">SUB 8</td>
-<td class="comment-1" rowspan="2">Subtract 8 from the remaining bit count.</td>
+<td class="comment-1" rowspan="2">Subtract these 8 pixels from the number left in this run.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -389,7 +389,7 @@ Clear the right edge of the map.
 <td class="asm-label">WorldMap_ClearEdge</td>
 <td class="address-2"><span id="33158"></span>33158</td>
 <td class="instruction">LD HL,24607</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="24576.html">24607</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the right edge of the first row: <a href="24576.html">24607</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -426,7 +426,7 @@ Clear the right edge of the map.
 <span id="33171"></span>
 <div class="comments">
 <div class="paragraph">
-Copy the map to the screen buffer.
+The map is finished, so show it.
 </div>
 </div>
 </td>
@@ -435,7 +435,7 @@ Copy the map to the screen buffer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="33171"></span>33171</td>
 <td class="instruction">LD HL,24576</td>
-<td class="comment-1" rowspan="4">Copy 6144 bytes from <a href="24576.html">ShadowBuffer</a> to <a href="16384.html">the screen buffer</a>.</td>
+<td class="comment-1" rowspan="4">Copy 6144 bytes from <a href="24576.html">ShadowBuffer</a> to 16384 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -460,9 +460,7 @@ Copy the map to the screen buffer.
 Colour the whole of the attribute buffer INK:
 YELLOW,
 PAPER:
-BLUE
-(BRIGHT)
-.
+BLUE (BRIGHT).
 </div>
 </div>
 </td>
@@ -471,19 +469,19 @@ BLUE
 <td class="asm-label"></td>
 <td class="address-1"><span id="33182"></span>33182</td>
 <td class="instruction">LD HL,22528</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=22528 (attribute buffer location).</td>
+<td class="comment-1" rowspan="1">Copy from the start of the attribute buffer: 22528 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33185"></span>33185</td>
 <td class="instruction">LD DE,22529</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=22529.</td>
+<td class="comment-1" rowspan="1">Copy to the byte after it: 22529 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33188"></span>33188</td>
 <td class="instruction">LD BC,767</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=767.</td>
+<td class="comment-1" rowspan="1">Set the number of bytes to copy: 767.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -492,9 +490,7 @@ BLUE
 <td class="comment-1" rowspan="1">Write INK:
 YELLOW,
 PAPER:
-BLUE
-(BRIGHT)
- to *<span class="register">HL</span>.</td>
+BLUE (BRIGHT) to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -506,7 +502,7 @@ BLUE
 <td class="asm-label"></td>
 <td class="address-1"><span id="33195"></span>33195</td>
 <td class="instruction">LD A,1</td>
-<td class="comment-1" rowspan="2">Write 1 to *<a href="39364.html#39372">39372</a>.</td>
+<td class="comment-1" rowspan="2">Write 1 to *<a href="39364.html#39372">ActiveSubGameHeaderAttribute</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -541,8 +537,8 @@ Next: <a href="33203.html">33203</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/8146.html">Switch to hexadecimal</a>.</div>

@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -122,13 +122,13 @@ Used by the routines at <a href="8003.html">GameInitialise</a>, <a href="8666.ht
 <td class="asm-label">ClearMenuScreenAreas</td>
 <td class="address-2"><span id="8a61"></span>8A61</td>
 <td class="instruction">LD HL,$5049</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=5049 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the header line: 5049 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a64"></span>8A64</td>
 <td class="instruction">LD C,$13</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=13.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> for 13 characters.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -140,13 +140,13 @@ Used by the routines at <a href="8003.html">GameInitialise</a>, <a href="8666.ht
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a69"></span>8A69</td>
 <td class="instruction">LD HL,$5069</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=5069 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the line below it: 5069 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a6c"></span>8A6C</td>
 <td class="instruction">LD C,$13</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=13.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> for 13 characters.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -158,6 +158,9 @@ Used by the routines at <a href="8003.html">GameInitialise</a>, <a href="8666.ht
 <td class="routine-comment" colspan="5">
 <span id="8a71"></span>
 <div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="83AA.html">GameMenu</a> and <a href="84D5.html">Select1Or2PlayerGame</a>.
+</div>
 <div class="paragraph">
 <table class="">
 <tr>
@@ -172,20 +175,23 @@ Used by the routines at <a href="8003.html">GameInitialise</a>, <a href="8666.ht
 <td class="asm-label">ClearBottomScreenArea</td>
 <td class="address-2"><span id="8a71"></span>8A71</td>
 <td class="instruction">LD HL,$5088</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=5088 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the rest of the menu: 5088 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a74"></span>8A74</td>
 <td class="instruction">LD C,$77</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=77.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> for 77 characters, which is the rest of the screen.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="8a76"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routines at <a href="8600.html">Print_Header</a>, <a href="9134.html">CopyBufferToScreen</a>, <a href="9634.html">9634</a> and <a href="9754.html">9754</a>.
+This entry point is used by the routines at <a href="8600.html">Print_Header</a>, <a href="9134.html">CopyBufferToScreen</a>, <a href="9634.html">Handler_CashAndScore</a> and <a href="9754.html">Print_SubGameMessage</a>.
+</div>
+<div class="paragraph">
+Clear <span class="register">C</span> characters, starting from the screen buffer address in <span class="register">HL</span>.
 </div>
 </div>
 </td>
@@ -194,55 +200,54 @@ This entry point is used by the routines at <a href="8600.html">Print_Header</a>
 <td class="asm-label">ClearScreenArea</td>
 <td class="address-2"><span id="8a76"></span>8A76</td>
 <td class="instruction">LD B,$08</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=08.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 08 pixel lines.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a78"></span>8A78</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the screen buffer address on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label">ClearScreenArea_Loop</td>
 <td class="address-2"><span id="8a79"></span>8A79</td>
 <td class="instruction">LD (HL),$00</td>
-<td class="comment-1" rowspan="1">Write 00 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Clear this pixel line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a7b"></span>8A7B</td>
 <td class="instruction">INC H</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">H</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one pixel line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a7c"></span>8A7C</td>
 <td class="instruction">DJNZ <a href="8A61.html#8a79">ClearScreenArea_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="8A61.html#8a79">ClearScreenArea_Loop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the pixel line counter by one and loop back to <a href="8A61.html#8a79">ClearScreenArea_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a7e"></span>8A7E</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the screen buffer address from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a7f"></span>8A7F</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move one character to the right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a80"></span>8A80</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="2">Decrease the character counter by one and jump back to <a href="8A61.html#8a76">ClearScreenArea</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a81"></span>8A81</td>
 <td class="instruction">JR NZ,<a href="8A61.html#8a76">ClearScreenArea</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="8A61.html#8a76">ClearScreenArea</a> until <span class="register">C</span> is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -263,8 +268,8 @@ Next: <a href="8A84.html">8A84</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/35425.html">Switch to decimal</a>.</div>

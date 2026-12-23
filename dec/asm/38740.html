@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -93,48 +93,72 @@ Next: <a href="38754.html">38754</a>
 </td>
 </tr>
 </table>
-<div class="description">38740: Routine at 9754</div>
+<div class="description">38740: Print Sub-Game Message</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="38452.html">38452</a>.
+Used by the routine at <a href="38452.html">Handler_CashAndScore</a>.
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to the message</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Print_SubGameMessage</td>
 <td class="address-2"><span id="38740"></span>38740</td>
 <td class="instruction">LD DE,20673</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=20673 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 20673 (screen buffer).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38743"></span>38743</td>
 <td class="instruction">CALL <a href="35389.html">Print_String</a></td>
 <td class="comment-1" rowspan="1">Call <a href="35389.html">Print_String</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="38746"></span>
+<div class="comments">
+<div class="paragraph">
+Clear the rest of this third of the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38746"></span>38746</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="3">Set a counter in <span class="register">C</span> for the number of characters left.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38747"></span>38747</td>
 <td class="instruction">NEG</td>
-<td class="comment-1" rowspan="1">NEG.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38749"></span>38749</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38750"></span>38750</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Move the screen buffer address to <span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38751"></span>38751</td>
 <td class="instruction">JP <a href="35425.html#35446">ClearScreenArea</a></td>
 <td class="comment-1" rowspan="1">Jump to <a href="35425.html#35446">ClearScreenArea</a>.</td>
@@ -152,8 +176,8 @@ Next: <a href="38754.html">38754</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/9754.html">Switch to hexadecimal</a>.</div>

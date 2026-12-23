@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -105,55 +105,71 @@ Next: <a href="43799.html">43799</a>
 <td class="asm-label">Initialise_Paris</td>
 <td class="address-2"><span id="43738"></span>43738</td>
 <td class="instruction">LD HL,24240</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="23808.html#24240">24240</a>.</td>
+<td class="comment-1" rowspan="5">Clear the 0336 bytes from <a href="24240.html">Paris_Characters</a> onwards.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43741"></span>43741</td>
 <td class="instruction">LD DE,24241</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=24241.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43744"></span>43744</td>
 <td class="instruction">LD BC,335</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0335.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43747"></span>43747</td>
 <td class="instruction">LD (HL),0</td>
-<td class="comment-1" rowspan="1">Write 0 to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43749"></span>43749</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">LDIR.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43751"></span>
+<div class="comments">
+<div class="paragraph">
+Mark the cells where the characters are allowed to drop rubbish.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43751"></span>43751</td>
 <td class="instruction">LD HL,44715</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="43799.html#44715">44715</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the bitmap of these cells: <a href="44715.html">Paris_CellFlags</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43754"></span>43754</td>
-<td class="instruction">CALL <a href="45230.html">45230</a></td>
-<td class="comment-1" rowspan="1">Call <a href="45230.html">45230</a>.</td>
+<td class="instruction">CALL <a href="45230.html">Set_CellFlags</a></td>
+<td class="comment-1" rowspan="1">Call <a href="45230.html">Set_CellFlags</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43757"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the scenery.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43757"></span>43757</td>
 <td class="instruction">LD IX,44459</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="43799.html#44459">44459</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the list of scenery: <a href="44459.html">Paris_Scenery</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43761"></span>43761</td>
 <td class="instruction">LD DE,29248</td>
-<td class="comment-1" rowspan="2">Write <a href="24576.html#29248">29248</a> to *<a href="39273.html#39352">39352</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="24576.html#29248">SubGame_Sprites</a> to *<a href="39331.html#39352">SpriteCells_Pointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -164,13 +180,13 @@ Next: <a href="43799.html">43799</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43768"></span>43768</td>
 <td class="instruction">LD B,9</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=9.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 9 sprites.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43770"></span>43770</td>
 <td class="instruction">LD DE,96</td>
-<td class="comment-1" rowspan="2">Write 0096 to *<a href="37414.html#37486">37486</a>.</td>
+<td class="comment-1" rowspan="2">Write the length of each sprite (0096 bytes) to *<a href="37486.html">ScenerySpriteLength</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -180,14 +196,14 @@ Next: <a href="43799.html">43799</a>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43777"></span>43777</td>
-<td class="instruction">CALL <a href="37414.html">37414</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37414.html">37414</a>.</td>
+<td class="instruction">CALL <a href="37414.html">Draw_ScenerySprites</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37414.html">Draw_ScenerySprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43780"></span>43780</td>
 <td class="instruction">LD DE,32</td>
-<td class="comment-1" rowspan="2">Write 0032 to *<a href="37414.html#37486">37486</a>.</td>
+<td class="comment-1" rowspan="2">Write the length of each sprite (0032 bytes) to *<a href="37486.html">ScenerySpriteLength</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -198,19 +214,29 @@ Next: <a href="43799.html">43799</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43787"></span>43787</td>
 <td class="instruction">LD B,18</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=18.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 18 more sprites.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43789"></span>43789</td>
-<td class="instruction">CALL <a href="37414.html">37414</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37414.html">37414</a>.</td>
+<td class="instruction">CALL <a href="37414.html">Draw_ScenerySprites</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37414.html">Draw_ScenerySprites</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="43792"></span>
+<div class="comments">
+<div class="paragraph">
+Start from the first entry in the rubbish list.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43792"></span>43792</td>
 <td class="instruction">LD HL,32256</td>
-<td class="comment-1" rowspan="2">Write <a href="30912.html#32256">32256</a> to *<a href="24576.html#29241">29241</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="32256.html">RubbishList</a> to *<a href="24576.html#29241">SubGame_Workspace</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -236,8 +262,8 @@ Next: <a href="43799.html">43799</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/AADA.html">Switch to hexadecimal</a>.</div>

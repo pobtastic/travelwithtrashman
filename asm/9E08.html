@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Data at 9E08</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Data at 9E08. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Data at 9E08" />
+<meta property="og:description" content="Travel With Trashman: Data at 9E08. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/9E08.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/9E08.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Data at 9E08",
+"name": "Travel With Trashman: Data at 9E08",
+"description": "Travel With Trashman: Data at 9E08. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/9E08.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 9E08"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/9E08.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9D08.html">9D08</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9e08">Map</a></td>
+<td class="next">
+Next: <a href="9F08.html">9F08</a>
+</td>
+</tr>
+</table>
+<div class="description">9E08: Graphics: Tourist Tiles</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used in Chichen Itza and in New Orleans.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e08"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Tourist_Tiles</td>
+<td class="address-1"><span id="9e08"></span>9E08</td>
+<td class="instruction">DEFB $38,$76,$4C,$FC,$3C,$18,$38,$7A</td>
+<td class="comment-1" rowspan="1"><img alt="udg40456_56x4" src="../images/udgs/udg40456_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e10"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e10"></span>9E10</td>
+<td class="instruction">DEFB $7D,$3D,$2D,$37,$3A,$3C,$3C,$7C</td>
+<td class="comment-1" rowspan="1"><img alt="udg40464_56x4" src="../images/udgs/udg40464_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e18"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e18"></span>9E18</td>
+<td class="instruction">DEFB $7E,$76,$66,$66,$C7,$C0,$E0,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg40472_56x4" src="../images/udgs/udg40472_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e20"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e20"></span>9E20</td>
+<td class="instruction">DEFB $03,$07,$04,$0F,$03,$01,$03,$07</td>
+<td class="comment-1" rowspan="1"><img alt="udg40480_56x4" src="../images/udgs/udg40480_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e28"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e28"></span>9E28</td>
+<td class="instruction">DEFB $07,$07,$03,$03,$03,$03,$03,$03</td>
+<td class="comment-1" rowspan="1"><img alt="udg40488_56x4" src="../images/udgs/udg40488_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e30"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e30"></span>9E30</td>
+<td class="instruction">DEFB $07,$07,$06,$06,$07,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg40496_56x4" src="../images/udgs/udg40496_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e38"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e38"></span>9E38</td>
+<td class="instruction">DEFB $80,$60,$C0,$C0,$C0,$80,$80,$A0</td>
+<td class="comment-1" rowspan="1"><img alt="udg40504_56x4" src="../images/udgs/udg40504_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e40"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e40"></span>9E40</td>
+<td class="instruction">DEFB $D0,$D8,$C8,$50,$E0,$C0,$C0,$C0</td>
+<td class="comment-1" rowspan="1"><img alt="udg40512_56x4" src="../images/udgs/udg40512_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e48"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e48"></span>9E48</td>
+<td class="instruction">DEFB $C0,$C0,$C0,$C0,$C0,$C0,$E0,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg40520_56x4" src="../images/udgs/udg40520_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e50"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e50"></span>9E50</td>
+<td class="instruction">DEFB $3C,$7E,$66,$42,$24,$18,$7E,$FF</td>
+<td class="comment-1" rowspan="1"><img alt="udg40528_56x4" src="../images/udgs/udg40528_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e58"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e58"></span>9E58</td>
+<td class="instruction">DEFB $FF,$FF,$DD,$CB,$62,$34,$3C,$3C</td>
+<td class="comment-1" rowspan="1"><img alt="udg40536_56x4" src="../images/udgs/udg40536_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e60"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e60"></span>9E60</td>
+<td class="instruction">DEFB $3C,$3C,$3C,$3C,$0C,$0C,$0C,$0C</td>
+<td class="comment-1" rowspan="1"><img alt="udg40544_56x4" src="../images/udgs/udg40544_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e68"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e68"></span>9E68</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$3C,$7E,$66,$42</td>
+<td class="comment-1" rowspan="1"><img alt="udg40552_56x4" src="../images/udgs/udg40552_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e70"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e70"></span>9E70</td>
+<td class="instruction">DEFB $24,$18,$7E,$FF,$FF,$FF,$DD,$CB</td>
+<td class="comment-1" rowspan="1"><img alt="udg40560_56x4" src="../images/udgs/udg40560_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e78"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e78"></span>9E78</td>
+<td class="instruction">DEFB $62,$36,$3C,$3C,$3C,$3C,$3C,$3C</td>
+<td class="comment-1" rowspan="1"><img alt="udg40568_56x4" src="../images/udgs/udg40568_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e80"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e80"></span>9E80</td>
+<td class="instruction">DEFB $30,$30,$30,$30,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg40576_56x4" src="../images/udgs/udg40576_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e88"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e88"></span>9E88</td>
+<td class="instruction">DEFB $1C,$6E,$32,$3F,$3C,$18,$1C,$5E</td>
+<td class="comment-1" rowspan="1"><img alt="udg40584_56x4" src="../images/udgs/udg40584_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e90"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e90"></span>9E90</td>
+<td class="instruction">DEFB $BE,$BC,$B4,$7C,$5C,$3C,$3C,$3E</td>
+<td class="comment-1" rowspan="1"><img alt="udg40592_56x4" src="../images/udgs/udg40592_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e98"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9e98"></span>9E98</td>
+<td class="instruction">DEFB $7E,$6E,$66,$66,$E3,$03,$07,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg40600_56x4" src="../images/udgs/udg40600_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9ea0"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ea0"></span>9EA0</td>
+<td class="instruction">DEFB $01,$06,$03,$03,$03,$01,$01,$05</td>
+<td class="comment-1" rowspan="1"><img alt="udg40608_56x4" src="../images/udgs/udg40608_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9ea8"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ea8"></span>9EA8</td>
+<td class="instruction">DEFB $0B,$1B,$13,$0A,$05,$03,$03,$03</td>
+<td class="comment-1" rowspan="1"><img alt="udg40616_56x4" src="../images/udgs/udg40616_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9eb0"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9eb0"></span>9EB0</td>
+<td class="instruction">DEFB $03,$03,$03,$03,$03,$03,$07,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg40624_56x4" src="../images/udgs/udg40624_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9eb8"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9eb8"></span>9EB8</td>
+<td class="instruction">DEFB $C0,$E0,$20,$F0,$C0,$80,$C0,$E0</td>
+<td class="comment-1" rowspan="1"><img alt="udg40632_56x4" src="../images/udgs/udg40632_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9ec0"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ec0"></span>9EC0</td>
+<td class="instruction">DEFB $E0,$E0,$40,$C0,$C0,$C0,$C0,$C0</td>
+<td class="comment-1" rowspan="1"><img alt="udg40640_56x4" src="../images/udgs/udg40640_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9ec8"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ec8"></span>9EC8</td>
+<td class="instruction">DEFB $E0,$E0,$60,$60,$E0,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg40648_56x4" src="../images/udgs/udg40648_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9ed0"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ed0"></span>9ED0</td>
+<td class="instruction">DEFB $3C,$7E,$5E,$66,$3C,$18,$7E,$FF</td>
+<td class="comment-1" rowspan="1"><img alt="udg40656_56x4" src="../images/udgs/udg40656_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9ed8"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ed8"></span>9ED8</td>
+<td class="instruction">DEFB $FF,$FF,$FF,$FF,$7E,$3C,$3C,$3C</td>
+<td class="comment-1" rowspan="1"><img alt="udg40664_56x4" src="../images/udgs/udg40664_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9ee0"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ee0"></span>9EE0</td>
+<td class="instruction">DEFB $3C,$3C,$3C,$3C,$0C,$0C,$0C,$0C</td>
+<td class="comment-1" rowspan="1"><img alt="udg40672_56x4" src="../images/udgs/udg40672_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9ee8"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ee8"></span>9EE8</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$3C,$7E,$5E,$66</td>
+<td class="comment-1" rowspan="1"><img alt="udg40680_56x4" src="../images/udgs/udg40680_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9ef0"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ef0"></span>9EF0</td>
+<td class="instruction">DEFB $3C,$18,$7E,$FF,$FF,$FF,$FF,$FF</td>
+<td class="comment-1" rowspan="1"><img alt="udg40688_56x4" src="../images/udgs/udg40688_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9ef8"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ef8"></span>9EF8</td>
+<td class="instruction">DEFB $7E,$3C,$3C,$3C,$3C,$3C,$3C,$3C</td>
+<td class="comment-1" rowspan="1"><img alt="udg40696_56x4" src="../images/udgs/udg40696_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9f00"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="9F08.html">Tourist_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-1" src="../images/udgs/tourist-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-2" src="../images/udgs/tourist-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-3" src="../images/udgs/tourist-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-4" src="../images/udgs/tourist-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-5" src="../images/udgs/tourist-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-6" src="../images/udgs/tourist-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-7" src="../images/udgs/tourist-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="tourist-8" src="../images/udgs/tourist-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9f00"></span>9F00</td>
+<td class="instruction">DEFB $30,$30,$30,$30,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg40704_56x4" src="../images/udgs/udg40704_56x4.png" /></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9D08.html">9D08</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9e08">Map</a></td>
+<td class="next">
+Next: <a href="9F08.html">9F08</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../dec/asm/40456.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

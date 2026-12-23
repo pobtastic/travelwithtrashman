@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -105,13 +105,16 @@ Next: <a href="51126.html">51126</a>
 <td class="asm-label">Moscow_Initialise</td>
 <td class="address-2"><span id="51071"></span>51071</td>
 <td class="instruction">LD HL,31428</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=31428.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the position of the first character: <a href="30912.html#31428">31428</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51074"></span>51074</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="2">Write 0 to *<a href="39273.html#39338">39338</a>.</td>
+<td class="comment-1" rowspan="2">Set the attribute to 
+
+
+BLACK, using *<a href="39331.html#39338">Sprite_Attribute</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -122,43 +125,42 @@ Next: <a href="51126.html">51126</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51079"></span>51079</td>
 <td class="instruction">LD BC,1032</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=1032.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 4 characters, who all start by facing down (<span class="register">C</span>).</td>
 </tr>
 <tr>
 <td class="asm-label">Moscow_Initialise_Loop</td>
 <td class="address-2"><span id="51082"></span>51082</td>
 <td class="instruction">LD IX,(39395)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=*<a href="39364.html#39395">39395</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51086"></span>51086</td>
 <td class="instruction">LD (IX+4),L</td>
-<td class="comment-1" rowspan="1">Write <span class="register">L</span> to *<span class="register">IX</span>+4.</td>
+<td class="comment-1" rowspan="2">Write the position to the character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51089"></span>51089</td>
 <td class="instruction">LD (IX+5),H</td>
-<td class="comment-1" rowspan="1">Write <span class="register">H</span> to *<span class="register">IX</span>+5.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51092"></span>51092</td>
 <td class="instruction">LD (IX+6),C</td>
-<td class="comment-1" rowspan="1">Write <span class="register">C</span> to *<span class="register">IX</span>+6.</td>
+<td class="comment-1" rowspan="1">Write the direction to the character's frame.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51095"></span>51095</td>
 <td class="instruction">LD (IX+7),B</td>
-<td class="comment-1" rowspan="1">Write <span class="register">B</span> to *<span class="register">IX</span>+7.</td>
+<td class="comment-1" rowspan="1">Use the counter as the character's delay, so they don't all turn at once.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51098"></span>51098</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="2">Stash <span class="register">HL</span> and <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the position, the counter and the direction on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -169,31 +171,40 @@ Next: <a href="51126.html">51126</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51100"></span>51100</td>
 <td class="instruction">LD HL,(39395)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="39364.html#39395">39395</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the active character, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51103"></span>51103</td>
-<td class="instruction">CALL <a href="37945.html">37945</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37945.html">37945</a>.</td>
+<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51106"></span>51106</td>
-<td class="instruction">CALL <a href="39206.html#39209">39209</a></td>
-<td class="comment-1" rowspan="1">Call <a href="39206.html#39209">39209</a>.</td>
+<td class="instruction">CALL <a href="39206.html#39209">Draw_ActiveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39206.html#39209">Draw_ActiveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51109"></span>
+<div class="comments">
+<div class="paragraph">
+Move on to the next character, who starts one cell to the right.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51109"></span>51109</td>
 <td class="instruction">LD HL,(39395)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="39364.html#39395">39395</a>.</td>
+<td class="comment-1" rowspan="4">Add 0056 to *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51112"></span>51112</td>
 <td class="instruction">LD DE,56</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=0056.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -204,13 +215,12 @@ Next: <a href="51126.html">51126</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51116"></span>51116</td>
 <td class="instruction">LD (39395),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="39364.html#39395">39395</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51119"></span>51119</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="2">Restore <span class="register">BC</span> and <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the counter, the direction and the position from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -221,7 +231,7 @@ Next: <a href="51126.html">51126</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51121"></span>51121</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="2">Increment <span class="register">HL</span> by two.</td>
+<td class="comment-1" rowspan="2">Move the position one cell to the right.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -232,7 +242,7 @@ Next: <a href="51126.html">51126</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51123"></span>51123</td>
 <td class="instruction">DJNZ <a href="51071.html#51082">Moscow_Initialise_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="51071.html#51082">Moscow_Initialise_Loop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the character counter by one and loop back to <a href="51071.html#51082">Moscow_Initialise_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -253,8 +263,8 @@ Next: <a href="51126.html">51126</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/C77F.html">Switch to hexadecimal</a>.</div>

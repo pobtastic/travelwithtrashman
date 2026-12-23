@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -93,63 +93,117 @@ Next: <a href="9465.html">9465</a>
 </td>
 </tr>
 </table>
-<div class="description">9447: Routine at 9447</div>
+<div class="description">9447: Process Sprite Cells</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="93E9.html">93E9</a>, <a href="9403.html">9403</a>, <a href="941E.html">941E</a> and <a href="9762.html">9762</a>.
+Used by the routines at <a href="93E9.html">Erase_Rubbish</a>, <a href="9403.html">Erase_Character</a>, <a href="941E.html">Draw_Character</a> and <a href="9762.html">Drop_Rubbish</a>.
+</div>
+<div class="paragraph">
+Runs either <a href="9478.html">Erase_SpriteCell</a> or <a href="94CC.html">Draw_SpriteCell</a> for every cell of a sprite, going down each column in turn. A sprite definition is: <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Bytes</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">01-02</td>
+<td class="centre" colspan="1" rowspan="1">Graphics address</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">03</td>
+<td class="centre" colspan="1" rowspan="1">Width (in cells)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">04</td>
+<td class="centre" colspan="1" rowspan="1">Height (in cells)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">05-06</td>
+<td class="centre" colspan="1" rowspan="1">Address of the flags and priority bytes</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">07-08</td>
+<td class="centre" colspan="1" rowspan="1">Distance from the position to the top left cell</td>
+</tr>
+</table>
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Frame (offset to the sprite definition)</td>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Pointer to the sprite cells</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Position</td>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Pointer to the sprite definitions</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Process_SpriteCells</td>
 <td class="address-2"><span id="9447"></span>9447</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="3">Move to the sprite definition for this frame.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9448"></span>9448</td>
 <td class="instruction">LD B,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=00.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="944a"></span>944A</td>
 <td class="instruction">ADD IX,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="944c"></span>944C</td>
 <td class="instruction">LD C,(IX+$06)</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=*<span class="register">IX</span>+06.</td>
+<td class="comment-1" rowspan="3">Move <span class="register">HL</span> to the top left cell of the sprite.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="944f"></span>944F</td>
 <td class="instruction">LD B,(IX+$07)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=*<span class="register">IX</span>+07.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9452"></span>9452</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9453"></span>9453</td>
 <td class="instruction">LD C,(IX+$02)</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=*<span class="register">IX</span>+02.</td>
+<td class="comment-1" rowspan="2">Set the column counter (<span class="register">C</span>) and the row counter (<span class="register">B</span>).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9456"></span>9456</td>
 <td class="instruction">LD B,(IX+$03)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=*<span class="register">IX</span>+03.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9459"></span>9459</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="2"><span class="register">IX</span>=<span class="register">HL</span> (using the stack).</td>
+<td class="comment-1" rowspan="2">Copy the position to <span class="register">IX</span> (using the stack).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="945a"></span>945A</td>
 <td class="instruction">POP IX</td>
 </tr>
@@ -158,17 +212,22 @@ Used by the routines at <a href="93E9.html">93E9</a>, <a href="9403.html">9403</
 <span id="945c"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="9465.html">9465</a>.
+This entry point is used by the routine at <a href="9465.html">Next_SpriteCell</a>.
+</div>
+<div class="paragraph">
+Work across the sprite, one column at a time.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Process_SpriteCells_Column</td>
 <td class="address-2"><span id="945c"></span>945C</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="2">Stash <span class="register">BC</span> and <span class="register">IX</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the counters and the top of this column on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="945d"></span>945D</td>
 <td class="instruction">PUSH IX</td>
 </tr>
@@ -177,24 +236,37 @@ This entry point is used by the routine at <a href="9465.html">9465</a>.
 <span id="945f"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="9465.html">9465</a>.
+This entry point is used by the routine at <a href="9465.html">Next_SpriteCell</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Process_SpriteCells_Cell</td>
 <td class="address-2"><span id="945f"></span>945F</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="2">Stash <span class="register">BC</span> and <span class="register">IX</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the counters and the position on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9460"></span>9460</td>
 <td class="instruction">PUSH IX</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="9462"></span>
+<div class="comments">
+<div class="paragraph">
+Self-modifying code; this jumps to either <a href="9478.html">Erase_SpriteCell</a> or <a href="94CC.html">Draw_SpriteCell</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9462"></span>9462</td>
-<td class="instruction">JP <a href="94CC.html">$94CC</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="94CC.html">94CC</a>.</td>
+<td class="instruction">JP <a href="94CC.html">Draw_SpriteCell</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="94CC.html">Draw_SpriteCell</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -209,8 +281,8 @@ Next: <a href="9465.html">9465</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/37959.html">Switch to decimal</a>.</div>

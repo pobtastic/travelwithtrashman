@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Data at 40200</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Data at 40200. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Data at 40200" />
+<meta property="og:description" content="Travel With Trashman: Data at 40200. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/40200.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/40200.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Data at 40200",
+"name": "Travel With Trashman: Data at 40200",
+"description": "Travel With Trashman: Data at 40200. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/40200.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 40200"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/40200.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39474.html">39474</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#40200">Map</a></td>
+<td class="next">
+Next: <a href="40456.html">40456</a>
+</td>
+</tr>
+</table>
+<div class="description">40200: Graphics: Paris Character Tiles</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used in Paris, Chichen Itza and New Orleans.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40200"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Paris_CharacterTiles</td>
+<td class="address-1"><span id="40200"></span>40200</td>
+<td class="instruction">DEFB 0,60,124,126,124,88,56,60</td>
+<td class="comment-1" rowspan="1"><img alt="udg40200_56x4" src="../../images/udgs/udg40200_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40208"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40208"></span>40208</td>
+<td class="instruction">DEFB 60,60,40,44,54,126,124,124</td>
+<td class="comment-1" rowspan="1"><img alt="udg40208_56x4" src="../../images/udgs/udg40208_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40216"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40216"></span>40216</td>
+<td class="instruction">DEFB 124,40,68,68,134,128,64,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg40216_56x4" src="../../images/udgs/udg40216_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40224"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40224"></span>40224</td>
+<td class="instruction">DEFB 0,3,7,7,7,5,3,3</td>
+<td class="comment-1" rowspan="1"><img alt="udg40224_56x4" src="../../images/udgs/udg40224_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40232"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40232"></span>40232</td>
+<td class="instruction">DEFB 3,3,3,3,6,7,7,7</td>
+<td class="comment-1" rowspan="1"><img alt="udg40232_56x4" src="../../images/udgs/udg40232_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40240"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40240"></span>40240</td>
+<td class="instruction">DEFB 7,1,3,2,3,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg40240_56x4" src="../../images/udgs/udg40240_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40248"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40248"></span>40248</td>
+<td class="instruction">DEFB 0,192,192,224,192,128,128,192</td>
+<td class="comment-1" rowspan="1"><img alt="udg40248_56x4" src="../../images/udgs/udg40248_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40256"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40256"></span>40256</td>
+<td class="instruction">DEFB 192,192,160,0,192,192,192,192</td>
+<td class="comment-1" rowspan="1"><img alt="udg40256_56x4" src="../../images/udgs/udg40256_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40264"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40264"></span>40264</td>
+<td class="instruction">DEFB 192,128,128,128,128,128,192,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg40264_56x4" src="../../images/udgs/udg40264_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40272"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40272"></span>40272</td>
+<td class="instruction">DEFB 0,56,124,68,68,40,56,124</td>
+<td class="comment-1" rowspan="1"><img alt="udg40272_56x4" src="../../images/udgs/udg40272_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40280"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40280"></span>40280</td>
+<td class="instruction">DEFB 254,254,186,186,252,252,124,124</td>
+<td class="comment-1" rowspan="1"><img alt="udg40280_56x4" src="../../images/udgs/udg40280_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40288"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40288"></span>40288</td>
+<td class="instruction">DEFB 124,40,40,40,8,8,8,8</td>
+<td class="comment-1" rowspan="1"><img alt="udg40288_56x4" src="../../images/udgs/udg40288_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40296"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40296"></span>40296</td>
+<td class="instruction">DEFB 0,0,0,0,0,56,124,68</td>
+<td class="comment-1" rowspan="1"><img alt="udg40296_56x4" src="../../images/udgs/udg40296_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40304"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40304"></span>40304</td>
+<td class="instruction">DEFB 68,40,56,124,254,254,186,186</td>
+<td class="comment-1" rowspan="1"><img alt="udg40304_56x4" src="../../images/udgs/udg40304_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40312"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40312"></span>40312</td>
+<td class="instruction">DEFB 126,126,124,124,124,40,40,40</td>
+<td class="comment-1" rowspan="1"><img alt="udg40312_56x4" src="../../images/udgs/udg40312_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40320"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40320"></span>40320</td>
+<td class="instruction">DEFB 32,32,32,32,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg40320_56x4" src="../../images/udgs/udg40320_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40328"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40328"></span>40328</td>
+<td class="instruction">DEFB 0,60,62,126,62,26,28,62</td>
+<td class="comment-1" rowspan="1"><img alt="udg40328_56x4" src="../../images/udgs/udg40328_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40336"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40336"></span>40336</td>
+<td class="instruction">DEFB 62,62,28,24,20,62,62,62</td>
+<td class="comment-1" rowspan="1"><img alt="udg40336_56x4" src="../../images/udgs/udg40336_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40344"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40344"></span>40344</td>
+<td class="instruction">DEFB 62,20,34,34,97,1,2,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg40344_56x4" src="../../images/udgs/udg40344_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40352"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40352"></span>40352</td>
+<td class="instruction">DEFB 0,3,3,7,3,1,1,3</td>
+<td class="comment-1" rowspan="1"><img alt="udg40352_56x4" src="../../images/udgs/udg40352_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40360"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40360"></span>40360</td>
+<td class="instruction">DEFB 2,3,5,9,1,3,3,3</td>
+<td class="comment-1" rowspan="1"><img alt="udg40360_56x4" src="../../images/udgs/udg40360_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40368"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40368"></span>40368</td>
+<td class="instruction">DEFB 3,1,1,1,1,1,3,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg40368_56x4" src="../../images/udgs/udg40368_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40376"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40376"></span>40376</td>
+<td class="instruction">DEFB 0,192,224,224,224,160,192,192</td>
+<td class="comment-1" rowspan="1"><img alt="udg40376_56x4" src="../../images/udgs/udg40376_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40384"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40384"></span>40384</td>
+<td class="instruction">DEFB 192,96,176,208,192,224,224,224</td>
+<td class="comment-1" rowspan="1"><img alt="udg40384_56x4" src="../../images/udgs/udg40384_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40392"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40392"></span>40392</td>
+<td class="instruction">DEFB 224,128,64,64,192,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg40392_56x4" src="../../images/udgs/udg40392_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40400"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40400"></span>40400</td>
+<td class="instruction">DEFB 0,56,124,124,124,56,56,92</td>
+<td class="comment-1" rowspan="1"><img alt="udg40400_56x4" src="../../images/udgs/udg40400_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40408"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40408"></span>40408</td>
+<td class="instruction">DEFB 254,254,186,186,126,126,124,124</td>
+<td class="comment-1" rowspan="1"><img alt="udg40408_56x4" src="../../images/udgs/udg40408_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40416"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40416"></span>40416</td>
+<td class="instruction">DEFB 124,40,40,40,32,32,32,32</td>
+<td class="comment-1" rowspan="1"><img alt="udg40416_56x4" src="../../images/udgs/udg40416_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40424"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40424"></span>40424</td>
+<td class="instruction">DEFB 0,0,0,0,0,56,124,124</td>
+<td class="comment-1" rowspan="1"><img alt="udg40424_56x4" src="../../images/udgs/udg40424_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40432"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40432"></span>40432</td>
+<td class="instruction">DEFB 124,56,56,92,254,254,186,186</td>
+<td class="comment-1" rowspan="1"><img alt="udg40432_56x4" src="../../images/udgs/udg40432_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40440"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40440"></span>40440</td>
+<td class="instruction">DEFB 252,252,124,124,124,40,40,40</td>
+<td class="comment-1" rowspan="1"><img alt="udg40440_56x4" src="../../images/udgs/udg40440_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="40448"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="40776.html">Paris_CharacterSprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-1" src="../../images/udgs/paris-character-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-2" src="../../images/udgs/paris-character-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-3" src="../../images/udgs/paris-character-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-4" src="../../images/udgs/paris-character-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-5" src="../../images/udgs/paris-character-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-6" src="../../images/udgs/paris-character-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-7" src="../../images/udgs/paris-character-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="paris-character-8" src="../../images/udgs/paris-character-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="40448"></span>40448</td>
+<td class="instruction">DEFB 8,8,8,8,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg40448_56x4" src="../../images/udgs/udg40448_56x4.png" /></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="39474.html">39474</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#40200">Map</a></td>
+<td class="next">
+Next: <a href="40456.html">40456</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../../asm/9D08.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

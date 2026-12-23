@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -109,7 +109,7 @@ Used by the routine at <a href="823B.html">Messaging_GenerateTicker</a>.
 <span id="835f"></span>
 <div class="comments">
 <div class="paragraph">
-Adds " ....  STOP PRESS  .... Trashman " into the ticker buffer.
+Add " ....  STOP PRESS  .... Trashman " into the ticker buffer.
 </div>
 </div>
 </td>
@@ -118,13 +118,13 @@ Adds " ....  STOP PRESS  .... Trashman " into the ticker buffer.
 <td class="asm-label">InitialiseTickerBuffer</td>
 <td class="address-2"><span id="835f"></span>835F</td>
 <td class="instruction">LD HL,$8C99</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="8C99.html">Messaging_StopPress</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="8C99.html">Messaging_StopPress</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8362"></span>8362</td>
 <td class="instruction">LD DE,$7820</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="7820.html">Buffer_Ticker</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the start of the ticker buffer: <a href="7820.html">Buffer_Ticker</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -137,7 +137,7 @@ Adds " ....  STOP PRESS  .... Trashman " into the ticker buffer.
 <span id="8368"></span>
 <div class="comments">
 <div class="paragraph">
-Adds the active players name into the ticker buffer.
+Add the active player's name into the ticker buffer.
 </div>
 </div>
 </td>
@@ -146,7 +146,7 @@ Adds the active players name into the ticker buffer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8368"></span>8368</td>
 <td class="instruction">LD HL,($EFF2)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="EFF2.html">Pointer_ActivePlayer</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the active player's name, using *<a href="EFF2.html">Pointer_ActivePlayer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -167,8 +167,8 @@ Next: <a href="836E.html">836E</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/33631.html">Switch to decimal</a>.</div>

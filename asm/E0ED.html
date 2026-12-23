@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Data at E0ED</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Data at E0ED. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Data at E0ED" />
+<meta property="og:description" content="Travel With Trashman: Data at E0ED. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/E0ED.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/E0ED.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Data at E0ED",
+"name": "Travel With Trashman: Data at E0ED",
+"description": "Travel With Trashman: Data at E0ED. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/E0ED.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at E0ED"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/E0ED.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E0DF.html">E0DF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e0ed">Map</a></td>
+<td class="next">
+Next: <a href="E10B.html">E10B</a>
+</td>
+</tr>
+</table>
+<div class="description">E0ED: New Orleans Scenery</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The scenery sprites, drawn by <a href="9226.html">Draw_ScenerySprites</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">NewOrleans_Scenery</td>
+<td class="address-1"><span id="e0ed"></span>E0ED</td>
+<td class="instruction">DEFW <a href="9F48.html#9f50">$9F50</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0ef"></span>E0EF</td>
+<td class="instruction">DEFW <a href="78C0.html#7b08">$7B08</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0f1"></span>E0F1</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0f2"></span>E0F2</td>
+<td class="instruction">DEFW <a href="9F08.html#9f10">$9F10</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0f4"></span>E0F4</td>
+<td class="instruction">DEFW <a href="78C0.html#7b0a">$7B0A</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0f6"></span>E0F6</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">INK:
+WHITE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0f7"></span>E0F7</td>
+<td class="instruction">DEFW <a href="A309.html#a311">$A311</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0f9"></span>E0F9</td>
+<td class="instruction">DEFW <a href="78C0.html#7b14">$7B14</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0fb"></span>E0FB</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0fc"></span>E0FC</td>
+<td class="instruction">DEFW <a href="A589.html#a591">$A591</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e0fe"></span>E0FE</td>
+<td class="instruction">DEFW <a href="78C0.html#7b22">$7B22</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e100"></span>E100</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">INK:
+WHITE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e101"></span>E101</td>
+<td class="instruction">DEFW <a href="9F08.html#9f10">$9F10</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e103"></span>E103</td>
+<td class="instruction">DEFW <a href="78C0.html#7b2c">$7B2C</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e105"></span>E105</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e106"></span>E106</td>
+<td class="instruction">DEFW <a href="9F48.html#9f50">$9F50</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e108"></span>E108</td>
+<td class="instruction">DEFW <a href="78C0.html#7b34">$7B34</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e10a"></span>E10A</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">INK:
+RED,
+PAPER:
+BLACK.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E0DF.html">E0DF</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e0ed">Map</a></td>
+<td class="next">
+Next: <a href="E10B.html">E10B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../dec/asm/57581.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

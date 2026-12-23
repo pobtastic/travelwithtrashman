@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Data at 53407</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Data at 53407. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Data at 53407" />
+<meta property="og:description" content="Travel With Trashman: Data at 53407. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/53407.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/53407.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Data at 53407",
+"name": "Travel With Trashman: Data at 53407",
+"description": "Travel With Trashman: Data at 53407. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/53407.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 53407"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/53407.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53263.html">53263</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53407">Map</a></td>
+<td class="next">
+Next: <a href="53719.html">53719</a>
+</td>
+</tr>
+</table>
+<div class="description">53407: Graphics: Shearers</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53407"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Shearers</td>
+<td class="address-1"><span id="53407"></span>53407</td>
+<td class="instruction">DEFB 0,0,1,3,2,2,1,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg53407_56x4" src="../../images/udgs/udg53407_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53415"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53415"></span>53415</td>
+<td class="instruction">DEFB 0,0,1,1,3,2,3,3</td>
+<td class="comment-1" rowspan="1"><img alt="udg53415_56x4" src="../../images/udgs/udg53415_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53423"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53423"></span>53423</td>
+<td class="instruction">DEFB 23,167,255,127,126,60,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg53423_56x4" src="../../images/udgs/udg53423_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53431"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53431"></span>53431</td>
+<td class="instruction">DEFB 0,0,192,224,224,96,240,120</td>
+<td class="comment-1" rowspan="1"><img alt="udg53431_56x4" src="../../images/udgs/udg53431_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53439"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53439"></span>53439</td>
+<td class="instruction">DEFB 248,252,252,252,60,220,220,220</td>
+<td class="comment-1" rowspan="1"><img alt="udg53439_56x4" src="../../images/udgs/udg53439_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53447"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53447"></span>53447</td>
+<td class="instruction">DEFB 188,188,60,60,56,120,24,56</td>
+<td class="comment-1" rowspan="1"><img alt="udg53447_56x4" src="../../images/udgs/udg53447_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53455"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53455"></span>53455</td>
+<td class="instruction">DEFB 0,0,0,0,7,15,9,8</td>
+<td class="comment-1" rowspan="1"><img alt="udg53455_56x4" src="../../images/udgs/udg53455_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53463"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53463"></span>53463</td>
+<td class="instruction">DEFB 7,0,1,3,3,7,5,3</td>
+<td class="comment-1" rowspan="1"><img alt="udg53463_56x4" src="../../images/udgs/udg53463_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53471"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53471"></span>53471</td>
+<td class="instruction">DEFB 39,167,127,127,126,60,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg53471_56x4" src="../../images/udgs/udg53471_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53479"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53479"></span>53479</td>
+<td class="instruction">DEFB 0,0,0,0,0,128,128,224</td>
+<td class="comment-1" rowspan="1"><img alt="udg53479_56x4" src="../../images/udgs/udg53479_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53487"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53487"></span>53487</td>
+<td class="instruction">DEFB 240,248,252,252,60,220,220,220</td>
+<td class="comment-1" rowspan="1"><img alt="udg53487_56x4" src="../../images/udgs/udg53487_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53495"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53495"></span>53495</td>
+<td class="instruction">DEFB 188,188,60,60,56,120,24,56</td>
+<td class="comment-1" rowspan="1"><img alt="udg53495_56x4" src="../../images/udgs/udg53495_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53503"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53503"></span>53503</td>
+<td class="instruction">DEFB 24,60,66,66,36,24,126,255</td>
+<td class="comment-1" rowspan="1"><img alt="udg53503_56x4" src="../../images/udgs/udg53503_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53511"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53511"></span>53511</td>
+<td class="instruction">DEFB 255,255,127,127,63,62,60,60</td>
+<td class="comment-1" rowspan="1"><img alt="udg53511_56x4" src="../../images/udgs/udg53511_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53519"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53519"></span>53519</td>
+<td class="instruction">DEFB 60,60,60,48,48,48,48,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg53519_56x4" src="../../images/udgs/udg53519_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53527"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53527"></span>53527</td>
+<td class="instruction">DEFB 0,0,0,0,24,60,66,66</td>
+<td class="comment-1" rowspan="1"><img alt="udg53527_56x4" src="../../images/udgs/udg53527_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53535"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53535"></span>53535</td>
+<td class="instruction">DEFB 36,24,126,255,255,255,254,254</td>
+<td class="comment-1" rowspan="1"><img alt="udg53535_56x4" src="../../images/udgs/udg53535_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53543"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53543"></span>53543</td>
+<td class="instruction">DEFB 252,124,60,60,60,60,60,12</td>
+<td class="comment-1" rowspan="1"><img alt="udg53543_56x4" src="../../images/udgs/udg53543_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53551"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53551"></span>53551</td>
+<td class="instruction">DEFB 12,12,12,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg53551_56x4" src="../../images/udgs/udg53551_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53559"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53559"></span>53559</td>
+<td class="instruction">DEFB 1,3,3,1,0,1,1,1</td>
+<td class="comment-1" rowspan="1"><img alt="udg53559_56x4" src="../../images/udgs/udg53559_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53567"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53567"></span>53567</td>
+<td class="instruction">DEFB 123,122,92,54,126,126,38,36</td>
+<td class="comment-1" rowspan="1"><img alt="udg53567_56x4" src="../../images/udgs/udg53567_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53575"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53575"></span>53575</td>
+<td class="instruction">DEFB 4,4,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg53575_56x4" src="../../images/udgs/udg53575_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53583"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53583"></span>53583</td>
+<td class="instruction">DEFB 192,224,224,224,248,248,248,252</td>
+<td class="comment-1" rowspan="1"><img alt="udg53583_56x4" src="../../images/udgs/udg53583_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53591"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53591"></span>53591</td>
+<td class="instruction">DEFB 124,124,120,120,60,60,60,60</td>
+<td class="comment-1" rowspan="1"><img alt="udg53591_56x4" src="../../images/udgs/udg53591_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53599"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53599"></span>53599</td>
+<td class="instruction">DEFB 60,60,12,12,12,12,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg53599_56x4" src="../../images/udgs/udg53599_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53607"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53607"></span>53607</td>
+<td class="instruction">DEFB 1,3,3,1,0,1,1,3</td>
+<td class="comment-1" rowspan="1"><img alt="udg53607_56x4" src="../../images/udgs/udg53607_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53615"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53615"></span>53615</td>
+<td class="instruction">DEFB 3,30,52,60,124,126,126,126</td>
+<td class="comment-1" rowspan="1"><img alt="udg53615_56x4" src="../../images/udgs/udg53615_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53623"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53623"></span>53623</td>
+<td class="instruction">DEFB 126,94,46,126,124,100,32,32</td>
+<td class="comment-1" rowspan="1"><img alt="udg53623_56x4" src="../../images/udgs/udg53623_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53631"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53631"></span>53631</td>
+<td class="instruction">DEFB 192,224,224,224,248,248,248,252</td>
+<td class="comment-1" rowspan="1"><img alt="udg53631_56x4" src="../../images/udgs/udg53631_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53639"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53639"></span>53639</td>
+<td class="instruction">DEFB 124,124,120,120,60,60,60,60</td>
+<td class="comment-1" rowspan="1"><img alt="udg53639_56x4" src="../../images/udgs/udg53639_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53647"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53647"></span>53647</td>
+<td class="instruction">DEFB 60,60,12,12,12,12,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg53647_56x4" src="../../images/udgs/udg53647_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53655"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53655"></span>53655</td>
+<td class="instruction">DEFB 0,0,0,0,1,3,3,1</td>
+<td class="comment-1" rowspan="1"><img alt="udg53655_56x4" src="../../images/udgs/udg53655_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53663"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53663"></span>53663</td>
+<td class="instruction">DEFB 0,1,1,3,3,30,54,60</td>
+<td class="comment-1" rowspan="1"><img alt="udg53663_56x4" src="../../images/udgs/udg53663_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53671"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53671"></span>53671</td>
+<td class="instruction">DEFB 62,126,126,126,94,54,126,126</td>
+<td class="comment-1" rowspan="1"><img alt="udg53671_56x4" src="../../images/udgs/udg53671_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53679"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53679"></span>53679</td>
+<td class="instruction">DEFB 62,38,4,4,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg53679_56x4" src="../../images/udgs/udg53679_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53687"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53687"></span>53687</td>
+<td class="instruction">DEFB 0,0,0,0,192,224,224,224</td>
+<td class="comment-1" rowspan="1"><img alt="udg53687_56x4" src="../../images/udgs/udg53687_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53695"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53695"></span>53695</td>
+<td class="instruction">DEFB 248,248,248,252,124,124,120,60</td>
+<td class="comment-1" rowspan="1"><img alt="udg53695_56x4" src="../../images/udgs/udg53695_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53703"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53703"></span>53703</td>
+<td class="instruction">DEFB 60,60,60,60,60,60,48,48</td>
+<td class="comment-1" rowspan="1"><img alt="udg53703_56x4" src="../../images/udgs/udg53703_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53711"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="53184.html">Shearer_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Shearing</th>
+<th colspan="1" rowspan="1">Walking</th>
+<th colspan="1" rowspan="1">Finished</th>
+<th colspan="1" rowspan="1">With Sheep</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-1" src="../../images/udgs/shearer-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-2" src="../../images/udgs/shearer-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-3" src="../../images/udgs/shearer-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-4" src="../../images/udgs/shearer-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-5" src="../../images/udgs/shearer-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-6" src="../../images/udgs/shearer-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-7" src="../../images/udgs/shearer-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="shearer-8" src="../../images/udgs/shearer-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="53711"></span>53711</td>
+<td class="instruction">DEFB 48,48,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="1"><img alt="udg53711_56x4" src="../../images/udgs/udg53711_56x4.png" /></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53263.html">53263</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53407">Map</a></td>
+<td class="next">
+Next: <a href="53719.html">53719</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../../asm/D09F.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

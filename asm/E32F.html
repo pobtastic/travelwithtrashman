@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Data at E32F</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Data at E32F. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Data at E32F" />
+<meta property="og:description" content="Travel With Trashman: Data at E32F. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/E32F.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/E32F.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Data at E32F",
+"name": "Travel With Trashman: Data at E32F",
+"description": "Travel With Trashman: Data at E32F. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/E32F.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at E32F"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/E32F.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E2F2.html">E2F2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e32f">Map</a></td>
+<td class="next">
+Next: <a href="E393.html">E393</a>
+</td>
+</tr>
+</table>
+<div class="description">E32F: Kanyu Scenery</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The scenery sprites, drawn by <a href="9226.html">Draw_ScenerySprites</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Kanyu_Scenery</td>
+<td class="address-1"><span id="e32f"></span>E32F</td>
+<td class="instruction">DEFW <a href="E393.html#e3a3">$E3A3</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e331"></span>E331</td>
+<td class="instruction">DEFW <a href="78C0.html#7904">$7904</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e333"></span>E333</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e334"></span>E334</td>
+<td class="instruction">DEFW <a href="E393.html#e3a3">$E3A3</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e336"></span>E336</td>
+<td class="instruction">DEFW <a href="7820.html#78b0">$78B0</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e338"></span>E338</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e339"></span>E339</td>
+<td class="instruction">DEFW <a href="E393.html#e3a3">$E3A3</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e33b"></span>E33B</td>
+<td class="instruction">DEFW <a href="78C0.html#7ab6">$7AB6</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e33d"></span>E33D</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e33e"></span>E33E</td>
+<td class="instruction">DEFW <a href="E393.html#e3a3">$E3A3</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e340"></span>E340</td>
+<td class="instruction">DEFW <a href="78C0.html#7a0e">$7A0E</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e342"></span>E342</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e343"></span>E343</td>
+<td class="instruction">DEFW <a href="E393.html">Kanyu_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e345"></span>E345</td>
+<td class="instruction">DEFW <a href="78C0.html#7982">$7982</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e347"></span>E347</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e348"></span>E348</td>
+<td class="instruction">DEFW <a href="E393.html#e39b">$E39B</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e34a"></span>E34A</td>
+<td class="instruction">DEFW <a href="78C0.html#798c">$798C</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e34c"></span>E34C</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e34d"></span>E34D</td>
+<td class="instruction">DEFW <a href="E393.html#e39b">$E39B</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e34f"></span>E34F</td>
+<td class="instruction">DEFW <a href="78C0.html#7938">$7938</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e351"></span>E351</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e352"></span>E352</td>
+<td class="instruction">DEFW <a href="E393.html#e39b">$E39B</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e354"></span>E354</td>
+<td class="instruction">DEFW <a href="78C0.html#7a96">$7A96</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e356"></span>E356</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e357"></span>E357</td>
+<td class="instruction">DEFW <a href="E393.html">Kanyu_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e359"></span>E359</td>
+<td class="instruction">DEFW <a href="78C0.html#7b34">$7B34</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e35b"></span>E35B</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e35c"></span>E35C</td>
+<td class="instruction">DEFW <a href="E393.html#e3ab">$E3AB</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e35e"></span>E35E</td>
+<td class="instruction">DEFW <a href="78C0.html#7926">$7926</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e360"></span>E360</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e361"></span>E361</td>
+<td class="instruction">DEFW <a href="E393.html#e3ab">$E3AB</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e363"></span>E363</td>
+<td class="instruction">DEFW <a href="78C0.html#7956">$7956</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e365"></span>E365</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e366"></span>E366</td>
+<td class="instruction">DEFW <a href="E393.html#e3ab">$E3AB</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e368"></span>E368</td>
+<td class="instruction">DEFW <a href="78C0.html#7a32">$7A32</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e36a"></span>E36A</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e36b"></span>E36B</td>
+<td class="instruction">DEFW <a href="E393.html#e3ab">$E3AB</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e36d"></span>E36D</td>
+<td class="instruction">DEFW <a href="78C0.html#7a86">$7A86</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e36f"></span>E36F</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e370"></span>E370</td>
+<td class="instruction">DEFW <a href="E393.html#e3ab">$E3AB</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e372"></span>E372</td>
+<td class="instruction">DEFW <a href="78C0.html#7b92">$7B92</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e374"></span>E374</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e375"></span>E375</td>
+<td class="instruction">DEFW <a href="E393.html#e3ab">$E3AB</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e377"></span>E377</td>
+<td class="instruction">DEFW <a href="78C0.html#7c3c">$7C3C</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e379"></span>E379</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e37a"></span>E37A</td>
+<td class="instruction">DEFW <a href="E393.html#e3b3">$E3B3</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e37c"></span>E37C</td>
+<td class="instruction">DEFW <a href="78C0.html#7c06">$7C06</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e37e"></span>E37E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e37f"></span>E37F</td>
+<td class="instruction">DEFW <a href="E393.html#e3bb">$E3BB</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e381"></span>E381</td>
+<td class="instruction">DEFW <a href="78C0.html#7a1a">$7A1A</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e383"></span>E383</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e384"></span>E384</td>
+<td class="instruction">DEFW <a href="E393.html#e3bb">$E3BB</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e386"></span>E386</td>
+<td class="instruction">DEFW <a href="78C0.html#799e">$799E</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e388"></span>E388</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e389"></span>E389</td>
+<td class="instruction">DEFW <a href="E393.html#e3bb">$E3BB</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e38b"></span>E38B</td>
+<td class="instruction">DEFW <a href="78C0.html#79a2">$79A2</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e38d"></span>E38D</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e38e"></span>E38E</td>
+<td class="instruction">DEFW <a href="E393.html#e3bb">$E3BB</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e390"></span>E390</td>
+<td class="instruction">DEFW <a href="78C0.html#79ea">$79EA</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e392"></span>E392</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E2F2.html">E2F2</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e32f">Map</a></td>
+<td class="next">
+Next: <a href="E393.html">E393</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../dec/asm/58159.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

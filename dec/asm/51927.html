@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Routine at 51927</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Routine at 51927. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Routine at 51927" />
+<meta property="og:description" content="Travel With Trashman: Routine at 51927. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/51927.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/51927.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Routine at 51927",
+"name": "Travel With Trashman: Routine at 51927",
+"description": "Travel With Trashman: Routine at 51927. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/51927.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 51927"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/51927.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51910.html">51910</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#51927">Map</a></td>
+<td class="next">
+Next: <a href="52135.html">52135</a>
+</td>
+</tr>
+</table>
+<div class="description">51927: Handler: Sheep</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="52135.html">Handler_AliceSprings</a>.
+</div>
+<div class="paragraph">
+Moves one sheep each frame. The state of a sheep is: <table class="default">
+<tr>
+<th colspan="1" rowspan="1">State</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="centre" colspan="1" rowspan="1">Waiting to enter the pen</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">128</td>
+<td class="centre" colspan="1" rowspan="1">Wandering in the pen</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">129</td>
+<td class="centre" colspan="1" rowspan="1">Caught by a shearer</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51927"></span>
+<div class="comments">
+<div class="paragraph">
+Move to the next sheep, going back to the start after the last one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Sheep</td>
+<td class="address-2"><span id="51927"></span>51927</td>
+<td class="instruction">LD HL,(29243)</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the sheep 0056 bytes after *<a href="24576.html#29243">29243</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51930"></span>51930</td>
+<td class="instruction">LD DE,56</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51933"></span>51933</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51934"></span>51934</td>
+<td class="instruction">LD A,192</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51927.html#51942">Handler_Sheep_Move</a> if this isn't past the last sheep.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51936"></span>51936</td>
+<td class="instruction">CP L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51937"></span>51937</td>
+<td class="instruction">JR NZ,<a href="51927.html#51942">Handler_Sheep_Move</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51939"></span>51939</td>
+<td class="instruction">LD HL,29248</td>
+<td class="comment-1" rowspan="1">Go back to the first sheep: <a href="24576.html#29248">SubGame_Sprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Sheep_Move</td>
+<td class="address-2"><span id="51942"></span>51942</td>
+<td class="instruction">LD (29243),HL</td>
+<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="24576.html#29243">29243</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51945"></span>51945</td>
+<td class="instruction">LD IX,(29243)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active sheep, using *<a href="24576.html#29243">29243</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51949"></span>51949</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51927.html#51999">Sheep_Wander</a> if this sheep isn't waiting to enter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51950"></span>51950</td>
+<td class="instruction">CP 0</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51952"></span>51952</td>
+<td class="instruction">JR NZ,<a href="51927.html#51999">Sheep_Wander</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51954"></span>
+<div class="comments">
+<div class="paragraph">
+Bring the sheep in from the bottom of the pen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51954"></span>51954</td>
+<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51957"></span>51957</td>
+<td class="instruction">LD (IX+5),125</td>
+<td class="comment-1" rowspan="1">Set the high byte of the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51961"></span>51961</td>
+<td class="instruction">LD A,(IX+4)</td>
+<td class="comment-1" rowspan="1">Fetch the low byte of the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51964"></span>51964</td>
+<td class="instruction">AND %00111110</td>
+<td class="comment-1" rowspan="1">Keep only bits 1-5 (the column).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51966"></span>51966</td>
+<td class="instruction">OR %10000000</td>
+<td class="comment-1" rowspan="1">Set bit 7, to start from the second row below the playarea.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51968"></span>51968</td>
+<td class="instruction">LD (IX+4),A</td>
+<td class="comment-1" rowspan="2">Write the low byte of the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51971"></span>51971</td>
+<td class="instruction">LD L,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51972"></span>51972</td>
+<td class="instruction">LD A,56</td>
+<td class="comment-1" rowspan="2">Write the frame: facing up, and taking a step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51974"></span>51974</td>
+<td class="instruction">LD (IX+6),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51977"></span>51977</td>
+<td class="instruction">LD (IX+7),1</td>
+<td class="comment-1" rowspan="1">Write 1 as the delay before it turns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51981"></span>51981</td>
+<td class="instruction">LD H,125</td>
+<td class="comment-1" rowspan="1">Set the high byte of the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51983"></span>51983</td>
+<td class="instruction">CALL <a href="37749.html#37752">Get_NextCell_InDirection</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37749.html#37752">Get_NextCell_InDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51986"></span>51986</td>
+<td class="instruction">AND %01100010</td>
+<td class="comment-1" rowspan="1">Keep only bits 1 and 5-6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51988"></span>51988</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if something is in the way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51989"></span>51989</td>
+<td class="instruction">LD (IX+0),128</td>
+<td class="comment-1" rowspan="1">Set the state to "wandering in the pen".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51993"></span>51993</td>
+<td class="instruction">LD (IX+4),L</td>
+<td class="comment-1" rowspan="1">Write the new position (the high byte doesn't change).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="51996"></span>51996</td>
+<td class="instruction">JP <a href="52135.html#52730">Draw_Sheep</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52135.html#52730">Draw_Sheep</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51999"></span>
+<div class="comments">
+<div class="paragraph">
+Leave the sheep alone if it has been caught.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sheep_Wander</td>
+<td class="address-2"><span id="51999"></span>51999</td>
+<td class="instruction">CP 128</td>
+<td class="comment-1" rowspan="2">Return if the sheep isn't wandering in the pen.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52001"></span>52001</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52002"></span>52002</td>
+<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52005"></span>52005</td>
+<td class="instruction">BIT 5,(IX+6)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51927.html#52018">Sheep_Step</a> if it isn't in the middle of a step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52009"></span>52009</td>
+<td class="instruction">JR Z,<a href="51927.html#52018">Sheep_Step</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52011"></span>52011</td>
+<td class="instruction">RES 5,(IX+6)</td>
+<td class="comment-1" rowspan="1">Finish the step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52015"></span>52015</td>
+<td class="instruction">JP <a href="52135.html#52702">Redraw_Sheep</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52135.html#52702">Redraw_Sheep</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52018"></span>
+<div class="comments">
+<div class="paragraph">
+Take a step forward, if there is nothing in the way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sheep_Step</td>
+<td class="address-2"><span id="52018"></span>52018</td>
+<td class="instruction">DEC (IX+7)</td>
+<td class="comment-1" rowspan="2">Decrease the delay by one and jump to <a href="51927.html#52049">Sheep_Turn</a> if it is now zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52021"></span>52021</td>
+<td class="instruction">JR Z,<a href="51927.html#52049">Sheep_Turn</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52023"></span>52023</td>
+<td class="instruction">LD L,(IX+4)</td>
+<td class="comment-1" rowspan="2">Fetch the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52026"></span>52026</td>
+<td class="instruction">LD H,(IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52029"></span>52029</td>
+<td class="instruction">CALL <a href="37749.html">Get_NextCell</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37749.html">Get_NextCell</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52032"></span>52032</td>
+<td class="instruction">AND %01100010</td>
+<td class="comment-1" rowspan="1">Keep only bits 1 and 5-6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52034"></span>52034</td>
+<td class="instruction">JR NZ,<a href="51927.html#52049">Sheep_Turn</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51927.html#52049">Sheep_Turn</a> if something is in the way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52036"></span>52036</td>
+<td class="instruction">LD (IX+4),L</td>
+<td class="comment-1" rowspan="2">Write the new position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52039"></span>52039</td>
+<td class="instruction">LD (IX+5),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52042"></span>52042</td>
+<td class="instruction">SET 5,(IX+6)</td>
+<td class="comment-1" rowspan="1">Set the "taking a step" bit in the frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52046"></span>52046</td>
+<td class="instruction">JP <a href="52135.html#52702">Redraw_Sheep</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52135.html#52702">Redraw_Sheep</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52049"></span>
+<div class="comments">
+<div class="paragraph">
+Turn the sheep. It runs away from Trashman if they are close enough.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sheep_Turn</td>
+<td class="address-2"><span id="52049"></span>52049</td>
+<td class="instruction">CALL <a href="38871.html">Get_DirectionToTrashman</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38871.html">Get_DirectionToTrashman</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52052"></span>52052</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="3">Jump to <a href="51927.html#52082">Sheep_Turn_Random</a> if Trashman is more than 7 cells away vertically.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52054"></span>52054</td>
+<td class="instruction">CP H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52055"></span>52055</td>
+<td class="instruction">JR C,<a href="51927.html#52082">Sheep_Turn_Random</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52057"></span>52057</td>
+<td class="instruction">CP L</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51927.html#52082">Sheep_Turn_Random</a> if Trashman is more than 7 cells away horizontally.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52058"></span>52058</td>
+<td class="instruction">JR C,<a href="51927.html#52082">Sheep_Turn_Random</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52060"></span>52060</td>
+<td class="instruction">LD A,(IX+6)</td>
+<td class="comment-1" rowspan="1">Fetch the frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52063"></span>52063</td>
+<td class="instruction">AND %00011000</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-4 (the direction).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52065"></span>52065</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51927.html#52076">Sheep_Turn_Horizontal</a> if it is facing Trashman vertically.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52066"></span>52066</td>
+<td class="instruction">JR Z,<a href="51927.html#52076">Sheep_Turn_Horizontal</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52068"></span>52068</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Fetch the vertical direction to Trashman.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52069"></span>52069</td>
+<td class="instruction">XOR %00010000</td>
+<td class="comment-1" rowspan="1">Use the opposite direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52071"></span>52071</td>
+<td class="instruction">CALL <a href="51927.html#52095">Sheep_TryDirection</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51927.html#52095">Sheep_TryDirection</a>, which only returns if something is in the way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52074"></span>52074</td>
+<td class="instruction">JR <a href="51927.html#52082">Sheep_Turn_Random</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51927.html#52082">Sheep_Turn_Random</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52076"></span>
+<div class="comments">
+<div class="paragraph">
+Run away horizontally instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sheep_Turn_Horizontal</td>
+<td class="address-2"><span id="52076"></span>52076</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Fetch the horizontal direction to Trashman.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52077"></span>52077</td>
+<td class="instruction">XOR %00010000</td>
+<td class="comment-1" rowspan="1">Use the opposite direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52079"></span>52079</td>
+<td class="instruction">CALL <a href="51927.html#52095">Sheep_TryDirection</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51927.html#52095">Sheep_TryDirection</a>, which only returns if something is in the way.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52082"></span>
+<div class="comments">
+<div class="paragraph">
+Choose a random direction instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sheep_Turn_Random</td>
+<td class="address-2"><span id="52082"></span>52082</td>
+<td class="instruction">CALL <a href="38425.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38425.html">Get_RandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52085"></span>52085</td>
+<td class="instruction">LD IX,(29243)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active sheep, using *<a href="24576.html#29243">29243</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52089"></span>52089</td>
+<td class="instruction">AND %00011000</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-4, for a random direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52091"></span>52091</td>
+<td class="instruction">CALL <a href="51927.html#52095">Sheep_TryDirection</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51927.html#52095">Sheep_TryDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52094"></span>52094</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52095"></span>
+<div class="comments">
+<div class="paragraph">
+Move the sheep in this direction, if there is nothing in the way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sheep_TryDirection</td>
+<td class="address-2"><span id="52095"></span>52095</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Stash the direction on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52096"></span>52096</td>
+<td class="instruction">LD L,(IX+4)</td>
+<td class="comment-1" rowspan="2">Fetch the position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52099"></span>52099</td>
+<td class="instruction">LD H,(IX+5)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52102"></span>52102</td>
+<td class="instruction">CALL <a href="37749.html#37752">Get_NextCell_InDirection</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37749.html#37752">Get_NextCell_InDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52105"></span>52105</td>
+<td class="instruction">AND %01100010</td>
+<td class="comment-1" rowspan="1">Keep only bits 1 and 5-6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52107"></span>52107</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the direction from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52108"></span>52108</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if something is in the way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52109"></span>52109</td>
+<td class="instruction">LD (IX+4),L</td>
+<td class="comment-1" rowspan="2">Write the new position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52112"></span>52112</td>
+<td class="instruction">LD (IX+5),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52115"></span>52115</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Discard the return address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52116"></span>52116</td>
+<td class="instruction">LD A,(39333)</td>
+<td class="comment-1" rowspan="1">Fetch the random number from *<a href="39331.html#39333">RandomSeed</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52119"></span>52119</td>
+<td class="instruction">AND %00000011</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52121"></span>52121</td>
+<td class="instruction">JR NZ,<a href="51927.html#52124">Sheep_SetDirection</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="51927.html#52124">Sheep_SetDirection</a> if the number is not zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52123"></span>52123</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Use 1 instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52124"></span>
+<div class="comments">
+<div class="paragraph">
+Take a step in the new direction.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Sheep_SetDirection</td>
+<td class="address-2"><span id="52124"></span>52124</td>
+<td class="instruction">LD (IX+7),A</td>
+<td class="comment-1" rowspan="1">Write the delay before it turns again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52127"></span>52127</td>
+<td class="instruction">SET 5,D</td>
+<td class="comment-1" rowspan="2">Write the frame, with the "taking a step" bit set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52129"></span>52129</td>
+<td class="instruction">LD (IX+6),D</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="52132"></span>52132</td>
+<td class="instruction">JP <a href="52135.html#52702">Redraw_Sheep</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="52135.html#52702">Redraw_Sheep</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="51910.html">51910</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#51927">Map</a></td>
+<td class="next">
+Next: <a href="52135.html">52135</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../../asm/CAD7.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

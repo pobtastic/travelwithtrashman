@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Routine at C21A</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Routine at C21A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Routine at C21A" />
+<meta property="og:description" content="Travel With Trashman: Routine at C21A. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/C21A.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/C21A.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Routine at C21A",
+"name": "Travel With Trashman: Routine at C21A",
+"description": "Travel With Trashman: Routine at C21A. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/C21A.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at C21A"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/C21A.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C172.html">C172</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c21a">Map</a></td>
+<td class="next">
+Next: <a href="C36B.html">C36B</a>
+</td>
+</tr>
+</table>
+<div class="description">C21A: Handler: Dragon</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="C36B.html">Handler_HongKong</a>.
+</div>
+<div class="paragraph">
+Moves one row of the dragon down by two pixels each frame. Once all of it has left the playarea, it starts again from the top in a new column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Dragon</td>
+<td class="address-2"><span id="c21a"></span>C21A</td>
+<td class="instruction">LD HL,($7239)</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the row 0018 bytes after *<a href="6000.html#7239">SubGame_Workspace</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c21d"></span>C21D</td>
+<td class="instruction">LD DE,$0018</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c220"></span>C220</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c221"></span>C221</td>
+<td class="instruction">LD A,$38</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C21A.html#c22c">Handler_Dragon_Row</a> if this isn't past the last row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c223"></span>C223</td>
+<td class="instruction">CP L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c224"></span>C224</td>
+<td class="instruction">JR NZ,<a href="C21A.html#c22c">Handler_Dragon_Row</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c226"></span>C226</td>
+<td class="instruction">CALL <a href="C69D.html">Wriggle_Dragon</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C69D.html">Wriggle_Dragon</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c229"></span>C229</td>
+<td class="instruction">LD HL,$7248</td>
+<td class="comment-1" rowspan="1">Go back to the first row of the dragon: 7248.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c22c"></span>
+<div class="comments">
+<div class="paragraph">
+The head and the body are different colours.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Dragon_Row</td>
+<td class="address-2"><span id="c22c"></span>C22C</td>
+<td class="instruction">LD ($7239),HL</td>
+<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="6000.html#7239">SubGame_Workspace</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c22f"></span>C22F</td>
+<td class="instruction">LD A,$20</td>
+<td class="comment-1" rowspan="2">Is this the head?</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c231"></span>C231</td>
+<td class="instruction">CP L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c232"></span>C232</td>
+<td class="instruction">LD A,$02</td>
+<td class="comment-1" rowspan="1">Use 
+
+
+RED for the body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c234"></span>C234</td>
+<td class="instruction">JR NZ,<a href="C21A.html#c238">Handler_Dragon_SetAttribute</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C21A.html#c238">Handler_Dragon_SetAttribute</a> if this is the body.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c236"></span>C236</td>
+<td class="instruction">LD A,$06</td>
+<td class="comment-1" rowspan="1">Use 
+
+
+YELLOW for the head.</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Dragon_SetAttribute</td>
+<td class="address-2"><span id="c238"></span>C238</td>
+<td class="instruction">LD ($99AA),A</td>
+<td class="comment-1" rowspan="1">Write the attribute to *<a href="99A3.html#99aa">Sprite_Attribute</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c23b"></span>C23B</td>
+<td class="instruction">LD B,$03</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the three columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c23d"></span>C23D</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">Fetch the number of pixels left to move.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c23e"></span>C23E</td>
+<td class="instruction">CP $A8</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C21A.html#c336">Dragon_EnterRow</a> if this row hasn't entered the playarea yet.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c240"></span>C240</td>
+<td class="instruction">JP NC,<a href="C21A.html#c336">Dragon_EnterRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c243"></span>C243</td>
+<td class="instruction">CP $10</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C21A.html#c2f1">Dragon_RemoveRow</a> if this row has reached the bottom.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c245"></span>C245</td>
+<td class="instruction">JP Z,<a href="C21A.html#c2f1">Dragon_RemoveRow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c248"></span>C248</td>
+<td class="instruction">LD ($99E7),HL</td>
+<td class="comment-1" rowspan="1">Store the cell pointer at *<a href="99C4.html#99e7">ActiveSubGameFallingRubbish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c24b"></span>C24B</td>
+<td class="instruction">CALL <a href="C21A.html#c320">Dragon_HideBelowPlayarea</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C21A.html#c320">Dragon_HideBelowPlayarea</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c24e"></span>C24E</td>
+<td class="instruction">CALL <a href="C21A.html#c26f">Dragon_CheckCollision</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C21A.html#c26f">Dragon_CheckCollision</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c251"></span>C251</td>
+<td class="instruction">LD HL,($99E7)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at this row of the dragon, using *<a href="99C4.html#99e7">ActiveSubGameFallingRubbish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c254"></span>C254</td>
+<td class="instruction">LD B,$03</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the three columns.</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Dragon_Column</td>
+<td class="address-2"><span id="c256"></span>C256</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the column counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c257"></span>C257</td>
+<td class="instruction">LD ($99E7),HL</td>
+<td class="comment-1" rowspan="1">Write the cell pointer to *<a href="99C4.html#99e7">ActiveSubGameFallingRubbish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c25a"></span>C25A</td>
+<td class="instruction">LD BC,$FFF8</td>
+<td class="comment-1" rowspan="3">Write the address of its sprite definition to *<a href="99C4.html#99e9">ActiveSubGameFallingRubbishSprites</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c25d"></span>C25D</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c25e"></span>C25E</td>
+<td class="instruction">LD ($99E9),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c261"></span>C261</td>
+<td class="instruction">CALL <a href="C21A.html#c2ed">Dragon_MoveCell</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C21A.html#c2ed">Dragon_MoveCell</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c264"></span>C264</td>
+<td class="instruction">LD HL,($99E7)</td>
+<td class="comment-1" rowspan="3">Move to the same row of the next column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c267"></span>C267</td>
+<td class="instruction">LD BC,$00F8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c26a"></span>C26A</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c26b"></span>C26B</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the column counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c26c"></span>C26C</td>
+<td class="instruction">DJNZ <a href="C21A.html#c256">Handler_Dragon_Column</a></td>
+<td class="comment-1" rowspan="1">Decrease the column counter by one and loop back to <a href="C21A.html#c256">Handler_Dragon_Column</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c26e"></span>C26E</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c26f"></span>
+<div class="comments">
+<div class="paragraph">
+Is there anything in front of this row? This is only checked when it's about to move into a new cell.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Dragon_CheckCollision</td>
+<td class="address-2"><span id="c26f"></span>C26F</td>
+<td class="instruction">LD IX,($7239)</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at this row of the dragon, using *<a href="6000.html#7239">SubGame_Workspace</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c273"></span>C273</td>
+<td class="instruction">LD B,$03</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the three columns.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c275"></span>C275</td>
+<td class="instruction">LD A,(IX+$00)</td>
+<td class="comment-1" rowspan="1">Fetch the number of pixels left to move.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c278"></span>C278</td>
+<td class="instruction">AND %00000111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-2.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c27a"></span>C27A</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if it's still within the same cell.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c27b"></span>
+<div class="comments">
+<div class="paragraph">
+Only the parts of a cell which matter are tested; the inside halves of the left and right columns, and the edges of the middle column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Dragon_CheckCollision_Loop</td>
+<td class="address-2"><span id="c27b"></span>C27B</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the column counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c27c"></span>C27C</td>
+<td class="instruction">LD D,$E7</td>
+<td class="comment-1" rowspan="1">Set the mask for the middle column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c27e"></span>C27E</td>
+<td class="instruction">BIT 0,B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C21A.html#c28a">Dragon_CheckCollision_Graphic</a> if this is the middle column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c280"></span>C280</td>
+<td class="instruction">JR Z,<a href="C21A.html#c28a">Dragon_CheckCollision_Graphic</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c282"></span>C282</td>
+<td class="instruction">LD D,$0F</td>
+<td class="comment-1" rowspan="1">Set the mask for the left column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c284"></span>C284</td>
+<td class="instruction">BIT 1,B</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C21A.html#c28a">Dragon_CheckCollision_Graphic</a> if this is the left column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c286"></span>C286</td>
+<td class="instruction">JR NZ,<a href="C21A.html#c28a">Dragon_CheckCollision_Graphic</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c288"></span>C288</td>
+<td class="instruction">LD D,$F0</td>
+<td class="comment-1" rowspan="1">Set the mask for the right column.</td>
+</tr>
+<tr>
+<td class="asm-label">Dragon_CheckCollision_Graphic</td>
+<td class="address-2"><span id="c28a"></span>C28A</td>
+<td class="instruction">LD L,(IX-$08)</td>
+<td class="comment-1" rowspan="2">Fetch the graphic address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c28d"></span>C28D</td>
+<td class="instruction">LD H,(IX-$07)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c290"></span>C290</td>
+<td class="instruction">LD C,(IX-$05)</td>
+<td class="comment-1" rowspan="1">Fetch the height of the sprite.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c293"></span>C293</td>
+<td class="instruction">LD E,$40</td>
+<td class="comment-1" rowspan="1">Load the distance to the row below into <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c295"></span>C295</td>
+<td class="instruction">LD B,$08</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 08 pixel lines.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c297"></span>C297</td>
+<td class="instruction">BIT 0,C</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C21A.html#c29d">Dragon_CheckCollision_Pixels</a> if the sprite is one cell tall.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c299"></span>C299</td>
+<td class="instruction">JR NZ,<a href="C21A.html#c29d">Dragon_CheckCollision_Pixels</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c29b"></span>C29B</td>
+<td class="instruction">LD B,$10</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 10 pixel lines.</td>
+</tr>
+<tr>
+<td class="asm-label">Dragon_CheckCollision_Pixels</td>
+<td class="address-2"><span id="c29d"></span>C29D</td>
+<td class="instruction">LD A,$00</td>
+<td class="comment-1" rowspan="1">Start with no pixels set.</td>
+</tr>
+<tr>
+<td class="asm-label">Dragon_CheckCollision_Pixels_Loop</td>
+<td class="address-2"><span id="c29f"></span>C29F</td>
+<td class="instruction">OR (HL)</td>
+<td class="comment-1" rowspan="1">Merge in the next pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2a0"></span>C2A0</td>
+<td class="instruction">AND D</td>
+<td class="comment-1" rowspan="1">Apply the mask.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2a1"></span>C2A1</td>
+<td class="instruction">JR NZ,<a href="C21A.html#c2ab">Dragon_CheckCollision_Below</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C21A.html#c2ab">Dragon_CheckCollision_Below</a> if any of the pixels are set.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2a3"></span>C2A3</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the next pixel line.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2a4"></span>C2A4</td>
+<td class="instruction">DJNZ <a href="C21A.html#c29f">Dragon_CheckCollision_Pixels_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pixel line counter by one and loop back to <a href="C21A.html#c29f">Dragon_CheckCollision_Pixels_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2a6"></span>C2A6</td>
+<td class="instruction">LD HL,$C51F</td>
+<td class="comment-1" rowspan="1">The dragon isn't in this cell, so use <a href="C4EF.html#c51f">C51F</a> (not solid).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2a9"></span>C2A9</td>
+<td class="instruction">JR <a href="C21A.html#c2de">Dragon_CheckCollision_SetFlags</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C21A.html#c2de">Dragon_CheckCollision_SetFlags</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c2ab"></span>
+<div class="comments">
+<div class="paragraph">
+The dragon is in this cell, so check the cell below.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Dragon_CheckCollision_Below</td>
+<td class="address-2"><span id="c2ab"></span>C2AB</td>
+<td class="instruction">LD L,(IX+$04)</td>
+<td class="comment-1" rowspan="4">Point <span class="register">HL</span> at the position of the cell below.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2ae"></span>C2AE</td>
+<td class="instruction">LD H,(IX+$05)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2b1"></span>C2B1</td>
+<td class="instruction">LD D,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2b3"></span>C2B3</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2b4"></span>C2B4</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the flags of the topmost item in the cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2b5"></span>C2B5</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2b6"></span>C2B6</td>
+<td class="instruction">LD E,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2b7"></span>C2B7</td>
+<td class="instruction">LD A,(DE)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2b8"></span>C2B8</td>
+<td class="instruction">AND %11100000</td>
+<td class="comment-1" rowspan="1">Keep only bits 5-7.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2ba"></span>C2BA</td>
+<td class="instruction">JR Z,<a href="C21A.html#c2d6">Dragon_CheckCollision_Clear</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C21A.html#c2d6">Dragon_CheckCollision_Clear</a> if there is nobody there.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2bc"></span>C2BC</td>
+<td class="instruction">CP $A0</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C21A.html#c2d6">Dragon_CheckCollision_Clear</a> if it's another part of the dragon.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2be"></span>C2BE</td>
+<td class="instruction">JR Z,<a href="C21A.html#c2d6">Dragon_CheckCollision_Clear</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2c0"></span>C2C0</td>
+<td class="instruction">BIT 6,A</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C21A.html#c2c9">Dragon_CheckCollision_Wait</a> if it isn't Trashman.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2c2"></span>C2C2</td>
+<td class="instruction">JR Z,<a href="C21A.html#c2c9">Dragon_CheckCollision_Wait</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2c4"></span>C2C4</td>
+<td class="instruction">LD HL,$7200</td>
+<td class="comment-1" rowspan="2">Set bit 4 ("bumped into a character") of *<a href="6000.html#7200">Trashman_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2c7"></span>C2C7</td>
+<td class="instruction">SET 4,(HL)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c2c9"></span>
+<div class="comments">
+<div class="paragraph">
+Something is in the way, so this row has to wait.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Dragon_CheckCollision_Wait</td>
+<td class="address-2"><span id="c2c9"></span>C2C9</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Tidy up the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2ca"></span>C2CA</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Discard the return address, to skip moving this row.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2cb"></span>C2CB</td>
+<td class="instruction">LD HL,($7239)</td>
+<td class="comment-1" rowspan="4">Move *<a href="6000.html#7239">SubGame_Workspace</a> back, so that the same row is tried again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2ce"></span>C2CE</td>
+<td class="instruction">LD DE,$FFE8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2d1"></span>C2D1</td>
+<td class="instruction">ADD HL,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2d2"></span>C2D2</td>
+<td class="instruction">LD ($7239),HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2d5"></span>C2D5</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c2d6"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing is in the way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Dragon_CheckCollision_Clear</td>
+<td class="address-2"><span id="c2d6"></span>C2D6</td>
+<td class="instruction">LD HL,$C521</td>
+<td class="comment-1" rowspan="1">Use the solid flags: <a href="C4EF.html#c521">C521</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2d9"></span>C2D9</td>
+<td class="instruction">LD E,$80</td>
+<td class="comment-1" rowspan="1">Load the distance to two rows below into <span class="register">E</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2db"></span>C2DB</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="2">Decrease the height by one and jump to <a href="C21A.html#c2ab">Dragon_CheckCollision_Below</a> if there is another cell to check.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2dc"></span>C2DC</td>
+<td class="instruction">JR NZ,<a href="C21A.html#c2ab">Dragon_CheckCollision_Below</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c2de"></span>
+<div class="comments">
+<div class="paragraph">
+Use these flags for this column of the dragon.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Dragon_CheckCollision_SetFlags</td>
+<td class="address-2"><span id="c2de"></span>C2DE</td>
+<td class="instruction">LD (IX-$04),L</td>
+<td class="comment-1" rowspan="2">Write the address of the flags to the sprite definition.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2e1"></span>C2E1</td>
+<td class="instruction">LD (IX-$03),H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2e4"></span>C2E4</td>
+<td class="instruction">LD DE,$00F8</td>
+<td class="comment-1" rowspan="2">Move to the next column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2e7"></span>C2E7</td>
+<td class="instruction">ADD IX,DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2e9"></span>C2E9</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the column counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2ea"></span>C2EA</td>
+<td class="instruction">DJNZ <a href="C21A.html#c27b">Dragon_CheckCollision_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the column counter by one and loop back to <a href="C21A.html#c27b">Dragon_CheckCollision_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2ec"></span>C2EC</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c2ed"></span>
+<div class="comments">
+<div class="paragraph">
+<a href="980E.html">Handler_FallingRubbish</a> discards its return address, so this gives it one to discard.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Dragon_MoveCell</td>
+<td class="address-2"><span id="c2ed"></span>C2ED</td>
+<td class="instruction">CALL <a href="980E.html">Handler_FallingRubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="980E.html">Handler_FallingRubbish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2f0"></span>C2F0</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c2f1"></span>
+<div class="comments">
+<div class="paragraph">
+This row has reached the bottom, so remove it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Dragon_RemoveRow</td>
+<td class="address-2"><span id="c2f1"></span>C2F1</td>
+<td class="instruction">LD A,$20</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C21A.html#c304">Dragon_RemoveRow_Loop</a> if this isn't the head.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2f3"></span>C2F3</td>
+<td class="instruction">CP L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2f4"></span>C2F4</td>
+<td class="instruction">JR NZ,<a href="C21A.html#c304">Dragon_RemoveRow_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c2f6"></span>
+<div class="comments">
+<div class="paragraph">
+Choose a new column for the next time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Dragon_ChooseColumn</td>
+<td class="address-2"><span id="c2f6"></span>C2F6</td>
+<td class="instruction">CALL <a href="9619.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9619.html">Get_RandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2f9"></span>C2F9</td>
+<td class="instruction">AND %00001110</td>
+<td class="comment-1" rowspan="1">Keep only bits 1-3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2fb"></span>C2FB</td>
+<td class="instruction">CP $0D</td>
+<td class="comment-1" rowspan="2">Jump to <a href="C21A.html#c2f6">Dragon_ChooseColumn</a> if the number is too high.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2fd"></span>C2FD</td>
+<td class="instruction">JR NC,<a href="C21A.html#c2f6">Dragon_ChooseColumn</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c2ff"></span>C2FF</td>
+<td class="instruction">ADD A,$9A</td>
+<td class="comment-1" rowspan="2">Add 9A and write it to *<a href="6000.html#723b">723B</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c301"></span>C301</td>
+<td class="instruction">LD ($723B),A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c304"></span>
+<div class="comments">
+<div class="paragraph">
+Erase the three cells of this row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Dragon_RemoveRow_Loop</td>
+<td class="address-2"><span id="c304"></span>C304</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the column counter on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c305"></span>C305</td>
+<td class="instruction">LD (HL),$FE</td>
+<td class="comment-1" rowspan="1">Reset the number of pixels left to move.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c307"></span>C307</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the cell pointer on the stack twice.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c308"></span>C308</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c309"></span>C309</td>
+<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c30c"></span>C30C</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="1">Restore the cell pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c30e"></span>C30E</td>
+<td class="instruction">LD BC,$FFF0</td>
+<td class="comment-1" rowspan="4">Point <span class="register">BC</span> at the sprite definition.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c311"></span>C311</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c312"></span>C312</td>
+<td class="instruction">LD C,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c313"></span>C313</td>
+<td class="instruction">LD B,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c314"></span>C314</td>
+<td class="instruction">CALL <a href="9403.html">Erase_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9403.html">Erase_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c317"></span>C317</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the cell pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c318"></span>C318</td>
+<td class="instruction">LD BC,$00F8</td>
+<td class="comment-1" rowspan="2">Move to the same row of the next column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c31b"></span>C31B</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c31c"></span>C31C</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the column counter from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c31d"></span>C31D</td>
+<td class="instruction">DJNZ <a href="C21A.html#c304">Dragon_RemoveRow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the column counter by one and loop back to <a href="C21A.html#c304">Dragon_RemoveRow_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c31f"></span>C31F</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c320"></span>
+<div class="comments">
+<div class="paragraph">
+Reset the flags of the cells which the dragon passes through below the playarea, so that it isn't drawn there.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Dragon_HideBelowPlayarea</td>
+<td class="address-2"><span id="c320"></span>C320</td>
+<td class="instruction">LD B,$09</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 09 cells.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c322"></span>C322</td>
+<td class="instruction">LD HL,$700E</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the first row below the playarea.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c325"></span>C325</td>
+<td class="instruction">LD DE,$0006</td>
+<td class="comment-1" rowspan="1">Each cell is 0006 bytes long.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c328"></span>C328</td>
+<td class="instruction">CALL <a href="C21A.html#c330">Dragon_HideBelowPlayarea_Loop</a></td>
+<td class="comment-1" rowspan="1">Call <a href="C21A.html#c330">Dragon_HideBelowPlayarea_Loop</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c32b"></span>C32B</td>
+<td class="instruction">LD HL,$70CE</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the second row below the playarea.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c32e"></span>C32E</td>
+<td class="instruction">LD B,$09</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 09 cells.</td>
+</tr>
+<tr>
+<td class="asm-label">Dragon_HideBelowPlayarea_Loop</td>
+<td class="address-2"><span id="c330"></span>C330</td>
+<td class="instruction">LD (HL),$01</td>
+<td class="comment-1" rowspan="1">Set only the "solid to Trashman" flag.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c332"></span>C332</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move to the next cell.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c333"></span>C333</td>
+<td class="instruction">DJNZ <a href="C21A.html#c330">Dragon_HideBelowPlayarea_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the cell counter by one and loop back to <a href="C21A.html#c330">Dragon_HideBelowPlayarea_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c335"></span>C335</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c336"></span>
+<div class="comments">
+<div class="paragraph">
+This row hasn't entered the playarea yet.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Dragon_EnterRow</td>
+<td class="address-2"><span id="c336"></span>C336</td>
+<td class="instruction">JR NZ,<a href="C21A.html#c362">Dragon_WaitRow</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="C21A.html#c362">Dragon_WaitRow</a> if it isn't time to enter.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c338"></span>C338</td>
+<td class="instruction">LD A,($723B)</td>
+<td class="comment-1" rowspan="2">Fetch the column of the dragon from *<a href="6000.html#723b">723B</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c33b"></span>C33B</td>
+<td class="instruction">LD C,A</td>
+</tr>
+<tr>
+<td class="asm-label">Dragon_EnterRow_Loop</td>
+<td class="address-2"><span id="c33c"></span>C33C</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the counter and the column on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c33d"></span>C33D</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="2">Decrease the number of pixels left to move by two.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c33e"></span>C33E</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c33f"></span>C33F</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="2">Stash the cell pointer on the stack twice.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c340"></span>C340</td>
+<td class="instruction">PUSH HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c341"></span>C341</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Fetch the column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c342"></span>C342</td>
+<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c345"></span>C345</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="1">Restore the cell pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c347"></span>C347</td>
+<td class="instruction">LD (IX+$05),$78</td>
+<td class="comment-1" rowspan="2">Set the position to just above the playarea.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c34b"></span>C34B</td>
+<td class="instruction">LD (IX+$04),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c34e"></span>C34E</td>
+<td class="instruction">LD BC,$FFF0</td>
+<td class="comment-1" rowspan="4">Point <span class="register">BC</span> at the sprite definition.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c351"></span>C351</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c352"></span>C352</td>
+<td class="instruction">LD B,H</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c353"></span>C353</td>
+<td class="instruction">LD C,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c354"></span>C354</td>
+<td class="instruction">CALL <a href="941E.html">Draw_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="941E.html">Draw_Character</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c357"></span>C357</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the cell pointer from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c358"></span>C358</td>
+<td class="instruction">LD BC,$00F8</td>
+<td class="comment-1" rowspan="2">Move to the same row of the next column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c35b"></span>C35B</td>
+<td class="instruction">ADD HL,BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c35c"></span>C35C</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter and the column from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c35d"></span>C35D</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="2">Move one cell to the right.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c35e"></span>C35E</td>
+<td class="instruction">INC C</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c35f"></span>C35F</td>
+<td class="instruction">DJNZ <a href="C21A.html#c33c">Dragon_EnterRow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the column counter by one and loop back to <a href="C21A.html#c33c">Dragon_EnterRow_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c361"></span>C361</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c362"></span>
+<div class="comments">
+<div class="paragraph">
+Just count down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Dragon_WaitRow</td>
+<td class="address-2"><span id="c362"></span>C362</td>
+<td class="instruction">LD DE,$00F8</td>
+<td class="comment-1" rowspan="1">Load the distance to the next column into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label">Dragon_WaitRow_Loop</td>
+<td class="address-2"><span id="c365"></span>C365</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="2">Decrease the number of pixels left to move by two.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c366"></span>C366</td>
+<td class="instruction">DEC (HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c367"></span>C367</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move to the same row of the next column.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c368"></span>C368</td>
+<td class="instruction">DJNZ <a href="C21A.html#c365">Dragon_WaitRow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the column counter by one and loop back to <a href="C21A.html#c365">Dragon_WaitRow_Loop</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="c36a"></span>C36A</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="C172.html">C172</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#c21a">Map</a></td>
+<td class="next">
+Next: <a href="C36B.html">C36B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../dec/asm/49690.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

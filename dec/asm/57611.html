@@ -73,19 +73,19 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-b">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Data</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="56908.html">56908</a>
+Prev: <a href="57581.html">57581</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#57611">Map</a></td>
 <td class="next">
@@ -111,20 +111,47 @@ Next: <a href="57655.html">57655</a>
 <tr>
 <td class="asm-label">Kanyu_Data</td>
 <td class="address-1"><span id="57611"></span>57611</td>
-<td class="instruction">DEFB 213,229,29,229,124,230,117,230</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW <a href="58837.html">Kanyu_TileMap</a></td>
+<td class="comment-1" rowspan="1">Tile map: <a href="58837.html">Kanyu_TileMap</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57613"></span>57613</td>
+<td class="instruction">DEFW <a href="58653.html">Graphics_Kanyu_Tiles</a></td>
+<td class="comment-1" rowspan="1">Tile graphics: <a href="58653.html">Graphics_Kanyu_Tiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57615"></span>57615</td>
+<td class="instruction">DEFW <a href="59004.html">Kanyu_AttributeMap</a></td>
+<td class="comment-1" rowspan="1">Attribute map: <a href="59004.html">Kanyu_AttributeMap</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57617"></span>57617</td>
+<td class="instruction">DEFW <a href="58997.html">Kanyu_Palette</a></td>
+<td class="comment-1" rowspan="1">Palette: <a href="58997.html">Kanyu_Palette</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57619"></span>57619</td>
-<td class="instruction">DEFB 7,186,228</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 7</td>
+<td class="comment-1" rowspan="1">Header and footer attribute: INK:
+WHITE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57620"></span>57620</td>
+<td class="instruction">DEFW <a href="58554.html">Kanyu_CollisionMap</a></td>
+<td class="comment-1" rowspan="1">Collision map: <a href="58554.html">Kanyu_CollisionMap</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57622"></span>57622</td>
-<td class="instruction">DEFW <a href="57748.html#58511">58511</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW <a href="58511.html">Graphics_Kanyu_Rubbish</a></td>
+<td class="comment-1" rowspan="1">Rubbish sprite.</td>
 </tr>
 <tr>
 <td class="asm-label">Kanyu_SubGame</td>
@@ -141,32 +168,98 @@ Next: <a href="57655.html">57655</a>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57628"></span>57628</td>
-<td class="instruction">DEFB 32,124,118,228,1,0,16,0</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW <a href="30912.html#31776">31776</a></td>
+<td class="comment-1" rowspan="1">Trashman's starting position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57630"></span>57630</td>
+<td class="instruction">DEFW <a href="58486.html">Messaging_Kanyu_Greeting</a></td>
+<td class="comment-1" rowspan="1">Message for bumping into someone.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57632"></span>57632</td>
+<td class="instruction">DEFB 1,0</td>
+<td class="comment-1" rowspan="1">Running costs (in BCD).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57634"></span>57634</td>
+<td class="instruction">DEFB 16,0</td>
+<td class="comment-1" rowspan="1">Cash earned for each piece of rubbish (in BCD).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57636"></span>57636</td>
-<td class="instruction">DEFB 21,0,0,16,0,130,224,116</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 21,0,0</td>
+<td class="comment-1" rowspan="1">Points earned for each piece of rubbish (in BCD).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57639"></span>57639</td>
+<td class="instruction">DEFB 16,0</td>
+<td class="comment-1" rowspan="1">Fine for bumping into someone (in BCD).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57641"></span>57641</td>
+<td class="instruction">DEFB 130</td>
+<td class="comment-1" rowspan="1">Number of pieces of rubbish.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57642"></span>57642</td>
+<td class="instruction">DEFW <a href="24576.html#29920">29920</a></td>
+<td class="comment-1" rowspan="1">First character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57644"></span>57644</td>
-<td class="instruction">DEFB 73,164,200,116,152,228,192,122</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW <a href="42057.html">Graphics_Kanyu_Characters</a></td>
+<td class="comment-1" rowspan="1">Character sprites.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57646"></span>57646</td>
+<td class="instruction">DEFW <a href="24576.html#29896">29896</a></td>
+<td class="comment-1" rowspan="1">Falling rubbish.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57648"></span>57648</td>
+<td class="instruction">DEFW <a href="58511.html#58520">58520</a></td>
+<td class="comment-1" rowspan="1">Falling rubbish sprites.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57650"></span>57650</td>
+<td class="instruction">DEFW <a href="30912.html#31424">31424</a></td>
+<td class="comment-1" rowspan="1">First position where falling rubbish can land.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57652"></span>57652</td>
-<td class="instruction">DEFB 63,1,6</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB 63</td>
+<td class="comment-1" rowspan="1">Mask for the random delay between falling rubbish.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57653"></span>57653</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Attribute for Trashman.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57654"></span>57654</td>
+<td class="instruction">DEFB 6</td>
+<td class="comment-1" rowspan="1">Number of frames between moves for Trashman.</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="56908.html">56908</a>
+Prev: <a href="57581.html">57581</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#57611">Map</a></td>
 <td class="next">
@@ -175,8 +268,8 @@ Next: <a href="57655.html">57655</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/E10B.html">Switch to hexadecimal</a>.</div>

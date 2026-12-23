@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Data at ADAB</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Data at ADAB. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Data at ADAB" />
+<meta property="og:description" content="Travel With Trashman: Data at ADAB. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/ADAB.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/ADAB.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Data at ADAB",
+"name": "Travel With Trashman: Data at ADAB",
+"description": "Travel With Trashman: Data at ADAB. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/ADAB.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at ADAB"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/ADAB.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AD53.html">AD53</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#adab">Map</a></td>
+<td class="next">
+Next: <a href="AE32.html">AE32</a>
+</td>
+</tr>
+</table>
+<div class="description">ADAB: Paris Scenery</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The scenery sprites, drawn by <a href="9226.html">Draw_ScenerySprites</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Paris_Scenery</td>
+<td class="address-1"><span id="adab"></span>ADAB</td>
+<td class="instruction">DEFW <a href="AE32.html">Paris_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adad"></span>ADAD</td>
+<td class="instruction">DEFW <a href="78C0.html#79ce">$79CE</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adaf"></span>ADAF</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">INK:
+WHITE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adb0"></span>ADB0</td>
+<td class="instruction">DEFW <a href="AE32.html">Paris_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adb2"></span>ADB2</td>
+<td class="instruction">DEFW <a href="78C0.html#7a1e">$7A1E</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adb4"></span>ADB4</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">INK:
+WHITE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adb5"></span>ADB5</td>
+<td class="instruction">DEFW <a href="AE32.html">Paris_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adb7"></span>ADB7</td>
+<td class="instruction">DEFW <a href="78C0.html#7a66">$7A66</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adb9"></span>ADB9</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">INK:
+WHITE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adba"></span>ADBA</td>
+<td class="instruction">DEFW <a href="AE32.html">Paris_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adbc"></span>ADBC</td>
+<td class="instruction">DEFW <a href="78C0.html#7a96">$7A96</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adbe"></span>ADBE</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">INK:
+WHITE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adbf"></span>ADBF</td>
+<td class="instruction">DEFW <a href="AE32.html">Paris_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adc1"></span>ADC1</td>
+<td class="instruction">DEFW <a href="78C0.html#7ac8">$7AC8</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adc3"></span>ADC3</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">INK:
+WHITE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adc4"></span>ADC4</td>
+<td class="instruction">DEFW <a href="AE32.html">Paris_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adc6"></span>ADC6</td>
+<td class="instruction">DEFW <a href="78C0.html#7ba0">$7BA0</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adc8"></span>ADC8</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">INK:
+WHITE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adc9"></span>ADC9</td>
+<td class="instruction">DEFW <a href="AE32.html">Paris_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adcb"></span>ADCB</td>
+<td class="instruction">DEFW <a href="78C0.html#7bec">$7BEC</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adcd"></span>ADCD</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">INK:
+WHITE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adce"></span>ADCE</td>
+<td class="instruction">DEFW <a href="AE32.html">Paris_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="add0"></span>ADD0</td>
+<td class="instruction">DEFW <a href="78C0.html#7c0e">$7C0E</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="add2"></span>ADD2</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">INK:
+WHITE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="add3"></span>ADD3</td>
+<td class="instruction">DEFW <a href="AE32.html">Paris_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="add5"></span>ADD5</td>
+<td class="instruction">DEFW <a href="78C0.html#7c58">$7C58</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="add7"></span>ADD7</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">INK:
+WHITE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="add8"></span>ADD8</td>
+<td class="instruction">DEFW <a href="AE32.html#ae3a">$AE3A</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adda"></span>ADDA</td>
+<td class="instruction">DEFW <a href="78C0.html#794e">$794E</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="addc"></span>ADDC</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="addd"></span>ADDD</td>
+<td class="instruction">DEFW <a href="AE32.html#ae42">$AE42</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="addf"></span>ADDF</td>
+<td class="instruction">DEFW <a href="78C0.html#7952">$7952</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ade1"></span>ADE1</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">INK:
+RED,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ade2"></span>ADE2</td>
+<td class="instruction">DEFW <a href="AE32.html#ae3a">$AE3A</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ade4"></span>ADE4</td>
+<td class="instruction">DEFW <a href="78C0.html#799e">$799E</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ade6"></span>ADE6</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ade7"></span>ADE7</td>
+<td class="instruction">DEFW <a href="AE32.html#ae42">$AE42</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ade9"></span>ADE9</td>
+<td class="instruction">DEFW <a href="78C0.html#79a2">$79A2</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adeb"></span>ADEB</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">INK:
+MAGENTA,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adec"></span>ADEC</td>
+<td class="instruction">DEFW <a href="AE32.html#ae3a">$AE3A</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adee"></span>ADEE</td>
+<td class="instruction">DEFW <a href="78C0.html#79e6">$79E6</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adf0"></span>ADF0</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">INK:
+CYAN,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adf1"></span>ADF1</td>
+<td class="instruction">DEFW <a href="AE32.html#ae42">$AE42</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adf3"></span>ADF3</td>
+<td class="instruction">DEFW <a href="78C0.html#79ea">$79EA</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adf5"></span>ADF5</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">INK:
+MAGENTA,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adf6"></span>ADF6</td>
+<td class="instruction">DEFW <a href="AE32.html#ae3a">$AE3A</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adf8"></span>ADF8</td>
+<td class="instruction">DEFW <a href="78C0.html#7a16">$7A16</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adfa"></span>ADFA</td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">INK:
+WHITE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adfb"></span>ADFB</td>
+<td class="instruction">DEFW <a href="AE32.html#ae42">$AE42</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adfd"></span>ADFD</td>
+<td class="instruction">DEFW <a href="78C0.html#7a1a">$7A1A</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="adff"></span>ADFF</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">INK:
+CYAN,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae00"></span>AE00</td>
+<td class="instruction">DEFW <a href="AE32.html#ae3a">$AE3A</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae02"></span>AE02</td>
+<td class="instruction">DEFW <a href="78C0.html#7a48">$7A48</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae04"></span>AE04</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">INK:
+MAGENTA,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae05"></span>AE05</td>
+<td class="instruction">DEFW <a href="AE32.html#ae42">$AE42</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae07"></span>AE07</td>
+<td class="instruction">DEFW <a href="78C0.html#7a4c">$7A4C</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae09"></span>AE09</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">INK:
+CYAN,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae0a"></span>AE0A</td>
+<td class="instruction">DEFW <a href="AE32.html#ae3a">$AE3A</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae0c"></span>AE0C</td>
+<td class="instruction">DEFW <a href="78C0.html#7b20">$7B20</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae0e"></span>AE0E</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">INK:
+GREEN,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae0f"></span>AE0F</td>
+<td class="instruction">DEFW <a href="AE32.html#ae42">$AE42</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae11"></span>AE11</td>
+<td class="instruction">DEFW <a href="78C0.html#7b24">$7B24</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae13"></span>AE13</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae14"></span>AE14</td>
+<td class="instruction">DEFW <a href="AE32.html#ae3a">$AE3A</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae16"></span>AE16</td>
+<td class="instruction">DEFW <a href="78C0.html#7b6c">$7B6C</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae18"></span>AE18</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">INK:
+MAGENTA,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae19"></span>AE19</td>
+<td class="instruction">DEFW <a href="AE32.html#ae42">$AE42</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae1b"></span>AE1B</td>
+<td class="instruction">DEFW <a href="78C0.html#7b70">$7B70</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae1d"></span>AE1D</td>
+<td class="instruction">DEFB $05</td>
+<td class="comment-1" rowspan="1">INK:
+CYAN,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae1e"></span>AE1E</td>
+<td class="instruction">DEFW <a href="AE32.html#ae3a">$AE3A</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae20"></span>AE20</td>
+<td class="instruction">DEFW <a href="78C0.html#7b8e">$7B8E</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae22"></span>AE22</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae23"></span>AE23</td>
+<td class="instruction">DEFW <a href="AE32.html#ae42">$AE42</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae25"></span>AE25</td>
+<td class="instruction">DEFW <a href="78C0.html#7b92">$7B92</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae27"></span>AE27</td>
+<td class="instruction">DEFB $04</td>
+<td class="comment-1" rowspan="1">INK:
+GREEN,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae28"></span>AE28</td>
+<td class="instruction">DEFW <a href="AE32.html#ae3a">$AE3A</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae2a"></span>AE2A</td>
+<td class="instruction">DEFW <a href="78C0.html#7bd8">$7BD8</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae2c"></span>AE2C</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae2d"></span>AE2D</td>
+<td class="instruction">DEFW <a href="AE32.html#ae42">$AE42</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae2f"></span>AE2F</td>
+<td class="instruction">DEFW <a href="78C0.html#7bdc">$7BDC</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ae31"></span>AE31</td>
+<td class="instruction">DEFB $02</td>
+<td class="comment-1" rowspan="1">INK:
+RED,
+PAPER:
+BLACK.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="AD53.html">AD53</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#adab">Map</a></td>
+<td class="next">
+Next: <a href="AE32.html">AE32</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../dec/asm/44459.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

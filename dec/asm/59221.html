@@ -73,19 +73,19 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="59158.html">59158</a>
+Prev: <a href="59202.html">59202</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#59221">Map</a></td>
 <td class="next">
@@ -102,292 +102,339 @@ Next: <a href="59331.html">59331</a>
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="59221"></span>
+<div class="comments">
+<div class="paragraph">
+Stop the characters from using some of the cells which Trashman can use.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">SaoPaulo_Initialise</td>
 <td class="address-2"><span id="59221"></span>59221</td>
 <td class="instruction">LD IX,59556</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the list of cells: <a href="59556.html">SaoPaulo_Cells</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59225"></span>59225</td>
 <td class="instruction">LD B,7</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 7 pairs of cells.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59227"></span>59227</td>
 <td class="instruction">LD DE,6</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Each cell is 0006 bytes long.</td>
 </tr>
 <tr>
-<td class="asm-label">SaoPaulo_Initialise_0</td>
+<td class="routine-comment" colspan="5">
+<span id="59230"></span>
+<div class="comments">
+<div class="paragraph">
+Stop the characters from using these cells.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SaoPaulo_Initialise_Cells</td>
 <td class="address-2"><span id="59230"></span>59230</td>
 <td class="instruction">LD L,(IX+0)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Fetch the address of the first cell in the pair.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59233"></span>59233</td>
 <td class="instruction">LD H,(IX+1)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59236"></span>59236</td>
 <td class="instruction">SET 1,(HL)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Make it solid to the characters.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59238"></span>59238</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Make the next cell solid to the characters too.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59239"></span>59239</td>
 <td class="instruction">SET 1,(HL)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59241"></span>59241</td>
 <td class="instruction">INC IX</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Move to the next pair.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59243"></span>59243</td>
 <td class="instruction">INC IX</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59245"></span>59245</td>
-<td class="instruction">DJNZ <a href="59221.html#59230">SaoPaulo_Initialise_0</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DJNZ <a href="59221.html#59230">SaoPaulo_Initialise_Cells</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="59221.html#59230">SaoPaulo_Initialise_Cells</a> until it is zero.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59247"></span>
+<div class="comments">
+<div class="paragraph">
+Make the row above the playarea (the right-hand half) and the rightmost column solid to everyone.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59247"></span>59247</td>
 <td class="instruction">LD HL,25050</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the cell before the first one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59250"></span>59250</td>
 <td class="instruction">LD DE,6</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Set <span class="register">DE</span> to 0006, to move right by one cell.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59253"></span>59253</td>
-<td class="instruction">CALL <a href="59221.html#59323">SaoPaulo_Initialise_2</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">CALL <a href="59221.html#59323">SaoPaulo_FillCells</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59221.html#59323">SaoPaulo_FillCells</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59256"></span>59256</td>
 <td class="instruction">LD DE,192</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Set <span class="register">DE</span> to 0192, to move down by one row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59259"></span>59259</td>
-<td class="instruction">CALL <a href="59221.html#59323">SaoPaulo_Initialise_2</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">CALL <a href="59221.html#59323">SaoPaulo_FillCells</a></td>
+<td class="comment-1" rowspan="1">Call <a href="59221.html#59323">SaoPaulo_FillCells</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="59262"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the 8 characters.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59262"></span>59262</td>
 <td class="instruction">LD HL,59570</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the starting positions: <a href="59556.html#59570">59570</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59265"></span>59265</td>
 <td class="instruction">LD B,8</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 8 characters.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59267"></span>59267</td>
 <td class="instruction">LD IX,29248</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first character: <a href="24576.html#29248">SubGame_Sprites</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">SaoPaulo_Initialise_1</td>
+<td class="routine-comment" colspan="5">
+<span id="59271"></span>
+<div class="comments">
+<div class="paragraph">
+Put each of the characters at their starting position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SaoPaulo_Initialise_Character</td>
 <td class="address-2"><span id="59271"></span>59271</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Stash the character counter on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59272"></span>59272</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="6">Write the starting position to the character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59273"></span>59273</td>
 <td class="instruction">LD (IX+4),A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59276"></span>59276</td>
 <td class="instruction">INC HL</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59277"></span>59277</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59278"></span>59278</td>
 <td class="instruction">LD (IX+5),A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59281"></span>59281</td>
 <td class="instruction">INC HL</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59282"></span>59282</td>
 <td class="instruction">LD (IX+6),8</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Write the frame: facing down.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59286"></span>59286</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Stash the position pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59287"></span>59287</td>
 <td class="instruction">LD (39395),IX</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Write the character pointer to *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59291"></span>59291</td>
 <td class="instruction">LD BC,8</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Point *<a href="39331.html#39352">SpriteCells_Pointer</a> at the sprite cells of the character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59294"></span>59294</td>
 <td class="instruction">ADD IX,BC</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59296"></span>59296</td>
 <td class="instruction">LD (39352),IX</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59300"></span>59300</td>
-<td class="instruction">CALL <a href="39206.html#39209">39209</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">CALL <a href="39206.html#39209">Draw_ActiveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39206.html#39209">Draw_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59303"></span>59303</td>
 <td class="instruction">LD IX,(39395)</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Move to the next character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59307"></span>59307</td>
 <td class="instruction">LD BC,56</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59310"></span>59310</td>
 <td class="instruction">ADD IX,BC</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59312"></span>59312</td>
 <td class="instruction">POP HL</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Restore the position pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59313"></span>59313</td>
 <td class="instruction">POP BC</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Restore the character counter from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59314"></span>59314</td>
-<td class="instruction">DJNZ <a href="59221.html#59271">SaoPaulo_Initialise_1</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DJNZ <a href="59221.html#59271">SaoPaulo_Initialise_Character</a></td>
+<td class="comment-1" rowspan="1">Decrease the character counter by one and loop back to <a href="59221.html#59271">SaoPaulo_Initialise_Character</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59316"></span>59316</td>
 <td class="instruction">LD HL,29248</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Write <a href="24576.html#29248">SubGame_Sprites</a> to *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59319"></span>59319</td>
 <td class="instruction">LD (39395),HL</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59322"></span>59322</td>
 <td class="instruction">RET</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="asm-label">SaoPaulo_Initialise_2</td>
+<td class="routine-comment" colspan="5">
+<span id="59323"></span>
+<div class="comments">
+<div class="paragraph">
+Make a run of 16 cells solid to everyone.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SaoPaulo_FillCells</td>
 <td class="address-2"><span id="59323"></span>59323</td>
 <td class="instruction">LD B,16</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 16 cells.</td>
 </tr>
 <tr>
-<td class="asm-label">SaoPaulo_Initialise_3</td>
+<td class="asm-label">SaoPaulo_FillCells_Loop</td>
 <td class="address-2"><span id="59325"></span>59325</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Move to the next cell.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59326"></span>59326</td>
 <td class="instruction">LD (HL),7</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Write the flags.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59328"></span>59328</td>
-<td class="instruction">DJNZ <a href="59221.html#59325">SaoPaulo_Initialise_3</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DJNZ <a href="59221.html#59325">SaoPaulo_FillCells_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the cell counter by one and loop back to <a href="59221.html#59325">SaoPaulo_FillCells_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59330"></span>59330</td>
 <td class="instruction">RET</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Return.</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="59158.html">59158</a>
+Prev: <a href="59202.html">59202</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#59221">Map</a></td>
 <td class="next">
@@ -396,8 +443,8 @@ Next: <a href="59331.html">59331</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/E755.html">Switch to hexadecimal</a>.</div>

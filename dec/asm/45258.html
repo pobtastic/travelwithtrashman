@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-b">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Data</td>
 </tr>
 </table>
@@ -89,7 +89,7 @@ Prev: <a href="45230.html">45230</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#45258">Map</a></td>
 <td class="next">
-Next: <a href="45330.html">45330</a>
+Next: <a href="45302.html">45302</a>
 </td>
 </tr>
 </table>
@@ -111,74 +111,149 @@ Next: <a href="45330.html">45330</a>
 <tr>
 <td class="asm-label">Jerusalem_Data</td>
 <td class="address-1"><span id="45258"></span>45258</td>
-<td class="instruction">DEFB 143,178,22,180,169,179,8,180</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="45711.html">Jerusalem_TileMap</a></td>
+<td class="comment-1" rowspan="1">Tile map: <a href="45711.html">Jerusalem_TileMap</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45260"></span>45260</td>
+<td class="instruction">DEFW <a href="46102.html">Graphics_Jerusalem_Tiles</a></td>
+<td class="comment-1" rowspan="1">Tile graphics: <a href="46102.html">Graphics_Jerusalem_Tiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45262"></span>45262</td>
+<td class="instruction">DEFW <a href="45993.html">Jerusalem_AttributeMap</a></td>
+<td class="comment-1" rowspan="1">Attribute map: <a href="45993.html">Jerusalem_AttributeMap</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45264"></span>45264</td>
+<td class="instruction">DEFW <a href="46088.html">Jerusalem_Palette</a></td>
+<td class="comment-1" rowspan="1">Palette: <a href="46088.html">Jerusalem_Palette</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45266"></span>45266</td>
-<td class="instruction">DEFB 15,242,179</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 15</td>
+<td class="comment-1" rowspan="1">Header and footer attribute: INK:
+WHITE,
+PAPER:
+BLUE.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45267"></span>45267</td>
+<td class="instruction">DEFW <a href="46066.html">Jerusalem_CollisionMap</a></td>
+<td class="comment-1" rowspan="1">Collision map: <a href="46066.html">Jerusalem_CollisionMap</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45269"></span>45269</td>
-<td class="instruction">DEFW <a href="39474.html#43645">43645</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="43635.html#43645">Jerusalem_RubbishSprite</a></td>
+<td class="comment-1" rowspan="1">Rubbish sprite.</td>
 </tr>
 <tr>
 <td class="asm-label">Jerusalem_SubGame</td>
 <td class="address-1"><span id="45271"></span>45271</td>
 <td class="instruction">DEFW <a href="45331.html">Handler_Jerusalem</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Location subgame routine.</td>
 </tr>
 <tr>
 <td class="asm-label">Jerusalem_SetUp</td>
 <td class="address-1"><span id="45273"></span>45273</td>
 <td class="instruction">DEFW <a href="45330.html">Jerusalem_Initialise</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Initialisation routine.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45275"></span>45275</td>
-<td class="instruction">DEFB 32,124,246,176,1,0,21,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="30912.html#31776">31776</a></td>
+<td class="comment-1" rowspan="1">Trashman's starting position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45277"></span>45277</td>
+<td class="instruction">DEFW <a href="45302.html">Messaging_Jerusalem_Greeting</a></td>
+<td class="comment-1" rowspan="1">Message for bumping into someone.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45279"></span>45279</td>
+<td class="instruction">DEFB 1,0</td>
+<td class="comment-1" rowspan="1">Running costs (in BCD).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45281"></span>45281</td>
+<td class="instruction">DEFB 21,0</td>
+<td class="comment-1" rowspan="1">Cash earned for each piece of rubbish (in BCD).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45283"></span>45283</td>
-<td class="instruction">DEFB 48,0,0,80,0,55,64,114</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 48,0,0</td>
+<td class="comment-1" rowspan="1">Points earned for each piece of rubbish (in BCD).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45286"></span>45286</td>
+<td class="instruction">DEFB 80,0</td>
+<td class="comment-1" rowspan="1">Fine for bumping into someone (in BCD).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45288"></span>45288</td>
+<td class="instruction">DEFB 55</td>
+<td class="comment-1" rowspan="1">Number of pieces of rubbish.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45289"></span>45289</td>
+<td class="instruction">DEFW <a href="24576.html#29248">SubGame_Sprites</a></td>
+<td class="comment-1" rowspan="1">First character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45291"></span>45291</td>
-<td class="instruction">DEFB 137,165,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="42377.html">Graphics_JerusalemAndChichenItza_Characters</a></td>
+<td class="comment-1" rowspan="1">Character sprites.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45293"></span>45293</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Falling rubbish (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45295"></span>45295</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Falling rubbish sprites (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="45297"></span>45297</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">First position where falling rubbish can land (not used).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="45299"></span>45299</td>
-<td class="instruction">DEFB 0,1,8,32,83,104,97,108</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Mask for the random delay between falling rubbish.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="45307"></span>45307</td>
-<td class="instruction">DEFB 111,109,46,46,46,83,104,97</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="address-1"><span id="45300"></span>45300</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">Attribute for Trashman.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="45315"></span>45315</td>
-<td class="instruction">DEFB 108,111,109,46,46,46,84,114</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="45323"></span>45323</td>
-<td class="instruction">DEFB 97,115,104,109,111,109,174</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="address-1"><span id="45301"></span>45301</td>
+<td class="instruction">DEFB 8</td>
+<td class="comment-1" rowspan="1">Number of frames between moves for Trashman.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -188,13 +263,13 @@ Prev: <a href="45230.html">45230</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#45258">Map</a></td>
 <td class="next">
-Next: <a href="45330.html">45330</a>
+Next: <a href="45302.html">45302</a>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/B0CA.html">Switch to hexadecimal</a>.</div>

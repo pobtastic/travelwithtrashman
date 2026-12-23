@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -93,166 +93,246 @@ Next: <a href="93E9.html">93E9</a>
 </td>
 </tr>
 </table>
-<div class="description">939D: Routine at 939D</div>
+<div class="description">939D: Collect Rubbish</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="92C5.html">92C5</a> and <a href="E7C3.html">Handler_SaoPaulo</a>.
+Used by the routines at <a href="92C5.html">Handler_Trashman</a>, <a href="D6E2.html">Handler_Benares</a> and <a href="E7C3.html">Handler_SaoPaulo</a>.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Position of the rubbish</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Collect_Rubbish</td>
+<td class="address-2"><span id="939d"></span>939D</td>
+<td class="instruction">LD B,H</td>
+<td class="comment-1" rowspan="2">Copy the position to <span class="register">BC</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="939e"></span>939E</td>
+<td class="instruction">LD C,L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="939f"></span>939F</td>
+<td class="instruction">LD DE,$000A</td>
+<td class="comment-1" rowspan="1">Each entry in the list is 000A bytes long.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="93a2"></span>93A2</td>
+<td class="instruction">LD IX,$7E00</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the list of rubbish: <a href="7E00.html">RubbishList</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="93a6"></span>
+<div class="comments">
+<div class="paragraph">
+Find the piece of rubbish which is at this position.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="address-2"><span id="939d"></span>939D</td>
-<td class="instruction">LD B,H</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">H</span>.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="939e"></span>939E</td>
-<td class="instruction">LD C,L</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">L</span>.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="939f"></span>939F</td>
-<td class="instruction">LD DE,$000A</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=000A.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="93a2"></span>93A2</td>
-<td class="instruction">LD IX,$7E00</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="78C0.html#7e00">7E00</a>.</td>
-</tr>
-<tr>
+<td class="asm-label">Collect_Rubbish_Loop</td>
 <td class="address-2"><span id="93a6"></span>93A6</td>
 <td class="instruction">BIT 0,(IX+$00)</td>
-<td class="comment-1" rowspan="1">Test bit 0 of *<span class="register">IX</span>+00.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="939D.html#93b7">Collect_Rubbish_Next</a> if this entry isn't in use.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93aa"></span>93AA</td>
-<td class="instruction">JR Z,<a href="939D.html#93b7">$93B7</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="939D.html#93b7">93B7</a> if <span class="register">A</span> is zero.</td>
+<td class="instruction">JR Z,<a href="939D.html#93b7">Collect_Rubbish_Next</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93ac"></span>93AC</td>
 <td class="instruction">LD L,(IX+$01)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+01.</td>
+<td class="comment-1" rowspan="5">Jump to <a href="939D.html#93bb">Collect_Rubbish_Found</a> if this is the right piece of rubbish.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93af"></span>93AF</td>
 <td class="instruction">LD H,(IX+$02)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+02.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93b2"></span>93B2</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93b3"></span>93B3</td>
 <td class="instruction">SBC HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">BC</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93b5"></span>93B5</td>
-<td class="instruction">JR Z,<a href="939D.html#93bb">$93BB</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="939D.html#93bb">93BB</a> if <span class="register">A</span> is zero.</td>
+<td class="instruction">JR Z,<a href="939D.html#93bb">Collect_Rubbish_Found</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="93b7"></span>
+<div class="comments">
+<div class="paragraph">
+This isn't the right piece of rubbish, so try the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Collect_Rubbish_Next</td>
 <td class="address-2"><span id="93b7"></span>93B7</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Move to the next entry.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93b9"></span>93B9</td>
-<td class="instruction">JR <a href="939D.html#93a6">$93A6</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="939D.html#93a6">93A6</a>.</td>
+<td class="instruction">JR <a href="939D.html#93a6">Collect_Rubbish_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="939D.html#93a6">Collect_Rubbish_Loop</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="93bb"></span>
+<div class="comments">
+<div class="paragraph">
+Rubbish which uses the first tile of the location's own tile set makes Trashman unsteady. This is a full mug in Munich.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Collect_Rubbish_Found</td>
 <td class="address-2"><span id="93bb"></span>93BB</td>
 <td class="instruction">LD L,(IX+$05)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+05.</td>
+<td class="comment-1" rowspan="2">Fetch the graphic address of the rubbish.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93be"></span>93BE</td>
 <td class="instruction">LD H,(IX+$06)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+06.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93c1"></span>93C1</td>
 <td class="instruction">LD DE,($99C6)</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=*<a href="99C4.html#99c6">99C6</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the address of the first tile from *<a href="99C4.html#99c6">ActiveSubGameTiles</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93c5"></span>93C5</td>
 <td class="instruction">SBC HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">DE</span> (with carry).</td>
+<td class="comment-1" rowspan="2">Jump to <a href="939D.html#93ce">Collect_Rubbish_Remove</a> if they are different.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93c7"></span>93C7</td>
-<td class="instruction">JR NZ,<a href="939D.html#93ce">$93CE</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="939D.html#93ce">93CE</a> if <span class="register">A</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="939D.html#93ce">Collect_Rubbish_Remove</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93c9"></span>93C9</td>
 <td class="instruction">LD HL,$7238</td>
-<td class="comment-1" rowspan="2">Write 80 to *7238.</td>
+<td class="comment-1" rowspan="2">Write 80 to *<a href="6000.html#7238">Trashman_UnsteadyCounter</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93cc"></span>93CC</td>
 <td class="instruction">LD (HL),$80</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="93ce"></span>
+<div class="comments">
+<div class="paragraph">
+Take the rubbish away, and count it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Collect_Rubbish_Remove</td>
 <td class="address-2"><span id="93ce"></span>93CE</td>
 <td class="instruction">LD (IX+$00),$00</td>
-<td class="comment-1" rowspan="1">Write 00 to *<span class="register">IX</span>+00.</td>
+<td class="comment-1" rowspan="1">Mark this entry as unused.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93d2"></span>93D2</td>
-<td class="instruction">CALL <a href="93E9.html">$93E9</a></td>
-<td class="comment-1" rowspan="1">Call <a href="93E9.html">93E9</a>.</td>
+<td class="instruction">CALL <a href="93E9.html">Erase_Rubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="93E9.html">Erase_Rubbish</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93d5"></span>93D5</td>
 <td class="instruction">LD A,($99AB)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9969.html#99ab">99AB</a>.</td>
+<td class="comment-1" rowspan="4">Decrease *<a href="99A3.html#99ab">Rubbish_OnGround</a> by one (in BCD).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93d8"></span>93D8</td>
 <td class="instruction">SUB $01</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=01.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93da"></span>93DA</td>
 <td class="instruction">DAA</td>
-<td class="comment-1" rowspan="1">DAA.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93db"></span>93DB</td>
 <td class="instruction">LD ($99AB),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="9969.html#99ab">99AB</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93de"></span>93DE</td>
 <td class="instruction">LD HL,$7200</td>
-<td class="comment-1" rowspan="2">Write 01 to *<a href="6000.html#7200">7200</a>.</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="6000.html#7200">Trashman_State</a>, which means that some rubbish was collected.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93e1"></span>93E1</td>
 <td class="instruction">LD (HL),$01</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="93e3"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/rubbish-collected.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/rubbish-collected.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93e3"></span>93E3</td>
 <td class="instruction">LD HL,$EFFF</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="EFFF.html">EFFF</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 3 ("rubbish collected" noise) of *<a href="EFFF.html">Sound_Requests</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93e6"></span>93E6</td>
 <td class="instruction">SET 3,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 3 of *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="93e8"></span>93E8</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -270,8 +350,8 @@ Next: <a href="93E9.html">93E9</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/37789.html">Switch to decimal</a>.</div>

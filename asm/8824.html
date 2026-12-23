@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -109,7 +109,7 @@ Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 <span id="8824"></span>
 <div class="comments">
 <div class="paragraph">
-Converts the value in *<a href="7811.html">TemporaryScreenLocation</a> to a usable screen value and prints a "SPACE" over the current arrow symbol in that position.
+*<a href="7811.html">TemporaryScreenLocation</a> holds the low byte of the screen address, which is always in the bottom third of the screen.
 </div>
 </div>
 </td>
@@ -118,7 +118,7 @@ Converts the value in *<a href="7811.html">TemporaryScreenLocation</a> to a usab
 <td class="asm-label">Erase_ArrowSymbol</td>
 <td class="address-2"><span id="8824"></span>8824</td>
 <td class="instruction">LD A,($7811)</td>
-<td class="comment-1" rowspan="3">Utilising *<a href="7811.html">TemporaryScreenLocation</a> set the screen position for the space in <span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="3">Point <span class="register">DE</span> at the arrow on the screen, using *<a href="7811.html">TemporaryScreenLocation</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -155,8 +155,8 @@ Next: <a href="8830.html">8830</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/34852.html">Switch to decimal</a>.</div>

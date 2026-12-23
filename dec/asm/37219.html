@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -108,7 +108,7 @@ Used by the routine at <a href="36946.html">Initialise_SubGame</a>.
 <td class="asm-label">PaintHeaderFooter</td>
 <td class="address-2"><span id="37219"></span>37219</td>
 <td class="instruction">LD A,(39372)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="39364.html#39372">39372</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the header and footer attribute from *<a href="39364.html#39372">ActiveSubGameHeaderAttribute</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -126,7 +126,7 @@ Used by the routine at <a href="36946.html">Initialise_SubGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="37225"></span>37225</td>
 <td class="instruction">RRCA</td>
-<td class="comment-1" rowspan="3">RRCA.</td>
+<td class="comment-1" rowspan="3">Move the PAPER colour down to bits 0-2, to use it for the border.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -148,7 +148,7 @@ Used by the routine at <a href="36946.html">Initialise_SubGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="37230"></span>37230</td>
 <td class="instruction">LD (39372),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="39364.html#39372">39372</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="39364.html#39372">ActiveSubGameHeaderAttribute</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -160,7 +160,7 @@ Used by the routine at <a href="36946.html">Initialise_SubGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="37234"></span>37234</td>
 <td class="instruction">LD HL,22528</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=22528 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the header: 22528 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -172,7 +172,7 @@ Used by the routine at <a href="36946.html">Initialise_SubGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="37240"></span>37240</td>
 <td class="instruction">LD HL,23200</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=23200 (attribute buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the footer: 23200 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -190,37 +190,37 @@ Used by the routine at <a href="36946.html">Initialise_SubGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="37248"></span>37248</td>
 <td class="instruction">LD DE,31</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0031.</td>
+<td class="comment-1" rowspan="1">The rightmost column is 0031 cells after the leftmost.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37251"></span>37251</td>
 <td class="instruction">LD HL,22624</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=22624 (attribute buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the first playarea row: 22624 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label">PaintRightHandSide_Loop</td>
 <td class="address-2"><span id="37254"></span>37254</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write the attribute to the leftmost column of this row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37255"></span>37255</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Move to the rightmost column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37256"></span>37256</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write the attribute to the rightmost column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37257"></span>37257</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the start of the next row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -247,8 +247,8 @@ Next: <a href="37261.html">37261</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/9163.html">Switch to hexadecimal</a>.</div>

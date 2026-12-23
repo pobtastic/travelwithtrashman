@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -118,13 +118,13 @@ Prints "Name....(&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;)".
 <td class="asm-label">PlayerNameInput</td>
 <td class="address-2"><span id="8548"></span>8548</td>
 <td class="instruction">LD HL,$8BE8</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="8BC3.html#8be8">Messaging_Name</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="8BC3.html#8be8">Messaging_Name</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="854b"></span>854B</td>
 <td class="instruction">LD DE,$5088</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=5088 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 5088 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -146,13 +146,13 @@ Prints the name of the current player.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8551"></span>8551</td>
 <td class="instruction">LD HL,($EFF2)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="EFF2.html">Pointer_ActivePlayer</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the active player's name, using *<a href="EFF2.html">Pointer_ActivePlayer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8554"></span>8554</td>
 <td class="instruction">LD DE,$5091</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=5091 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 5091 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -174,13 +174,13 @@ Draw an underline to show the "cursor".
 <td class="asm-label"></td>
 <td class="address-1"><span id="855a"></span>855A</td>
 <td class="instruction">LD HL,$50B1</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=50B1 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the line below the first character: 50B1 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="855d"></span>855D</td>
 <td class="instruction">LD (HL),$FF</td>
-<td class="comment-1" rowspan="1">Write FF to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Draw the underline.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -202,20 +202,30 @@ Draw an underline to show the "cursor".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8564"></span>8564</td>
-<td class="instruction">CALL <a href="8479.html">PauseCheck</a></td>
-<td class="comment-1" rowspan="1">Call <a href="8479.html">PauseCheck</a>.</td>
+<td class="instruction">CALL <a href="8479.html">WaitForKeyRelease</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8479.html">WaitForKeyRelease</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8567"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for a moment before checking the controls again.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">PlayerNameInput_Fire</td>
 <td class="address-2"><span id="8567"></span>8567</td>
 <td class="instruction">LD B,$0A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=0A.</td>
+<td class="comment-1" rowspan="1">Set a count of 0A frames in <span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label">PlayerNameInput_Loop</td>
 <td class="address-2"><span id="8569"></span>8569</td>
-<td class="instruction">CALL <a href="8055.html">$8055</a></td>
-<td class="comment-1" rowspan="1">Call <a href="8055.html">8055</a>.</td>
+<td class="instruction">CALL <a href="8055.html">WaitWhileUpdatingMap</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8055.html">WaitWhileUpdatingMap</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -227,7 +237,7 @@ Draw an underline to show the "cursor".
 <td class="asm-label"></td>
 <td class="address-1"><span id="856f"></span>856F</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3">Jump to <a href="8548.html#8597">PlayerNameInput_Up</a> if <span class="register">E</span> is equal to 18.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="8548.html#8597">PlayerNameInput_Up</a> if "up" was pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -243,7 +253,7 @@ Draw an underline to show the "cursor".
 <td class="asm-label"></td>
 <td class="address-1"><span id="8574"></span>8574</td>
 <td class="instruction">CP $08</td>
-<td class="comment-1" rowspan="2">Jump to <a href="8548.html#85ab">PlayerNameInput_Down</a> if <span class="register">E</span> is equal to 08.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8548.html#85ab">PlayerNameInput_Down</a> if "down" was pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -254,7 +264,7 @@ Draw an underline to show the "cursor".
 <td class="asm-label"></td>
 <td class="address-1"><span id="8578"></span>8578</td>
 <td class="instruction">CP $20</td>
-<td class="comment-1" rowspan="2">Jump to <a href="8548.html#8567">PlayerNameInput_Fire</a> if <span class="register">E</span> is not equal to 20.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="8548.html#8567">PlayerNameInput_Fire</a> if anything other than "fire" was pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -262,10 +272,20 @@ Draw an underline to show the "cursor".
 <td class="instruction">JR NZ,<a href="8548.html#8567">PlayerNameInput_Fire</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="857c"></span>
+<div class="comments">
+<div class="paragraph">
+"Fire" was pressed, so move on to the next character of the name.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="857c"></span>857C</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="2">Restore <span class="register">HL</span> and <span class="register">DE</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the name pointer and the cursor position from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -276,7 +296,7 @@ Draw an underline to show the "cursor".
 <td class="asm-label"></td>
 <td class="address-1"><span id="857e"></span>857E</td>
 <td class="instruction">LD A,$00</td>
-<td class="comment-1" rowspan="2">Write 00 to *<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="2">Erase the underline.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -287,7 +307,7 @@ Draw an underline to show the "cursor".
 <td class="asm-label"></td>
 <td class="address-1"><span id="8581"></span>8581</td>
 <td class="instruction">BIT 7,(HL)</td>
-<td class="comment-1" rowspan="2">Return if bit 7 of *<span class="register">HL</span> is set.</td>
+<td class="comment-1" rowspan="2">Return if this was the last character of the name.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -298,49 +318,47 @@ Draw an underline to show the "cursor".
 <td class="asm-label"></td>
 <td class="address-1"><span id="8584"></span>8584</td>
 <td class="instruction">INC DE</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">DE</span> by one.</td>
+<td class="comment-1" rowspan="3">Draw the underline below the next character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8585"></span>8585</td>
 <td class="instruction">CPL</td>
-<td class="comment-1" rowspan="1">Invert the bits in <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8586"></span>8586</td>
 <td class="instruction">LD (DE),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8587"></span>8587</td>
 <td class="instruction">PUSH DE</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">DE</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the cursor position on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8588"></span>8588</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next character of the name.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8589"></span>8589</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the name pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="858a"></span>858A</td>
 <td class="instruction">LD HL,($EFF2)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="EFF2.html">Pointer_ActivePlayer</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the active player's name, using *<a href="EFF2.html">Pointer_ActivePlayer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="858d"></span>858D</td>
 <td class="instruction">LD DE,$5091</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=5091 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 5091 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -352,7 +370,7 @@ Draw an underline to show the "cursor".
 <td class="asm-label"></td>
 <td class="address-1"><span id="8593"></span>8593</td>
 <td class="instruction">LD B,$14</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=14.</td>
+<td class="comment-1" rowspan="1">Set a longer count of 14 frames in <span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -361,16 +379,26 @@ Draw an underline to show the "cursor".
 <td class="comment-1" rowspan="1">Jump to <a href="8548.html#8569">PlayerNameInput_Loop</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="8597"></span>
+<div class="comments">
+<div class="paragraph">
+"Up" was pressed, so move to the next letter. The order is a space, then the letters A-Z.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">PlayerNameInput_Up</td>
 <td class="address-2"><span id="8597"></span>8597</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the name pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8598"></span>8598</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the current character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -382,67 +410,76 @@ Draw an underline to show the "cursor".
 <td class="asm-label"></td>
 <td class="address-1"><span id="859b"></span>859B</td>
 <td class="instruction">CP $20</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 20.</td>
+<td class="comment-1" rowspan="1">Is it a space?</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="859d"></span>859D</td>
 <td class="instruction">LD C,$41</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=41.</td>
+<td class="comment-1" rowspan="1">The next character would be "A".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="859f"></span>859F</td>
-<td class="instruction">JR Z,<a href="8548.html#85bd">PlayerNameInput_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="8548.html#85bd">PlayerNameInput_0</a> if <span class="register">A</span> is zero.</td>
+<td class="instruction">JR Z,<a href="8548.html#85bd">PlayerNameInput_WriteCharacter</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8548.html#85bd">PlayerNameInput_WriteCharacter</a> if so.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85a1"></span>85A1</td>
 <td class="instruction">CP $5A</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 5A.</td>
+<td class="comment-1" rowspan="1">Is it a "Z"?</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85a3"></span>85A3</td>
 <td class="instruction">LD C,$20</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=20.</td>
+<td class="comment-1" rowspan="1">The next character would be a space.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85a5"></span>85A5</td>
-<td class="instruction">JR Z,<a href="8548.html#85bd">PlayerNameInput_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="8548.html#85bd">PlayerNameInput_0</a> if <span class="register">A</span> is zero.</td>
+<td class="instruction">JR Z,<a href="8548.html#85bd">PlayerNameInput_WriteCharacter</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8548.html#85bd">PlayerNameInput_WriteCharacter</a> if so.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85a7"></span>85A7</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="2">Move to the next letter, and store it in <span class="register">C</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85a8"></span>85A8</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85a9"></span>85A9</td>
-<td class="instruction">JR <a href="8548.html#85bd">PlayerNameInput_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="8548.html#85bd">PlayerNameInput_0</a>.</td>
+<td class="instruction">JR <a href="8548.html#85bd">PlayerNameInput_WriteCharacter</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8548.html#85bd">PlayerNameInput_WriteCharacter</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="85ab"></span>
+<div class="comments">
+<div class="paragraph">
+"Down" was pressed, so move to the previous letter.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">PlayerNameInput_Down</td>
 <td class="address-2"><span id="85ab"></span>85AB</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the name pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85ac"></span>85AC</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Fetch the current character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -454,91 +491,97 @@ Draw an underline to show the "cursor".
 <td class="asm-label"></td>
 <td class="address-1"><span id="85af"></span>85AF</td>
 <td class="instruction">CP $41</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 41.</td>
+<td class="comment-1" rowspan="1">Is it an "A"?</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85b1"></span>85B1</td>
 <td class="instruction">LD C,$20</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=20.</td>
+<td class="comment-1" rowspan="1">The previous character would be a space.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85b3"></span>85B3</td>
-<td class="instruction">JR Z,<a href="8548.html#85bd">PlayerNameInput_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="8548.html#85bd">PlayerNameInput_0</a> if <span class="register">A</span> is zero.</td>
+<td class="instruction">JR Z,<a href="8548.html#85bd">PlayerNameInput_WriteCharacter</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8548.html#85bd">PlayerNameInput_WriteCharacter</a> if so.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85b5"></span>85B5</td>
 <td class="instruction">CP $20</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 20.</td>
+<td class="comment-1" rowspan="1">Is it a space?</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85b7"></span>85B7</td>
 <td class="instruction">LD C,$5A</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=5A.</td>
+<td class="comment-1" rowspan="1">The previous character would be "Z".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85b9"></span>85B9</td>
-<td class="instruction">JR Z,<a href="8548.html#85bd">PlayerNameInput_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="8548.html#85bd">PlayerNameInput_0</a> if <span class="register">A</span> is zero.</td>
+<td class="instruction">JR Z,<a href="8548.html#85bd">PlayerNameInput_WriteCharacter</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8548.html#85bd">PlayerNameInput_WriteCharacter</a> if so.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85bb"></span>85BB</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="2">Move to the previous letter, and store it in <span class="register">C</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85bc"></span>85BC</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">PlayerNameInput_0</td>
+<td class="routine-comment" colspan="5">
+<span id="85bd"></span>
+<div class="comments">
+<div class="paragraph">
+Write the new character, and print the name again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayerNameInput_WriteCharacter</td>
 <td class="address-2"><span id="85bd"></span>85BD</td>
 <td class="instruction">LD A,$80</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=80.</td>
+<td class="comment-1" rowspan="4">Write the new character to the name, but keep bit 7 as it was, as this marks the end of the name.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85bf"></span>85BF</td>
 <td class="instruction">AND (HL)</td>
-<td class="comment-1" rowspan="1">Merge the bits from *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85c0"></span>85C0</td>
 <td class="instruction">OR C</td>
-<td class="comment-1" rowspan="1">Set the bits from <span class="register">C</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85c1"></span>85C1</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85c2"></span>85C2</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the name pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85c3"></span>85C3</td>
 <td class="instruction">LD HL,($EFF2)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="EFF2.html">Pointer_ActivePlayer</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the active player's name, using *<a href="EFF2.html">Pointer_ActivePlayer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="85c6"></span>85C6</td>
 <td class="instruction">LD DE,$5091</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=5091 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 5091 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -565,8 +608,8 @@ Next: <a href="85CE.html">85CE</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/34120.html">Switch to decimal</a>.</div>

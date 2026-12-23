@@ -73,19 +73,19 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="37414.html">37414</a>
+Prev: <a href="37486.html">37486</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#37488">Map</a></td>
 <td class="next">
@@ -93,7 +93,7 @@ Next: <a href="37573.html">37573</a>
 </td>
 </tr>
 </table>
-<div class="description">37488: Routine at 9270</div>
+<div class="description">37488: Play Sub-Game</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -105,170 +105,227 @@ Used by the routine at <a href="36946.html">Initialise_SubGame</a>.
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37488"></span>
+<div class="comments">
+<div class="paragraph">
+Keep the stack pointer, so that the sub-game can be left from anywhere.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_SubGame</td>
 <td class="address-2"><span id="37488"></span>37488</td>
 <td class="instruction">LD (39342),SP</td>
-<td class="comment-1" rowspan="1">Write <span class="register">SP</span> to *<a href="39273.html#39342">39342</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">SP</span> to *<a href="39331.html#39342">SubGame_StackPointer</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37492"></span>37492</td>
 <td class="instruction">LD A,(39394)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="39364.html#39394">39394</a>.</td>
+<td class="comment-1" rowspan="3">Write *<a href="39364.html#39394">ActiveSubGameRubbishTotal</a> to *<a href="39331.html#39340">Rubbish_LeftToDrop</a> and *<a href="39331.html#39341">Rubbish_LeftToCollect</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37495"></span>37495</td>
 <td class="instruction">LD (39340),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="39273.html#39340">39340</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37498"></span>37498</td>
 <td class="instruction">LD (39341),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="39273.html#39341">39341</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37501"></span>37501</td>
 <td class="instruction">LD A,(39406)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="39364.html#39406">39406</a>.</td>
+<td class="comment-1" rowspan="2">Write *<a href="39364.html#39406">ActiveSubGameTrashmanAttribute</a> to *<a href="39331.html#39338">Sprite_Attribute</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37504"></span>37504</td>
 <td class="instruction">LD (39338),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="39273.html#39338">39338</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37507"></span>37507</td>
 <td class="instruction">LD HL,(39399)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="39364.html#39399">39399</a>.</td>
+<td class="comment-1" rowspan="4">Set the delay before the first piece of rubbish falls to 1.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37510"></span>37510</td>
 <td class="instruction">LD DE,7</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0007.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37513"></span>37513</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37514"></span>37514</td>
 <td class="instruction">LD (HL),1</td>
-<td class="comment-1" rowspan="1">Write 1 to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37516"></span>
+<div class="comments">
+<div class="paragraph">
+Draw Trashman at the starting position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37516"></span>37516</td>
 <td class="instruction">LD HL,29192</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=29192.</td>
+<td class="comment-1" rowspan="2">Write <a href="24576.html#29192">Trashman_SpriteCells</a> to *<a href="39331.html#39352">SpriteCells_Pointer</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37519"></span>37519</td>
 <td class="instruction">LD (39352),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="39273.html#39352">39352</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37522"></span>37522</td>
-<td class="instruction">CALL <a href="37573.html#37702">37702</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37573.html#37702">37702</a>.</td>
+<td class="instruction">CALL <a href="37573.html#37702">Draw_Trashman</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37573.html#37702">Draw_Trashman</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37525"></span>37525</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=0.</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="39331.html#39339">Rubbish_OnGround</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37527"></span>37527</td>
 <td class="instruction">LD (39339),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="39273.html#39339">39339</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37530"></span>37530</td>
 <td class="instruction">LD A,(39407)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="39364.html#39407">39407</a>.</td>
+<td class="comment-1" rowspan="2">Write *<a href="39364.html#39407">ActiveSubGameTrashmanSpeed</a> to *<a href="24576.html#29191">Trashman_DelayCounter</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37533"></span>37533</td>
 <td class="instruction">LD (29191),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *29191.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37536"></span>
+<div class="comments">
+<div class="paragraph">
+The main loop of every sub-game, which runs once each frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_SubGame_Loop</td>
 <td class="address-2"><span id="37536"></span>37536</td>
-<td class="instruction">CALL <a href="32889.html">32889</a></td>
-<td class="comment-1" rowspan="1">Call <a href="32889.html">32889</a>.</td>
+<td class="instruction">CALL <a href="32889.html">Handler_Sound</a></td>
+<td class="comment-1" rowspan="1">Call <a href="32889.html">Handler_Sound</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37539"></span>37539</td>
 <td class="instruction">LD HL,29191</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=29191.</td>
+<td class="comment-1" rowspan="3">Decrease *<a href="24576.html#29191">Trashman_DelayCounter</a> by one and jump to <a href="37488.html#37552">Play_SubGame_Update</a> if it hasn't gone below zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37542"></span>37542</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37543"></span>37543</td>
-<td class="instruction">JP P,<a href="37488.html#37552">37552</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="37488.html#37552">37552</a> P.</td>
+<td class="instruction">JP P,<a href="37488.html#37552">Play_SubGame_Update</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37546"></span>37546</td>
 <td class="instruction">LD A,(39407)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="39364.html#39407">39407</a>.</td>
+<td class="comment-1" rowspan="2">Write *<a href="39364.html#39407">ActiveSubGameTrashmanSpeed</a> to *<a href="24576.html#29191">Trashman_DelayCounter</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37549"></span>37549</td>
 <td class="instruction">LD (29191),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *29191.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37552"></span>
+<div class="comments">
+<div class="paragraph">
+Draw whatever changed during the last frame, then move everything.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Play_SubGame_Update</td>
 <td class="address-2"><span id="37552"></span>37552</td>
-<td class="instruction">CALL <a href="38207.html">38207</a></td>
-<td class="comment-1" rowspan="1">Call <a href="38207.html">38207</a>.</td>
+<td class="instruction">CALL <a href="38207.html">Redraw_ChangedCells</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38207.html">Redraw_ChangedCells</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37555"></span>37555</td>
 <td class="instruction">LD DE,39408</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="39364.html#39408">39408</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="39408.html">RedrawList</a> to *<a href="39331.html#39335">RedrawList_Pointer</a>, to empty the redraw list.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37558"></span>37558</td>
 <td class="instruction">LD (39335),DE</td>
-<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="39273.html#39335">39335</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37562"></span>37562</td>
-<td class="instruction">CALL <a href="37573.html">37573</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37573.html">37573</a>.</td>
+<td class="instruction">CALL <a href="37573.html">Handler_Trashman</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37573.html">Handler_Trashman</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="37565"></span>
 <div class="comments">
 <div class="paragraph">
-Self-modifying code. See; <a href="36946.html">Initialise_SubGame</a>.
+Self-modifying code; see <a href="36946.html">Initialise_SubGame</a>. This calls the handler for the active location.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37565"></span>37565</td>
-<td class="instruction">CALL <a href="37573.html">37573</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37573.html">37573</a>.</td>
+<td class="instruction">CALL <a href="37573.html">Handler_Trashman</a></td>
+<td class="comment-1" rowspan="1">Call the location handler.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37568"></span>37568</td>
-<td class="instruction">CALL <a href="38452.html">38452</a></td>
-<td class="comment-1" rowspan="1">Call <a href="38452.html">38452</a>.</td>
+<td class="instruction">CALL <a href="38452.html">Handler_CashAndScore</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38452.html">Handler_CashAndScore</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37571"></span>37571</td>
-<td class="instruction">JR <a href="37488.html#37536">37536</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="37488.html#37536">37536</a>.</td>
+<td class="instruction">JR <a href="37488.html#37536">Play_SubGame_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37488.html#37536">Play_SubGame_Loop</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="37414.html">37414</a>
+Prev: <a href="37486.html">37486</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#37488">Map</a></td>
 <td class="next">
@@ -277,8 +334,8 @@ Next: <a href="37573.html">37573</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/9270.html">Switch to hexadecimal</a>.</div>

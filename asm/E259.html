@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Routine at E259</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Routine at E259. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Routine at E259" />
+<meta property="og:description" content="Travel With Trashman: Routine at E259. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/E259.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/E259.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Routine at E259",
+"name": "Travel With Trashman: Routine at E259",
+"description": "Travel With Trashman: Routine at E259. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/E259.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at E259"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/E259.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E194.html">E194</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e259">Map</a></td>
+<td class="next">
+Next: <a href="E2D4.html">E2D4</a>
+</td>
+</tr>
+</table>
+<div class="description">E259: Handler: Kanyu Character</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the routine at <a href="E194.html">Handler_Kanyu</a>.
+</div>
+<div class="paragraph">
+Moves the one character in Kanyu who follows Trashman. They stop and start at random.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Kanyu_Character</td>
+<td class="address-2"><span id="e259"></span>E259</td>
+<td class="instruction">LD A,($7207)</td>
+<td class="comment-1" rowspan="3">Return if *<a href="6000.html#7207">Trashman_DelayCounter</a> is not equal to 03.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e25c"></span>E25C</td>
+<td class="instruction">CP $03</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e25e"></span>E25E</td>
+<td class="instruction">RET NZ</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e25f"></span>E25F</td>
+<td class="instruction">LD IX,$74E0</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the character (74E0).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e263"></span>E263</td>
+<td class="instruction">DEC (IX+$00)</td>
+<td class="comment-1" rowspan="2">Decrease the state by one and jump to <a href="E259.html#e27a">Kanyu_Character_CheckMoving</a> if it is not zero.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e266"></span>E266</td>
+<td class="instruction">JR NZ,<a href="E259.html#e27a">Kanyu_Character_CheckMoving</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e268"></span>E268</td>
+<td class="instruction">CALL <a href="9619.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9619.html">Get_RandomNumber</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e26b"></span>E26B</td>
+<td class="instruction">LD IX,$74E0</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the character (74E0).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e26f"></span>E26F</td>
+<td class="instruction">LD (IX+$07),A</td>
+<td class="comment-1" rowspan="1">Write the random number: bit 7 chooses if they are moving.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e272"></span>E272</td>
+<td class="instruction">AND %00001111</td>
+<td class="comment-1" rowspan="1">Keep only bits 0-3.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e274"></span>E274</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="2">Add one, and write how long this lasts for as the state.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e275"></span>E275</td>
+<td class="instruction">LD (IX+$00),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e278"></span>E278</td>
+<td class="instruction">JR <a href="E259.html#e27f">Kanyu_Character_Move</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E259.html#e27f">Kanyu_Character_Move</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e27a"></span>
+<div class="comments">
+<div class="paragraph">
+Are they moving?
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Kanyu_Character_CheckMoving</td>
+<td class="address-2"><span id="e27a"></span>E27A</td>
+<td class="instruction">BIT 7,(IX+$07)</td>
+<td class="comment-1" rowspan="2">Return if not.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e27e"></span>E27E</td>
+<td class="instruction">RET Z</td>
+</tr>
+<tr>
+<td class="asm-label">Kanyu_Character_Move</td>
+<td class="address-2"><span id="e27f"></span>E27F</td>
+<td class="instruction">LD HL,$74E0</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the character (74E0).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e282"></span>E282</td>
+<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e285"></span>E285</td>
+<td class="instruction">LD IX,$74E0</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the character (74E0).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e289"></span>E289</td>
+<td class="instruction">BIT 5,(IX+$06)</td>
+<td class="comment-1" rowspan="2">Jump to <a href="E259.html#e296">Kanyu_Character_Follow</a> if they aren't in the middle of a step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e28d"></span>E28D</td>
+<td class="instruction">JR Z,<a href="E259.html#e296">Kanyu_Character_Follow</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e28f"></span>E28F</td>
+<td class="instruction">RES 5,(IX+$06)</td>
+<td class="comment-1" rowspan="1">Finish the step.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e293"></span>E293</td>
+<td class="instruction">JP <a href="9926.html">Redraw_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9926.html">Redraw_Character</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e296"></span>
+<div class="comments">
+<div class="paragraph">
+Go towards Trashman, in whichever direction is furthest.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Kanyu_Character_Follow</td>
+<td class="address-2"><span id="e296"></span>E296</td>
+<td class="instruction">CALL <a href="97D7.html">Get_DirectionToTrashman</a></td>
+<td class="comment-1" rowspan="1">Call <a href="97D7.html">Get_DirectionToTrashman</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e299"></span>E299</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="2">Compare the vertical distance with the horizontal distance.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e29a"></span>E29A</td>
+<td class="instruction">CP L</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e29b"></span>E29B</td>
+<td class="instruction">LD A,(IX+$06)</td>
+<td class="comment-1" rowspan="1">Fetch the frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e29e"></span>E29E</td>
+<td class="instruction">JR NC,<a href="E259.html#e2aa">Kanyu_Character_FollowVertical</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E259.html#e2aa">Kanyu_Character_FollowVertical</a> if the vertical distance isn't the lowest.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2a0"></span>E2A0</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="2">Call <a href="E259.html#e2b4">Kanyu_Character_Step</a> if they are already facing this way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2a1"></span>E2A1</td>
+<td class="instruction">CALL Z,<a href="E259.html#e2b4">Kanyu_Character_Step</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2a4"></span>E2A4</td>
+<td class="instruction">LD (IX+$06),C</td>
+<td class="comment-1" rowspan="1">Turn to face the horizontal direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2a7"></span>E2A7</td>
+<td class="instruction">JP <a href="9926.html">Redraw_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9926.html">Redraw_Character</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e2aa"></span>
+<div class="comments">
+<div class="paragraph">
+Go up or down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Kanyu_Character_FollowVertical</td>
+<td class="address-2"><span id="e2aa"></span>E2AA</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="2">Call <a href="E259.html#e2b4">Kanyu_Character_Step</a> if they are already facing this way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2ab"></span>E2AB</td>
+<td class="instruction">CALL Z,<a href="E259.html#e2b4">Kanyu_Character_Step</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2ae"></span>E2AE</td>
+<td class="instruction">LD (IX+$06),B</td>
+<td class="comment-1" rowspan="1">Turn to face the vertical direction.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2b1"></span>E2B1</td>
+<td class="instruction">JP <a href="9926.html">Redraw_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9926.html">Redraw_Character</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e2b4"></span>
+<div class="comments">
+<div class="paragraph">
+Take a step forward, if there is nothing in the way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Kanyu_Character_Step</td>
+<td class="address-2"><span id="e2b4"></span>E2B4</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Stash the directions on the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2b5"></span>E2B5</td>
+<td class="instruction">LD HL,($74E4)</td>
+<td class="comment-1" rowspan="1">Fetch the position of the character.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2b8"></span>E2B8</td>
+<td class="instruction">CALL <a href="9375.html#9378">Get_NextCell_InDirection</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9375.html#9378">Get_NextCell_InDirection</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2bb"></span>E2BB</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the directions from the stack.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2bc"></span>E2BC</td>
+<td class="instruction">AND %01100001</td>
+<td class="comment-1" rowspan="1">Keep only bits 0 and 5-6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2be"></span>E2BE</td>
+<td class="instruction">JR Z,<a href="E259.html#e2c9">Kanyu_Character_Step_Clear</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="E259.html#e2c9">Kanyu_Character_Step_Clear</a> if nothing is in the way.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2c0"></span>E2C0</td>
+<td class="instruction">AND %01000000</td>
+<td class="comment-1" rowspan="1">Keep only bit 6.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2c2"></span>E2C2</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if it isn't Trashman.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2c3"></span>E2C3</td>
+<td class="instruction">LD HL,$7200</td>
+<td class="comment-1" rowspan="2">Set bit 4 ("bumped into a character") of *<a href="6000.html#7200">Trashman_State</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2c6"></span>E2C6</td>
+<td class="instruction">SET 4,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2c8"></span>E2C8</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e2c9"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing is in the way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Kanyu_Character_Step_Clear</td>
+<td class="address-2"><span id="e2c9"></span>E2C9</td>
+<td class="instruction">LD ($74E4),HL</td>
+<td class="comment-1" rowspan="1">Write the new position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2cc"></span>E2CC</td>
+<td class="instruction">SET 5,(IX+$06)</td>
+<td class="comment-1" rowspan="1">Set the "taking a step" bit in the frame.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2d0"></span>E2D0</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Discard the return address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e2d1"></span>E2D1</td>
+<td class="instruction">JP <a href="9926.html">Redraw_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9926.html">Redraw_Character</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E194.html">E194</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e259">Map</a></td>
+<td class="next">
+Next: <a href="E2D4.html">E2D4</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../dec/asm/57945.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

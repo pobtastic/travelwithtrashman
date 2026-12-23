@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="GameStatusBuffer">
 <table class="header">
@@ -90,11 +90,26 @@
 <th>Description</th>
 </tr>
 <tr>
+<td class="map-g"><span id="5eb0"></span><a href="../asm/5EB0.html">5EB0</a></td>
+<td class="map-length">336</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/5EB0.html">Paris Characters</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The characters for the Paris sub-game, 38 bytes each. There is room for six, but <a href="../asm/AB17.html">Handler_Paris</a> only uses the first five. The layout is described at <a href="../asm/6000.html">ShadowBuffer</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="map-g"><span id="7801"></span><a href="../asm/7801.html">7801</a></td>
 <td class="map-length">4</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7801.html">Flightpath Movement Vectors</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7801.html">Flightpath Counters And Directions</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The line-drawing counters and the step to take along each axis. Used by the routine at <a href="../asm/899C.html">Handler_FlightPath</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -104,6 +119,21 @@
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7805.html">Current Location Co-ordinates</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The map position of the player. Used by the routines at <a href="../asm/8666.html">ChooseLocationOrTakeJob</a> and <a href="../asm/899C.html">Handler_FlightPath</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="7807"></span><a href="../asm/7807.html">7807</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7807.html">Destination Location Co-ordinates</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The map position which the player is flying to. Used by the routines at <a href="../asm/8749.html">Handler_LocationChoice</a> and <a href="../asm/896C.html">CalculateFlightPath</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -111,7 +141,7 @@
 <td class="map-g"><span id="7809"></span><a href="../asm/7809.html">7809</a></td>
 <td class="map-length">8</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7809.html">Flightpath Min/ Max Y Co-ordinates</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7809.html">Flightpath Distances</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
 Used by the routine at <a href="../asm/899C.html">Handler_FlightPath</a>.
@@ -125,6 +155,9 @@ Used by the routine at <a href="../asm/899C.html">Handler_FlightPath</a>.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7811.html">Temporary Screen Location</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Used by the routines at <a href="../asm/8666.html">ChooseLocationOrTakeJob</a> and <a href="../asm/8749.html">Handler_LocationChoice</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -134,6 +167,9 @@ Used by the routine at <a href="../asm/899C.html">Handler_FlightPath</a>.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7812.html">Ticker Character Counter</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The number of characters left to scroll onto the screen. Used by the routine at <a href="../asm/81D4.html">Handler_Ticker</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -143,6 +179,9 @@ Used by the routine at <a href="../asm/899C.html">Handler_FlightPath</a>.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7813.html">Pointer Current Ticker Character</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Used by the routine at <a href="../asm/81D4.html">Handler_Ticker</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -152,15 +191,33 @@ Used by the routine at <a href="../asm/899C.html">Handler_FlightPath</a>.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7815.html">Ticker Speed Counter</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Counts down the pixels until the next character is needed. Used by the routine at <a href="../asm/81D4.html">Handler_Ticker</a>.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="7816"></span><a href="../asm/7816.html">7816</a></td>
-<td class="map-length">9</td>
+<td class="map-length">8</td>
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7816.html">Ticker Character Buffer</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The character which is being scrolled onto the screen. Used by the routine at <a href="../asm/81D4.html">Handler_Ticker</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="781e"></span><a href="../asm/781E.html">781E</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/781E.html">Ticker Length</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of characters in the ticker message, which is kept so that the message can be repeated. Used by the routines at <a href="../asm/81D4.html">Handler_Ticker</a> and <a href="../asm/837F.html">AddSpacingFillTickerBuffer</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -168,8 +225,11 @@ Used by the routine at <a href="../asm/899C.html">Handler_FlightPath</a>.
 <td class="map-g"><span id="781f"></span><a href="../asm/781F.html">781F</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/781F.html">Game status buffer entry at 781F</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/781F.html">Ticker Buffer Start</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The ticker pointer is increased before each character is read, so it starts here. Used by the routine at <a href="../asm/837F.html">AddSpacingFillTickerBuffer</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -179,6 +239,162 @@ Used by the routine at <a href="../asm/899C.html">Handler_FlightPath</a>.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7820.html">Ticker Buffer</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The ticker message. Used by the routines at <a href="../asm/835F.html">InitialiseTickerBuffer</a> and <a href="../asm/837F.html">AddSpacingFillTickerBuffer</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="78c0"></span><a href="../asm/78C0.html">78C0</a></td>
+<td class="map-length">1344</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/78C0.html">Playarea Cell Pointers</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+During a sub-game, <a href="../asm/7800.html">7800</a> onwards holds a table with the address of the topmost item (high byte first) for all 0300 character squares. This is where the entries for the playarea begin. Positions are kept as addresses in this table, so moving by one square adds 02 and moving by one row adds 40. Used by the routine at <a href="../asm/9134.html">CopyBufferToScreen</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="7e00"></span><a href="../asm/7E00.html">7E00</a></td>
+<td class="map-length">515</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7E00.html">Rubbish List</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Holds every piece of rubbish in the playarea during a sub-game. Each entry is 0A bytes long; its state (bit 0 is set when it's in use), its position and then its sprite cell. Used by the routines at <a href="../asm/939D.html">Collect_Rubbish</a> and <a href="../asm/9762.html">Drop_Rubbish</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="926e"></span><a href="../asm/926E.html">926E</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/926E.html">Scenery Sprite Length</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number of bytes needed by each scenery sprite, which is 08 for every cell it covers. Used by the routine at <a href="../asm/9226.html">Draw_ScenerySprites</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="99a3"></span><a href="../asm/99A3.html">99A3</a></td>
+<td class="map-length">33</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/99A3.html">Sub-Game Variables</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Used by the routines from <a href="../asm/9270.html">Play_SubGame</a> onwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="99c4"></span><a href="../asm/99C4.html">99C4</a></td>
+<td class="map-length">44</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/99C4.html">Active Sub-Game Data</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+A copy of the data for the active location, made by <a href="../asm/908B.html">CopySubGameData</a>: <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Location</th>
+<th colspan="1" rowspan="1">Data</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Paris</td>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/AAAE.html">Paris_Data</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Jerusalem</td>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/B0CA.html">Jerusalem_Data</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Madrid</td>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/B496.html">Madrid_Data</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Munich</td>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/BA76.html">Munich_Data</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Hong Kong</td>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/C146.html">HongKong_Data</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Moscow</td>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/C753.html">Moscow_Data</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Alice Springs</td>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/C9DD.html">AliceSprings_Data</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Samoa</td>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/D1E8.html">Samoa_Data</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Benares</td>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/D67D.html">Benares_Data</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Chichen Itza</td>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/DA90.html">ChichenItza_Data</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">New Orleans</td>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/DE4C.html">NewOrleans_Data</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Kanyu</td>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/E10B.html">Kanyu_Data</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Sao Paulo</td>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/E716.html">SaoPaulo_Data</a></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="99f0"></span><a href="../asm/99F0.html">99F0</a></td>
+<td class="map-length">66</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/99F0.html">Redraw List</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Holds the position of every cell which has changed since the last frame. Used by the routine at <a href="../asm/953F.html">Redraw_ChangedCells</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="efdd"></span><a href="../asm/EFDD.html">EFDD</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/EFDD.html">Sound: Note End</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The frame count at which the current note finishes. Used by the routine at <a href="../asm/8079.html">Handler_Sound</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="efde"></span><a href="../asm/EFDE.html">EFDE</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/EFDE.html">Sound: Tune Pointer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Points to the next note in <a href="../asm/8FEB.html">Tune_Data</a>. Used by the routine at <a href="../asm/8079.html">Handler_Sound</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -188,15 +404,9 @@ Used by the routine at <a href="../asm/899C.html">Handler_FlightPath</a>.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/EFE0.html">Active Key Map</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Used by the routines at <a href="../asm/83AA.html">GameMenu</a> and <a href="../asm/85E7.html">Handler_Controls</a>.
 </div>
-</td>
-</tr>
-<tr>
-<td class="map-g"><span id="efef"></span><a href="../asm/EFEF.html">EFEF</a></td>
-<td class="map-length">3</td>
-<td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/EFEF.html">Game status buffer entry at EFEF</a></div>
-<div class="map-entry-desc">
 </div>
 </td>
 </tr>
@@ -218,6 +428,9 @@ Points to either <a href="../asm/8C28.html">1UP_Name</a> or <a href="../asm/8C28
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/EFF4.html">Active Player Score</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Held in BCD, with the lowest digits first. Used by the routines at <a href="../asm/883C.html">Handler_SubGame</a> and <a href="../asm/9634.html">Handler_CashAndScore</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -227,6 +440,9 @@ Points to either <a href="../asm/8C28.html">1UP_Name</a> or <a href="../asm/8C28
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/EFF7.html">Active Player Cash</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Held in BCD, with the lowest digits first. Used by the routines at <a href="../asm/883C.html">Handler_SubGame</a> and <a href="../asm/9634.html">Handler_CashAndScore</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -244,7 +460,7 @@ Points to either <a href="../asm/8C28.html">1UP_Name</a> or <a href="../asm/8C28
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">00</td>
-<td class="centre" colspan="1" rowspan="1"></td>
+<td class="centre" colspan="1" rowspan="1">Location Cleaned Up</td>
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">01</td>
@@ -301,11 +517,11 @@ Points to either <a href="../asm/8C28.html">1UP_Name</a> or <a href="../asm/8C28
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">02</td>
-<td class="centre" colspan="1" rowspan="1"></td>
+<td class="centre" colspan="1" rowspan="1">Unused</td>
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">03</td>
-<td class="centre" colspan="1" rowspan="1"></td>
+<td class="centre" colspan="1" rowspan="1">Unused</td>
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">04</td>
@@ -317,11 +533,96 @@ Points to either <a href="../asm/8C28.html">1UP_Name</a> or <a href="../asm/8C28
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">06</td>
-<td class="centre" colspan="1" rowspan="1"></td>
+<td class="centre" colspan="1" rowspan="1">High Scores Shown</td>
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">07</td>
-<td class="centre" colspan="1" rowspan="1"></td>
+<td class="centre" colspan="1" rowspan="1">Unused</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="effc"></span><a href="../asm/EFFC.html">EFFC</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/EFFC.html">Current Frame</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+A copy of the lowest byte of <a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C78.html">FRAMES</a>, taken by <a href="../asm/8079.html">Handler_Sound</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="effd"></span><a href="../asm/EFFD.html">EFFD</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/EFFD.html">Sound: Delay Counter</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down until the speaker is toggled. Used by the routine at <a href="../asm/8079.html">Handler_Sound</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="effe"></span><a href="../asm/EFFE.html">EFFE</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/EFFE.html">Sound: Pitch</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The delay between each toggle of the speaker. Used by the routine at <a href="../asm/8079.html">Handler_Sound</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="efff"></span><a href="../asm/EFFF.html">EFFF</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/EFFF.html">Sound: Requests</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set one of these bits to make a sound. If more than one is set, the first in this table is played. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Bit</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">01</td>
+<td class="centre" colspan="1" rowspan="1">The tune is playing</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">00</td>
+<td class="centre" colspan="1" rowspan="1">Start the tune</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">02</td>
+<td class="centre" colspan="1" rowspan="1">Rubbish dropped</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">03</td>
+<td class="centre" colspan="1" rowspan="1">Rubbish collected</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">04</td>
+<td class="centre" colspan="1" rowspan="1">Tone (lowest pitch)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">05</td>
+<td class="centre" colspan="1" rowspan="1">Tone</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">06</td>
+<td class="centre" colspan="1" rowspan="1">Tone</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">07</td>
+<td class="centre" colspan="1" rowspan="1">Tone (highest pitch)</td>
 </tr>
 </table>
 </div>
@@ -330,8 +631,8 @@ Points to either <a href="../asm/8C28.html">1UP_Name</a> or <a href="../asm/8C28
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/buffers/gbuffer.html">Switch to decimal</a>.</div>

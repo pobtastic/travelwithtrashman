@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-b">
 <table class="header">
@@ -85,7 +85,7 @@
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="CA09.html">CA09</a>
+Prev: <a href="D1D7.html">D1D7</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#d1e8">Map</a></td>
 <td class="next">
@@ -111,20 +111,47 @@ Next: <a href="D214.html">D214</a>
 <tr>
 <td class="asm-label">Samoa_Data</td>
 <td class="address-1"><span id="d1e8"></span>D1E8</td>
-<td class="instruction">DEFB $12,$D3,$C2,$D2,$5C,$D4,$55,$D4</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW <a href="D312.html">Samoa_TileMap</a></td>
+<td class="comment-1" rowspan="1">Tile map: <a href="D312.html">Samoa_TileMap</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1ea"></span>D1EA</td>
+<td class="instruction">DEFW <a href="D2C2.html">Graphics_Samoa_Tiles</a></td>
+<td class="comment-1" rowspan="1">Tile graphics: <a href="D2C2.html">Graphics_Samoa_Tiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1ec"></span>D1EC</td>
+<td class="instruction">DEFW <a href="D45C.html">Samoa_AttributeMap</a></td>
+<td class="comment-1" rowspan="1">Attribute map: <a href="D45C.html">Samoa_AttributeMap</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1ee"></span>D1EE</td>
+<td class="instruction">DEFW <a href="D455.html">Samoa_Palette</a></td>
+<td class="comment-1" rowspan="1">Palette: <a href="D455.html">Samoa_Palette</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d1f0"></span>D1F0</td>
-<td class="instruction">DEFB $07,$23,$D2</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">Header and footer attribute: INK:
+WHITE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1f1"></span>D1F1</td>
+<td class="instruction">DEFW <a href="D223.html">Samoa_CollisionMap</a></td>
+<td class="comment-1" rowspan="1">Collision map: <a href="D223.html">Samoa_CollisionMap</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d1f3"></span>D1F3</td>
-<td class="instruction">DEFW <a href="D5AC.html#d66c">$D66C</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW <a href="D64A.html#d66c">Samoa_RubbishSprite</a></td>
+<td class="comment-1" rowspan="1">Rubbish sprite.</td>
 </tr>
 <tr>
 <td class="asm-label">Samoa_SubGame</td>
@@ -141,32 +168,98 @@ Next: <a href="D214.html">D214</a>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d1f9"></span>D1F9</td>
-<td class="instruction">DEFB $20,$7C,$15,$D2,$01,$00,$10,$00</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW <a href="78C0.html#7c20">$7C20</a></td>
+<td class="comment-1" rowspan="1">Trashman's starting position.</td>
 </tr>
 <tr>
-<td class="asm-label">Samoa_Data_0</td>
-<td class="address-2"><span id="d201"></span>D201</td>
-<td class="instruction">DEFB $15,$00,$00,$50,$00,$82,$40,$72</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1fb"></span>D1FB</td>
+<td class="instruction">DEFW <a href="D215.html">Messaging_Samoa_Greeting</a></td>
+<td class="comment-1" rowspan="1">Message for bumping into someone.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1fd"></span>D1FD</td>
+<td class="instruction">DEFB $01,$00</td>
+<td class="comment-1" rowspan="1">Running costs (in BCD).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1ff"></span>D1FF</td>
+<td class="instruction">DEFB $10,$00</td>
+<td class="comment-1" rowspan="1">Cash earned for each piece of rubbish (in BCD).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d201"></span>D201</td>
+<td class="instruction">DEFB $15,$00,$00</td>
+<td class="comment-1" rowspan="1">Points earned for each piece of rubbish (in BCD).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d204"></span>D204</td>
+<td class="instruction">DEFB $50,$00</td>
+<td class="comment-1" rowspan="1">Fine for bumping into someone (in BCD).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d206"></span>D206</td>
+<td class="instruction">DEFB $82</td>
+<td class="comment-1" rowspan="1">Number of pieces of rubbish.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d207"></span>D207</td>
+<td class="instruction">DEFW <a href="6000.html#7240">SubGame_Sprites</a></td>
+<td class="comment-1" rowspan="1">First character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d209"></span>D209</td>
-<td class="instruction">DEFB $00,$00,$40,$72,$4A,$D6,$00,$7B</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Character sprites (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d20b"></span>D20B</td>
+<td class="instruction">DEFW <a href="6000.html#7240">SubGame_Sprites</a></td>
+<td class="comment-1" rowspan="1">Falling rubbish.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d20d"></span>D20D</td>
+<td class="instruction">DEFW <a href="D64A.html">Graphics_Samoa_Rubbish</a></td>
+<td class="comment-1" rowspan="1">Falling rubbish sprites.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d20f"></span>D20F</td>
+<td class="instruction">DEFW <a href="78C0.html#7b00">$7B00</a></td>
+<td class="comment-1" rowspan="1">First position where falling rubbish can land.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d211"></span>D211</td>
-<td class="instruction">DEFB $0F,$01,$06</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB $0F</td>
+<td class="comment-1" rowspan="1">Mask for the random delay between falling rubbish.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d212"></span>D212</td>
+<td class="instruction">DEFB $01</td>
+<td class="comment-1" rowspan="1">Attribute for Trashman.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d213"></span>D213</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">Number of frames between moves for Trashman.</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="CA09.html">CA09</a>
+Prev: <a href="D1D7.html">D1D7</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#d1e8">Map</a></td>
 <td class="next">
@@ -175,8 +268,8 @@ Next: <a href="D214.html">D214</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/53736.html">Switch to decimal</a>.</div>

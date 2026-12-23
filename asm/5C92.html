@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -98,6 +98,9 @@ Next: <a href="5CA0.html">5CA0</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The loader runs from the last page of memory, so what belongs there is loaded at 5B00 instead. This copies it into place, over the loader.
+</div>
 </div>
 </td>
 </tr>
@@ -105,7 +108,7 @@ Next: <a href="5CA0.html">5CA0</a>
 <td class="asm-label">GameEntryPoint</td>
 <td class="address-2"><span id="5c92"></span>5C92</td>
 <td class="instruction">LD HL,$5B00</td>
-<td class="comment-1" rowspan="4">Copy 0100 bytes from FF00 to 5B00.</td>
+<td class="comment-1" rowspan="4">Copy 0100 bytes from 5B00 to FF00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -141,8 +144,8 @@ Next: <a href="5CA0.html">5CA0</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/23698.html">Switch to decimal</a>.</div>

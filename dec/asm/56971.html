@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Routine at 56971</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Routine at 56971. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Routine at 56971" />
+<meta property="og:description" content="Travel With Trashman: Routine at 56971. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/56971.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/56971.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Routine at 56971",
+"name": "Travel With Trashman: Routine at 56971",
+"description": "Travel With Trashman: Routine at 56971. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/56971.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at 56971"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/56971.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56952.html">56952</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56971">Map</a></td>
+<td class="next">
+Next: <a href="57010.html">57010</a>
+</td>
+</tr>
+</table>
+<div class="description">56971: Initialise: New Orleans</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Draws the people who are watching the parade.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">NewOrleans_Initialise</td>
+<td class="address-2"><span id="56971"></span>56971</td>
+<td class="instruction">LD DE,24</td>
+<td class="comment-1" rowspan="2">Write 0024 to *<a href="37486.html">ScenerySpriteLength</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56974"></span>56974</td>
+<td class="instruction">LD (37486),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56978"></span>56978</td>
+<td class="instruction">LD DE,29248</td>
+<td class="comment-1" rowspan="2">Write <a href="24576.html#29248">SubGame_Sprites</a> to *<a href="39331.html#39352">SpriteCells_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56981"></span>56981</td>
+<td class="instruction">LD (39352),DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56985"></span>56985</td>
+<td class="instruction">LD IX,57581</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the list of scenery: <a href="57581.html">NewOrleans_Scenery</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56989"></span>56989</td>
+<td class="instruction">LD B,6</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 6 people.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56991"></span>56991</td>
+<td class="instruction">JP <a href="37414.html">Draw_ScenerySprites</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37414.html">Draw_ScenerySprites</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56994"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="57010.html">Handler_NewOrleans</a>.
+</div>
+<div class="paragraph">
+Handle the rubbish which falls from the top of the playarea.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_NewOrleans_FallingRubbish</td>
+<td class="address-2"><span id="56994"></span>56994</td>
+<td class="instruction">CALL <a href="38926.html">Handler_FallingRubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38926.html">Handler_FallingRubbish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="56997"></span>56997</td>
+<td class="instruction">CALL <a href="39083.html">Choose_WhereRubbishLands</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39083.html">Choose_WhereRubbishLands</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57000"></span>57000</td>
+<td class="instruction">LD B,121</td>
+<td class="comment-1" rowspan="1">Set the high byte of the starting position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57002"></span>57002</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="3">It starts one row lower, so take 8 pixels off the distance.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57003"></span>57003</td>
+<td class="instruction">SUB 8</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57005"></span>57005</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57006"></span>57006</td>
+<td class="instruction">CALL <a href="39154.html">Launch_FallingRubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39154.html">Launch_FallingRubbish</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="57009"></span>57009</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56952.html">56952</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56971">Map</a></td>
+<td class="next">
+Next: <a href="57010.html">57010</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../../asm/DE8B.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

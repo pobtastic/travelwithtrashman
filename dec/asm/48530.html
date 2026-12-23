@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Data at 48530</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Data at 48530. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Data at 48530" />
+<meta property="og:description" content="Travel With Trashman: Data at 48530. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/48530.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/48530.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Data at 48530",
+"name": "Travel With Trashman: Data at 48530",
+"description": "Travel With Trashman: Data at 48530. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/48530.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at 48530"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/48530.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48458.html">48458</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#48530">Map</a></td>
+<td class="next">
+Next: <a href="48745.html">48745</a>
+</td>
+</tr>
+</table>
+<div class="description">48530: Munich Scenery</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The scenery sprites, drawn by <a href="37414.html">Draw_ScenerySprites</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Munich_Scenery</td>
+<td class="address-1"><span id="48530"></span>48530</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48532"></span>48532</td>
+<td class="instruction">DEFW <a href="30912.html#30996">30996</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48534"></span>48534</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48535"></span>48535</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48537"></span>48537</td>
+<td class="instruction">DEFW <a href="30912.html#30998">30998</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48539"></span>48539</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48540"></span>48540</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48542"></span>48542</td>
+<td class="instruction">DEFW <a href="30912.html#31002">31002</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48544"></span>48544</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48545"></span>48545</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48547"></span>48547</td>
+<td class="instruction">DEFW <a href="30912.html#31006">31006</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48549"></span>48549</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48550"></span>48550</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48552"></span>48552</td>
+<td class="instruction">DEFW <a href="30912.html#31010">31010</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48554"></span>48554</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48555"></span>48555</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48557"></span>48557</td>
+<td class="instruction">DEFW <a href="30912.html#31014">31014</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48559"></span>48559</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48560"></span>48560</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48562"></span>48562</td>
+<td class="instruction">DEFW <a href="30912.html#31018">31018</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48564"></span>48564</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48565"></span>48565</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48567"></span>48567</td>
+<td class="instruction">DEFW <a href="30912.html#31020">31020</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48569"></span>48569</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48570"></span>48570</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48572"></span>48572</td>
+<td class="instruction">DEFW <a href="30912.html#31024">31024</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48574"></span>48574</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48575"></span>48575</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48577"></span>48577</td>
+<td class="instruction">DEFW <a href="30912.html#31028">31028</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48579"></span>48579</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48580"></span>48580</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48582"></span>48582</td>
+<td class="instruction">DEFW <a href="30912.html#31032">31032</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48584"></span>48584</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48585"></span>48585</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48587"></span>48587</td>
+<td class="instruction">DEFW <a href="30912.html#31306">31306</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48589"></span>48589</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48590"></span>48590</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48592"></span>48592</td>
+<td class="instruction">DEFW <a href="30912.html#31310">31310</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48594"></span>48594</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48595"></span>48595</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48597"></span>48597</td>
+<td class="instruction">DEFW <a href="30912.html#31312">31312</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48599"></span>48599</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48600"></span>48600</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48602"></span>48602</td>
+<td class="instruction">DEFW <a href="30912.html#31318">31318</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48604"></span>48604</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48605"></span>48605</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48607"></span>48607</td>
+<td class="instruction">DEFW <a href="30912.html#31322">31322</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48609"></span>48609</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48610"></span>48610</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48612"></span>48612</td>
+<td class="instruction">DEFW <a href="30912.html#31326">31326</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48614"></span>48614</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48615"></span>48615</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48617"></span>48617</td>
+<td class="instruction">DEFW <a href="30912.html#31330">31330</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48619"></span>48619</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48620"></span>48620</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48622"></span>48622</td>
+<td class="instruction">DEFW <a href="30912.html#31338">31338</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48624"></span>48624</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48625"></span>48625</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48627"></span>48627</td>
+<td class="instruction">DEFW <a href="30912.html#31342">31342</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48629"></span>48629</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48630"></span>48630</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48632"></span>48632</td>
+<td class="instruction">DEFW <a href="30912.html#31344">31344</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48634"></span>48634</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48635"></span>48635</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48637"></span>48637</td>
+<td class="instruction">DEFW <a href="30912.html#31348">31348</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48639"></span>48639</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48640"></span>48640</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48642"></span>48642</td>
+<td class="instruction">DEFW <a href="30912.html#31352">31352</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48644"></span>48644</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48645"></span>48645</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48647"></span>48647</td>
+<td class="instruction">DEFW <a href="30912.html#31628">31628</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48649"></span>48649</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48650"></span>48650</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48652"></span>48652</td>
+<td class="instruction">DEFW <a href="30912.html#31632">31632</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48654"></span>48654</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48655"></span>48655</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48657"></span>48657</td>
+<td class="instruction">DEFW <a href="30912.html#31634">31634</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48659"></span>48659</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48660"></span>48660</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48662"></span>48662</td>
+<td class="instruction">DEFW <a href="30912.html#31638">31638</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48664"></span>48664</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48665"></span>48665</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48667"></span>48667</td>
+<td class="instruction">DEFW <a href="30912.html#31640">31640</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48669"></span>48669</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48670"></span>48670</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48672"></span>48672</td>
+<td class="instruction">DEFW <a href="30912.html#31644">31644</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48674"></span>48674</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48675"></span>48675</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48677"></span>48677</td>
+<td class="instruction">DEFW <a href="30912.html#31648">31648</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48679"></span>48679</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48680"></span>48680</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48682"></span>48682</td>
+<td class="instruction">DEFW <a href="30912.html#31654">31654</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48684"></span>48684</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48685"></span>48685</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48687"></span>48687</td>
+<td class="instruction">DEFW <a href="30912.html#31656">31656</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48689"></span>48689</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48690"></span>48690</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48692"></span>48692</td>
+<td class="instruction">DEFW <a href="30912.html#31660">31660</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48694"></span>48694</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48695"></span>48695</td>
+<td class="instruction">DEFW <a href="48745.html">Munich_ScenerySprites</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48697"></span>48697</td>
+<td class="instruction">DEFW <a href="30912.html#31664">31664</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48699"></span>48699</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48700"></span>48700</td>
+<td class="instruction">DEFW <a href="48745.html#48770">48770</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48702"></span>48702</td>
+<td class="instruction">DEFW <a href="30912.html#31684">31684</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48704"></span>48704</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48705"></span>48705</td>
+<td class="instruction">DEFW <a href="48745.html#48756">48756</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48707"></span>48707</td>
+<td class="instruction">DEFW <a href="30912.html#31736">31736</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48709"></span>48709</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48710"></span>48710</td>
+<td class="instruction">DEFW <a href="48745.html#48770">48770</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48712"></span>48712</td>
+<td class="instruction">DEFW <a href="30912.html#31812">31812</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48714"></span>48714</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48715"></span>48715</td>
+<td class="instruction">DEFW <a href="48745.html#48756">48756</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48717"></span>48717</td>
+<td class="instruction">DEFW <a href="30912.html#31864">31864</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48719"></span>48719</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48720"></span>48720</td>
+<td class="instruction">DEFW <a href="48745.html#48770">48770</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48722"></span>48722</td>
+<td class="instruction">DEFW <a href="30912.html#30922">30922</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48724"></span>48724</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48725"></span>48725</td>
+<td class="instruction">DEFW <a href="48745.html#48756">48756</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48727"></span>48727</td>
+<td class="instruction">DEFW <a href="30912.html#30980">30980</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48729"></span>48729</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48730"></span>48730</td>
+<td class="instruction">DEFW <a href="48745.html#48770">48770</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48732"></span>48732</td>
+<td class="instruction">DEFW <a href="30912.html#31114">31114</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48734"></span>48734</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48735"></span>48735</td>
+<td class="instruction">DEFW <a href="48745.html#48770">48770</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48737"></span>48737</td>
+<td class="instruction">DEFW <a href="30912.html#31364">31364</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48739"></span>48739</td>
+<td class="instruction">DEFB 1</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48740"></span>48740</td>
+<td class="instruction">DEFW <a href="48745.html#48770">48770</a></td>
+<td class="comment-1" rowspan="2">Sprite definition and position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48742"></span>48742</td>
+<td class="instruction">DEFW <a href="30912.html#31492">31492</a></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="48744"></span>48744</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">INK:
+BLACK,
+PAPER:
+BLACK.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="48458.html">48458</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#48530">Map</a></td>
+<td class="next">
+Next: <a href="48745.html">48745</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../../asm/BD92.html">Switch to hexadecimal</a>.</div>
+</footer>
+</body>
+</html>

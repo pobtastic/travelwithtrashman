@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Data at D00F</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Data at D00F. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Data at D00F" />
+<meta property="og:description" content="Travel With Trashman: Data at D00F. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/D00F.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/D00F.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Data at D00F",
+"name": "Travel With Trashman: Data at D00F",
+"description": "Travel With Trashman: Data at D00F. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/D00F.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at D00F"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/D00F.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CFC0.html">CFC0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d00f">Map</a></td>
+<td class="next">
+Next: <a href="D09F.html">D09F</a>
+</td>
+</tr>
+</table>
+<div class="description">D00F: Graphics: Sheep</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d00f"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="CF79.html">Sheep_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-1" src="../images/udgs/sheep-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-2" src="../images/udgs/sheep-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-3" src="../images/udgs/sheep-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-4" src="../images/udgs/sheep-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-5" src="../images/udgs/sheep-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-6" src="../images/udgs/sheep-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-7" src="../images/udgs/sheep-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-8" src="../images/udgs/sheep-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Sheep</td>
+<td class="address-1"><span id="d00f"></span>D00F</td>
+<td class="instruction">DEFB $03,$0F,$1F,$0F,$06,$0A,$01,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg53263_56x4" src="../images/udgs/udg53263_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d017"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="CF79.html">Sheep_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-1" src="../images/udgs/sheep-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-2" src="../images/udgs/sheep-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-3" src="../images/udgs/sheep-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-4" src="../images/udgs/sheep-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-5" src="../images/udgs/sheep-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-6" src="../images/udgs/sheep-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-7" src="../images/udgs/sheep-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-8" src="../images/udgs/sheep-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d017"></span>D017</td>
+<td class="instruction">DEFB $C0,$E0,$F8,$FE,$FE,$16,$20,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg53271_56x4" src="../images/udgs/udg53271_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d01f"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="CF79.html">Sheep_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-1" src="../images/udgs/sheep-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-2" src="../images/udgs/sheep-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-3" src="../images/udgs/sheep-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-4" src="../images/udgs/sheep-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-5" src="../images/udgs/sheep-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-6" src="../images/udgs/sheep-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-7" src="../images/udgs/sheep-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-8" src="../images/udgs/sheep-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d01f"></span>D01F</td>
+<td class="instruction">DEFB $3C,$FF,$7F,$7F,$67,$51,$40,$20</td>
+<td class="comment-1" rowspan="1"><img alt="udg53279_56x4" src="../images/udgs/udg53279_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d027"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="CF79.html">Sheep_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-1" src="../images/udgs/sheep-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-2" src="../images/udgs/sheep-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-3" src="../images/udgs/sheep-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-4" src="../images/udgs/sheep-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-5" src="../images/udgs/sheep-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-6" src="../images/udgs/sheep-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-7" src="../images/udgs/sheep-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-8" src="../images/udgs/sheep-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d027"></span>D027</td>
+<td class="instruction">DEFB $00,$80,$C0,$F0,$F0,$70,$80,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg53287_56x4" src="../images/udgs/udg53287_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d02f"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="CF79.html">Sheep_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-1" src="../images/udgs/sheep-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-2" src="../images/udgs/sheep-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-3" src="../images/udgs/sheep-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-4" src="../images/udgs/sheep-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-5" src="../images/udgs/sheep-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-6" src="../images/udgs/sheep-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-7" src="../images/udgs/sheep-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-8" src="../images/udgs/sheep-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d02f"></span>D02F</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$3C,$7E,$7E</td>
+<td class="comment-1" rowspan="1"><img alt="udg53295_56x4" src="../images/udgs/udg53295_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d037"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="CF79.html">Sheep_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-1" src="../images/udgs/sheep-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-2" src="../images/udgs/sheep-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-3" src="../images/udgs/sheep-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-4" src="../images/udgs/sheep-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-5" src="../images/udgs/sheep-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-6" src="../images/udgs/sheep-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-7" src="../images/udgs/sheep-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-8" src="../images/udgs/sheep-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d037"></span>D037</td>
+<td class="instruction">DEFB $7E,$7E,$3E,$3C,$7E,$7E,$7A,$5C</td>
+<td class="comment-1" rowspan="1"><img alt="udg53303_56x4" src="../images/udgs/udg53303_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d03f"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="CF79.html">Sheep_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-1" src="../images/udgs/sheep-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-2" src="../images/udgs/sheep-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-3" src="../images/udgs/sheep-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-4" src="../images/udgs/sheep-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-5" src="../images/udgs/sheep-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-6" src="../images/udgs/sheep-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-7" src="../images/udgs/sheep-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-8" src="../images/udgs/sheep-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d03f"></span>D03F</td>
+<td class="instruction">DEFB $3C,$18,$00,$00,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg53311_56x4" src="../images/udgs/udg53311_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d047"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="CF79.html">Sheep_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-1" src="../images/udgs/sheep-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-2" src="../images/udgs/sheep-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-3" src="../images/udgs/sheep-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-4" src="../images/udgs/sheep-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-5" src="../images/udgs/sheep-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-6" src="../images/udgs/sheep-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-7" src="../images/udgs/sheep-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-8" src="../images/udgs/sheep-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d047"></span>D047</td>
+<td class="instruction">DEFB $00,$3C,$7E,$7E,$7E,$7E,$7C,$3C</td>
+<td class="comment-1" rowspan="1"><img alt="udg53319_56x4" src="../images/udgs/udg53319_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d04f"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="CF79.html">Sheep_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-1" src="../images/udgs/sheep-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-2" src="../images/udgs/sheep-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-3" src="../images/udgs/sheep-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-4" src="../images/udgs/sheep-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-5" src="../images/udgs/sheep-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-6" src="../images/udgs/sheep-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-7" src="../images/udgs/sheep-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-8" src="../images/udgs/sheep-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d04f"></span>D04F</td>
+<td class="instruction">DEFB $7E,$7E,$5E,$3A,$3C,$18,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg53327_56x4" src="../images/udgs/udg53327_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d057"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="CF79.html">Sheep_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-1" src="../images/udgs/sheep-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-2" src="../images/udgs/sheep-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-3" src="../images/udgs/sheep-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-4" src="../images/udgs/sheep-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-5" src="../images/udgs/sheep-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-6" src="../images/udgs/sheep-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-7" src="../images/udgs/sheep-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-8" src="../images/udgs/sheep-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d057"></span>D057</td>
+<td class="instruction">DEFB $03,$07,$1F,$7F,$7F,$68,$04,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg53335_56x4" src="../images/udgs/udg53335_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d05f"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="CF79.html">Sheep_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-1" src="../images/udgs/sheep-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-2" src="../images/udgs/sheep-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-3" src="../images/udgs/sheep-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-4" src="../images/udgs/sheep-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-5" src="../images/udgs/sheep-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-6" src="../images/udgs/sheep-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-7" src="../images/udgs/sheep-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-8" src="../images/udgs/sheep-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d05f"></span>D05F</td>
+<td class="instruction">DEFB $C0,$F0,$F8,$F0,$60,$50,$80,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg53343_56x4" src="../images/udgs/udg53343_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d067"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="CF79.html">Sheep_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-1" src="../images/udgs/sheep-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-2" src="../images/udgs/sheep-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-3" src="../images/udgs/sheep-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-4" src="../images/udgs/sheep-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-5" src="../images/udgs/sheep-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-6" src="../images/udgs/sheep-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-7" src="../images/udgs/sheep-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-8" src="../images/udgs/sheep-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d067"></span>D067</td>
+<td class="instruction">DEFB $00,$01,$03,$0F,$0F,$0E,$01,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg53351_56x4" src="../images/udgs/udg53351_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d06f"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="CF79.html">Sheep_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-1" src="../images/udgs/sheep-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-2" src="../images/udgs/sheep-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-3" src="../images/udgs/sheep-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-4" src="../images/udgs/sheep-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-5" src="../images/udgs/sheep-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-6" src="../images/udgs/sheep-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-7" src="../images/udgs/sheep-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-8" src="../images/udgs/sheep-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d06f"></span>D06F</td>
+<td class="instruction">DEFB $3C,$FF,$FE,$FE,$E6,$8A,$02,$04</td>
+<td class="comment-1" rowspan="1"><img alt="udg53359_56x4" src="../images/udgs/udg53359_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d077"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="CF79.html">Sheep_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-1" src="../images/udgs/sheep-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-2" src="../images/udgs/sheep-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-3" src="../images/udgs/sheep-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-4" src="../images/udgs/sheep-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-5" src="../images/udgs/sheep-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-6" src="../images/udgs/sheep-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-7" src="../images/udgs/sheep-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-8" src="../images/udgs/sheep-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d077"></span>D077</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$18,$3C,$3C</td>
+<td class="comment-1" rowspan="1"><img alt="udg53367_56x4" src="../images/udgs/udg53367_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d07f"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="CF79.html">Sheep_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-1" src="../images/udgs/sheep-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-2" src="../images/udgs/sheep-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-3" src="../images/udgs/sheep-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-4" src="../images/udgs/sheep-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-5" src="../images/udgs/sheep-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-6" src="../images/udgs/sheep-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-7" src="../images/udgs/sheep-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-8" src="../images/udgs/sheep-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d07f"></span>D07F</td>
+<td class="instruction">DEFB $3E,$7E,$7E,$7E,$5E,$36,$7E,$7E</td>
+<td class="comment-1" rowspan="1"><img alt="udg53375_56x4" src="../images/udgs/udg53375_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d087"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="CF79.html">Sheep_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-1" src="../images/udgs/sheep-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-2" src="../images/udgs/sheep-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-3" src="../images/udgs/sheep-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-4" src="../images/udgs/sheep-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-5" src="../images/udgs/sheep-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-6" src="../images/udgs/sheep-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-7" src="../images/udgs/sheep-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-8" src="../images/udgs/sheep-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d087"></span>D087</td>
+<td class="instruction">DEFB $3E,$26,$04,$04,$00,$00,$00,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg53383_56x4" src="../images/udgs/udg53383_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d08f"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="CF79.html">Sheep_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-1" src="../images/udgs/sheep-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-2" src="../images/udgs/sheep-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-3" src="../images/udgs/sheep-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-4" src="../images/udgs/sheep-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-5" src="../images/udgs/sheep-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-6" src="../images/udgs/sheep-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-7" src="../images/udgs/sheep-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-8" src="../images/udgs/sheep-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d08f"></span>D08F</td>
+<td class="instruction">DEFB $00,$18,$3C,$3C,$7C,$7E,$7E,$7E</td>
+<td class="comment-1" rowspan="1"><img alt="udg53391_56x4" src="../images/udgs/udg53391_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d097"></span>
+<div class="comments">
+<div class="paragraph">
+The assembled sprites, from the definitions at <a href="CF79.html">Sheep_Sprites</a>. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Right</th>
+<th colspan="1" rowspan="1">Down</th>
+<th colspan="1" rowspan="1">Left</th>
+<th colspan="1" rowspan="1">Up</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-1" src="../images/udgs/sheep-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-2" src="../images/udgs/sheep-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-3" src="../images/udgs/sheep-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-4" src="../images/udgs/sheep-4.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-5" src="../images/udgs/sheep-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-6" src="../images/udgs/sheep-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-7" src="../images/udgs/sheep-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="sheep-8" src="../images/udgs/sheep-8.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d097"></span>D097</td>
+<td class="instruction">DEFB $7E,$5E,$2E,$7E,$7C,$64,$20,$20</td>
+<td class="comment-1" rowspan="1"><img alt="udg53399_56x4" src="../images/udgs/udg53399_56x4.png" /></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CFC0.html">CFC0</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d00f">Map</a></td>
+<td class="next">
+Next: <a href="D09F.html">D09F</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../dec/asm/53263.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

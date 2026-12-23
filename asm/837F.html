@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -127,7 +127,7 @@ Used by the routine at <a href="823B.html">Messaging_GenerateTicker</a>.
 <td class="asm-label">AddSpacingFillTickerBuffer_Loop</td>
 <td class="address-2"><span id="8380"></span>8380</td>
 <td class="instruction">CP L</td>
-<td class="comment-1" rowspan="2">Jump to <a href="837F.html#8388">DoneFillingTickerBuffer</a> if <span class="register">A</span> is equal to <span class="register">L</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="837F.html#8388">DoneFillingTickerBuffer</a> if the spaces have reached the final position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -144,7 +144,7 @@ Used by the routine at <a href="823B.html">Messaging_GenerateTicker</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8385"></span>8385</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next position in the ticker buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -158,6 +158,9 @@ Used by the routine at <a href="823B.html">Messaging_GenerateTicker</a>.
 <div class="comments">
 <div class="paragraph">
 This entry point is used by the routine at <a href="81D4.html">Handler_Ticker</a>.
+</div>
+<div class="paragraph">
+This entry point is for repeating a message which is already in the buffer.
 </div>
 </div>
 </td>
@@ -179,7 +182,7 @@ This entry point is used by the routine at <a href="81D4.html">Handler_Ticker</a
 <td class="instruction">LD ($7812),A</td>
 <td class="comment-1" rowspan="2">Write the final spacing position to: <ul class="">
 <li>*<a href="7812.html">Ticker_CharacterCounter</a></li>
-<li>*<a href="7816.html#781e">781E</a></li>
+<li>*<a href="781E.html">Ticker_Length</a></li>
 </ul></td>
 </tr>
 <tr>
@@ -191,7 +194,7 @@ This entry point is used by the routine at <a href="81D4.html">Handler_Ticker</a
 <td class="asm-label"></td>
 <td class="address-1"><span id="8393"></span>8393</td>
 <td class="instruction">LD HL,$781F</td>
-<td class="comment-1" rowspan="2">Write <a href="781F.html">781F</a> to *<a href="7813.html">TickerCharacter_Pointer</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="781F.html">Buffer_Ticker_Start</a> to *<a href="7813.html">TickerCharacter_Pointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -228,8 +231,8 @@ Next: <a href="839F.html">839F</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/33663.html">Switch to decimal</a>.</div>

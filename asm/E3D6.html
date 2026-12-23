@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Travel With Trashman: Data at E3D6</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Travel With Trashman: Data at E3D6. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Data at E3D6" />
+<meta property="og:description" content="Travel With Trashman: Data at E3D6. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/E3D6.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/E3D6.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "Travel With Trashman: Data at E3D6",
+"name": "Travel With Trashman: Data at E3D6",
+"description": "Travel With Trashman: Data at E3D6. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "Travel With Trashman",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/E3D6.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "Travel With Trashman"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at E3D6"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/E3D6.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E3C3.html">E3C3</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e3d6">Map</a></td>
+<td class="next">
+Next: <a href="E476.html">E476</a>
+</td>
+</tr>
+</table>
+<div class="description">E3D6: Graphics: Kanyu Scenery Tiles</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Some of the tiles are at <a href="E58D.html">Graphics_Kanyu_MoreSceneryTiles</a> instead.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e3d6"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-1" src="../images/udgs/kanyu-scenery-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-2" src="../images/udgs/kanyu-scenery-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-3" src="../images/udgs/kanyu-scenery-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-4" src="../images/udgs/kanyu-scenery-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-5" src="../images/udgs/kanyu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-6" src="../images/udgs/kanyu-scenery-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Graphics_Kanyu_SceneryTiles</td>
+<td class="address-1"><span id="e3d6"></span>E3D6</td>
+<td class="instruction">DEFB $00,$0E,$1E,$1E,$1E,$0C,$1C,$1E</td>
+<td class="comment-1" rowspan="1"><img alt="udg58326_56x4" src="../images/udgs/udg58326_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e3de"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-1" src="../images/udgs/kanyu-scenery-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-2" src="../images/udgs/kanyu-scenery-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-3" src="../images/udgs/kanyu-scenery-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-4" src="../images/udgs/kanyu-scenery-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-5" src="../images/udgs/kanyu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-6" src="../images/udgs/kanyu-scenery-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3de"></span>E3DE</td>
+<td class="instruction">DEFB $0F,$0F,$0F,$1C,$1C,$1E,$1E,$0E</td>
+<td class="comment-1" rowspan="1"><img alt="udg58334_56x4" src="../images/udgs/udg58334_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e3e6"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-1" src="../images/udgs/kanyu-scenery-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-2" src="../images/udgs/kanyu-scenery-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-3" src="../images/udgs/kanyu-scenery-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-4" src="../images/udgs/kanyu-scenery-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-5" src="../images/udgs/kanyu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-6" src="../images/udgs/kanyu-scenery-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3e6"></span>E3E6</td>
+<td class="instruction">DEFB $0A,$0A,$0A,$0A,$0E,$02,$03,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg58342_56x4" src="../images/udgs/udg58342_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e3ee"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-1" src="../images/udgs/kanyu-scenery-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-2" src="../images/udgs/kanyu-scenery-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-3" src="../images/udgs/kanyu-scenery-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-4" src="../images/udgs/kanyu-scenery-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-5" src="../images/udgs/kanyu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-6" src="../images/udgs/kanyu-scenery-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3ee"></span>E3EE</td>
+<td class="instruction">DEFB $20,$20,$20,$20,$20,$24,$64,$A4</td>
+<td class="comment-1" rowspan="1"><img alt="udg58350_56x4" src="../images/udgs/udg58350_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e3f6"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-1" src="../images/udgs/kanyu-scenery-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-2" src="../images/udgs/kanyu-scenery-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-3" src="../images/udgs/kanyu-scenery-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-4" src="../images/udgs/kanyu-scenery-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-5" src="../images/udgs/kanyu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-6" src="../images/udgs/kanyu-scenery-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3f6"></span>E3F6</td>
+<td class="instruction">DEFB $64,$A5,$26,$24,$27,$24,$3C,$46</td>
+<td class="comment-1" rowspan="1"><img alt="udg58358_56x4" src="../images/udgs/udg58358_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e3fe"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-1" src="../images/udgs/kanyu-scenery-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-2" src="../images/udgs/kanyu-scenery-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-3" src="../images/udgs/kanyu-scenery-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-4" src="../images/udgs/kanyu-scenery-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-5" src="../images/udgs/kanyu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-6" src="../images/udgs/kanyu-scenery-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e3fe"></span>E3FE</td>
+<td class="instruction">DEFB $46,$7E,$7E,$7E,$7E,$7E,$3C,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg58366_56x4" src="../images/udgs/udg58366_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e406"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-1" src="../images/udgs/kanyu-scenery-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-2" src="../images/udgs/kanyu-scenery-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-3" src="../images/udgs/kanyu-scenery-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-4" src="../images/udgs/kanyu-scenery-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-5" src="../images/udgs/kanyu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-6" src="../images/udgs/kanyu-scenery-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e406"></span>E406</td>
+<td class="instruction">DEFB $00,$38,$7C,$7C,$7C,$38,$70,$78</td>
+<td class="comment-1" rowspan="1"><img alt="udg58374_56x4" src="../images/udgs/udg58374_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e40e"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-1" src="../images/udgs/kanyu-scenery-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-2" src="../images/udgs/kanyu-scenery-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-3" src="../images/udgs/kanyu-scenery-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-4" src="../images/udgs/kanyu-scenery-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-5" src="../images/udgs/kanyu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-6" src="../images/udgs/kanyu-scenery-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e40e"></span>E40E</td>
+<td class="instruction">DEFB $F8,$78,$70,$F0,$78,$78,$78,$78</td>
+<td class="comment-1" rowspan="1"><img alt="udg58382_56x4" src="../images/udgs/udg58382_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e416"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-1" src="../images/udgs/kanyu-scenery-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-2" src="../images/udgs/kanyu-scenery-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-3" src="../images/udgs/kanyu-scenery-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-4" src="../images/udgs/kanyu-scenery-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-5" src="../images/udgs/kanyu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-6" src="../images/udgs/kanyu-scenery-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e416"></span>E416</td>
+<td class="instruction">DEFB $78,$58,$50,$50,$D0,$10,$30,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg58390_56x4" src="../images/udgs/udg58390_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e41e"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-1" src="../images/udgs/kanyu-scenery-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-2" src="../images/udgs/kanyu-scenery-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-3" src="../images/udgs/kanyu-scenery-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-4" src="../images/udgs/kanyu-scenery-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-5" src="../images/udgs/kanyu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-6" src="../images/udgs/kanyu-scenery-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e41e"></span>E41E</td>
+<td class="instruction">DEFB $04,$04,$04,$04,$14,$14,$16,$15</td>
+<td class="comment-1" rowspan="1"><img alt="udg58398_56x4" src="../images/udgs/udg58398_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e426"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-1" src="../images/udgs/kanyu-scenery-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-2" src="../images/udgs/kanyu-scenery-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-3" src="../images/udgs/kanyu-scenery-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-4" src="../images/udgs/kanyu-scenery-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-5" src="../images/udgs/kanyu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-6" src="../images/udgs/kanyu-scenery-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e426"></span>E426</td>
+<td class="instruction">DEFB $14,$96,$75,$D4,$34,$14,$3C,$52</td>
+<td class="comment-1" rowspan="1"><img alt="udg58406_56x4" src="../images/udgs/udg58406_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e42e"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-1" src="../images/udgs/kanyu-scenery-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-2" src="../images/udgs/kanyu-scenery-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-3" src="../images/udgs/kanyu-scenery-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-4" src="../images/udgs/kanyu-scenery-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-5" src="../images/udgs/kanyu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-6" src="../images/udgs/kanyu-scenery-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e42e"></span>E42E</td>
+<td class="instruction">DEFB $52,$7E,$7E,$7E,$7E,$7E,$3C,$00</td>
+<td class="comment-1" rowspan="1"><img alt="udg58414_56x4" src="../images/udgs/udg58414_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e436"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-1" src="../images/udgs/kanyu-scenery-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-2" src="../images/udgs/kanyu-scenery-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-3" src="../images/udgs/kanyu-scenery-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-4" src="../images/udgs/kanyu-scenery-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-5" src="../images/udgs/kanyu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-6" src="../images/udgs/kanyu-scenery-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e436"></span>E436</td>
+<td class="instruction">DEFB $01,$03,$07,$07,$07,$03,$01,$0F</td>
+<td class="comment-1" rowspan="1"><img alt="udg58422_56x4" src="../images/udgs/udg58422_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e43e"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-1" src="../images/udgs/kanyu-scenery-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-2" src="../images/udgs/kanyu-scenery-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-3" src="../images/udgs/kanyu-scenery-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-4" src="../images/udgs/kanyu-scenery-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-5" src="../images/udgs/kanyu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-6" src="../images/udgs/kanyu-scenery-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e43e"></span>E43E</td>
+<td class="instruction">DEFB $0F,$1F,$14,$2A,$35,$0A,$04,$03</td>
+<td class="comment-1" rowspan="1"><img alt="udg58430_56x4" src="../images/udgs/udg58430_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e446"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-1" src="../images/udgs/kanyu-scenery-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-2" src="../images/udgs/kanyu-scenery-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-3" src="../images/udgs/kanyu-scenery-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-4" src="../images/udgs/kanyu-scenery-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-5" src="../images/udgs/kanyu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-6" src="../images/udgs/kanyu-scenery-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e446"></span>E446</td>
+<td class="instruction">DEFB $03,$03,$03,$02,$02,$02,$02,$02</td>
+<td class="comment-1" rowspan="1"><img alt="udg58438_56x4" src="../images/udgs/udg58438_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e44e"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-1" src="../images/udgs/kanyu-scenery-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-2" src="../images/udgs/kanyu-scenery-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-3" src="../images/udgs/kanyu-scenery-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-4" src="../images/udgs/kanyu-scenery-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-5" src="../images/udgs/kanyu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-6" src="../images/udgs/kanyu-scenery-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e44e"></span>E44E</td>
+<td class="instruction">DEFB $80,$C0,$E0,$E0,$E0,$C0,$80,$E0</td>
+<td class="comment-1" rowspan="1"><img alt="udg58446_56x4" src="../images/udgs/udg58446_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e456"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-1" src="../images/udgs/kanyu-scenery-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-2" src="../images/udgs/kanyu-scenery-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-3" src="../images/udgs/kanyu-scenery-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-4" src="../images/udgs/kanyu-scenery-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-5" src="../images/udgs/kanyu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-6" src="../images/udgs/kanyu-scenery-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e456"></span>E456</td>
+<td class="instruction">DEFB $E0,$F0,$50,$A8,$58,$90,$20,$C0</td>
+<td class="comment-1" rowspan="1"><img alt="udg58454_56x4" src="../images/udgs/udg58454_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e45e"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-1" src="../images/udgs/kanyu-scenery-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-2" src="../images/udgs/kanyu-scenery-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-3" src="../images/udgs/kanyu-scenery-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-4" src="../images/udgs/kanyu-scenery-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-5" src="../images/udgs/kanyu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-6" src="../images/udgs/kanyu-scenery-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e45e"></span>E45E</td>
+<td class="instruction">DEFB $C0,$C0,$40,$40,$40,$40,$40,$40</td>
+<td class="comment-1" rowspan="1"><img alt="udg58462_56x4" src="../images/udgs/udg58462_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e466"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-1" src="../images/udgs/kanyu-scenery-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-2" src="../images/udgs/kanyu-scenery-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-3" src="../images/udgs/kanyu-scenery-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-4" src="../images/udgs/kanyu-scenery-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-5" src="../images/udgs/kanyu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-6" src="../images/udgs/kanyu-scenery-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e466"></span>E466</td>
+<td class="instruction">DEFB $05,$0F,$3F,$2F,$12,$03,$03,$03</td>
+<td class="comment-1" rowspan="1"><img alt="udg58470_56x4" src="../images/udgs/udg58470_56x4.png" /></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e46e"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-1" src="../images/udgs/kanyu-scenery-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-2" src="../images/udgs/kanyu-scenery-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-3" src="../images/udgs/kanyu-scenery-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-4" src="../images/udgs/kanyu-scenery-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-5" src="../images/udgs/kanyu-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="kanyu-scenery-6" src="../images/udgs/kanyu-scenery-6.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="e46e"></span>E46E</td>
+<td class="instruction">DEFB $A0,$F0,$FC,$F4,$48,$C0,$C0,$C0</td>
+<td class="comment-1" rowspan="1"><img alt="udg58478_56x4" src="../images/udgs/udg58478_56x4.png" /></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="E3C3.html">E3C3</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#e3d6">Map</a></td>
+<td class="next">
+Next: <a href="E476.html">E476</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
+<div><a href="../dec/asm/58326.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

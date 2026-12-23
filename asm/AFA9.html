@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-b">
 <table class="header">
@@ -93,23 +93,97 @@ Next: <a href="AFB2.html">AFB2</a>
 </td>
 </tr>
 </table>
-<div class="description">AFA9: Data block at AFA9</div>
+<div class="description">AFA9: Paris Palette</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The attributes used by <a href="AFB2.html">Paris_AttributeMap</a>.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Paris_Palette</td>
 <td class="address-1"><span id="afa9"></span>AFA9</td>
-<td class="instruction">DEFB $07,$47,$4F,$7A,$51,$46,$45,$43</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">INK:
+WHITE,
+PAPER:
+BLACK.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="afaa"></span>AFAA</td>
+<td class="instruction">DEFB $47</td>
+<td class="comment-1" rowspan="1">INK:
+WHITE,
+PAPER:
+BLACK (BRIGHT).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="afab"></span>AFAB</td>
+<td class="instruction">DEFB $4F</td>
+<td class="comment-1" rowspan="1">INK:
+WHITE,
+PAPER:
+BLUE (BRIGHT).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="afac"></span>AFAC</td>
+<td class="instruction">DEFB $7A</td>
+<td class="comment-1" rowspan="1">INK:
+RED,
+PAPER:
+WHITE (BRIGHT).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="afad"></span>AFAD</td>
+<td class="instruction">DEFB $51</td>
+<td class="comment-1" rowspan="1">INK:
+BLUE,
+PAPER:
+RED (BRIGHT).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="afae"></span>AFAE</td>
+<td class="instruction">DEFB $46</td>
+<td class="comment-1" rowspan="1">INK:
+YELLOW,
+PAPER:
+BLACK (BRIGHT).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="afaf"></span>AFAF</td>
+<td class="instruction">DEFB $45</td>
+<td class="comment-1" rowspan="1">INK:
+CYAN,
+PAPER:
+BLACK (BRIGHT).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="afb0"></span>AFB0</td>
+<td class="instruction">DEFB $43</td>
+<td class="comment-1" rowspan="1">INK:
+MAGENTA,
+PAPER:
+BLACK (BRIGHT).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="afb1"></span>AFB1</td>
 <td class="instruction">DEFB $42</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">INK:
+RED,
+PAPER:
+BLACK (BRIGHT).</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -124,8 +198,8 @@ Next: <a href="AFB2.html">AFB2</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/44969.html">Switch to decimal</a>.</div>

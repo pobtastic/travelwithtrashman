@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -119,26 +119,26 @@ Used by the routine at <a href="34876.html">Handler_SubGame</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="36952"></span>36952</td>
-<td class="instruction">CALL <a href="37026.html">37026</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37026.html">37026</a>.</td>
+<td class="instruction">CALL <a href="37026.html">Build_PlayareaTiles</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37026.html">Build_PlayareaTiles</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="36955"></span>36955</td>
-<td class="instruction">CALL <a href="37116.html">37116</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37116.html">37116</a>.</td>
+<td class="instruction">CALL <a href="37116.html">Build_PlayareaAttributes</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37116.html">Build_PlayareaAttributes</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="36958"></span>36958</td>
-<td class="instruction">CALL <a href="37268.html">37268</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37268.html">37268</a>.</td>
+<td class="instruction">CALL <a href="37268.html">Build_PlayareaCollisions</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37268.html">Build_PlayareaCollisions</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="36961"></span>36961</td>
 <td class="instruction">LD HL,(39377)</td>
-<td class="comment-1" rowspan="2">Write *<a href="39364.html#39377">39377</a> to *<a href="37488.html#37565">37566</a>.</td>
+<td class="comment-1" rowspan="2">Write *<a href="39364.html#39377">ActiveSubGameHandler</a> to *<a href="37488.html#37565">37566</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -149,7 +149,7 @@ Used by the routine at <a href="34876.html">Handler_SubGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="36967"></span>36967</td>
 <td class="instruction">LD HL,(39381)</td>
-<td class="comment-1" rowspan="2">Write *<a href="39364.html#39381">39381</a> to *<a href="24576.html#29188">29188</a>.</td>
+<td class="comment-1" rowspan="2">Write *<a href="39364.html#39381">ActiveSubGameStartPosition</a> to *<a href="24576.html#29188">Trashman_Position</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -160,7 +160,7 @@ Used by the routine at <a href="34876.html">Handler_SubGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="36973"></span>36973</td>
 <td class="instruction">LD HL,39474</td>
-<td class="comment-1" rowspan="2">Write <a href="39474.html">39474</a> to *<a href="39273.html#39354">39354</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="39474.html">Graphics_Trashman</a> to *<a href="39331.html#39354">Trashman_Sprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -171,7 +171,7 @@ Used by the routine at <a href="34876.html">Handler_SubGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="36979"></span>36979</td>
 <td class="instruction">LD HL,39408</td>
-<td class="comment-1" rowspan="2">Write <a href="39364.html#39408">39408</a> to *<a href="39273.html#39335">39335</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="39408.html">RedrawList</a> to *<a href="39331.html#39335">RedrawList_Pointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -183,7 +183,7 @@ Used by the routine at <a href="34876.html">Handler_SubGame</a>.
 <span id="36985"></span>
 <div class="comments">
 <div class="paragraph">
-Self-modifying code; alters the <code>CALL</code> location target below.
+Self-modifying code; this alters the <code>CALL</code> below.
 </div>
 </div>
 </td>
@@ -219,8 +219,8 @@ Self-modifying code; alters the <code>CALL</code> location target below.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37000"></span>37000</td>
-<td class="instruction">JP <a href="37488.html">37488</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="37488.html">37488</a>.</td>
+<td class="instruction">JP <a href="37488.html">Play_SubGame</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37488.html">Play_SubGame</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -235,8 +235,8 @@ Next: <a href="37003.html">37003</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/9052.html">Switch to hexadecimal</a>.</div>

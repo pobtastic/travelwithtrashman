@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,7 @@ Next: <a href="8A61.html">8A61</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="83AA.html">GameMenu</a>, <a href="84D5.html">Select1Or2PlayerGame</a>, <a href="8519.html">Select_Yes/No</a>, <a href="8548.html">PlayerNameInput</a>, <a href="8600.html">Print_Header</a>, <a href="8666.html">ChooseLocationOrTakeJob</a>, <a href="8749.html">Handler_LocationChoice</a>, <a href="8824.html">Erase_ArrowSymbol</a>, <a href="8830.html">Print_ArrowSymbol</a>, <a href="883C.html">Handler_SubGame</a>, <a href="8A84.html">HighScoreTable</a> and <a href="9754.html">9754</a>.
+Used by the routines at <a href="83AA.html">GameMenu</a>, <a href="84D5.html">Select1Or2PlayerGame</a>, <a href="8519.html">Select_Yes/No</a>, <a href="8548.html">PlayerNameInput</a>, <a href="8600.html">Print_Header</a>, <a href="8666.html">ChooseLocationOrTakeJob</a>, <a href="8749.html">Handler_LocationChoice</a>, <a href="8824.html">Erase_ArrowSymbol</a>, <a href="8830.html">Print_ArrowSymbol</a>, <a href="883C.html">Handler_SubGame</a>, <a href="8A84.html">HighScoreTable</a> and <a href="9754.html">Print_SubGameMessage</a>.
 </div>
 </div>
 <table class="input">
@@ -249,7 +249,7 @@ Printing routine.
 <td class="asm-label">Print_Character</td>
 <td class="address-2"><span id="8a56"></span>8A56</td>
 <td class="instruction">LD B,$08</td>
-<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 08 for the number of bytes in a letter UDG.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 08, for the number of bytes in a letter UDG.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -273,13 +273,13 @@ Printing routine.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a5b"></span>8A5B</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment the string pointer by one.</td>
+<td class="comment-1" rowspan="1">Increment the letter UDG pointer by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a5c"></span>8A5C</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Move right one byte to the next screen buffer position.</td>
+<td class="comment-1" rowspan="1">Move down one pixel line in the screen buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -312,8 +312,8 @@ Next: <a href="8A61.html">8A61</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/35389.html">Switch to decimal</a>.</div>

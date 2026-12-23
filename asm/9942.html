@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -89,106 +89,38 @@ Prev: <a href="9926.html">9926</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#9942">Map</a></td>
 <td class="next">
-Next: <a href="9969.html">9969</a>
+Next: <a href="994D.html">994D</a>
 </td>
 </tr>
 </table>
-<div class="description">9942: Routine at 9942</div>
+<div class="description">9942: Erase Active Character</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="9926.html">9926</a>, <a href="AB17.html">Handler_Paris</a>, <a href="B113.html">Handler_Jerusalem</a>, <a href="BB05.html">Handler_Munich</a>, <a href="C36B.html">Handler_HongKong</a> and <a href="CA09.html">CA09</a>.
+Used by the routines at <a href="9926.html">Redraw_Character</a>, <a href="AB17.html">Handler_Paris</a>, <a href="B113.html">Handler_Jerusalem</a>, <a href="BB05.html">Handler_Munich</a>, <a href="C36B.html">Handler_HongKong</a>, <a href="CBA7.html">Handler_AliceSprings</a>, <a href="D6E2.html">Handler_Benares</a>, <a href="DAE2.html">Handler_ChichenItza</a> and <a href="DEB2.html">Handler_NewOrleans</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Erase_ActiveCharacter</td>
 <td class="address-2"><span id="9942"></span>9942</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=*<a href="99C4.html#99e3">99E3</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="9946"></span>9946</td>
 <td class="instruction">LD BC,($99E5)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="99C4.html#99e5">99E5</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at the character's sprites, using *<a href="99C4.html#99e5">ActiveSubGameCharacterSprites</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="994a"></span>994A</td>
-<td class="instruction">JP <a href="9403.html">$9403</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9403.html">9403</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="994d"></span>
-<div class="comments">
-<div class="paragraph">
-This entry point is used by the routines at <a href="AB17.html">Handler_Paris</a>, <a href="B113.html">Handler_Jerusalem</a>, <a href="BB05.html">Handler_Munich</a>, <a href="C36B.html">Handler_HongKong</a> and <a href="E7C3.html">Handler_SaoPaulo</a>.
-</div>
-</div>
-</td>
-</tr>
-<tr>
-<td class="address-2"><span id="994d"></span>994D</td>
-<td class="instruction">LD A,($99AB)</td>
-<td class="comment-1" rowspan="3">Return if *<a href="9969.html#99ab">99AB</a> is equal to 50.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="9950"></span>9950</td>
-<td class="instruction">CP $50</td>
-</tr>
-<tr>
-<td class="address-1"><span id="9952"></span>9952</td>
-<td class="instruction">RET Z</td>
-</tr>
-<tr>
-<td class="address-1"><span id="9953"></span>9953</td>
-<td class="instruction">LD A,($99AC)</td>
-<td class="comment-1" rowspan="3">Return if *<a href="9969.html#99ac">99AC</a> is equal to 00.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="9956"></span>9956</td>
-<td class="instruction">CP $00</td>
-</tr>
-<tr>
-<td class="address-1"><span id="9958"></span>9958</td>
-<td class="instruction">RET Z</td>
-</tr>
-<tr>
-<td class="address-1"><span id="9959"></span>9959</td>
-<td class="instruction">LD HL,($99B8)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="9969.html#99b8">99B8</a>.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="995c"></span>995C</td>
-<td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="995d"></span>995D</td>
-<td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=*<a href="99C4.html#99e3">99E3</a>.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="9961"></span>9961</td>
-<td class="instruction">CALL <a href="9762.html">$9762</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9762.html">9762</a>.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="9964"></span>9964</td>
-<td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="9965"></span>9965</td>
-<td class="instruction">LD ($99B8),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="9969.html#99b8">99B8</a>.</td>
-</tr>
-<tr>
-<td class="address-1"><span id="9968"></span>9968</td>
-<td class="instruction">RET</td>
-<td class="comment-1" rowspan="1">Return.</td>
+<td class="instruction">JP <a href="9403.html">Erase_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9403.html">Erase_Character</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -198,13 +130,13 @@ Prev: <a href="9926.html">9926</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#9942">Map</a></td>
 <td class="next">
-Next: <a href="9969.html">9969</a>
+Next: <a href="994D.html">994D</a>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/39234.html">Switch to decimal</a>.</div>

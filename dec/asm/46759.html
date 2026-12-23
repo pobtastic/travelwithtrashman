@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -93,7 +93,7 @@ Next: <a href="46780.html">46780</a>
 </td>
 </tr>
 </table>
-<div class="description">46759: Routine at B6A7</div>
+<div class="description">46759: Handler: Madrid Falling Rubbish</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -101,58 +101,73 @@ Next: <a href="46780.html">46780</a>
 <div class="paragraph">
 Used by the routine at <a href="46749.html">Handler_Madrid</a>.
 </div>
+<div class="paragraph">
+The crowd throws the rubbish into the bullring.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Handler_Madrid_FallingRubbish</td>
 <td class="address-2"><span id="46759"></span>46759</td>
 <td class="instruction">LD A,2</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="2">Set the attribute to 
+
+
+RED, using *<a href="39331.html#39338">Sprite_Attribute</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="46761"></span>46761</td>
 <td class="instruction">LD (39338),A</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="46764"></span>46764</td>
-<td class="instruction">CALL <a href="38871.html#38926">38926</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">CALL <a href="38926.html">Handler_FallingRubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38926.html">Handler_FallingRubbish</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="46767"></span>46767</td>
-<td class="instruction">CALL <a href="38871.html#39083">39083</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">CALL <a href="39083.html">Choose_WhereRubbishLands</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39083.html">Choose_WhereRubbishLands</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="46770"></span>46770</td>
 <td class="instruction">LD B,120</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Set the high byte of the starting position.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="46772"></span>46772</td>
 <td class="instruction">LD A,C</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Fetch the column.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="46773"></span>46773</td>
-<td class="instruction">OR 192</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">OR %11000000</td>
+<td class="comment-1" rowspan="1">Set bits 6-7, to start from the top row of the playarea.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="46775"></span>46775</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Store the low byte of the starting position in <span class="register">C</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="46776"></span>46776</td>
-<td class="instruction">CALL <a href="39154.html">39154</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">CALL <a href="39154.html">Launch_FallingRubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39154.html">Launch_FallingRubbish</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="46779"></span>46779</td>
 <td class="instruction">RET</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Return.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -167,8 +182,8 @@ Next: <a href="46780.html">46780</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/B6A7.html">Switch to hexadecimal</a>.</div>

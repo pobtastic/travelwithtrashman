@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -85,7 +85,7 @@
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="78C0.html">78C0</a>
+Prev: <a href="7E00.html">7E00</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#8003">Map</a></td>
 <td class="next">
@@ -111,10 +111,22 @@ Used by the routine at <a href="5C92.html">GameEntryPoint</a>.
 <td class="comment-1" rowspan="1">Call <a href="8146.html">Print_WorldMap</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="8006"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/tune.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/tune.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8006"></span>8006</td>
 <td class="instruction">LD HL,$EFFF</td>
-<td class="comment-1" rowspan="2">Write 01 to *<a href="EFFF.html">EFFF</a>.</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="EFFF.html">Sound_Requests</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -135,7 +147,7 @@ This entry point is used by the routine at <a href="813C.html">Handler_DebounceS
 <td class="asm-label">RestartGame</td>
 <td class="address-2"><span id="800b"></span>800B</td>
 <td class="instruction">LD SP,($5C4B)</td>
-<td class="comment-1" rowspan="1"><span class="register">SP</span>=*<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C4B.html">VARS</a>.</td>
+<td class="comment-1" rowspan="1">Set the stack pointer from *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/hex/asm/5C4B.html">VARS</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -143,6 +155,9 @@ This entry point is used by the routine at <a href="813C.html">Handler_DebounceS
 <div class="comments">
 <div class="paragraph">
 This entry point is used by the routine at <a href="883C.html">Handler_SubGame</a>.
+</div>
+<div class="paragraph">
+Show the menu, for choosing the controls.
 </div>
 </div>
 </td>
@@ -202,6 +217,9 @@ This entry point is used by the routine at <a href="883C.html">Handler_SubGame</
 <div class="paragraph">
 This entry point is used by the routine at <a href="883C.html">Handler_SubGame</a>.
 </div>
+<div class="paragraph">
+Start a new game, using the same controls as before.
+</div>
 </div>
 </td>
 </tr>
@@ -223,6 +241,9 @@ This entry point is used by the routine at <a href="883C.html">Handler_SubGame</
 <div class="comments">
 <div class="paragraph">
 This entry point is used by the routine at <a href="883C.html">Handler_SubGame</a>.
+</div>
+<div class="paragraph">
+The main loop. Each time around is one turn for one player.
 </div>
 </div>
 </td>
@@ -261,7 +282,7 @@ This entry point is used by the routine at <a href="883C.html">Handler_SubGame</
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="78C0.html">78C0</a>
+Prev: <a href="7E00.html">7E00</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#8003">Map</a></td>
 <td class="next">
@@ -270,8 +291,8 @@ Next: <a href="803A.html">803A</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/32771.html">Switch to decimal</a>.</div>

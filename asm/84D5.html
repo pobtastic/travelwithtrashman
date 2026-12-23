@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -124,13 +124,13 @@ Prints "Visa Application".
 <td class="asm-label"></td>
 <td class="address-1"><span id="84d8"></span>84D8</td>
 <td class="instruction">LD HL,$8BC3</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="8BC3.html">Messaging_VisaApplication</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="8BC3.html">Messaging_VisaApplication</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="84db"></span>84DB</td>
 <td class="instruction">LD DE,$504A</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=504A (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 504A (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -142,7 +142,7 @@ Prints "Visa Application".
 <td class="asm-label"></td>
 <td class="address-1"><span id="84e1"></span>84E1</td>
 <td class="instruction">LD HL,$506A</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=506A (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at where to draw the underline: 506A (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -169,13 +169,13 @@ Prints "form no. 594/627Y/60X".
 <td class="asm-label"></td>
 <td class="address-1"><span id="84e9"></span>84E9</td>
 <td class="instruction">LD HL,$8BD3</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="8BC3.html#8bd3">Messaging_FormNo</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="8BC3.html#8bd3">Messaging_FormNo</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="84ec"></span>84EC</td>
 <td class="instruction">LD DE,$50E7</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=50E7 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 50E7 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -188,7 +188,7 @@ Prints "form no. 594/627Y/60X".
 <span id="84f2"></span>
 <div class="comments">
 <div class="paragraph">
-Get the 1UP players name.
+Get the 1UP player's name.
 </div>
 </div>
 </td>
@@ -235,13 +235,13 @@ Prints "Another form reqd?".
 <td class="asm-label"></td>
 <td class="address-1"><span id="8500"></span>8500</td>
 <td class="instruction">LD HL,$8BFE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="8BC3.html#8bfe">Messaging_AnotherForm</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="8BC3.html#8bfe">Messaging_AnotherForm</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8503"></span>8503</td>
 <td class="instruction">LD DE,$5088</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=5088 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 5088 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -313,8 +313,8 @@ Next: <a href="8519.html">8519</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/34005.html">Switch to decimal</a>.</div>

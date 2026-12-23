@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -93,66 +93,80 @@ Next: <a href="39234.html">39234</a>
 </td>
 </tr>
 </table>
-<div class="description">39206: Routine at 9926</div>
+<div class="description">39206: Redraw Character</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="43799.html">Handler_Paris</a>, <a href="45331.html">Handler_Jerusalem</a>, <a href="46780.html">Handler_Bull</a>, <a href="47877.html">Handler_Munich</a>, <a href="50027.html">Handler_HongKong</a>, <a href="51126.html">Handler_Moscow</a>, <a href="51236.html">Handler_Moscow2</a>, <a href="51721.html">51721</a>, <a href="57748.html">Handler_Kanyu</a> and <a href="59331.html">Handler_SaoPaulo</a>.
+Used by the routines at <a href="43799.html">Handler_Paris</a>, <a href="45331.html">Handler_Jerusalem</a>, <a href="46780.html">Handler_Bull</a>, <a href="47877.html">Handler_Munich</a>, <a href="50027.html">Handler_HongKong</a>, <a href="51126.html">Handler_Moscow</a>, <a href="52135.html">Handler_AliceSprings</a>, <a href="55010.html">Handler_Benares</a>, <a href="56034.html">Handler_ChichenItza</a>, <a href="57010.html">Handler_NewOrleans</a>, <a href="57945.html">Handler_Kanyu_Character</a> and <a href="59331.html">Handler_SaoPaulo</a>.
+</div>
+<div class="paragraph">
+Moves the active character, by erasing the old frame and drawing the new one.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Redraw_Character</td>
 <td class="address-2"><span id="39206"></span>39206</td>
-<td class="instruction">CALL <a href="39234.html">39234</a></td>
-<td class="comment-1" rowspan="1">Call <a href="39234.html">39234</a>.</td>
+<td class="instruction">CALL <a href="39234.html">Erase_ActiveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39234.html">Erase_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="39209"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routines at <a href="43799.html">Handler_Paris</a>, <a href="45331.html">Handler_Jerusalem</a>, <a href="46503.html">Madrid_Initialise</a>, <a href="47877.html">Handler_Munich</a>, <a href="50027.html">Handler_HongKong</a>, <a href="51071.html">Moscow_Initialise</a>, <a href="51721.html">51721</a>, <a href="57655.html">Kanyu_Initialise</a> and <a href="59221.html">SaoPaulo_Initialise</a>.
+This entry point is used by the routines at <a href="43799.html">Handler_Paris</a>, <a href="45331.html">Handler_Jerusalem</a>, <a href="46503.html">Madrid_Initialise</a>, <a href="47877.html">Handler_Munich</a>, <a href="50027.html">Handler_HongKong</a>, <a href="51071.html">Moscow_Initialise</a>, <a href="51721.html">AliceSprings_Initialise</a>, <a href="52135.html">Handler_AliceSprings</a>, <a href="55010.html">Handler_Benares</a>, <a href="56034.html">Handler_ChichenItza</a>, <a href="57010.html">Handler_NewOrleans</a>, <a href="57655.html">Kanyu_Initialise</a> and <a href="59221.html">SaoPaulo_Initialise</a>.
+</div>
+<div class="paragraph">
+This entry point is for when there is no old frame to erase.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Draw_ActiveCharacter</td>
 <td class="address-2"><span id="39209"></span>39209</td>
 <td class="instruction">LD IX,(39395)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=*<a href="39364.html#39395">39395</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="39213"></span>39213</td>
 <td class="instruction">LD A,(IX+6)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">IX</span>+6.</td>
+<td class="comment-1" rowspan="1">Fetch the frame of the character.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="39216"></span>39216</td>
 <td class="instruction">LD IX,(39397)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=*<a href="39364.html#39397">39397</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the character's sprites, using *<a href="39364.html#39397">ActiveSubGameCharacterSprites</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="39220"></span>39220</td>
-<td class="instruction">CALL <a href="38342.html">38342</a></td>
-<td class="comment-1" rowspan="1">Call <a href="38342.html">38342</a>.</td>
+<td class="instruction">CALL <a href="38342.html">Build_Sprite</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38342.html">Build_Sprite</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="39223"></span>39223</td>
 <td class="instruction">LD IX,(39395)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=*<a href="39364.html#39395">39395</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="39227"></span>39227</td>
 <td class="instruction">LD BC,(39397)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="39364.html#39397">39397</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at the character's sprites, using *<a href="39364.html#39397">ActiveSubGameCharacterSprites</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="39231"></span>39231</td>
-<td class="instruction">JP <a href="37918.html">37918</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="37918.html">37918</a>.</td>
+<td class="instruction">JP <a href="37918.html">Draw_Character</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37918.html">Draw_Character</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -167,8 +181,8 @@ Next: <a href="39234.html">39234</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/9926.html">Switch to hexadecimal</a>.</div>

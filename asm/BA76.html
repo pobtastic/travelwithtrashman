@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-b">
 <table class="header">
@@ -85,11 +85,11 @@
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="B80F.html">B80F</a>
+Prev: <a href="BA4E.html">BA4E</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#ba76">Map</a></td>
 <td class="next">
-Next: <a href="BAB5.html">BAB5</a>
+Next: <a href="BAA2.html">BAA2</a>
 </td>
 </tr>
 </table>
@@ -111,84 +111,165 @@ Next: <a href="BAB5.html">BAB5</a>
 <tr>
 <td class="asm-label">Munich_Data</td>
 <td class="address-1"><span id="ba76"></span>BA76</td>
-<td class="instruction">DEFB $D9,$BF,$09,$BF,$97,$BE,$90,$BE</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="BFD9.html">Munich_TileMap</a></td>
+<td class="comment-1" rowspan="1">Tile map: <a href="BFD9.html">Munich_TileMap</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba78"></span>BA78</td>
+<td class="instruction">DEFW <a href="BF09.html">Graphics_Munich_Tiles</a></td>
+<td class="comment-1" rowspan="1">Tile graphics: <a href="BF09.html">Graphics_Munich_Tiles</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba7a"></span>BA7A</td>
+<td class="instruction">DEFW <a href="BE97.html">Munich_AttributeMap</a></td>
+<td class="comment-1" rowspan="1">Attribute map: <a href="BE97.html">Munich_AttributeMap</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba7c"></span>BA7C</td>
+<td class="instruction">DEFW <a href="BE90.html">Munich_Palette</a></td>
+<td class="comment-1" rowspan="1">Palette: <a href="BE90.html">Munich_Palette</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ba7e"></span>BA7E</td>
-<td class="instruction">DEFB $07,$9C,$C0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1">Header and footer attribute: INK:
+WHITE,
+PAPER:
+BLACK.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba7f"></span>BA7F</td>
+<td class="instruction">DEFW <a href="C09C.html">Munich_CollisionMap</a></td>
+<td class="comment-1" rowspan="1">Collision map: <a href="C09C.html">Munich_CollisionMap</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ba81"></span>BA81</td>
-<td class="instruction">DEFW $C13D</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="C13D.html">Munich_RubbishSprite</a></td>
+<td class="comment-1" rowspan="1">Rubbish sprite.</td>
 </tr>
 <tr>
 <td class="asm-label">Munich_SubGame</td>
 <td class="address-1"><span id="ba83"></span>BA83</td>
 <td class="instruction">DEFW <a href="BB05.html">Handler_Munich</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Location subgame routine.</td>
 </tr>
 <tr>
 <td class="asm-label">Munich_SetUp</td>
 <td class="address-1"><span id="ba85"></span>BA85</td>
 <td class="instruction">DEFW <a href="BAB5.html">Initialise_Munich</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Initialisation routine.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ba87"></span>BA87</td>
-<td class="instruction">DEFB $24,$7B,$A2,$BA,$01,$00,$30,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="78C0.html#7b24">$7B24</a></td>
+<td class="comment-1" rowspan="1">Trashman's starting position.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba89"></span>BA89</td>
+<td class="instruction">DEFW <a href="BAA2.html">Messaging_Munich_Greeting</a></td>
+<td class="comment-1" rowspan="1">Message for bumping into someone.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba8b"></span>BA8B</td>
+<td class="instruction">DEFB $01,$00</td>
+<td class="comment-1" rowspan="1">Running costs (in BCD).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba8d"></span>BA8D</td>
+<td class="instruction">DEFB $30,$00</td>
+<td class="comment-1" rowspan="1">Cash earned for each piece of rubbish (in BCD).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ba8f"></span>BA8F</td>
-<td class="instruction">DEFB $30,$00,$00,$50,$00,$23,$E8,$76</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $30,$00,$00</td>
+<td class="comment-1" rowspan="1">Points earned for each piece of rubbish (in BCD).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba92"></span>BA92</td>
+<td class="instruction">DEFB $50,$00</td>
+<td class="comment-1" rowspan="1">Fine for bumping into someone (in BCD).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba94"></span>BA94</td>
+<td class="instruction">DEFB $23</td>
+<td class="comment-1" rowspan="1">Number of pieces of rubbish.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba95"></span>BA95</td>
+<td class="instruction">DEFW <a href="6000.html#76e8">$76E8</a></td>
+<td class="comment-1" rowspan="1">First character.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ba97"></span>BA97</td>
-<td class="instruction">DEFB $88,$9F,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="9F88.html">Munich_CharacterSprites</a></td>
+<td class="comment-1" rowspan="1">Character sprites.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba99"></span>BA99</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Falling rubbish (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba9b"></span>BA9B</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Falling rubbish sprites (not used).</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ba9d"></span>BA9D</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">First position where falling rubbish can land (not used).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ba9f"></span>BA9F</td>
-<td class="instruction">DEFB $00,$03,$06,$47,$65,$74,$65,$6E</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Mask for the random delay between falling rubbish.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="baa7"></span>BAA7</td>
-<td class="instruction">DEFB $7A,$65,$20,$61,$72,$74,$7A,$20</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="address-1"><span id="baa0"></span>BAA0</td>
+<td class="instruction">DEFB $03</td>
+<td class="comment-1" rowspan="1">Attribute for Trashman.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
-<td class="address-1"><span id="baaf"></span>BAAF</td>
-<td class="instruction">DEFB $61,$20,$76,$61,$79,$A0</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="address-1"><span id="baa1"></span>BAA1</td>
+<td class="instruction">DEFB $06</td>
+<td class="comment-1" rowspan="1">Number of frames between moves for Trashman.</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="B80F.html">B80F</a>
+Prev: <a href="BA4E.html">BA4E</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#ba76">Map</a></td>
 <td class="next">
-Next: <a href="BAB5.html">BAB5</a>
+Next: <a href="BAA2.html">BAA2</a>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/47734.html">Switch to decimal</a>.</div>

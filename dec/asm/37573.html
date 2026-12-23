@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -93,363 +93,529 @@ Next: <a href="37749.html">37749</a>
 </td>
 </tr>
 </table>
-<div class="description">37573: Routine at 92C5</div>
+<div class="description">37573: Handler: Trashman</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="37488.html">37488</a>.
+Used by the routine at <a href="37488.html">Play_SubGame</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Handler_Trashman</td>
 <td class="address-2"><span id="37573"></span>37573</td>
 <td class="instruction">LD A,(29191)</td>
-<td class="comment-1" rowspan="3">Return if *29191 is not equal to 0.</td>
+<td class="comment-1" rowspan="3">Return if *<a href="24576.html#29191">Trashman_DelayCounter</a> is not zero, as it isn't time to move yet.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37576"></span>37576</td>
 <td class="instruction">CP 0</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37578"></span>37578</td>
 <td class="instruction">RET NZ</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37579"></span>37579</td>
 <td class="instruction">LD A,(39406)</td>
-<td class="comment-1" rowspan="2">Write *<a href="39364.html#39406">39406</a> to *<a href="39273.html#39338">39338</a>.</td>
+<td class="comment-1" rowspan="2">Write *<a href="39364.html#39406">ActiveSubGameTrashmanAttribute</a> to *<a href="39331.html#39338">Sprite_Attribute</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37582"></span>37582</td>
 <td class="instruction">LD (39338),A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37585"></span>37585</td>
 <td class="instruction">LD HL,29184</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="24576.html#29184">29184</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at Trashman's state: <a href="24576.html#29184">Trashman_State</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37588"></span>37588</td>
-<td class="instruction">CALL <a href="37945.html">37945</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37945.html">37945</a>.</td>
+<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37591"></span>37591</td>
 <td class="instruction">LD IX,29184</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="24576.html#29184">29184</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at Trashman's state: <a href="24576.html#29184">Trashman_State</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37595"></span>37595</td>
 <td class="instruction">BIT 6,(IX+6)</td>
-<td class="comment-1" rowspan="1">Test bit 6 of *<span class="register">IX</span>+6.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37573.html#37662">Handler_Trashman_StandUp</a> if Trashman is bending down.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37599"></span>37599</td>
-<td class="instruction">JR NZ,<a href="37573.html#37662">37662</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="37573.html#37662">37662</a> if <span class="register">A</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="37573.html#37662">Handler_Trashman_StandUp</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37601"></span>
+<div class="comments">
+<div class="paragraph">
+Is Trashman unsteady? This is set by collecting the wrong sort of rubbish; see <a href="37789.html">Collect_Rubbish</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37601"></span>37601</td>
 <td class="instruction">LD A,(29240)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="37573.html#37635">37635</a> if *29240 is equal to 0.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="37573.html#37635">Handler_Trashman_Controls</a> if *<a href="24576.html#29240">Trashman_UnsteadyCounter</a> is zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37604"></span>37604</td>
 <td class="instruction">CP 0</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37606"></span>37606</td>
-<td class="instruction">JR Z,<a href="37573.html#37635">37635</a></td>
+<td class="instruction">JR Z,<a href="37573.html#37635">Handler_Trashman_Controls</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37608"></span>37608</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="2">Decrease *<a href="24576.html#29240">Trashman_UnsteadyCounter</a> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37609"></span>37609</td>
 <td class="instruction">LD (29240),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *29240.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37612"></span>37612</td>
 <td class="instruction">BIT 2,A</td>
-<td class="comment-1" rowspan="1">Test bit 2 of <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37573.html#37635">Handler_Trashman_Controls</a> if bit 2 of the counter is set, so the player has control for half of the time.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37614"></span>37614</td>
-<td class="instruction">JR NZ,<a href="37573.html#37635">37635</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="37573.html#37635">37635</a> if <span class="register">A</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="37573.html#37635">Handler_Trashman_Controls</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37616"></span>37616</td>
 <td class="instruction">AND %00000011</td>
 <td class="comment-1" rowspan="1">Keep only bits 0-1.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37618"></span>37618</td>
 <td class="instruction">CP 3</td>
-<td class="comment-1" rowspan="1">Compare <span class="register">A</span> with 3.</td>
+<td class="comment-1" rowspan="1">Test for one move in every four.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37620"></span>37620</td>
 <td class="instruction">LD A,(29190)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*29190.</td>
+<td class="comment-1" rowspan="1">Fetch Trashman's frame from *<a href="24576.html#29190">Trashman_Frame</a>, to keep going in the same direction.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37623"></span>37623</td>
-<td class="instruction">CALL Z,<a href="38425.html">38425</a></td>
-<td class="comment-1" rowspan="1">Call <a href="38425.html">38425</a> zero.</td>
+<td class="instruction">CALL Z,<a href="38425.html">Get_RandomNumber</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38425.html">Get_RandomNumber</a> on that one move, for a random direction instead.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37626"></span>37626</td>
 <td class="instruction">AND %00011000</td>
-<td class="comment-1" rowspan="1">Keep only bits 3-4.</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-4 (the direction).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37628"></span>37628</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the direction in <span class="register">E</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37629"></span>37629</td>
 <td class="instruction">LD IX,29184</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="24576.html#29184">29184</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at Trashman's state: <a href="24576.html#29184">Trashman_State</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37633"></span>37633</td>
-<td class="instruction">JR <a href="37573.html#37641">37641</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="37573.html#37641">37641</a>.</td>
+<td class="instruction">JR <a href="37573.html#37641">Handler_Trashman_Direction</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37573.html#37641">Handler_Trashman_Direction</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37635"></span>
+<div class="comments">
+<div class="paragraph">
+Trashman is under the player's control.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Trashman_Controls</td>
 <td class="address-2"><span id="37635"></span>37635</td>
-<td class="instruction">CALL <a href="37573.html#37740">37740</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37573.html#37740">37740</a>.</td>
+<td class="instruction">CALL <a href="37573.html#37740">Read_TrashmanControls</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37573.html#37740">Read_TrashmanControls</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37638"></span>37638</td>
 <td class="instruction">CP 32</td>
-<td class="comment-1" rowspan="2">Return if <span class="register">A</span> is equal to 32.</td>
+<td class="comment-1" rowspan="2">Return if "fire" was pressed.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37640"></span>37640</td>
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37641"></span>
+<div class="comments">
+<div class="paragraph">
+Has the direction changed?
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Trashman_Direction</td>
 <td class="address-2"><span id="37641"></span>37641</td>
 <td class="instruction">LD A,(29190)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*29190.</td>
+<td class="comment-1" rowspan="1">Fetch Trashman's frame from *<a href="24576.html#29190">Trashman_Frame</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37644"></span>37644</td>
 <td class="instruction">AND %00011000</td>
-<td class="comment-1" rowspan="1">Keep only bits 3-4.</td>
+<td class="comment-1" rowspan="1">Keep only bits 3-4 (the direction).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37646"></span>37646</td>
 <td class="instruction">CP E</td>
-<td class="comment-1" rowspan="2">Jump to <a href="37573.html#37654">37654</a> if <span class="register">A</span> is equal to <span class="register">E</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37573.html#37654">Handler_Trashman_Walk</a> if Trashman is already facing this way.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37647"></span>37647</td>
-<td class="instruction">JR Z,<a href="37573.html#37654">37654</a></td>
+<td class="instruction">JR Z,<a href="37573.html#37654">Handler_Trashman_Walk</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37649"></span>
+<div class="comments">
+<div class="paragraph">
+Trashman isn't taking a step this time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Trashman_Stand</td>
 <td class="address-2"><span id="37649"></span>37649</td>
 <td class="instruction">LD (IX+6),E</td>
-<td class="comment-1" rowspan="1">Write <span class="register">E</span> to *<span class="register">IX</span>+6.</td>
+<td class="comment-1" rowspan="1">Write the direction to Trashman's frame, which also makes Trashman stand still.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37652"></span>37652</td>
-<td class="instruction">JR <a href="37573.html#37691">37691</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="37573.html#37691">37691</a>.</td>
+<td class="instruction">JR <a href="37573.html#37691">Redraw_Trashman</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37573.html#37691">Redraw_Trashman</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37654"></span>
+<div class="comments">
+<div class="paragraph">
+Trashman is facing the right way, so alternate between standing and taking a step.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Trashman_Walk</td>
 <td class="address-2"><span id="37654"></span>37654</td>
 <td class="instruction">BIT 5,(IX+6)</td>
-<td class="comment-1" rowspan="1">Test bit 5 of *<span class="register">IX</span>+6.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37573.html#37668">Handler_Trashman_Step</a> if Trashman isn't in the middle of a step.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37658"></span>37658</td>
-<td class="instruction">JR Z,<a href="37573.html#37668">37668</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="37573.html#37668">37668</a> if <span class="register">A</span> is zero.</td>
+<td class="instruction">JR Z,<a href="37573.html#37668">Handler_Trashman_Step</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37660"></span>37660</td>
-<td class="instruction">JR <a href="37573.html#37649">37649</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="37573.html#37649">37649</a>.</td>
+<td class="instruction">JR <a href="37573.html#37649">Handler_Trashman_Stand</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37573.html#37649">Handler_Trashman_Stand</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37662"></span>
+<div class="comments">
+<div class="paragraph">
+Bending down only lasts for one move.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Trashman_StandUp</td>
 <td class="address-2"><span id="37662"></span>37662</td>
 <td class="instruction">RES 6,(IX+6)</td>
-<td class="comment-1" rowspan="1">Reset bit 6 of *<span class="register">IX</span>+6.</td>
+<td class="comment-1" rowspan="1">Clear the "bending down" bit from Trashman's frame.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37666"></span>37666</td>
-<td class="instruction">JR <a href="37573.html#37691">37691</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="37573.html#37691">37691</a>.</td>
+<td class="instruction">JR <a href="37573.html#37691">Redraw_Trashman</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37573.html#37691">Redraw_Trashman</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37668"></span>
+<div class="comments">
+<div class="paragraph">
+See what is in the next cell.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Trashman_Step</td>
 <td class="address-2"><span id="37668"></span>37668</td>
 <td class="instruction">LD HL,(29185)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*29185.</td>
+<td class="comment-1" rowspan="1">Fetch Trashman's position from *<a href="24576.html#29185">Trashman_PreviousPosition</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37671"></span>37671</td>
-<td class="instruction">CALL <a href="37749.html">37749</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37749.html">37749</a>.</td>
+<td class="instruction">CALL <a href="37749.html">Get_NextCell</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37749.html">Get_NextCell</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37674"></span>37674</td>
 <td class="instruction">BIT 5,A</td>
-<td class="comment-1" rowspan="1">Test bit 5 of <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Return if someone is in the way.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37676"></span>37676</td>
 <td class="instruction">RET NZ</td>
-<td class="comment-1" rowspan="1">Return if {} is not zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37677"></span>37677</td>
 <td class="instruction">BIT 4,A</td>
-<td class="comment-1" rowspan="1">Test bit 4 of <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37573.html#37724">Handler_Trashman_PickUp</a> if there is some rubbish here.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37679"></span>37679</td>
-<td class="instruction">JR NZ,<a href="37573.html#37724">37724</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="37573.html#37724">37724</a> if <span class="register">A</span> is not zero.</td>
+<td class="instruction">JR NZ,<a href="37573.html#37724">Handler_Trashman_PickUp</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37681"></span>37681</td>
 <td class="instruction">BIT 0,A</td>
-<td class="comment-1" rowspan="1">Test bit 0 of <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Return if the scenery is solid.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37683"></span>37683</td>
 <td class="instruction">RET NZ</td>
-<td class="comment-1" rowspan="1">Return if {} is not zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37684"></span>37684</td>
 <td class="instruction">LD (29188),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *29188.</td>
+<td class="comment-1" rowspan="1">Write the new position to *<a href="24576.html#29188">Trashman_Position</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37687"></span>37687</td>
 <td class="instruction">SET 5,(IX+6)</td>
-<td class="comment-1" rowspan="1">Set bit 5 of *<span class="register">IX</span>+6.</td>
+<td class="comment-1" rowspan="1">Set the "taking a step" bit in Trashman's frame.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37691"></span>
+<div class="comments">
+<div class="paragraph">
+Move Trashman, by erasing the old frame and drawing the new one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Redraw_Trashman</td>
 <td class="address-2"><span id="37691"></span>37691</td>
 <td class="instruction">LD IX,29184</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="24576.html#29184">29184</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at Trashman's state: <a href="24576.html#29184">Trashman_State</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37695"></span>37695</td>
 <td class="instruction">LD BC,(39354)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="39273.html#39354">39354</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at Trashman's sprites, using *<a href="39331.html#39354">Trashman_Sprites</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37699"></span>37699</td>
-<td class="instruction">CALL <a href="37891.html">37891</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37891.html">37891</a>.</td>
+<td class="instruction">CALL <a href="37891.html">Erase_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37891.html">Erase_Character</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="37702"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="37488.html">37488</a>.
+This entry point is used by the routine at <a href="37488.html">Play_SubGame</a>.
+</div>
+<div class="paragraph">
+Draw Trashman's new frame at the new position.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Draw_Trashman</td>
 <td class="address-2"><span id="37702"></span>37702</td>
 <td class="instruction">LD A,(29190)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*29190.</td>
+<td class="comment-1" rowspan="1">Fetch Trashman's frame from *<a href="24576.html#29190">Trashman_Frame</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37705"></span>37705</td>
 <td class="instruction">LD IX,(39354)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="39273.html#39354">39354</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at Trashman's sprites, using *<a href="39331.html#39354">Trashman_Sprites</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37709"></span>37709</td>
-<td class="instruction">CALL <a href="38342.html">38342</a></td>
-<td class="comment-1" rowspan="1">Call <a href="38342.html">38342</a>.</td>
+<td class="instruction">CALL <a href="38342.html">Build_Sprite</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38342.html">Build_Sprite</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37712"></span>37712</td>
 <td class="instruction">LD IX,29184</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="24576.html#29184">29184</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at Trashman's state: <a href="24576.html#29184">Trashman_State</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37716"></span>37716</td>
 <td class="instruction">LD BC,(39354)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="39273.html#39354">39354</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at Trashman's sprites, using *<a href="39331.html#39354">Trashman_Sprites</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37720"></span>37720</td>
-<td class="instruction">CALL <a href="37918.html">37918</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37918.html">37918</a>.</td>
+<td class="instruction">CALL <a href="37918.html">Draw_Character</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37918.html">Draw_Character</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37723"></span>37723</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37724"></span>
+<div class="comments">
+<div class="paragraph">
+Pick up the rubbish.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_Trashman_PickUp</td>
 <td class="address-2"><span id="37724"></span>37724</td>
 <td class="instruction">SET 6,(IX+6)</td>
-<td class="comment-1" rowspan="1">Set bit 6 of *<span class="register">IX</span>+6.</td>
+<td class="comment-1" rowspan="1">Set the "bending down" bit in Trashman's frame.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37728"></span>37728</td>
-<td class="instruction">CALL <a href="37789.html">37789</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37789.html">37789</a>.</td>
+<td class="instruction">CALL <a href="37789.html">Collect_Rubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37789.html">Collect_Rubbish</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37731"></span>37731</td>
 <td class="instruction">LD DE,29192</td>
-<td class="comment-1" rowspan="2">Write 29192 to *<a href="39273.html#39352">39352</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="24576.html#29192">Trashman_SpriteCells</a> to *<a href="39331.html#39352">SpriteCells_Pointer</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37734"></span>37734</td>
 <td class="instruction">LD (39352),DE</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37738"></span>37738</td>
-<td class="instruction">JR <a href="37573.html#37691">37691</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="37573.html#37691">37691</a>.</td>
+<td class="instruction">JR <a href="37573.html#37691">Redraw_Trashman</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="37573.html#37691">Redraw_Trashman</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37740"></span>
+<div class="comments">
+<div class="paragraph">
+Read the controls, and leave Trashman alone if nothing is pressed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Read_TrashmanControls</td>
 <td class="address-2"><span id="37740"></span>37740</td>
 <td class="instruction">CALL <a href="34279.html">Handler_Controls</a></td>
 <td class="comment-1" rowspan="1">Call <a href="34279.html">Handler_Controls</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37743"></span>37743</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3">Return if <span class="register">E</span> is not equal to 40.</td>
+<td class="comment-1" rowspan="3">Return if there was any input.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37744"></span>37744</td>
 <td class="instruction">CP 40</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37746"></span>37746</td>
 <td class="instruction">RET NZ</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37747"></span>37747</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Discard the return address, to return from <a href="37573.html">Handler_Trashman</a> instead.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="37748"></span>37748</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -467,8 +633,8 @@ Next: <a href="37749.html">37749</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/92C5.html">Switch to hexadecimal</a>.</div>

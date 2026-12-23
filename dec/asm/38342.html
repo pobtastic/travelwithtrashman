@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -93,156 +93,194 @@ Next: <a href="38404.html">38404</a>
 </td>
 </tr>
 </table>
-<div class="description">38342: Routine at 95C6</div>
+<div class="description">38342: Build Sprite</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="37414.html">37414</a>, <a href="37573.html">37573</a>, <a href="38754.html">38754</a>, <a href="38871.html">38871</a> and <a href="39206.html">39206</a>.
+Used by the routines at <a href="37414.html">Draw_ScenerySprites</a>, <a href="37573.html">Handler_Trashman</a>, <a href="38754.html">Drop_Rubbish</a>, <a href="38926.html">Handler_FallingRubbish</a> and <a href="39206.html">Redraw_Character</a>.
+</div>
+<div class="paragraph">
+Fills in the sprite cells for one frame of a sprite. The layout of a sprite cell is described at <a href="24576.html">ShadowBuffer</a>, and a sprite definition at <a href="37959.html">Process_SpriteCells</a>.
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Frame (offset to the sprite definition)</td>
+</tr>
+<tr>
+<td class="register">IX</td>
+<td class="register-desc">Pointer to the sprite definitions</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Build_Sprite</td>
 <td class="address-2"><span id="38342"></span>38342</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="3">Move to the sprite definition for this frame.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38343"></span>38343</td>
 <td class="instruction">LD D,0</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=0.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38345"></span>38345</td>
 <td class="instruction">ADD IX,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38347"></span>38347</td>
 <td class="instruction">LD B,(IX+2)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=*<span class="register">IX</span>+2.</td>
+<td class="comment-1" rowspan="2">Fetch the width and the height.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38350"></span>38350</td>
 <td class="instruction">LD C,(IX+3)</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=*<span class="register">IX</span>+3.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38353"></span>38353</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=0.</td>
+<td class="comment-1" rowspan="1">Start from zero.</td>
 </tr>
 <tr>
+<td class="asm-label">Build_Sprite_CountCells</td>
 <td class="address-2"><span id="38355"></span>38355</td>
 <td class="instruction">ADD A,C</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">C</span>.</td>
+<td class="comment-1" rowspan="1">Add the height.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38356"></span>38356</td>
-<td class="instruction">DJNZ <a href="38342.html#38355">38355</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="38342.html#38355">38355</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="38342.html#38355">Build_Sprite_CountCells</a></td>
+<td class="comment-1" rowspan="1">Decrease the width by one and loop back to <a href="38342.html#38355">Build_Sprite_CountCells</a> until it is zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38358"></span>38358</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the number of cells in <span class="register">B</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38359"></span>38359</td>
 <td class="instruction">LD A,(39338)</td>
-<td class="comment-1" rowspan="2"><span class="register">C</span>=*<a href="39273.html#39338">39338</a>.</td>
+<td class="comment-1" rowspan="2">Fetch the attribute from *<a href="39331.html#39338">Sprite_Attribute</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38362"></span>38362</td>
 <td class="instruction">LD C,A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38363"></span>38363</td>
 <td class="instruction">LD L,(IX+0)</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=*<span class="register">IX</span>+0.</td>
+<td class="comment-1" rowspan="2">Fetch the graphics address.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38366"></span>38366</td>
 <td class="instruction">LD H,(IX+1)</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=*<span class="register">IX</span>+1.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38369"></span>38369</td>
 <td class="instruction">LD E,(IX+4)</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=*<span class="register">IX</span>+4.</td>
+<td class="comment-1" rowspan="2">Fetch the address of the flags and priority bytes.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38372"></span>38372</td>
 <td class="instruction">LD D,(IX+5)</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=*<span class="register">IX</span>+5.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38375"></span>38375</td>
 <td class="instruction">LD IX,(39352)</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="39273.html#39352">39352</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the sprite cells, using *<a href="39331.html#39352">SpriteCells_Pointer</a>.</td>
 </tr>
 <tr>
+<td class="asm-label">Build_Sprite_Loop</td>
 <td class="address-2"><span id="38379"></span>38379</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the cell counter and the attribute on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38380"></span>38380</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="2">Write the flags and the priority to the sprite cell.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38381"></span>38381</td>
 <td class="instruction">LD (IX+1),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">IX</span>+1.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38384"></span>38384</td>
 <td class="instruction">LD (IX+2),L</td>
-<td class="comment-1" rowspan="1">Write <span class="register">L</span> to *<span class="register">IX</span>+2.</td>
+<td class="comment-1" rowspan="2">Write the graphic address to the sprite cell.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38387"></span>38387</td>
 <td class="instruction">LD (IX+3),H</td>
-<td class="comment-1" rowspan="1">Write <span class="register">H</span> to *<span class="register">IX</span>+3.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38390"></span>38390</td>
 <td class="instruction">LD (IX+4),C</td>
-<td class="comment-1" rowspan="1">Write <span class="register">C</span> to *<span class="register">IX</span>+4.</td>
+<td class="comment-1" rowspan="1">Write the attribute to the sprite cell.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38393"></span>38393</td>
 <td class="instruction">LD BC,8</td>
-<td class="comment-1" rowspan="2"><span class="register">IX</span>+=0008.</td>
+<td class="comment-1" rowspan="2">Move to the next sprite cell.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38396"></span>38396</td>
 <td class="instruction">ADD IX,BC</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38398"></span>38398</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=0008.</td>
+<td class="comment-1" rowspan="1">Move to the next graphic.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38399"></span>38399</td>
 <td class="instruction">INC DE</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">DE</span> by one.</td>
+<td class="comment-1" rowspan="1">Move to the next flags and priority byte.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38400"></span>38400</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the cell counter and the attribute from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38401"></span>38401</td>
-<td class="instruction">DJNZ <a href="38342.html#38379">38379</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="38342.html#38379">38379</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="38342.html#38379">Build_Sprite_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the cell counter by one and loop back to <a href="38342.html#38379">Build_Sprite_Loop</a> until all of the cells are done.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="38403"></span>38403</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -260,8 +298,8 @@ Next: <a href="38404.html">38404</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/95C6.html">Switch to hexadecimal</a>.</div>

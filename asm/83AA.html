@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -125,13 +125,13 @@ Prints "Select controls".
 <td class="asm-label">GameMenu</td>
 <td class="address-2"><span id="83aa"></span>83AA</td>
 <td class="instruction">LD HL,$8B31</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="8B31.html">Messaging_SelectControls</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="8B31.html">Messaging_SelectControls</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="83ad"></span>83AD</td>
 <td class="instruction">LD DE,$504B</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=504B (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 504B (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -143,7 +143,7 @@ Prints "Select controls".
 <td class="asm-label"></td>
 <td class="address-1"><span id="83b3"></span>83B3</td>
 <td class="instruction">LD HL,$506B</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=506B (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at where to draw the underline: 506B (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -170,13 +170,13 @@ Prints "1 User defined keys".
 <td class="asm-label"></td>
 <td class="address-1"><span id="83bb"></span>83BB</td>
 <td class="instruction">LD HL,$8B40</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="8B31.html#8b40">Messaging_UserDefinedKeys</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="8B31.html#8b40">Messaging_UserDefinedKeys</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="83be"></span>83BE</td>
 <td class="instruction">LD DE,$5089</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=5089 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 5089 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -198,13 +198,13 @@ Prints "2 Kempston joystick".
 <td class="asm-label"></td>
 <td class="address-1"><span id="83c4"></span>83C4</td>
 <td class="instruction">LD HL,$8B53</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="8B31.html#8b53">Messaging_KempstonJoystick</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="8B31.html#8b53">Messaging_KempstonJoystick</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="83c7"></span>83C7</td>
 <td class="instruction">LD DE,$50A9</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=50A9 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 50A9 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -226,13 +226,13 @@ Prints "3 Interface 2".
 <td class="asm-label"></td>
 <td class="address-1"><span id="83cd"></span>83CD</td>
 <td class="instruction">LD HL,$8B66</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="8B31.html#8b66">Messaging_Interface2</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="8B31.html#8b66">Messaging_Interface2</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="83d0"></span>83D0</td>
 <td class="instruction">LD DE,$50C9</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=50C9 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 50C9 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -254,13 +254,13 @@ Prints "4 Cursor key type J/S".
 <td class="asm-label"></td>
 <td class="address-1"><span id="83d6"></span>83D6</td>
 <td class="instruction">LD HL,$8B73</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="8B31.html#8b73">Messaging_CursorKeys</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="8B31.html#8b73">Messaging_CursorKeys</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="83d9"></span>83D9</td>
 <td class="instruction">LD DE,$50E9</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=50E9 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 50E9 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -273,7 +273,7 @@ Prints "4 Cursor key type J/S".
 <span id="83df"></span>
 <div class="comments">
 <div class="paragraph">
-Handle retrieving the players input.
+Handle retrieving the player's input.
 </div>
 </div>
 </td>
@@ -330,12 +330,12 @@ Handle retrieving the players input.
 <td class="asm-label"></td>
 <td class="address-1"><span id="83ea"></span>83EA</td>
 <td class="instruction">LD B,$05</td>
-<td class="comment-1" rowspan="2">Call <a href="8055.html">8055</a> with a count of 05.</td>
+<td class="comment-1" rowspan="2">Call <a href="8055.html">WaitWhileUpdatingMap</a> with a count of 05.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="83ec"></span>83EC</td>
-<td class="instruction">CALL <a href="8055.html">$8055</a></td>
+<td class="instruction">CALL <a href="8055.html">WaitWhileUpdatingMap</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -348,7 +348,7 @@ Handle retrieving the players input.
 <span id="83f1"></span>
 <div class="comments">
 <div class="paragraph">
-Process the players input.
+Process the player's input.
 </div>
 </div>
 </td>
@@ -357,7 +357,7 @@ Process the players input.
 <td class="asm-label">GameMenu_HandleInput</td>
 <td class="address-2"><span id="83f1"></span>83F1</td>
 <td class="instruction">CP $FE</td>
-<td class="comment-1" rowspan="2">Jump to <a href="83AA.html#841c">SetUserDefinedKeys</a> if <span class="register">A</span> is equal to FE.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="83AA.html#841c">SetUserDefinedKeys</a> if "1" was pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -378,13 +378,13 @@ Was Kempston joystick selected?
 <td class="asm-label"></td>
 <td class="address-1"><span id="83f5"></span>83F5</td>
 <td class="instruction">LD HL,$8E55</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="8E55.html">KeyMap_Kempston</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the Kempston joystick controls: <a href="8E55.html">KeyMap_Kempston</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="83f8"></span>83F8</td>
 <td class="instruction">CP $FD</td>
-<td class="comment-1" rowspan="2">Jump to <a href="83AA.html#8418">SetKempstonJoystick</a> if <span class="register">A</span> is equal to FD.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="83AA.html#8418">SetKempstonJoystick</a> if "2" was pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -405,13 +405,13 @@ Was Interface 2 joystick selected?
 <td class="asm-label"></td>
 <td class="address-1"><span id="83fc"></span>83FC</td>
 <td class="instruction">LD HL,$8E64</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="8E64.html">KeyMap_Interface2</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the Interface 2 joystick controls: <a href="8E64.html">KeyMap_Interface2</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="83ff"></span>83FF</td>
 <td class="instruction">CP $FB</td>
-<td class="comment-1" rowspan="2">Jump to <a href="83AA.html#840a">SetNoOperation</a> if <span class="register">A</span> is equal to FB.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="83AA.html#840a">SetNoOperation</a> if "3" was pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -432,13 +432,13 @@ Was the Cursor joystick selected?
 <td class="asm-label"></td>
 <td class="address-1"><span id="8403"></span>8403</td>
 <td class="instruction">LD HL,$8E73</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="8E73.html">KeyMap_CursorKeys</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the cursor joystick controls: <a href="8E73.html">KeyMap_CursorKeys</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8406"></span>8406</td>
 <td class="instruction">CP $F7</td>
-<td class="comment-1" rowspan="2">Jump back to <a href="83AA.html#83df">GameMenu_InputLoop</a> if the cursor joystick was not selected.</td>
+<td class="comment-1" rowspan="2">Jump back to <a href="83AA.html#83df">GameMenu_InputLoop</a> if anything other than "4" was pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -450,7 +450,7 @@ Was the Cursor joystick selected?
 <span id="840a"></span>
 <div class="comments">
 <div class="paragraph">
-Self-modifying code. See; <a href="85E7.html#85f4">HandleControlBits</a>.
+Self-modifying code; see <a href="85E7.html#85f4">HandleControlBits</a>.
 </div>
 </div>
 </td>
@@ -459,7 +459,17 @@ Self-modifying code. See; <a href="85E7.html#85f4">HandleControlBits</a>.
 <td class="asm-label">SetNoOperation</td>
 <td class="address-2"><span id="840a"></span>840A</td>
 <td class="instruction">LD A,$00</td>
-<td class="comment-1" rowspan="1">Write 00 (NOP) to *<a href="85E7.html#85f4">HandleControlBits</a>.</td>
+<td class="comment-1" rowspan="1">Use 00 (NOP) as the instruction to write to *<a href="85E7.html#85f4">HandleControlBits</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="840c"></span>
+<div class="comments">
+<div class="paragraph">
+Use this instruction, and copy the keys for this type of control.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">SetActiveKeyMap</td>
@@ -494,7 +504,7 @@ Self-modifying code. See; <a href="85E7.html#85f4">HandleControlBits</a>.
 <span id="8418"></span>
 <div class="comments">
 <div class="paragraph">
-Self-modifying code. See; <a href="85E7.html#85f4">HandleControlBits</a>.
+Self-modifying code; see <a href="85E7.html#85f4">HandleControlBits</a>.
 </div>
 <div class="paragraph">
 Invert the bits in the controls routine.
@@ -506,7 +516,7 @@ Invert the bits in the controls routine.
 <td class="asm-label">SetKempstonJoystick</td>
 <td class="address-2"><span id="8418"></span>8418</td>
 <td class="instruction">LD A,$2F</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=2F (CPL) to *<a href="85E7.html#85f4">HandleControlBits</a>.</td>
+<td class="comment-1" rowspan="1">Use 2F (CPL) as the instruction to write to *<a href="85E7.html#85f4">HandleControlBits</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -519,7 +529,7 @@ Invert the bits in the controls routine.
 <span id="841c"></span>
 <div class="comments">
 <div class="paragraph">
-Self-modifying code. See; <a href="85E7.html#85f4">HandleControlBits</a>.
+Self-modifying code; see <a href="85E7.html#85f4">HandleControlBits</a>.
 </div>
 </div>
 </td>
@@ -555,13 +565,13 @@ Prints "Please select ".
 <td class="asm-label"></td>
 <td class="address-1"><span id="8424"></span>8424</td>
 <td class="instruction">LD HL,$8B88</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="8B88.html">Messaging_PleaseSelectKeys</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="8B88.html">Messaging_PleaseSelectKeys</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8427"></span>8427</td>
 <td class="instruction">LD DE,$50A7</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=50A7 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 50A7 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -586,7 +596,7 @@ Using &quot;right key&quot;, &quot;down key&quot;, &quot;left key&quot;, &quot;u
 <td class="asm-label"></td>
 <td class="address-1"><span id="842d"></span>842D</td>
 <td class="instruction">LD HL,$8B96</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="8B88.html#8b96">Messaging_RedefineKeys_Right</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the first message: <a href="8B88.html#8b96">Messaging_RedefineKeys_Right</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -598,7 +608,7 @@ Using &quot;right key&quot;, &quot;down key&quot;, &quot;left key&quot;, &quot;u
 <td class="asm-label"></td>
 <td class="address-1"><span id="8432"></span>8432</td>
 <td class="instruction">LD IX,$EFE0</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="EFE0.html">ActiveKeyMap</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active controls: <a href="EFE0.html">ActiveKeyMap</a>.</td>
 </tr>
 <tr>
 <td class="asm-label">SetKeys_Loop</td>
@@ -615,7 +625,7 @@ Using &quot;right key&quot;, &quot;down key&quot;, &quot;left key&quot;, &quot;u
 <td class="asm-label"></td>
 <td class="address-1"><span id="8439"></span>8439</td>
 <td class="instruction">LD DE,$50B5</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=50B5 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 50B5 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -630,27 +640,43 @@ Using &quot;right key&quot;, &quot;down key&quot;, &quot;left key&quot;, &quot;u
 <td class="comment-1" rowspan="1">Stash the messaging pointer on the stack.</td>
 </tr>
 <tr>
-<td class="asm-label">GameMenu_0</td>
-<td class="address-2"><span id="8440"></span>8440</td>
-<td class="instruction">CALL <a href="8479.html">PauseCheck</a></td>
-<td class="comment-1" rowspan="1">Call <a href="8479.html">PauseCheck</a>.</td>
+<td class="routine-comment" colspan="5">
+<span id="8440"></span>
+<div class="comments">
+<div class="paragraph">
+Wait for a single key to be pressed.
+</div>
+</div>
+</td>
 </tr>
 <tr>
-<td class="asm-label">GameMenu_1</td>
+<td class="asm-label">SetKeys_WaitForRelease</td>
+<td class="address-2"><span id="8440"></span>8440</td>
+<td class="instruction">CALL <a href="8479.html">WaitForKeyRelease</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8479.html">WaitForKeyRelease</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">SetKeys_WaitForKey</td>
 <td class="address-2"><span id="8443"></span>8443</td>
 <td class="instruction">LD B,$05</td>
-<td class="comment-1" rowspan="2">Call <a href="8055.html">8055</a> with a count of 05.</td>
+<td class="comment-1" rowspan="2">Call <a href="8055.html">WaitWhileUpdatingMap</a> with a count of 05.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8445"></span>8445</td>
-<td class="instruction">CALL <a href="8055.html">$8055</a></td>
+<td class="instruction">CALL <a href="8055.html">WaitWhileUpdatingMap</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8448"></span>8448</td>
 <td class="instruction">LD BC,$FEFE</td>
-<td class="comment-1" rowspan="2">Read from the keyboard; <table class="default">
+<td class="comment-1" rowspan="1">Start with the first keyboard half-row.</td>
+</tr>
+<tr>
+<td class="asm-label">SetKeys_ReadKeyboard_Loop</td>
+<td class="address-2"><span id="844b"></span>844B</td>
+<td class="instruction">IN A,(C)</td>
+<td class="comment-1" rowspan="1">Read from the keyboard; <table class="default">
 <tr>
 <th colspan="1" rowspan="2">Port Number</th>
 <th colspan="5" rowspan="1">Bit</th>
@@ -670,12 +696,63 @@ Using &quot;right key&quot;, &quot;down key&quot;, &quot;left key&quot;, &quot;u
 <td class="centre" colspan="1" rowspan="1">C</td>
 <td class="centre" colspan="1" rowspan="1">V</td>
 </tr>
-</table></td>
+<tr>
+<td class="centre" colspan="1" rowspan="1">FD</td>
+<td class="centre" colspan="1" rowspan="1">A</td>
+<td class="centre" colspan="1" rowspan="1">S</td>
+<td class="centre" colspan="1" rowspan="1">D</td>
+<td class="centre" colspan="1" rowspan="1">F</td>
+<td class="centre" colspan="1" rowspan="1">G</td>
 </tr>
 <tr>
-<td class="asm-label">GameMenu_2</td>
-<td class="address-2"><span id="844b"></span>844B</td>
-<td class="instruction">IN A,(C)</td>
+<td class="centre" colspan="1" rowspan="1">FB</td>
+<td class="centre" colspan="1" rowspan="1">Q</td>
+<td class="centre" colspan="1" rowspan="1">W</td>
+<td class="centre" colspan="1" rowspan="1">E</td>
+<td class="centre" colspan="1" rowspan="1">R</td>
+<td class="centre" colspan="1" rowspan="1">T</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">F7</td>
+<td class="centre" colspan="1" rowspan="1">1</td>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="centre" colspan="1" rowspan="1">3</td>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="centre" colspan="1" rowspan="1">5</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">EF</td>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="centre" colspan="1" rowspan="1">9</td>
+<td class="centre" colspan="1" rowspan="1">8</td>
+<td class="centre" colspan="1" rowspan="1">7</td>
+<td class="centre" colspan="1" rowspan="1">6</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">DF</td>
+<td class="centre" colspan="1" rowspan="1">P</td>
+<td class="centre" colspan="1" rowspan="1">O</td>
+<td class="centre" colspan="1" rowspan="1">I</td>
+<td class="centre" colspan="1" rowspan="1">U</td>
+<td class="centre" colspan="1" rowspan="1">Y</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">BF</td>
+<td class="centre" colspan="1" rowspan="1">ENTER</td>
+<td class="centre" colspan="1" rowspan="1">L</td>
+<td class="centre" colspan="1" rowspan="1">K</td>
+<td class="centre" colspan="1" rowspan="1">J</td>
+<td class="centre" colspan="1" rowspan="1">H</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">7F</td>
+<td class="centre" colspan="1" rowspan="1">SPACE</td>
+<td class="centre" colspan="1" rowspan="1">FULL-STOP</td>
+<td class="centre" colspan="1" rowspan="1">M</td>
+<td class="centre" colspan="1" rowspan="1">N</td>
+<td class="centre" colspan="1" rowspan="1">B</td>
+</tr>
+</table></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -687,12 +764,12 @@ Using &quot;right key&quot;, &quot;down key&quot;, &quot;left key&quot;, &quot;u
 <td class="asm-label"></td>
 <td class="address-1"><span id="844f"></span>844F</td>
 <td class="instruction">CP $FF</td>
-<td class="comment-1" rowspan="2">Jump to <a href="83AA.html#8459">GameMenu_3</a> if any of the keys have been pressed.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="83AA.html#8459">SetKeys_KeyPressed</a> if any of the keys have been pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8451"></span>8451</td>
-<td class="instruction">JR NZ,<a href="83AA.html#8459">GameMenu_3</a></td>
+<td class="instruction">JR NZ,<a href="83AA.html#8459">SetKeys_KeyPressed</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -703,17 +780,27 @@ Using &quot;right key&quot;, &quot;down key&quot;, &quot;left key&quot;, &quot;u
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8455"></span>8455</td>
-<td class="instruction">JR C,<a href="83AA.html#844b">GameMenu_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="83AA.html#844b">GameMenu_2</a> if <span class="register">A</span> is lower.</td>
+<td class="instruction">JR C,<a href="83AA.html#844b">SetKeys_ReadKeyboard_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="83AA.html#844b">SetKeys_ReadKeyboard_Loop</a> until all eight keyboard half-rows have been read.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8457"></span>8457</td>
-<td class="instruction">JR <a href="83AA.html#8443">GameMenu_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="83AA.html#8443">GameMenu_1</a>.</td>
+<td class="instruction">JR <a href="83AA.html#8443">SetKeys_WaitForKey</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="83AA.html#8443">SetKeys_WaitForKey</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">GameMenu_3</td>
+<td class="routine-comment" colspan="5">
+<span id="8459"></span>
+<div class="comments">
+<div class="paragraph">
+A key was pressed, so work out which one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">SetKeys_KeyPressed</td>
 <td class="address-2"><span id="8459"></span>8459</td>
 <td class="instruction">CPL</td>
 <td class="comment-1" rowspan="1">Invert the bits in <span class="register">A</span>.</td>
@@ -728,30 +815,30 @@ Using &quot;right key&quot;, &quot;down key&quot;, &quot;left key&quot;, &quot;u
 <td class="asm-label"></td>
 <td class="address-1"><span id="845c"></span>845C</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Store the bits of the pressed keys in <span class="register">E</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">GameMenu_4</td>
+<td class="asm-label">SetKeys_FindKey_Loop</td>
 <td class="address-2"><span id="845d"></span>845D</td>
 <td class="instruction">RRA</td>
-<td class="comment-1" rowspan="1">RRA.</td>
+<td class="comment-1" rowspan="1">Rotate the next key into the carry flag.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="845e"></span>845E</td>
-<td class="instruction">JR NC,<a href="83AA.html#845d">GameMenu_4</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="83AA.html#845d">GameMenu_4</a> if <span class="register">A</span> is higher.</td>
+<td class="instruction">JR NC,<a href="83AA.html#845d">SetKeys_FindKey_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="83AA.html#845d">SetKeys_FindKey_Loop</a> if the bit rotated out of <span class="register">A</span> was not set.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8460"></span>8460</td>
 <td class="instruction">CP $00</td>
-<td class="comment-1" rowspan="2">Jump to <a href="83AA.html#8440">GameMenu_0</a> if <span class="register">A</span> is not equal to 00.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="83AA.html#8440">SetKeys_WaitForRelease</a> if another key in this half-row is being pressed too.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8462"></span>8462</td>
-<td class="instruction">JR NZ,<a href="83AA.html#8440">GameMenu_0</a></td>
+<td class="instruction">JR NZ,<a href="83AA.html#8440">SetKeys_WaitForRelease</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -822,8 +909,8 @@ Next: <a href="8479.html">8479</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1984 New Generation Software<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly (work in progress) 20261223</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/33706.html">Switch to decimal</a>.</div>
