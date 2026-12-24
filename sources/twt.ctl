@@ -8,22 +8,23 @@
 > $4000 @expand=#DEF(#POKE()(anchor,text) #LINK(Pokes#$anchor)($text))
 > $4000 @set-handle-unsupported-macros=1
 b $4000 Loading Screen
+@ $4000 label=Loading
+D $4000 The screen shown while the game loads, and the memory which follows it.
 N $4000 #UDGTABLE
 . { =h Travel With Trashman Loading Screen. }
 . { #SCR$02(loading) }
 . UDGTABLE#
-@ $4000 label=Loading
   $4000,$1800,$20 Pixels.
   $5800,$0300,$20 Attributes.
   $5B00,$0100,$08 Copied into place by #R$5C92.
   $5C00,$92,$08
 
 > $5C92 @org
-c $5C92 Game Entry Point
-@ $5C92 label=GameEntryPoint
+c $5C92 Start Game
+@ $5C92 label=Start_Game
 D $5C92 The loader runs from the last page of memory, so what belongs there is
 . loaded at #N$5B00 instead. This copies it into place, over the loader.
-  $5C92,$0B Copy #N$0100 bytes from #N$5B00 to #N$FF00.
+  $5C92,$0B Copy #N$0100 bytes from #N$5B00 to #R$FF00(#N$FF00).
   $5C9D,$03 Jump to #R$8003.
 
 u $5CA0
@@ -118,17 +119,17 @@ W $7204,$02
 N $7239 The use of everything from here onwards depends on the sub-game.
 . #TABLE(default,centre,centre,centre)
 . { =h Location | =h Address | =h Use }
-. { Paris | #N$7239 | Pointer to the rubbish list entry being moved }
-. { Munich | #N$7239 | Delay before the drinkers change }
-. { Munich | #N$723A | Set while a group is drinking }
-. { Munich | #N$723C | Pointer to the group which is drinking }
-. { Hong Kong | #N$7239 | Pointer to the dragon row being moved }
-. { Hong Kong | #N$723B | Column for the dragon }
-. { Alice Springs | #N$7239 | Pointer to the shearer being moved }
-. { Alice Springs | #N$723B | Pointer to the sheep being moved }
-. { Kanyu | #N$7239 | Which pounding frame is shown }
-. { Kanyu | #N$723A | Delay before the pounding frame changes }
-. { Kanyu | #N$723B | Delay before someone lowers their arms }
+. { Paris | #R$7239(#N$7239) | Pointer to the rubbish list entry being moved }
+. { Munich | #R$7239(#N$7239) | Delay before the drinkers change }
+. { Munich | #R$723A(#N$723A) | Set while a group is drinking }
+. { Munich | #R$723C(#N$723C) | Pointer to the group which is drinking }
+. { Hong Kong | #R$7239(#N$7239) | Pointer to the dragon row being moved }
+. { Hong Kong | #R$723B(#N$723B) | Column for the dragon }
+. { Alice Springs | #R$7239(#N$7239) | Pointer to the shearer being moved }
+. { Alice Springs | #R$723B(#N$723B) | Pointer to the sheep being moved }
+. { Kanyu | #R$7239(#N$7239) | Which pounding frame is shown }
+. { Kanyu | #R$723A(#N$723A) | Delay before the pounding frame changes }
+. { Kanyu | #R$723B(#N$723B) | Delay before someone lowers their arms }
 . TABLE#
 @ $7239 label=SubGame_Workspace
   $7239,$01
@@ -157,38 +158,38 @@ W $72B2,$02 In Madrid, the other graphic for the bull's feet.
 
 u $7800
 
-g $7801 Flightpath Counters And Directions
-@ $7801 label=Flightpath_Counters
+g $7801 Flight Path Counters And Directions
+@ $7801 label=FlightPath_Counters
 D $7801 The line-drawing counters and the step to take along each axis. Used
 . by the routine at #R$899C.
 B $7801,$01 X counter.
 B $7802,$01 Y counter.
-@ $7803 label=Flightpath_Directions
+@ $7803 label=FlightPath_Directions
 B $7803,$01 X direction (#N$01 or #N$FF).
 B $7804,$01 Y direction (#N$01 or #N$FF).
 
 g $7805 Current Location Co-ordinates
-@ $7805 label=CurrentLocationCoordinates
+@ $7805 label=CurrentLocation_Coordinates
 D $7805 The map position of the player. Used by the routines at #R$8666 and
 . #R$899C.
 B $7805,$02
 
 g $7807 Destination Location Co-ordinates
-@ $7807 label=DestinationLocationCoordinates
+@ $7807 label=DestinationLocation_Coordinates
 D $7807 The map position which the player is flying to. Used by the routines at
 . #R$8749 and #R$896C.
 B $7807,$02
 
-g $7809 Flightpath Distances
-@ $7809 label=Flightpath_X_Distance
+g $7809 Flight Path Distances
+@ $7809 label=FlightPath_X_Distance
 D $7809 Used by the routine at #R$899C.
 B $7809,$01 The distance between the locations along the X axis.
-@ $780A label=Flightpath_Y_Distance
+@ $780A label=FlightPath_Y_Distance
 B $780A,$01 The distance between the locations along the Y axis.
 B $780B,$06
 
 g $7811 Temporary Screen Location
-@ $7811 label=TemporaryScreenLocation
+@ $7811 label=Temporary_ScreenLocation
 D $7811 Used by the routines at #R$8666 and #R$8749.
 B $7811,$01
 
@@ -198,8 +199,8 @@ D $7812 The number of characters left to scroll onto the screen. Used by the
 . routine at #R$81D4.
 B $7812,$01
 
-g $7813 Pointer Current Ticker Character
-@ $7813 label=TickerCharacter_Pointer
+g $7813 Pointer: Ticker Character
+@ $7813 label=Pointer_TickerCharacter
 D $7813 Used by the routine at #R$81D4.
 W $7813,$02
 
@@ -250,26 +251,30 @@ D $7E00 Holds every piece of rubbish in the playarea during a sub-game. Each
 . #R$9762.
 B $7E00,$0203,$0A
 
-c $8003 Game Loop
-@ $8003 label=GameInitialise
+c $8003 Initialise Game
+@ $8003 label=Initialise_Game
+D $8003 The start of the game. This shows the world map and the menu, then runs
+. the main loop.
   $8003,$03 Call #R$8146.
 N $8006 #HTML(#AUDIO0(tune.wav)(#INCLUDE(Tune)))
   $8006,$05 Write #N$01 to *#R$EFFF.
-@ $800B label=RestartGame
+N $800B Pressing "SPACE" while the map is on the screen comes back here, so the
+. stack has to be reset.
+@ $800B label=Restart_Game
   $800B,$04 Set the stack pointer from *#SKOOLKID$5C4B(VARS).
 N $800F Show the menu, for choosing the controls.
-@ $800F label=ShowMenu
+@ $800F label=Show_Menu
   $800F,$03 Call #R$8A61.
   $8012,$06 Write *#R$8E84 to *#R$7805.
   $8018,$08 Write #N$00 to: #LIST { *#R$EFFA } { *#R$EFFB } LIST#
   $8020,$03 Call #R$83AA.
   $8023,$03 Call #R$84D5.
 N $8026 Start a new game, using the same controls as before.
-@ $8026 label=NewGame
+@ $8026 label=Start_NewGame
   $8026,$03 Call #R$849D.
   $8029,$03 Call #R$803A.
 N $802C The main loop. Each time around is one turn for one player.
-@ $802C label=GameLoop
+@ $802C label=Game_Loop
   $802C,$03 Call #R$8600.
   $802F,$03 Call #R$8666.
   $8032,$03 Call #R$8749.
@@ -278,8 +283,9 @@ N $802C The main loop. Each time around is one turn for one player.
 
 c $803A Initialise Location States
 @ $803A label=Initialise_LocationStates
+D $803A Marks every location as not visited, ready for a new game.
 N $803A Start with Madrid, as it's the first location in the table Trashman can
-. travel to (London doesn't count, that's the first game!)
+. travel to (London doesn't count, that's the first game!).
   $803A,$03 Set a pointer in #REGhl for the first location state: #R$8EAA.
   $803D,$03 Set #N($0011,$04,$04) in #REGde, which is the count of data before
 . the location name starts. The location names vary in length but the data for
@@ -287,11 +293,13 @@ N $803A Start with Madrid, as it's the first location in the table Trashman can
   $8040,$02 Set a counter in #REGb of the number of locations which have a
 . playable level for Trashman (#N$0D - one less than the total which includes
 . London).
+N $8042 Bits 0 and 1 of the state are for 1UP and 2UP, so this clears it for
+. both of them.
 @ $8042 label=Initialise_LocationState
   $8042,$02 Mark this location as: "#STATE$00".
 N $8044 Keep moving forward one byte until the termination bit is found,
 . signifying the final character of the location name.
-@ $8044 label=FindEndCharacter_Loop
+@ $8044 label=Find_EndCharacter_Loop
   $8044,$01 Move forward one byte.
   $8045,$04 Jump to #R$8044 if the terminator bit is not set.
   $8049,$01 Move #REGhl to point to the next location state.
@@ -304,7 +312,7 @@ M $804C,$08 Reset all the bits in *#R$EFFB except for the 1UP/ 2UP choice.
   $8054,$01 Return.
 
 c $8055 Wait While Updating The Map
-@ $8055 label=WaitWhileUpdatingMap
+@ $8055 label=Wait_WhileUpdatingMap
 D $8055 Runs the sound, the ticker and the flashing map point for a number of
 . frames.
 R $8055 B Number of frames to wait
@@ -322,10 +330,10 @@ N $805F Update the location points once every eight frames. The current location
   $806D,$03 Call #R$8A07.
   $8070,$02 Jump to #R$8075.
 N $8072 This is the first frame of the eight.
-@ $8072 label=WaitWhileUpdatingMap_AllPoints
+@ $8072 label=Wait_WhileUpdatingMap_AllPoints
   $8072,$03 Call #R$81B3.
 N $8075 Move on to the next frame.
-@ $8075 label=WaitWhileUpdatingMap_Next
+@ $8075 label=Wait_WhileUpdatingMap_Next
   $8075,$01 Restore the frame counter from the stack.
   $8076,$02 Decrease the frame counter by one and loop back to #R$8055 until it
 . is zero.
@@ -417,6 +425,8 @@ N $80FD Work out when this note will finish.
 N $8102 Toggle the speaker at the requested pitch until the next frame.
 @ $8102 label=Sound_Tone
   $8102,$03 Point #REGhl at the delay counter: #R$EFFD.
+N $8105 The delay sets the pitch, as the speaker is only toggled when it runs
+. out.
 @ $8105 label=Sound_Tone_Loop
   $8105,$05 Return if *#SKOOLKID$5C78(FRAMES) has changed.
   $810A,$01 Decrease *#R$EFFD by one.
@@ -432,6 +442,7 @@ N $811C Make a noise by using a random delay, until the next frame.
   $811C,$02,b$01 Keep only bits 4-7, which clears the request for this noise.
   $811E,$03 Write #REGa to *#R$EFFF.
   $8121,$03 Point #REGhl at the delay counter: #R$EFFD.
+N $8124 This works like the tone above, but the delay is random each time.
 @ $8124 label=Sound_Noise_Loop
   $8124,$05 Return if *#SKOOLKID$5C78(FRAMES) has changed.
   $8129,$01 Decrease *#R$EFFD by one.
@@ -447,6 +458,8 @@ N $811C Make a noise by using a random delay, until the next frame.
 
 c $813C Handler: Debounce Space
 @ $813C label=Handler_DebounceSpace
+D $813C Goes back to the menu if "SPACE" is pressed. This is checked once every
+. frame while the map is on the screen.
   $813C,$04 Read from the keyboard;
 . #TABLE(default,centre,centre,centre,centre,centre,centre)
 . { =h,r2 Port Number | =h,c5 Bit }
@@ -458,9 +471,11 @@ c $813C Handler: Debounce Space
 
 c $8146 Print World Map
 @ $8146 label=Print_WorldMap
-N $8146 #PUSHS
-. #POKES$8C28,$50;$8C29,$4F;$8C2A,$42;$8C2B,$53;$8C2C,$54;$8C2D,$45;$8C2E,$52;$EFF2,$28;$EFF3,$8C
-. #UDGTABLE { #SIM(start=$8146,stop=$81AB)#SCR$02(world-map) } UDGTABLE# #PUSHS
+D $8146 Unpacks the world map into the shadow buffer, then copies it to the
+. screen and sets the attributes.
+N $8146 #POKES$8C28,$50;$8C29,$4F;$8C2A,$42;$8C2B,$53;$8C2C,$54
+. #POKES$8C2D,$45;$8C2E,$52;$EFF2,$28;$EFF3,$8C
+. #UDGTABLE { #SIM(start=$8146,stop=$81AB)#SCR$02(world-map) } UDGTABLE#
   $8146,$04 Point #REGix at the world map data: #R$F000.
   $814A,$03 Point #REGhl at the shadow buffer: #R$6000.
   $814D,$02 Start with #REGe as #N($FF), so that the first run is clear pixels.
@@ -516,6 +531,7 @@ N $8186 Clear the right edge of the map.
   $8189,$03 Set the row width in #REGde (#N($0020,$04,$04) bytes is one whole
 . row).
   $818C,$02 Set a counter in #REGb of the number of rows to process (#N$C0).
+N $818E Only the last pixel of each row needs to be cleared.
 @ $818E label=WorldMap_ClearEdge_Loop
   $818E,$02 Reset bit 0 of *#REGhl.
   $8190,$01 Move to the next row.
@@ -535,11 +551,14 @@ N $819E Colour the whole of the attribute buffer #COLOUR$4E.
   $81B2,$01 Return.
 
 c $81B3 Flash Location Map Points
-@ $81B3 label=FlashLocationMapPoints
+@ $81B3 label=Flash_LocationMapPoints
+D $81B3 Toggles the point on the map for every location, which makes them all
+. flash.
 N $81B3 Starting with the first location, London.
   $81B3,$04 Point #REGix at the first location: #R$8E82.
   $81B7,$02 Set a counter in #REGb for the total number of locations (#N$0E).
-@ $81B9 label=FlashLocationMapPoints_Loop
+N $81B9 Toggle the point for this location, then find the next one.
+@ $81B9 label=Flash_LocationMapPoints_Loop
   $81B9,$01 Stash the locations count on the stack.
   $81BA,$06 Load the map co-ordinates for the current location into #REGhl.
   $81C0,$03 Call #R$8A07.
@@ -548,7 +567,7 @@ N $81B3 Starting with the first location, London.
 N $81C8 All locations end with the string for the location name, so now move
 . through the string to find the terminating bit. This is necessary as the
 . location names have varying lengths.
-@ $81C8 label=CheckTerminator_Loop
+@ $81C8 label=Check_Terminator_Loop
   $81C8,$04 Is this the last character of the location name?
   $81CC,$02 Move to the next character of the location name.
   $81CE,$02 Keep jumping back to #R$81C8 until the terminating bit 7 is found.
@@ -559,15 +578,17 @@ N $81C8 All locations end with the string for the location name, so now move
 
 c $81D4 Handler: Ticker
 @ $81D4 label=Handler_Ticker
+D $81D4 Scrolls the ticker message to the left by one pixel, and fetches the
+. next character or message when it's needed.
 N $81D4 Example messaging (note, this is two frames at a time - the game is
 . smoother - plus, in the game the message starts off-screen). #PUSHS
 . #POKES($EFFA,$80);$8C30,$82;$8C31,$8E;$EFF8,$01#SIM(start=$823B,stop=$839E)
 . #FOR$01,$50||x|#SIM(start=$8059,stop=$805C)||
 . #UDGTABLE {
-.   #FOR$01,$FF||x|#SIM(start=$8059,stop=$805C)#SIM(start=$8059,stop=$805C)
-.     #SCR$02,$00,$16,$20,$01(*ticker-x)#PLOT(0,0,0)(ticker-x)
-.   ||
-.   #FRAMES#((ticker-1,$08;#FOR$02,$FF||x|ticker-x|;||))(ticker-animation)
+. #FOR$01,$FF||x|#SIM(start=$8059,stop=$805C)#SIM(start=$8059,stop=$805C)
+. #SCR$02,$00,$16,$20,$01(*ticker-x)#PLOT(0,0,0)(ticker-x)
+. ||
+. #FRAMES#((ticker-1,$08;#FOR$02,$FF||x|ticker-x|;||))(ticker-animation)
 . } UDGTABLE# #POPS
   $81D4,$06 Return if the ticker is not currently enabled.
 N $81DA Is the current character still being scrolled onto the screen?
@@ -577,7 +598,7 @@ N $81DA Is the current character still being scrolled onto the screen?
 N $81E2 Is there any more of the message left?
   $81E2,$03 Point #REGhl at the count of characters left: #R$7812.
   $81E5,$03 Decrease *#R$7812 by one and jump to #R$8207 if it is not zero.
-  $81E8,$07 Jump to #R$81FE if bit 1 ("Flightpath In-Progress") of *#R$EFFB is
+  $81E8,$07 Jump to #R$81FE if bit 1 ("Flight Path In-Progress") of *#R$EFFB is
 . set.
   $81EF,$07 Jump to #R$81FB if there are no more messages to show (*#R$EFFA is
 . zero).
@@ -600,12 +621,14 @@ N $8207 Fetch the next character of the message.
   $8214,$04 Add this to #R$F840(#N$F740), to point at the character in the font.
   $8218,$08 Copy #N($0008,$04,$04) bytes from *#REGhl to #R$7816.
 N $8220 Rotate the messaging left across the screen.
-@ $8220 label=TickerRotate
+@ $8220 label=Rotate_Ticker
   $8220,$02 Set a counter in #REGc for the lines (bytes) in a character (#N$08).
   $8222,$03 Point #REGhl at the character which is being scrolled: #R$7816.
   $8225,$03 Point #REGde at the right-hand end of the ticker, #N$50DF (screen
 . buffer).
-@ $8228 label=TickerRotate_Loop
+N $8228 Each line of the ticker takes its new pixel from the same line of the
+. waiting character.
+@ $8228 label=Rotate_Ticker_Loop
   $8228,$02 Rotate the next pixel of the character into the carry flag.
   $822A,$01 Stash the ticker address on the stack.
   $822B,$01 Move the ticker address to #REGhl, and the character pointer to
@@ -613,7 +636,8 @@ N $8220 Rotate the messaging left across the screen.
 N $822C Rotate the current line.
   $822C,$02 Set a counter in #REGb for the number of characters in a line
 . (#N$20).
-@ $822E label=TickerRotateLine_Loop
+N $822E Each character passes its leftmost pixel on to the one before it.
+@ $822E label=Rotate_TickerLine_Loop
   $822E,$02 Rotate the pixels left by one, bringing in the pixel from the right.
   $8230,$01 Move one character to the left.
   $8231,$02 Decrease the character counter by one and loop back to #R$822E until
@@ -629,14 +653,17 @@ N $822C Rotate the current line.
 
 c $823B Generate Ticker Messaging
 @ $823B label=Messaging_GenerateTicker
+D $823B Builds the next ticker message, using the bits in *#R$EFFA to decide
+. what has happened to the player.
 N $823B These examples are generated with the location being "London" so
 . obviously aren't possible to see in the actual game (given London isn't a
-. playable level - that's the first game!)
+. playable level - that's the first game!).
 N $823B Note, this isn't a complete list - as some vary with the bonus points
 . messaging:
-. #PUSHS #POKES$8C30,$82;$8C31,$8E;$EFF8,$01 #UDGTABLE(default)
+. #PUSHS #POKES$8C30,$82;$8C31,$8E;$EFF8,$01
+. #UDGTABLE(default,centre,centre)
 . { =h Bit | =h Message }
-. #FOR$01,$07(x,{ #Nx | #TICKERx(ticker-#Nx) })
+. #FOR$01,$07//x/{ #Nx | #POKES($EFFA,$01<<x)#SIM(start=$823B,stop=$839E)#FONT#($F840,attr=$4E,chars=0(#STR($7820,$01,$A0)))(ticker-#Nx) }//
 . UDGTABLE# #POPS
   $823B,$03 Call #R$835F.
 N $823E Check the game state bits in turn, until one of them needs a message.
@@ -645,7 +672,6 @@ N $8245 Player has been deported from Russia, so handle displaying the
 . messaging in the ticker.
   $8245,$02 Reset bit 2 ("Deported From Russia") in *#R$EFFA.
   $8247,$02 Reset bit 0 ("Location Cleaned Up") of *#R$EFFA.
-N $8249 Build the string in the ticker buffer.
   $8249,$06 Add ... "#STR($8CF0)" to the ticker buffer.
   $824F,$02 Set the spacing to #N$5A in #REGa.
   $8251,$08 Jump to #R$837F if the player has no bonus points.
@@ -661,7 +687,6 @@ N $8273 Player has been hit by the bull, so handle displaying the
 . messaging in the ticker.
   $8273,$02 Reset bit 3 ("Hit By The Bull") of *#R$EFFA.
   $8275,$02 Reset bit 0 ("Location Cleaned Up") of *#R$EFFA.
-N $8277 Build the string in the ticker buffer.
   $8277,$06 Add ... "#STR($8D30)" to the ticker buffer.
   $827D,$02 Set the spacing to #N$55 in #REGa.
   $827F,$08 Jump to #R$837F if the player has no bonus points.
@@ -674,7 +699,6 @@ N $829D Did the player manage to complete the sub-game?
 @ $829D label=Ticker_CheckSubGameWasSuccess
   $829D,$04 Jump to #R$82B7 if the player hasn't cleaned up the location.
   $82A1,$02 Reset bit 0 ("Location Cleaned Up") of *#R$EFFA.
-N $82A3 Build the string in the ticker buffer.
   $82A3,$06 Add ... "#STR($8D8B)" to the ticker buffer.
   $82A9,$03 Add the current location name to the ticker buffer.
   $82AC,$06 Add ... "#STR($8DA3)" to the ticker buffer.
@@ -685,7 +709,6 @@ N $82B7 As above, but also with bonus points.
 N $82BB Player has completed the sub-game and has bonus points, so handle
 . displaying the messaging in the ticker.
   $82BB,$02 Reset bit 1 ("Has Bonus Points?") of *#R$EFFA.
-N $82BD Build the string in the ticker buffer.
   $82BD,$06 Add ... "#STR($8D8B)" to the ticker buffer.
   $82C3,$03 Add the current location name to the ticker buffer.
   $82C6,$06 Add ... "#STR($8DA5)" to the ticker buffer.
@@ -699,7 +722,6 @@ N $82DA Is the player out of money and stranded in their current location?
 N $82DE Player is stranded in their current location, so handle displaying the
 . messaging in the ticker.
   $82DE,$02 Reset bit 4 ("Stranded") of *#R$EFFA.
-N $82E0 Build the string in the ticker buffer.
   $82E0,$06 Add ... "#STR($8CC3)" to the ticker buffer.
   $82E6,$03 Add the current location name to the ticker buffer.
   $82E9,$06 Add ... "#STR($8CD0)" to the ticker buffer.
@@ -710,7 +732,6 @@ N $82F4 Check for having no way to leave.
 N $82F8 The player is broke and can't afford to fly to a new destination, so
 . handle displaying this in the ticker.
   $82F8,$02 Reset bit 5 ("Can't Afford To Fly") of *#R$EFFA.
-N $82FA Build the string in the ticker buffer.
   $82FA,$06 Add ... "#STR($8CC3)" to the ticker buffer.
   $8300,$03 Add the current location name to the ticker buffer.
   $8303,$06 Add ... "#STR($8CDC)" to the ticker buffer.
@@ -722,7 +743,6 @@ N $830E Check for having finished the game.
 N $8312 Player has completed all the sub-games, so handle displaying the
 . messaging in the ticker.
   $8312,$02 Reset bit 6 ("Completed All Locations") of *#R$EFFA.
-N $8314 Build the string in the ticker buffer.
   $8314,$06 Add ... "#STR($8DBC)" to the ticker buffer.
   $831A,$03 Add the current location name to the ticker buffer.
   $831D,$05 Set the spacing to #N$78 and jump to #R$837F.
@@ -733,37 +753,39 @@ N $8322 The only thing left to check for is a flight.
 N $8325 Player is flying to a new destination, so handle displaying the
 . messaging in the ticker.
   $8325,$02 Reset bit 7 ("Flying To New Destination") of *#R$EFFA.
-N $8327 Build the string in the ticker buffer.
   $8327,$06 Add ... "#STR($8CBA)" to the ticker buffer.
   $832D,$03 Add the current location name to the ticker buffer.
   $8330,$05 Set the spacing to #N$46 and jump to #R$837F.
 N $8335 Add the player's bonus points count to the ticker.
-@ $8335 label=AddBonusPointsToTicker
+@ $8335 label=Add_BonusPointsToTicker
   $8335,$03 Start with the high byte of the profit, at #R$EFF8.
   $8338,$04 Point #REGix at the game state: #R$EFFB.
   $833C,$04 Set bit 4 ("Used for printing scores/ stripping off leading
 . zeroes") of *#REGix+#N$00.
   $8340,$02 Set a counter in #REGc for the number of bytes (#N$02).
-@ $8342 label=ProcessBonusPointsDigit_Loop
+N $8342 Each byte holds two digits, with the higher one first.
+@ $8342 label=Process_BonusPointsDigit_Loop
   $8342,$02 Set a counter in #REGb for the number of digits in each byte
 . (#N$02).
-@ $8344 label=ProcessBonusPoints_Loop
+N $8344 Turn the digit into its ASCII character.
+@ $8344 label=Process_BonusPoints_Loop
   $8344,$02 Load #REGa with ASCII "0" (#N$30).
   $8346,$02 Extract the next digit into the accumulator.
-N $8348 Don't print any zeros while bit 4 is set, it's only unset when a
+N $8348 Don't print any zeroes while bit 4 is set, it's only unset when a
 . printable digit is "found" (i.e. not a zero). Once it is, then the zero
 . characters are set freely (e.g. we won't print 001, but we will print 100).
   $8348,$06 Jump to #R$8356 if bit 4 of *#REGix+#N$00 is not set.
-N $834E Strip off leading zeros.
+N $834E Strip off leading zeroes.
   $834E,$04 Jump to #R$8358 if the current digit is "0".
 N $8352 The digit is not a zero, so flag and process.
   $8352,$04 Reset bit 4 ("Used for printing scores/ stripping off leading
 . zeroes") of *#REGix+#N$00.
 N $8356 Any zeroes after the first digit are printed too.
-@ $8356 label=WriteDigitToTickerBuffer
+@ $8356 label=Write_DigitToTickerBuffer
   $8356,$01 Write the digit to the ticker buffer.
   $8357,$01 Increment the ticker buffer pointer by one.
-@ $8358 label=BonusPointsProcessNextNumber
+N $8358 Leading zeroes come straight here, so they aren't added to the message.
+@ $8358 label=Process_BonusPoints_NextNumber
   $8358,$02 Decrease the digit counter by one and loop back to #R$8344 until it
 . is zero.
 N $835A The low byte is stored first, so work backwards from the high byte.
@@ -773,7 +795,8 @@ N $835A The low byte is stored first, so work backwards from the high byte.
   $835E,$01 Return.
 
 c $835F Initialise Ticker Buffer
-@ $835F label=InitialiseTickerBuffer
+@ $835F label=Initialise_TickerBuffer
+D $835F Starts every ticker message with "#STR($8C99)" and the player's name.
 N $835F Add "#STR($8C99)" into the ticker buffer.
   $835F,$03 Point #REGhl at the message: #R$8C99.
   $8362,$03 Point #REGde at the start of the ticker buffer: #R$7820.
@@ -783,7 +806,9 @@ N $8368 Add the active player's name into the ticker buffer.
   $836B,$03 Jump to #R$839F.
 
 c $836E Add Location To Ticker Buffer
-@ $836E label=AddLocationTickerBuffer
+@ $836E label=Add_LocationToTickerBuffer
+D $836E Adds the name of the active player's current location to the ticker
+. message.
   $836E,$04 Point #REGix at the active player's data, using *#R$EFF2.
   $8372,$06 Load the current location pointer to #REGhl.
 N $8378 Add #N($0011,$04,$04) to #REGhl, which is the count of data before the
@@ -794,18 +819,21 @@ N $8378 Add #N($0011,$04,$04) to #REGhl, which is the count of data before the
   $837C,$03 Jump to #R$839F.
 
 c $837F Add Spacing To Fill Ticker Buffer
-@ $837F label=AddSpacingFillTickerBuffer
+@ $837F label=Add_SpacingToFillTickerBuffer
+D $837F Fills the rest of the ticker message with spaces so that it scrolls off
+. the screen, then turns the ticker on.
 R $837F A Final position for spacing
 R $837F DE Starting address in #R$7820
   $837F,$01 Exchange the #REGde and #REGhl registers.
-@ $8380 label=AddSpacingFillTickerBuffer_Loop
+N $8380 Add one space at a time.
+@ $8380 label=Add_SpacingToFillTickerBuffer_Loop
   $8380,$03 Jump to #R$8388 if the spaces have reached the final position.
   $8383,$02 Write an ASCII space (#N$20) to *#REGhl.
   $8385,$01 Move to the next position in the ticker buffer.
   $8386,$02 Jump to #R$8380.
 N $8388 This entry point is for repeating a message which is already in the
 . buffer.
-@ $8388 label=DoneFillingTickerBuffer
+@ $8388 label=Add_SpacingToFillTickerBuffer_Done
   $8388,$05 Write #N$01 to *#R$7815.
   $838D,$06 Write the final spacing position to: #LIST { *#R$7812 } { *#R$781E }
 . LIST#
@@ -814,7 +842,9 @@ N $8388 This entry point is for repeating a message which is already in the
   $839E,$01 Return.
 
 c $839F Add String To Buffer
-@ $839F label=AddStringToBuffer
+@ $839F label=Add_StringToBuffer
+D $839F Copies a string which ends with bit 7 set, leaving that bit out of the
+. copy.
 R $839F DE Buffer address
 R $839F HL Message string
   $839F,$01 Fetch a character from the string and store it in #REGa.
@@ -826,8 +856,9 @@ R $839F HL Message string
   $83A7,$02 Jump to #R$839F until the termination bit is set.
   $83A9,$01 Return.
 
-c $83AA Game Selection Menu
-@ $83AA label=GameMenu
+c $83AA Show Game Menu
+@ $83AA label=Show_GameMenu
+D $83AA Shows the menu, and sets up the chosen controls in #R$EFE0.
 N $83AA #PUSHS #UDGTABLE
 . { #SIM(start=$83AA,stop=$83DF)#SCR$02(main-menu) }
 . UDGTABLE# #POPS
@@ -855,7 +886,7 @@ N $83D6 Prints "#STR($8B73)".
   $83D9,$03 Point #REGde at where to print it: #N$50E9 (screen buffer).
   $83DC,$03 Call #R$8A3D.
 N $83DF Handle retrieving the player's input.
-@ $83DF label=GameMenu_InputLoop
+@ $83DF label=Show_GameMenu_InputLoop
   $83DF,$05 Read from the keyboard;
 . #TABLE(default,centre,centre,centre,centre,centre,centre)
 . { =h,r2 Port Number | =h,c5 Bit }
@@ -867,7 +898,7 @@ N $83DF Handle retrieving the player's input.
   $83EA,$05 Call #R$8055 with a count of #N$05.
   $83EF,$02 Jump to #R$83DF.
 N $83F1 Process the player's input.
-@ $83F1 label=GameMenu_HandleInput
+@ $83F1 label=Show_GameMenu_HandleInput
   $83F1,$04 Jump to #R$841C if "1" was pressed.
 N $83F5 Was Kempston joystick selected?
   $83F5,$03 Point #REGhl at the Kempston joystick controls: #R$8E55.
@@ -879,44 +910,47 @@ N $8403 Was the Cursor joystick selected?
   $8403,$03 Point #REGhl at the cursor joystick controls: #R$8E73.
   $8406,$04 Jump back to #R$83DF if anything other than "4" was pressed.
 N $840A Self-modifying code; see #R$85F4.
-@ $840A label=SetNoOperation
+@ $840A label=Set_NoOperation
   $840A,$02 Use #N$00 (NOP) as the instruction to write to *#R$85F4.
 N $840C Use this instruction, and copy the keys for this type of control.
-@ $840C label=SetActiveKeyMap
+@ $840C label=Set_ActiveKeyMap
   $840C,$03 Write #REGa to *#R$85F4.
   $840F,$08 Copy #N($000F,$04,$04) bytes from *#REGhl to *#R$EFE0.
   $8417,$01 Return.
 N $8418 Self-modifying code; see #R$85F4.
 N $8418 Invert the bits in the controls routine.
-@ $8418 label=SetKempstonJoystick
+@ $8418 label=Set_KempstonJoystick
   $8418,$02 Use #N$2F (CPL) as the instruction to write to *#R$85F4.
   $841A,$02 Jump to #R$840C.
 N $841C Self-modifying code; see #R$85F4.
-@ $841C label=SetUserDefinedKeys
+@ $841C label=Set_UserDefinedKeys
   $841C,$05 Write #N$00 (NOP) to *#R$85F4.
   $8421,$03 Call #R$8A71.
 N $8424 Prints "#STR($8B88)".
   $8424,$03 Point #REGhl at the message: #R$8B88.
   $8427,$03 Point #REGde at where to print it: #N$50A7 (screen buffer).
   $842A,$03 Call #R$8A3D.
-N $842D Cycle through each key/ key messaging to collect the user input:
+N $842D Cycle through each key/ key messaging to collect the user input.
 N $842D Using #FOREACH($8B96,$8B9F,$8BA8,$8BB1,$8BBA)||n|"#STR(n,$01)"|, | and
 . || strings.
   $842D,$03 Point #REGhl at the first message: #R$8B96.
   $8430,$02 Store a counter in #REGb of #N$05 for how many strings to print.
   $8432,$04 Point #REGix at the active controls: #R$EFE0.
-@ $8436 label=SetKeys_Loop
+N $8436 Ask for the key for each control in turn.
+@ $8436 label=Set_Keys_Loop
   $8436,$03 Stash the string counter and active keymap position on the stack.
   $8439,$03 Point #REGde at where to print it: #N$50B5 (screen buffer).
   $843C,$03 Call #R$8A3D.
   $843F,$01 Stash the messaging pointer on the stack.
 N $8440 Wait for a single key to be pressed.
-@ $8440 label=SetKeys_WaitForRelease
+@ $8440 label=Set_Keys_WaitForRelease
   $8440,$03 Call #R$8479.
-@ $8443 label=SetKeys_WaitForKey
+N $8443 Keep the map and the sound going between each check of the keyboard.
+@ $8443 label=Set_Keys_WaitForKey
   $8443,$05 Call #R$8055 with a count of #N$05.
   $8448,$03 Start with the first keyboard half-row.
-@ $844B label=SetKeys_ReadKeyboard_Loop
+N $844B Check each of the eight half-rows of the keyboard.
+@ $844B label=Set_Keys_ReadKeyboard_Loop
   $844B,$02 Read from the keyboard;
 . #TABLE(default,centre,centre,centre,centre,centre,centre)
 . { =h,r2 Port Number | =h,c5 Bit }
@@ -937,11 +971,12 @@ N $8440 Wait for a single key to be pressed.
 . read.
   $8457,$02 Jump to #R$8443.
 N $8459 A key was pressed, so work out which one.
-@ $8459 label=SetKeys_KeyPressed
+@ $8459 label=Set_Keys_KeyPressed
   $8459,$01 Invert the bits in #REGa.
   $845A,$02,b$01 Keep only bits 0-4.
   $845C,$01 Store the bits of the pressed keys in #REGe.
-@ $845D label=SetKeys_FindKey_Loop
+N $845D Find which bit is set, as this is the key which was pressed.
+@ $845D label=Set_Keys_FindKey_Loop
   $845D,$01 Rotate the next key into the carry flag.
   $845E,$02 Jump to #R$845D if the bit rotated out of #REGa was not set.
   $8460,$04 Jump to #R$8440 if another key in this half-row is being pressed
@@ -956,7 +991,9 @@ N $8459 A key was pressed, so work out which one.
   $8478,$01 Return.
 
 c $8479 Wait For Key Release
-@ $8479 label=WaitForKeyRelease
+@ $8479 label=Wait_ForKeyRelease
+D $8479 Waits until no keys are being pressed. This is checked twice in a row,
+. in case a key bounces.
   $8479,$05 Call #R$8055 with a count of #N$01.
   $847E,$03 Call #R$848E.
   $8481,$02 Jump to #R$8479 if a key is still being pressed.
@@ -966,9 +1003,10 @@ N $8483 Repeat of the above.
   $848B,$02 Jump to #R$8479 if a key is still being pressed.
   $848D,$01 Return.
 N $848E Check if any key on the whole keyboard is being held down.
-@ $848E label=WaitForKeyRelease_ReadKeyboard
+@ $848E label=Wait_ForKeyRelease_ReadKeyboard
   $848E,$03 Start with the first keyboard half-row.
-@ $8491 label=WaitForKeyRelease_Loop
+N $8491 Check each of the eight half-rows of the keyboard.
+@ $8491 label=Wait_ForKeyRelease_Loop
   $8491,$02 Read from the keyboard;
 . #TABLE(default,centre,centre,centre,centre,centre,centre)
 . { =h,r2 Port Number | =h,c5 Bit }
@@ -992,19 +1030,20 @@ N $848E Check if any key on the whole keyboard is being held down.
 
 c $849D Initialise New Game
 @ $849D label=Initialise_NewGame
+D $849D Resets the details of both players, and makes 1UP the active player.
 N $849D Clears the 1UP/ 2UP game data for: #LIST
 . { #R$8C30 }
 . { #R$8C32 }
 . { #R$8C35 }
 . { #R$8C37 }
 . LIST#
-  $849D,$03 Start at #R$8C30 (stored in #REGhl), as the player name is retained
-. (probably as it's a pain to enter!)
+  $849D,$03 Start at #R$8C30 (stored in #REGhl), as the player name is
+. retained.
   $84A0,$02 Set a counter in #REGb for #N$08 bytes (#N$02 for location, #N$03
 . for score, #N$02 for cash balance and #N$01 for player state).
 N $84A2 Loop through the player variables and reset them all to #N$00#RAW(,)
 . ready for the new game.
-@ $84A2 label=Clear1UPStats_Loop
+@ $84A2 label=Clear_1UPStats_Loop
   $84A2,$02 Write #N$00 to *#REGhl.
   $84A4,$01 Move to the next byte of the player's data.
   $84A5,$02 Decrease counter by one and loop back to #R$84A2 until counter is
@@ -1024,7 +1063,9 @@ N $84C5 Set the 1UP default state (and also 2UP if this is a two player game).
   $84D4,$01 Return.
 
 c $84D5 Select 1 Or 2 Player Game
-@ $84D5 label=Select1Or2PlayerGame
+@ $84D5 label=Select_1Or2PlayerGame
+D $84D5 Asks for the name of the first player, then whether there is a second
+. player and what their name is.
   $84D5,$03 Call #R$8A71.
 N $84D8 Prints "#STR($8BC3)".
   $84D8,$03 Point #REGhl at the message: #R$8BC3.
@@ -1054,7 +1095,9 @@ N $850D There is a 2UP player! Get their name and set *#R$EFFB accordingly.
   $8518,$01 Return.
 
 c $8519 Select Yes/ No
-@ $8519 label=Select_Yes/No
+@ $8519 label=Select_YesOrNo
+D $8519 Lets the player switch between "No" and "Yes". The carry flag is clear
+. on return if "No" was chosen, and set for "Yes".
   $8519,$03 Call #R$8479.
 N $851C Set up to print "#STR($8C10,$03)".
 @ $851C label=Select_No
@@ -1075,17 +1118,20 @@ N $852F Prints the current choice, and handles the player input.
   $8532,$03 Call #R$8A3D.
 N $8535 Keep looping round until the player either chooses, or changes their
 . choice.
-@ $8535 label=Select_Yes/No_Loop
+@ $8535 label=Select_YesOrNo_Loop
   $8535,$05 Call #R$8055 with a count of #N$0A.
   $853A,$03 Call #R$85E7.
   $853D,$01 Copy the control code into #REGa.
   $853E,$02,b$01 Keep only bits 3 and 5.
   $8540,$03 Return if "up" or "down" was pressed, to change the selection.
   $8543,$04 Jump to #R$8535 if there was no input from the player.
-  $8547,$01 Else, "fire", "left" or "right" was pressed - just return.
+N $8547 "Fire", "left" or "right" was pressed, so keep the current choice.
+  $8547,$01 Return.
 
-c $8548 Player Name Input
-@ $8548 label=PlayerNameInput
+c $8548 Input Player Name
+@ $8548 label=Input_PlayerName
+D $8548 Lets the active player enter their name, by choosing one letter at a
+. time.
 N $8548 Prints "#STR($8BE8,$05)".
   $8548,$03 Point #REGhl at the message: #R$8BE8.
   $854B,$03 Point #REGde at where to print it: #N$5088 (screen buffer).
@@ -1102,9 +1148,10 @@ N $855A Draw an underline to show the "cursor".
   $8560,$04 Stash *#R$EFF2 on the stack.
   $8564,$03 Call #R$8479.
 N $8567 Wait for a moment before checking the controls again.
-@ $8567 label=PlayerNameInput_Fire
+@ $8567 label=Input_PlayerName_Fire
   $8567,$02 Set a count of #N$0A frames in #REGb.
-@ $8569 label=PlayerNameInput_Loop
+N $8569 Keep the map and the sound going while waiting for the player.
+@ $8569 label=Input_PlayerName_Loop
   $8569,$03 Call #R$8055.
   $856C,$03 Call #R$85E7.
   $856F,$05 Jump to #R$8597 if "up" was pressed.
@@ -1125,7 +1172,7 @@ N $857C "Fire" was pressed, so move on to the next character of the name.
   $8595,$02 Jump to #R$8569.
 N $8597 "Up" was pressed, so move to the next letter. The order is a space, then
 . the letters A-Z.
-@ $8597 label=PlayerNameInput_Up
+@ $8597 label=Input_PlayerName_Up
   $8597,$01 Restore the name pointer from the stack.
   $8598,$01 Fetch the current character.
   $8599,$02,b$01 Keep only bits 0-6.
@@ -1138,7 +1185,7 @@ N $8597 "Up" was pressed, so move to the next letter. The order is a space, then
   $85A7,$02 Move to the next letter, and store it in #REGc.
   $85A9,$02 Jump to #R$85BD.
 N $85AB "Down" was pressed, so move to the previous letter.
-@ $85AB label=PlayerNameInput_Down
+@ $85AB label=Input_PlayerName_Down
   $85AB,$01 Restore the name pointer from the stack.
   $85AC,$01 Fetch the current character.
   $85AD,$02,b$01 Keep only bits 0-6.
@@ -1150,7 +1197,7 @@ N $85AB "Down" was pressed, so move to the previous letter.
   $85B9,$02 Jump to #R$85BD if so.
   $85BB,$02 Move to the previous letter, and store it in #REGc.
 N $85BD Write the new character, and print the name again.
-@ $85BD label=PlayerNameInput_WriteCharacter
+@ $85BD label=Input_PlayerName_WriteCharacter
   $85BD,$05 Write the new character to the name, but keep bit 7 as it was, as
 . this marks the end of the name.
   $85C2,$01 Stash the name pointer on the stack.
@@ -1161,6 +1208,8 @@ N $85BD Write the new character, and print the name again.
 
 c $85CE Toggle Players
 @ $85CE label=Toggle_Players
+D $85CE Makes the other player the active player, and tests if they are still in
+. the game.
 N $85CE Switch the active player.
   $85CE,$03 Store *#R$EFF2 in #REGhl for the comparison.
 N $85D1 Start with comparing against 1UP.
@@ -1179,6 +1228,7 @@ N $85DC Sets the active player to *#R$EFF2.
 
 c $85E7 Handler: Controls
 @ $85E7 label=Handler_Controls
+D $85E7 Checks each of the five controls in turn, using the keys in #R$EFE0.
 N $85E7 #TABLE(default,centre,centre,centre)
 . { =h Byte | =h Bits | =h Meaning }
 . { #N$00 | #EVAL($00,$02,$08) | Right }
@@ -1191,6 +1241,7 @@ N $85E7 #TABLE(default,centre,centre,centre)
 R $85E7 O:E The control code
   $85E7,$02 Start with the control code for "right".
   $85E9,$03 Point #REGhl at the keys for the active controls in #R$EFE0.
+N $85EC Each entry holds the port to read, followed by the bit to test.
 @ $85EC label=Handler_Controls_Loop
   $85EC,$01 Load the low byte of the port into #REGc.
   $85ED,$01 Move to the high byte of the port.
@@ -1200,7 +1251,7 @@ R $85E7 O:E The control code
   $85F1,$01 Move to the next control in the list.
   $85F2,$02 Read from the port for this control.
 N $85F4 Self-modifying code; see #R$840A, #R$840C and #R$8418.
-@ $85F4 label=HandleControlBits
+@ $85F4 label=Handle_ControlBits
   $85F4,$01 Will be either "no operation" or "invert the bits".
   $85F5,$01 Keep only the bit for this control.
   $85F6,$01 Return if this control is being pressed.
@@ -1211,7 +1262,9 @@ N $85F4 Self-modifying code; see #R$840A, #R$840C and #R$8418.
 
 c $8600 Print Header
 @ $8600 label=Print_Header
-N $8600 #POPS #SIM(start=$8006,stop=$8020)#POKES($8C33,$10)
+D $8600 Prints the active player's name, score, location and cash at the top of
+. the screen.
+N $8600 #SIM(start=$8006,stop=$8020)#POKES($8C33,$10)
 . #UDGTABLE
 . { #SIM(start=$8026,stop=$8665)#SCR$02{$00,$00,$200,$20}(game-header) }
 . UDGTABLE#
@@ -1259,7 +1312,9 @@ N $8658 Prints the amount of cash remaining for the active player.
   $8665,$01 Return.
 
 c $8666 Choose Location Or Take Job
-@ $8666 label=ChooseLocationOrTakeJob
+@ $8666 label=Choose_LocationOrTakeJob
+D $8666 Lists the places which the active player can fly to from here and what
+. each one costs, along with the job at this location if it hasn't been done.
 N $8666 #PUSHS #UDGTABLE
 . { #SIM(start=$8672,stop=$872A)#SCR$02(choose-location) }
 . UDGTABLE# #POPS
@@ -1286,7 +1341,8 @@ N $8675 Prints "#STR($8C68)".
 N $86AD Prints each destination (and cost) to the screen.
   $86AD,$03 Set the increment value in #REGbc so #REGix will point to the first
 . flight destination from where the player is located.
-@ $86B0 label=PrintDestinations_Loop
+N $86B0 Each destination is a location address followed by its cost.
+@ $86B0 label=Print_Destinations_Loop
   $86B0,$02 Move the pointer in #REGix by the increment value in #REGbc.
   $86B2,$06 Fetch the destination and store it in #REGhl.
   $86B8,$05 Jump to #R$86F9 if all destinations have been printed.
@@ -1321,16 +1377,17 @@ N $86EE Now print "#STR($8C26)".
   $86F4,$03 Set the increment in #REGbc to point to the next destination.
   $86F7,$02 Jump to #R$86B0.
 N $86F9 Now deduce if the current location has a playable game or not.
-@ $86F9 label=AllDestinationsPrinted
+@ $86F9 label=Print_Destinations_Done
   $86F9,$01 Restore the current location into #REGhl (from the stack).
   $86FA,$05 Move #REGhl to this location's "state" and load the state into
 . #REGa.
   $86FF,$0B Jump to #R$870B if *#R$EFF2 is pointing to #R$8C28 (is this player
-. one?)
+. one?).
 N $870A This is player two, so shift the location state right through two
 . positions.
   $870A,$01 Move 2UP's bit down into bit 0.
-@ $870B label=ShiftLocationState
+N $870B Bit 0 is now the one for the active player, whichever player that is.
+@ $870B label=Shift_LocationState
   $870B,$01 Set the carry flag if this player has completed the sub-game at this
 . location.
   $870C,$02 There is no job to choose, so the last choice will be one line up.
@@ -1341,7 +1398,7 @@ N $870E Decide which message to print; "#STR($8C7A)" or "#STR($8C87)".
   $8713,$02 The job is the last choice, so stay on this line.
   $8715,$03 Point #REGhl at the message: #R$8C87.
 N $8718 Calculate where to print the messaging.
-@ $8718 label=PrintJobMessaging
+@ $8718 label=Print_JobMessaging
   $8718,$03 Fetch the current line from *#R$7811.
   $871B,$02,b$01 Set bits 1 and 3 (column #N$0A).
   $871D,$03 Store the screen buffer address in #REGde.
@@ -1367,6 +1424,8 @@ N $8736 The active player can't afford to fly anywhere.
 
 c $8749 Handler: Location Choice
 @ $8749 label=Handler_LocationChoice
+D $8749 Moves the arrow up and down the list of choices, then either pays for a
+. flight or starts the job.
   $8749,$03 Fetch the current line from *#R$7811.
   $874C,$02,b$01 Set bit 3 (column #N($08), for the arrow).
   $874E,$01 Store the position of the last choice in #REGc.
@@ -1387,13 +1446,14 @@ N $8772 Process the player pressing "fire".
   $877C,$03 Set the increment between destinations in #REGbc.
   $877F,$04 Set the selected position from *#R$7811 in #REGe.
   $8783,$02 Set the position of the top destination in #REGa.
-@ $8785 label=CalculateSelectedDestination_Loop
+N $8785 Count down the list, one line at a time, until it reaches the arrow.
+@ $8785 label=Calculate_SelectedDestination_Loop
   $8785,$01 Move #REGhl to the next destination.
   $8786,$03 Jump to #R$878D if this is the selected position.
   $8789,$02 Move down one line.
   $878B,$02 Jump to #R$8785.
 N $878D Destination has been found.
-@ $878D label=FoundSelectedDestination
+@ $878D label=Calculate_SelectedDestination_Found
   $878D,$01 Fetch the low byte of the destination.
   $878E,$01 Move to the high byte of the destination.
   $878F,$06 Jump to #R$883C if this isn't a destination, as the player chose the
@@ -1428,7 +1488,7 @@ N $87C5 Print the updated cash balance to the screen.
   $87D9,$03 Call #R$8A61.
   $87DC,$03 Jump to #R$896C.
 N $87DF Prints "#STR($8C10)#STR($8C13)#STR($8C1C)".
-@ $87DF label=NotEnoughMoneyToFly
+@ $87DF label=Print_NotEnoughMoneyToFly
   $87DF,$01 Discard the pointer to the cost.
 N $87E0 Prints "#STR($8C10)".
   $87E0,$03 Point #REGhl at the message: #R$8C10.
@@ -1442,19 +1502,19 @@ N $87EF Prints "#STR($8C1C)".
   $87F2,$03 Call #R$8A3D.
   $87F5,$03 Jump to #R$875B.
 N $87F8 Process the player pressing "up".
-@ $87F8 label=ProcessLocationChoiceInput_Up
+@ $87F8 label=Process_LocationChoiceInput_Up
   $87F8,$03 Call #R$8824.
   $87FB,$01 Restore the position of the last choice from the stack.
   $87FC,$07 Jump to #R$8821 if the arrow is already at the first choice.
   $8803,$02 Move up one line.
 N $8805 Show the arrow beside the new choice.
-@ $8805 label=UpdateDestinationChoice
+@ $8805 label=Update_DestinationChoice
   $8805,$03 Write the new position to *#R$7811.
   $8808,$01 Stash the position of the last choice on the stack.
   $8809,$03 Call #R$8830.
   $880C,$03 Jump to #R$875B.
 N $880F Process the player pressing "down".
-@ $880F label=ProcessLocationChoiceInput_Down
+@ $880F label=Process_LocationChoiceInput_Down
   $880F,$03 Call #R$8824.
   $8812,$01 Restore the position of the last choice from the stack.
   $8813,$06 Jump to #R$881D if the arrow is already at the last choice.
@@ -1471,6 +1531,7 @@ N $8821 Already at the top choice, so wrap around to the bottom one.
 
 c $8824 Erase Arrow Symbol
 @ $8824 label=Erase_ArrowSymbol
+D $8824 Prints a space over the arrow.
 N $8824 *#R$7811 holds the low byte of the screen address, which is always in
 . the bottom third of the screen.
   $8824,$06 Point #REGde at the arrow on the screen, using *#R$7811.
@@ -1480,6 +1541,7 @@ N $8824 *#R$7811 holds the low byte of the screen address, which is always in
 
 c $8830 Print Arrow Symbol
 @ $8830 label=Print_ArrowSymbol
+D $8830 Prints the arrow next to the current choice.
 N $8830 *#R$7811 holds the low byte of the screen address, which is always in
 . the bottom third of the screen.
   $8830,$06 Point #REGde at where to print the arrow, using *#R$7811.
@@ -1488,6 +1550,8 @@ N $8830 *#R$7811 holds the low byte of the screen address, which is always in
 
 c $883C Handler: Sub-Game
 @ $883C label=Handler_SubGame
+D $883C Runs the sub-game for the current location, then updates the player's
+. score and cash and works out what happens to them next.
   $883C,$01 Discard the position of the bottom choice.
   $883D,$07 Load a pointer to the current player's score and cash balance into
 . #REGhl. The active player reference is via *#R$EFF2.
@@ -1559,9 +1623,11 @@ N $88DF Has this player completed every location now?
   $88E2,$03 The next state is #N($0011,$04,$04) bytes after the end of each
 . name.
   $88E5,$02 Set a counter in #REGb for #N$0E locations.
+N $88E7 One location which hasn't been completed is enough to carry on playing.
 @ $88E7 label=Handler_SubGame_CheckCompleted_Loop
   $88E7,$02 Test the player's bit in the state of this location.
   $88E9,$02 Jump to #R$88FC if they haven't completed it.
+N $88EB The names have different lengths, so look for the end of this one.
 @ $88EB label=Handler_SubGame_SkipName_Loop
   $88EB,$05 Move forward one byte at a time until the end of the location name
 . (when bit 7 is set).
@@ -1579,6 +1645,7 @@ N $88FC The result is known now, so go back to the map.
 N $8903 Tell the player what happened, and wait for the ticker to finish.
 @ $8903 label=Handler_SubGame_ShowOutcome
   $8903,$03 Call #R$823B.
+N $8906 Keep the ticker moving until the whole message has been shown.
 @ $8906 label=Handler_SubGame_Ticker_Loop
   $8906,$05 Call #R$8055 with a count of #N$01.
   $890B,$07 Jump back to #R$8906 while the ticker is still on.
@@ -1605,8 +1672,10 @@ N $893D Prints "#STR($8E45)".
   $8949,$03 Jump to #R$800F if "Yes" was selected.
   $894C,$03 Jump to #R$8026.
 
-c $894F Afford To Fly Check
+c $894F Check Afford To Fly
 @ $894F label=Check_AffordToFly
+D $894F Tests if the player has enough cash for the first destination in the
+. list for their current location.
 R $894F IX The active player; either #R$8C28 or #R$8C38
   $894F,$06 Fetch the player's current location and store it in #REGhl.
   $8955,$04 Move #REGhl by #N($0006,$04,$04) to point to the destination cost.
@@ -1622,8 +1691,10 @@ N $8969 Else, the player is stuck in their current destination. Set the flag
   $8969,$02 Set bit 5 ("Can't Afford To Fly") of *#R$EFFA.
   $896B,$01 Return.
 
-c $896C Calculate FlightPath
-@ $896C label=CalculateFlightPath
+c $896C Calculate Flight Path
+@ $896C label=Calculate_FlightPath
+D $896C Works out how far the flight is along each axis and which way to go,
+. ready for #R$899C.
   $896C,$03 Load the current position into #REGhl, from *#R$7805.
   $896F,$04 Load the destination into #REGde, from *#R$7807.
 N $8973 Calculate the X distance and direction.
@@ -1632,7 +1703,8 @@ N $8973 Calculate the X distance and direction.
   $8977,$03 If the result is positive, skip negation and jump to #R$897E.
   $897A,$02 Negate #REGa if it's negative.
   $897C,$02 Moving right (positive X direction).
-@ $897E label=StoreAbsolute_X_Difference
+N $897E #REGa is now the X distance, whichever way the flight goes.
+@ $897E label=Store_Absolute_X_Difference
   $897E,$01 Store absolute X difference in #REGc.
 N $897F Calculate the Y distance and direction.
   $897F,$02 Subtract the destination Y from the current Y.
@@ -1640,18 +1712,19 @@ N $897F Calculate the Y distance and direction.
   $8983,$02 If result is non-negative, skip negation and jump to #R$8989.
   $8985,$02 Negate #REGa if it's negative.
   $8987,$02 Moving down (positive Y direction).
-@ $8989 label=StoreAbsolute_Y_Difference
+N $8989 #REGa is now the Y distance, whichever way the flight goes.
+@ $8989 label=Store_Absolute_Y_Difference
   $8989,$01 Store absolute Y difference in #REGb.
 N $898A Store the calculated distances and directions.
   $898A,$04 Write #REGbc to *#R$7801.
   $898E,$04 Write #REGbc to *#R$7809.
   $8992,$04 Write #REGde to *#R$7803.
-  $8996,$05 Set bit 1 ("Flightpath In-Progress") of *#R$EFFB.
+  $8996,$05 Set bit 1 ("Flight Path In-Progress") of *#R$EFFB.
   $899B,$01 Return.
 
 c $899C Handler: Flight Path
 @ $899C label=Handler_FlightPath
-N $899C This routine uses Bresenham's line algorithm to plot a point between
+D $899C This routine uses Bresenham's line algorithm to plot a point between
 . the source and destination co-ordinates to show Trashman travelling from one
 . location to another.
   $899C,$02 Wait for one frame at a time.
@@ -1694,11 +1767,12 @@ N $89F1 Update position and check if destination reached.
   $89F4,$04 Write the updated counters to *#R$7801.
   $89F8,$07 Compare current position with destination.
   $89FF,$02 Jump to #R$899C until destination is reached.
-  $8A01,$05 Reset bit 1 ("Flightpath Complete") of *#R$EFFB.
+  $8A01,$05 Reset bit 1 ("Flight Path Complete") of *#R$EFFB.
   $8A06,$01 Return.
 
 c $8A07 Toggle Map Point
-@ $8A07 label=ToggleMapPoint
+@ $8A07 label=Toggle_MapPoint
+D $8A07 Flips one pixel on the world map.
 R $8A07 HL Map co-ordinates
 N $8A07 Work out which pixel to use inside the byte.
   $8A07,$01 Fetch the X co-ordinate.
@@ -1706,12 +1780,13 @@ N $8A07 Work out which pixel to use inside the byte.
   $8A0A,$01 Store the pixel offset in #REGb.
   $8A0B,$02 Start with the leftmost pixel.
   $8A0D,$02 Jump to #R$8A12 if the pixel offset is zero.
-@ $8A0F label=ToggleMapPoint_Mask_Loop
+N $8A0F Move along to the right pixel.
+@ $8A0F label=Toggle_MapPoint_Mask_Loop
   $8A0F,$01 Rotate the pixel right by one position.
   $8A10,$02 Decrease the pixel offset by one and loop back to #R$8A0F until it
 . is zero.
 N $8A12 Convert the co-ordinates to a screen buffer address.
-@ $8A12 label=ToggleMapPoint_Address
+@ $8A12 label=Toggle_MapPoint_Address
   $8A12,$01 Store the pixel in #REGe.
   $8A13,$01 Fetch the Y co-ordinate.
   $8A14,$02,b$01 Keep only bits 0-2 (the pixel line).
@@ -1729,8 +1804,9 @@ N $8A30 Toggle the pixel.
   $8A33,$03 Return with #REGa set to #N($01), and the zero flag not set.
   $8A36,$01 Return.
 
-c $8A37 Underline
-@ $8A37 label=Underline
+c $8A37 Draw Underline
+@ $8A37 label=Draw_Underline
+D $8A37 Draws a solid line, one character block at a time.
 R $8A37 B Number of locations to write #N$FF to
 R $8A37 HL Screen buffer address
   $8A37,$02 Write #N$FF to *#REGhl.
@@ -1741,6 +1817,8 @@ R $8A37 HL Screen buffer address
 
 c $8A3D Print String
 @ $8A3D label=Print_String
+D $8A3D Prints a string in the game's own font. The last character of the string
+. has bit 7 set.
 R $8A3D HL Pointer to string
 R $8A3D DE Screen buffer location
   $8A3D,$01 Fetch a character from the string pointer and store it in #REGa.
@@ -1764,6 +1842,7 @@ N $8A56 Printing routine.
   $8A56,$02 Set a counter in #REGb of #N($08), for the number of bytes in a
 . letter UDG.
   $8A58,$01 Stash the screen buffer pointer on the stack.
+N $8A59 Copy one line of the character at a time.
 @ $8A59 label=Print_Character_Loop
   $8A59,$01 Fetch the letter UDG byte from *#REGhl...
   $8A5A,$01 ...and write it to the screen buffer using the position stored in
@@ -1776,7 +1855,9 @@ N $8A56 Printing routine.
   $8A60,$01 Return.
 
 c $8A61 Clear Menu Screen Areas
-@ $8A61 label=ClearMenuScreenAreas
+@ $8A61 label=Clear_MenuScreenAreas
+D $8A61 Clears the parts of the screen which the menus use, leaving the rest of
+. the map alone.
 N $8A61 #PUSHS #FOR$4000,$57FF||n|#POKESn,$FF||#FOR$5800,$5AFF||n|#POKESn,$47||
 . #SIM(start=$800F,stop=$8012)
 . #UDGTABLE { #SCR$02(clear-screen-01) } UDGTABLE#
@@ -1791,16 +1872,17 @@ N $8A71 #PUSHS #FOR$4000,$57FF||n|#POKESn,$FF||#FOR$5800,$5AFF||n|#POKESn,$47||
 . #SIM(start=$8A71,stop=$8A83)
 . #UDGTABLE { #SCR$02(clear-screen-02) } UDGTABLE#
 . #POPS
-@ $8A71 label=ClearBottomScreenArea
+@ $8A71 label=Clear_BottomScreenArea
   $8A71,$03 Point #REGhl at the rest of the menu: #N$5088 (screen buffer).
   $8A74,$02 Set a counter in #REGc for #N$77 characters, which is the rest of
 . the screen.
 N $8A76 Clear #REGc characters, starting from the screen buffer address in
 . #REGhl.
-@ $8A76 label=ClearScreenArea
+@ $8A76 label=Clear_ScreenArea
   $8A76,$02 Set a counter in #REGb for #N$08 pixel lines.
   $8A78,$01 Stash the screen buffer address on the stack.
-@ $8A79 label=ClearScreenArea_Loop
+N $8A79 Every pixel line of the character is cleared.
+@ $8A79 label=Clear_ScreenArea_Loop
   $8A79,$02 Clear this pixel line.
   $8A7B,$01 Move down one pixel line.
   $8A7C,$02 Decrease the pixel line counter by one and loop back to #R$8A79
@@ -1811,8 +1893,10 @@ N $8A76 Clear #REGc characters, starting from the screen buffer address in
 . it is zero.
   $8A83,$01 Return.
 
-c $8A84 High Score Table
-@ $8A84 label=HighScoreTable
+c $8A84 Update High Score Table
+@ $8A84 label=Update_HighScoreTable
+D $8A84 Adds the active player to the high score table, if their score is high
+. enough.
 N $8A84 #PUSHS
 . #POKES$8E08,$50;$8E09,$4F;$8E0A,$42;$8E11,$02
 . #POKES$8E13,$52;$8E14,$41;$8E15,$4E;$8E1C,$01
@@ -1821,18 +1905,19 @@ N $8A84 Compare the player's score with each entry in the table. The scores are
 . three bytes long, and the most significant byte is the last one.
   $8A84,$02 Set a counter in #REGb for #N$04 entries.
   $8A86,$04 Point #REGix at the first high score entry: #R$8E08.
-@ $8A8A label=HighScoreTable_Loop
+N $8A8A Look for the first entry which the player has beaten.
+@ $8A8A label=Update_HighScoreTable_Loop
   $8A8A,$07 Point #REGhl at the most significant byte of the player's score.
   $8A91,$06 Jump to #R$8AA4 if this is equal to or higher than the entry's.
 N $8A97 The player's score is too low for this entry.
-@ $8A97 label=HighScoreTable_NextEntry
+@ $8A97 label=Update_HighScoreTable_NextEntry
   $8A97,$05 Move to the next entry.
   $8A9C,$02 Decrease the entry counter by one and loop back to #R$8A8A until it
 . is zero.
   $8A9E,$05 Reset bit 6 ("High Scores Shown") of *#R$EFFB.
   $8AA3,$01 Return.
 N $8AA4 The upper digits are at least as high, so compare the lower digits.
-@ $8AA4 label=HighScoreTable_CompareLowerDigits
+@ $8AA4 label=Update_HighScoreTable_CompareLowerDigits
   $8AA4,$02 Jump to #R$8AB8 if the player's upper digits are higher.
   $8AA6,$01 Move to the middle byte of the player's score.
   $8AA7,$06 Jump to #R$8A97 if this is lower than the entry's.
@@ -1842,11 +1927,12 @@ N $8AA4 The upper digits are at least as high, so compare the lower digits.
   $8AB6,$02 Jump to #R$8A97 if the scores are the same.
 N $8AB8 The player's score goes here. Move all of the entries from here onwards
 . down by one to make room, which loses the last one.
-@ $8AB8 label=HighScoreTable_MakeRoom
+@ $8AB8 label=Update_HighScoreTable_MakeRoom
   $8AB8,$01 Count the entries which need to move.
   $8AB9,$02 Jump to #R$8ACA if there aren't any, as this is the last entry.
   $8ABB,$02 Start from zero.
-@ $8ABD label=HighScoreTable_MakeRoom_Loop
+N $8ABD Multiply the number of entries by the length of an entry.
+@ $8ABD label=Update_HighScoreTable_MakeRoom_Loop
   $8ABD,$02 Add the length of one entry.
   $8ABF,$02 Decrease the entry counter by one and loop back to #R$8ABD until it
 . is zero.
@@ -1855,7 +1941,7 @@ N $8AB8 The player's score goes here. Move all of the entries from here onwards
   $8AC5,$03 Copy to the last byte of the fourth entry (#R$8E29(#N$8E33)).
   $8AC8,$02 Move the entries, working backwards as the two areas overlap.
 N $8ACA Write the player's name and score to the table.
-@ $8ACA label=HighScoreTable_WriteEntry
+@ $8ACA label=Update_HighScoreTable_WriteEntry
   $8ACA,$03 Copy the entry pointer to #REGde (using the stack).
   $8ACD,$03 Point #REGhl at the active player's name, using *#R$EFF2.
   $8AD0,$05 Copy the player's name (#N($0008,$04,$04) bytes).
@@ -1863,7 +1949,7 @@ N $8ACA Write the player's name and score to the table.
   $8AD7,$05 Copy the player's score (#N($0003,$04,$04) bytes).
   $8ADC,$05 Set bit 6 ("High Scores Shown") of *#R$EFFB.
 N $8AE1 Display the high score table.
-@ $8AE1 label=HighScoreTable_Display
+@ $8AE1 label=Display_HighScoreTable
   $8AE1,$03 Call #R$8A61.
 N $8AE4 Prints "#STR($8DF9)".
   $8AE4,$03 Point #REGhl at the message: #R$8DF9.
@@ -1876,7 +1962,8 @@ N $8AE4 Prints "#STR($8DF9)".
 N $8AF7 Cycle through each high score and print the details.
   $8AF7,$03 Point #REGhl at the first high score entry: #R$8E08.
   $8AFA,$03 Point #REGde at where to print it: #N$5089 (screen buffer).
-@ $8AFD label=PrintHighScore_Loop
+N $8AFD Print the name, followed by the score.
+@ $8AFD label=Print_HighScore_Loop
   $8AFD,$03 Stash the entry counter, the entry pointer and the screen buffer
 . address on the stack.
   $8B00,$03 Call #R$8A3D.
@@ -1894,7 +1981,8 @@ N $8AF7 Cycle through each high score and print the details.
 N $8B1B Leave the table on the screen until "fire" is pressed.
   $8B1B,$05 Call #R$8055 with a count of #N$64.
   $8B20,$03 Call #R$8479.
-@ $8B23 label=HighScoreTable_WaitForFire_Loop
+N $8B23 Keep the map and the sound going while waiting for the player.
+@ $8B23 label=Display_HighScoreTable_WaitForFire_Loop
   $8B23,$05 Call #R$8055 with a count of #N$01.
   $8B28,$03 Call #R$85E7.
   $8B2B,$05 Jump back to #R$8B23 until "fire" is pressed.
@@ -1902,6 +1990,7 @@ N $8B1B Leave the table on the screen until "fire" is pressed.
 
 t $8B31 Messaging: Menu
 @ $8B31 label=Messaging_SelectControls
+D $8B31 Printed by #R$83AA.
 N $8B31 The options for choosing a game; see #R$83AA.
   $8B31,$0F,$0E:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(select-01)
 @ $8B40 label=Messaging_UserDefinedKeys
@@ -1915,6 +2004,7 @@ N $8B31 The options for choosing a game; see #R$83AA.
 
 t $8B88 Messaging: Redefine Keys
 @ $8B88 label=Messaging_PleaseSelectKeys
+D $8B88 Printed by #R$83AA, when the player chooses their own keys.
 N $8B88 The prompts for redefining the keys; see #R$83AA.
   $8B88,$0E,$0D:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(redefine-keys-01)
 @ $8B96 label=Messaging_RedefineKeys_Right
@@ -1930,6 +2020,7 @@ N $8B88 The prompts for redefining the keys; see #R$83AA.
 
 t $8BC3 Messaging: Visa Application
 @ $8BC3 label=Messaging_VisaApplication
+D $8BC3 Printed by #R$84D5 and #R$8548.
 N $8BC3 The first visa application; see #R$84D5.
   $8BC3,$10,$0F:$01
 . #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(visa-application-01)
@@ -1947,44 +2038,55 @@ N $8BFE Asks if there is a second player; see #R$84D5.
 
 t $8C10 Messaging: No
 @ $8C10 label=Messaging_No
+D $8C10 Printed by #R$8519. It is also the first word of the message which
+. #R$8749 prints when the player can't afford a flight.
   $8C10,$03,$02:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(no)
 
 t $8C13 Messaging: Discounts
 @ $8C13 label=Messaging_Discounts
+D $8C13 Printed by #R$8749 after #R$8C10, when the player can't afford a flight.
   $8C13,$09,$08:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(discounts)
 
 t $8C1C Messaging: Allowed
 @ $8C1C label=Messaging_Allowed
+D $8C1C Printed by #R$8749 after #R$8C13, when the player can't afford a flight.
   $8C1C,$07,$06:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(allowed)
 
 t $8C23 Messaging: Yes
 @ $8C23 label=Messaging_Yes
+D $8C23 Printed by #R$8519.
   $8C23,$03,$02:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(yes)
 
 t $8C26 Messaging: Pound Symbol
-@ $8C26 label=Messaging_£
+@ $8C26 label=Messaging_PoundSymbol
+D $8C26 Printed by #R$8600 and #R$8666, in front of an amount of cash.
   $8C26,$01 #FONT$F840,attr=$4E,chars=0(`)(pound)
 
 t $8C27 Messaging: Arrow Symbol
 @ $8C27 label=Messaging_Arrow
+D $8C27 Printed by #R$8830.
   $8C27,$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(arrow)
 
 t $8C28 1UP/ 2UP Player Details
 @ $8C28 label=1UP_Name
-N $8C28 See #POKE(9999,£9999).
+D $8C28 The details of both players. *#R$EFF2 points to the one whose turn it
+. is.
 N $8C28 1UP variables.
-  $8C28,$08 1UP Player name.
+  $8C28,$08,$07:$01 1UP Player name:
+. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(1up-name).
 @ $8C30 label=1UP_Location
 W $8C30,$02 1UP Location pointer.
 @ $8C32 label=1UP_Score
 B $8C32,$03 1UP Score.
+N $8C35 See #POKE(9999,£9999).
 @ $8C35 label=1UP_Cash
 B $8C35,$02 1UP Cash.
 @ $8C37 label=1UP_State
 B $8C37,$01 1UP State.
 N $8C38 2UP variables.
 @ $8C38 label=2UP_Name
-  $8C38,$08 2UP Player name.
+  $8C38,$08,$07:$01 2UP Player name:
+. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(2up-name).
 @ $8C40 label=2UP_Location
 W $8C40,$02 2UP Location pointer.
 @ $8C42 label=2UP_Score
@@ -1996,106 +2098,155 @@ B $8C47,$01 2UP State.
 
 t $8C48 Messaging: Header
 @ $8C48 label=Messaging_Header
+D $8C48 Printed by #R$8600.
   $8C48,$1E,$1D:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(header)
 
 t $8C66 Messaging: In
 @ $8C66 label=Messaging_In
+D $8C66 Printed by #R$8600, before the name of the location.
   $8C66,$02,$01:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(in)
 
 t $8C68 Messaging: Travel Header
 @ $8C68 label=Messaging_TravelHeader
+D $8C68 Printed by #R$8666, above the list of destinations.
   $8C68,$12,$11:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(travel-header)
 
 t $8C7A Messaging: Job Complete
 @ $8C7A label=Messaging_JobComplete
+D $8C7A Printed by #R$8666, if the job at this location has been done.
   $8C7A,$0D,$0C:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(job-complete)
 
 t $8C87 Messaging: Accept Job Offered
 @ $8C87 label=Messaging_AcceptJobOffered
+D $8C87 Printed by #R$8666, if the job at this location hasn't been done.
   $8C87,$12,$11:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(accept-job)
 
 t $8C99 Messaging: Stop Press
 @ $8C99 label=Messaging_StopPress
+D $8C99 The start of every ticker message; see #R$835F.
   $8C99,$21,$20:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(stop-press)
 
 t $8CBA Messaging: Flies To
 @ $8CBA label=Messaging_FliesTo
+D $8CBA Added to the ticker by #R$823B, when the player flies to a new
+. destination.
   $8CBA,$09,$08:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(flies-to)
 
 t $8CC3 Messaging: Stranded In
 @ $8CC3 label=Messaging_StrandedIn
+D $8CC3 Added to the ticker by #R$823B, when the player can't leave the
+. location.
   $8CC3,$0D,$0C:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(stranded-in)
 
 t $8CD0 Messaging: Penniless
 @ $8CD0 label=Messaging_Penniless
+D $8CD0 Added to the ticker by #R$823B after the name of the location, when the
+. player has run out of money.
   $8CD0,$0C,$0B:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(penniless)
 
 t $8CDC Messaging: Without Fare Home
 @ $8CDC label=Messaging_WithoutFareHome
+D $8CDC Added to the ticker by #R$823B after the name of the location, when the
+. player can't afford to fly.
   $8CDC,$14,$13:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(without-fare-home)
 
 t $8CF0 Messaging: Deported Russia
 @ $8CF0 label=Messaging_DeportedRussia
+D $8CF0 Added to the ticker by #R$823B, when the player is deported from Moscow.
   $8CF0,$27,$26:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(deported-russia)
 
 t $8D17 Messaging: Denies Smuggling
 @ $8D17 label=Messaging_DeniesSmuggling
+D $8D17 Added to the ticker by #R$823B after #R$8CF0, if the player has any
+. bonus points.
   $8D17,$19,$18:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(denies-smuggling)
 
 t $8D30 Messaging: Killed In Spain
 @ $8D30 label=Messaging_KilledInSpain
+D $8D30 Added to the ticker by #R$823B, when the player is hit by the bull in
+. Madrid.
   $8D30,$25,$24:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(killed-in-spain)
 
 t $8D55 Messaging: His
 @ $8D55 label=Messaging_His
+D $8D55 Added to the ticker by #R$823B after #R$8D30, if the player has any
+. bonus points.
   $8D55,$05,$04:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(his)
 
 t $8D5A Messaging: Flown Back To UK
 @ $8D5A label=Messaging_FlownBackToUK
+D $8D5A Added to the ticker by #R$823B after the bonus points, when the player
+. is hit by the bull in Madrid.
   $8D5A,$31,$30:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(flown-back-to-uk)
 
 t $8D8B Messaging: Successful Clean Up
 @ $8D8B label=Messaging_SuccessfulCleanUp
+D $8D8B Added to the ticker by #R$823B, before the name of the location.
   $8D8B,$18,$17:$01
 . #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(successful-clean-up)
 
 t $8DA3 Messaging: Full Stop
 @ $8DA3 label=Messaging_FullStop
+D $8DA3 Added to the ticker by #R$823B after the name of the location, if there
+. are no bonus points to mention.
   $8DA3,$02,$01:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(full-stop)
 
 t $8DA5 Messaging: And Gains
 @ $8DA5 label=Messaging_AndGains
+D $8DA5 Added to the ticker by #R$823B after the name of the location, if the
+. player has any bonus points.
   $8DA5,$0C,$0B:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(and-gains)
 
 t $8DB1 Messaging: Bonus Pts
 @ $8DB1 label=Messaging_BonusPts
+D $8DB1 Added to the ticker by #R$823B, after the number of bonus points.
   $8DB1,$0B,$0A:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(bonus-pts)
 
 t $8DBC Messaging: Game Complete
 @ $8DBC label=Messaging_GameComplete
+D $8DBC Added to the ticker by #R$823B, when the player has completed every
+. location.
   $8DBC,$3D,$3C:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(game-complete)
 
 t $8DF9 Messaging: Famous Trashmen
 @ $8DF9 label=Messaging_FamousTrashmen
+D $8DF9 Printed by #R$8A84, above the high scores.
   $8DF9,$0F,$0E:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(famous-trashmen)
 
 t $8E08 Messaging: High Scores
 @ $8E08 label=Messaging_HighScores
-N $8E08 High score position: #N($01+(#PC-$8E08)/$0B).
-  $8E08,$08 Name.
+D $8E08 The four highest scores, starting with the best. The names are blank
+. until somebody is added by #R$8A84.
+N $8E08 High score position: #N$01.
+  $8E08,$08,$07:$01 Name:
+. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(high-score-1).
 B $8E10,$03 Score.
-L $8E08,$0B,$04
+N $8E13 High score position: #N$02.
+  $8E13,$08,$07:$01 Name:
+. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(high-score-2).
+B $8E1B,$03 Score.
+N $8E1E High score position: #N$03.
+  $8E1E,$08,$07:$01 Name:
+. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(high-score-3).
+B $8E26,$03 Score.
+N $8E29 High score position: #N$04.
+  $8E29,$08,$07:$01 Name:
+. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(high-score-4).
+B $8E31,$03 Score.
 
 t $8E34 Messaging: Change Controls
 @ $8E34 label=Messaging_ChangeControls
+D $8E34 Printed by #R$883C, at the end of the game.
   $8E34,$11,$10:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(change-controls)
 
 t $8E45 Messaging: Change Players
 @ $8E45 label=Messaging_ChangePlayers
+D $8E45 Printed by #R$883C, at the end of the game.
   $8E45,$10,$0F:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(change-players)
 
 b $8E55 Key Map: Kempston Joystick
 @ $8E55 label=KeyMap_Kempston
+D $8E55 Copied to #R$EFE0 by #R$83AA, if this is chosen from the menu.
 N $8E55 Right.
 N $8E58 Down.
 N $8E5B Left.
@@ -2108,6 +2259,12 @@ L $8E55,$03,$05,$02
 
 b $8E64 Key Map: Interface 2 Joystick
 @ $8E64 label=KeyMap_Interface2
+D $8E64 Copied to #R$EFE0 by #R$83AA, if this is chosen from the menu.
+N $8E64 Right.
+N $8E67 Down.
+N $8E6A Left.
+N $8E6D Up.
+N $8E70 Fire.
   $8E64,$01 Low byte of the port.
   $8E65,$01 High byte of the port.
   $8E66,$01 The bit for this control.
@@ -2115,6 +2272,12 @@ L $8E64,$03,$05,$02
 
 b $8E73 Key Map: Cursor Keys
 @ $8E73 label=KeyMap_CursorKeys
+D $8E73 Copied to #R$EFE0 by #R$83AA, if this is chosen from the menu.
+N $8E73 Right.
+N $8E76 Down.
+N $8E79 Left.
+N $8E7C Up.
+N $8E7F Fire.
   $8E73,$01 Low byte of the port.
   $8E74,$01 High byte of the port.
   $8E75,$01 The bit for this control.
@@ -2122,17 +2285,19 @@ L $8E73,$03,$05,$02
 
 b $8E82 Table: Locations
 @ $8E82 label=London_Location
+D $8E82 Every location in the game, with the places which can be reached from it
+. and what each flight costs.
 N $8E82 Location #N$01: London (not a "real" location).
 W $8E82,$02 Data: #N((#PEEK(#PC+$01)*$0100)+#PEEK(#PC),$04,$04) (not a level).
 @ $8E84 label=London_MapCoordinates
   $8E84,$02 Map co-ordinates.
-@ $8E86 label=London_Destinations_1
+@ $8E86 label=London_Destinations_First
 W $8E86,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8E88,$02 Cost: "#MONEY".
-@ $8E8A label=London_Destinations_2
+@ $8E8A label=London_Destinations_Second
 W $8E8A,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8E8C,$02 Cost: "#MONEY".
-@ $8E8E label=London_Destinations_3
+@ $8E8E label=London_Destinations_Third
 W $8E8E,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8E90,$02 Cost: "#MONEY".
 @ $8E92 label=London_State
@@ -2144,13 +2309,13 @@ N $8E9A Location #N$02: Madrid.
 W $8E9A,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8E9C label=Madrid_MapCoordinates
   $8E9C,$02 Map co-ordinates.
-@ $8E9E label=Madrid_Destinations_1
+@ $8E9E label=Madrid_Destinations_First
 W $8E9E,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8EA0,$02 Cost: "#MONEY".
-@ $8EA2 label=Madrid_Destinations_2
+@ $8EA2 label=Madrid_Destinations_Second
 W $8EA2,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8EA4,$02 Cost: "#MONEY".
-@ $8EA6 label=Madrid_Destinations_3
+@ $8EA6 label=Madrid_Destinations_Third
 W $8EA6,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8EA8,$02 Cost: "#MONEY".
 @ $8EAA label=Madrid_State
@@ -2162,13 +2327,13 @@ N $8EB2 Location #N$03: Paris.
 W $8EB2,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8EB4 label=Paris_MapCoordinates
   $8EB4,$02 Map co-ordinates.
-@ $8EB6 label=Paris_Destinations_1
+@ $8EB6 label=Paris_Destinations_First
 W $8EB6,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8EB8,$02 Cost: "#MONEY".
-@ $8EBA label=Paris_Destinations_2
+@ $8EBA label=Paris_Destinations_Second
 W $8EBA,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8EBC,$02 Cost: "#MONEY".
-@ $8EBE label=Paris_Destinations_3
+@ $8EBE label=Paris_Destinations_Third
 W $8EBE,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8EC0,$02 Cost: "#MONEY".
 @ $8EC2 label=Paris_State
@@ -2180,13 +2345,13 @@ N $8EC9 Location #N$04: Munich.
 W $8EC9,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8ECB label=Munich_MapCoordinates
   $8ECB,$02 Map co-ordinates.
-@ $8ECD label=Munich_Destinations_1
+@ $8ECD label=Munich_Destinations_First
 W $8ECD,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8ECF,$02 Cost: "#MONEY".
-@ $8ED1 label=Munich_Destinations_2
+@ $8ED1 label=Munich_Destinations_Second
 W $8ED1,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8ED3,$02 Cost: "#MONEY".
-@ $8ED5 label=Munich_Destinations_3
+@ $8ED5 label=Munich_Destinations_Third
 W $8ED5,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8ED7,$02 Cost: "#MONEY".
 @ $8ED9 label=Munich_State
@@ -2198,13 +2363,13 @@ N $8EE1 Location #N$05: Moscow.
 W $8EE1,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8EE3 label=Moscow_MapCoordinates
   $8EE3,$02 Map co-ordinates.
-@ $8EE5 label=Moscow_Destinations_1
+@ $8EE5 label=Moscow_Destinations_First
 W $8EE5,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8EE7,$02 Cost: "#MONEY".
-@ $8EE9 label=Moscow_Destinations_2
+@ $8EE9 label=Moscow_Destinations_Second
 W $8EE9,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8EEB,$02 Cost: "#MONEY".
-@ $8EED label=Moscow_Destinations_3
+@ $8EED label=Moscow_Destinations_Third
 W $8EED,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8EEF,$02 Cost: "#MONEY".
 @ $8EF1 label=Moscow_State
@@ -2216,13 +2381,13 @@ N $8EF9 Location #N$06: Jerusalem.
 W $8EF9,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8EFB label=Jerusalem_MapCoordinates
   $8EFB,$02 Map co-ordinates.
-@ $8EFD label=Jerusalem_Destinations_1
+@ $8EFD label=Jerusalem_Destinations_First
 W $8EFD,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8EFF,$02 Cost: "#MONEY".
-@ $8F01 label=Jerusalem_Destinations_2
+@ $8F01 label=Jerusalem_Destinations_Second
 W $8F01,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F03,$02 Cost: "#MONEY".
-@ $8F05 label=Jerusalem_Destinations_3
+@ $8F05 label=Jerusalem_Destinations_Third
 W $8F05,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F07,$02 Cost: "#MONEY".
 @ $8F09 label=Jerusalem_State
@@ -2235,13 +2400,13 @@ N $8F14 Location #N$07: Benares.
 W $8F14,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8F16 label=Benares_MapCoordinates
   $8F16,$02 Map co-ordinates.
-@ $8F18 label=Benares_Destinations_1
+@ $8F18 label=Benares_Destinations_First
 W $8F18,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F1A,$02 Cost: "#MONEY".
-@ $8F1C label=Benares_Destinations_2
+@ $8F1C label=Benares_Destinations_Second
 W $8F1C,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F1E,$02 Cost: "#MONEY".
-@ $8F20 label=Benares_Destinations_3
+@ $8F20 label=Benares_Destinations_Third
 W $8F20,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F22,$02 Cost: "#MONEY".
 @ $8F24 label=Benares_State
@@ -2253,13 +2418,13 @@ N $8F2D Location #N$08: Hong Kong.
 W $8F2D,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8F2F label=HongKong_MapCoordinates
   $8F2F,$02 Map co-ordinates.
-@ $8F31 label=HongKong_Destinations_1
+@ $8F31 label=HongKong_Destinations_First
 W $8F31,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F33,$02 Cost: "#MONEY".
-@ $8F35 label=HongKong_Destinations_2
+@ $8F35 label=HongKong_Destinations_Second
 W $8F35,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F37,$02 Cost: "#MONEY".
-@ $8F39 label=HongKong_Destinations_3
+@ $8F39 label=HongKong_Destinations_Third
 W $8F39,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F3B,$02 Cost: "#MONEY".
 @ $8F3D label=HongKong_State
@@ -2272,13 +2437,13 @@ N $8F48 Location #N$09: Alice Springs.
 W $8F48,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8F4A label=AliceSprings_MapCoordinates
   $8F4A,$02 Map co-ordinates.
-@ $8F4C label=AliceSprings_Destinations_1
+@ $8F4C label=AliceSprings_Destinations_First
 W $8F4C,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F4E,$02 Cost: "#MONEY".
-@ $8F50 label=AliceSprings_Destinations_2
+@ $8F50 label=AliceSprings_Destinations_Second
 W $8F50,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F52,$02 Cost: "#MONEY".
-@ $8F54 label=AliceSprings_Destinations_3
+@ $8F54 label=AliceSprings_Destinations_Third
 W $8F54,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F56,$02 Cost: "#MONEY".
 @ $8F58 label=AliceSprings_State
@@ -2291,13 +2456,13 @@ N $8F67 Location #N$0A: Samoa.
 W $8F67,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8F69 label=Samoa_MapCoordinates
   $8F69,$02 Map co-ordinates.
-@ $8F6B label=Samoa_Destinations_1
+@ $8F6B label=Samoa_Destinations_First
 W $8F6B,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F6D,$02 Cost: "#MONEY".
-@ $8F6F label=Samoa_Destinations_2
+@ $8F6F label=Samoa_Destinations_Second
 W $8F6F,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F71,$02 Cost: "#MONEY".
-@ $8F73 label=Samoa_Destinations_3
+@ $8F73 label=Samoa_Destinations_Third
 W $8F73,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F75,$02 Cost: "#MONEY".
 @ $8F77 label=Samoa_State
@@ -2309,13 +2474,13 @@ N $8F7E Location #N$0B: Chichen Itza.
 W $8F7E,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8F80 label=ChichenItza_MapCoordinates
   $8F80,$02 Map co-ordinates.
-@ $8F82 label=ChichenItza_Destinations_1
+@ $8F82 label=ChichenItza_Destinations_First
 W $8F82,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F84,$02 Cost: "#MONEY".
-@ $8F86 label=ChichenItza_Destinations_2
+@ $8F86 label=ChichenItza_Destinations_Second
 W $8F86,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F88,$02 Cost: "#MONEY".
-@ $8F8A label=ChichenItza_Destinations_3
+@ $8F8A label=ChichenItza_Destinations_Third
 W $8F8A,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F8C,$02 Cost: "#MONEY".
 @ $8F8E label=ChichenItza_State
@@ -2328,13 +2493,13 @@ N $8F9C Location #N$0C: New Orleans.
 W $8F9C,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8F9E label=NewOrleans_MapCoordinates
   $8F9E,$02 Map co-ordinates.
-@ $8FA0 label=NewOrleans_Destinations_1
+@ $8FA0 label=NewOrleans_Destinations_First
 W $8FA0,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8FA2,$02 Cost: "#MONEY".
-@ $8FA4 label=NewOrleans_Destinations_2
+@ $8FA4 label=NewOrleans_Destinations_Second
 W $8FA4,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8FA6,$02 Cost: "#MONEY".
-@ $8FA8 label=NewOrleans_Destinations_3
+@ $8FA8 label=NewOrleans_Destinations_Third
 W $8FA8,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8FAA,$02 Cost: "#MONEY".
 @ $8FAC label=NewOrleans_State
@@ -2347,13 +2512,13 @@ N $8FB9 Location #N$0D: Kanyu.
 W $8FB9,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8FBB label=Kanyu_MapCoordinates
   $8FBB,$02 Map co-ordinates.
-@ $8FBD label=Kanyu_Destinations_1
+@ $8FBD label=Kanyu_Destinations_First
 W $8FBD,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8FBF,$02 Cost: "#MONEY".
-@ $8FC1 label=Kanyu_Destinations_2
+@ $8FC1 label=Kanyu_Destinations_Second
 W $8FC1,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8FC3,$02 Cost: "#MONEY".
-@ $8FC5 label=Kanyu_Destinations_3
+@ $8FC5 label=Kanyu_Destinations_Third
 W $8FC5,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8FC7,$02 Cost: "#MONEY".
 @ $8FC9 label=Kanyu_State
@@ -2365,13 +2530,13 @@ N $8FD0 Location #N$0E: Sao Paulo.
 W $8FD0,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8FD2 label=SaoPaulo_MapCoordinates
   $8FD2,$02 Map co-ordinates.
-@ $8FD4 label=SaoPaulo_Destinations_1
+@ $8FD4 label=SaoPaulo_Destinations_First
 W $8FD4,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8FD6,$02 Cost: "#MONEY".
-@ $8FD8 label=SaoPaulo_Destinations_2
+@ $8FD8 label=SaoPaulo_Destinations_Second
 W $8FD8,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8FDA,$02 Cost: "#MONEY".
-@ $8FDC label=SaoPaulo_Destinations_3
+@ $8FDC label=SaoPaulo_Destinations_Third
 W $8FDC,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8FDE,$02 Cost: "#MONEY".
 @ $8FE0 label=SaoPaulo_State
@@ -2389,6 +2554,8 @@ D $8FEB Each note is a pitch, where a lower number is a higher note, followed by
 
 c $9052 Initialise Sub-Game
 @ $9052 label=Initialise_SubGame
+D $9052 Draws the playarea for the current location, then sets up its sub-game
+. and plays it.
   $9052,$03 Call #R$908B.
   $9055,$03 Call #R$9126.
   $9058,$03 Call #R$90A2.
@@ -2405,7 +2572,9 @@ N $9079 #HTML(Self-modifying code; this alters the <code>CALL</code> below.)
   $9088,$03 Jump to #R$9270.
 
 c $908B Copy Sub-Game Data
-@ $908B label=CopySubGameData
+@ $908B label=Copy_SubGameData
+D $908B Copies the data for the current location's sub-game to #R$99C4, where
+. the rest of the routines expect to find it.
   $908B,$04 Point #REGix at the active player's data, using *#R$EFF2.
   $908F,$06 Fetch the player's current location and store it in #REGhl.
   $9095,$04 Store a pointer to the current location's game data in #REGhl.
@@ -2419,6 +2588,7 @@ D $90A2 Unpacks the location's tile map into the playarea cells. In each byte
 . are the tile number.
   $90A2,$04 Point #REGix at the first playarea cell in #R$6240.
   $90A6,$03 Point #REGhl at the tile map, using *#R$99C4.
+N $90A9 Unpack one byte of the map at a time.
 @ $90A9 label=Build_PlayareaTiles_Loop
   $90A9,$01 Fetch a byte of the tile map.
   $90AA,$04 Jump to #R$90CA if this is the terminator.
@@ -2445,6 +2615,7 @@ N $90CA The tiles are done, so point every entry of the cell pointer table at
   $90CE,$03 Point #REGhl at the first cell (#R$6000).
   $90D1,$03 Set a counter in #REGbc of #N$0300 cells.
   $90D4,$03 Each cell is #N($0006,$04,$04) bytes long.
+N $90D7 The background is the only thing in each cell so far.
 @ $90D7 label=Build_CellPointers_Loop
   $90D7,$06 Write the cell address to the table (high byte first).
   $90DD,$04 Move to the next table entry.
@@ -2457,6 +2628,7 @@ N $90E8 Write the tile graphic address to one cell.
 R $90E8 A Tile offset
 R $90E8 IX Cell address
   $90E8,$08 Add the tile offset to *#R$99C6 (its low byte is in #REGa).
+N $90F0 The low byte of the address is in #REGa, and #REGd has any carry added.
 @ $90F0 label=Build_PlayareaTile_Write
   $90F0,$06 Write the tile graphic address to the cell.
   $90F6,$05 Move to the next cell.
@@ -2480,6 +2652,7 @@ N $9103 The three nibble rotations leave the attribute map unchanged.
   $910C,$02 Finish restoring *#REGhl.
   $910E,$04 Point #REGde at the palette, using *#R$99CA.
   $9112,$05 Add the palette index, carrying into the high byte if needed.
+N $9117 The palette pointer is ready, so look up the colour.
 @ $9117 label=Build_PlayareaAttributes_Fetch
   $9117,$02 Fetch the attribute byte from the palette.
   $9119,$03 Each cell is #N($0006,$04,$04) bytes long.
@@ -2493,16 +2666,19 @@ N $911C Write the same attribute to as many cells as the repeat count.
   $9124,$02 Jump to #R$9103.
 
 c $9126 Clear Shadow Buffer
-@ $9126 label=ClearShadowBuffer
+@ $9126 label=Clear_ShadowBuffer
+D $9126 Empties the shadow buffer, ready for the cells of the next sub-game.
   $9126,$0D Write #N$00 to #N($2000,$04,$04) bytes starting from #R$6000.
   $9133,$01 Return.
 
 c $9134 Copy Buffer To Screen
-@ $9134 label=CopyBufferToScreen
+@ $9134 label=Copy_BufferToScreen
+D $9134 Draws every cell in the playarea.
   $9134,$03 Set the size of the playarea in #REGbc (width #N($20), height
 . #N$12).
   $9137,$03 Point #REGhl at the playarea cell pointers: #R$78C0.
-@ $913A label=CopyBufferToScreen_Loop
+N $913A Draw one row of the playarea at a time, from left to right.
+@ $913A label=Copy_BufferToScreen_Loop
   $913A,$02 Stash the playarea size and the cell position on the stack.
   $913C,$03 Call #R$9562.
   $913F,$01 Restore the cell position from the stack.
@@ -2523,11 +2699,15 @@ c $9134 Copy Buffer To Screen
   $9157,$03 Jump to #R$8A76.
 
 c $915A Copy UDG To Screen
-@ $915A label=CopyUDGToScreen
+@ $915A label=Copy_UDGToScreen
+D $915A Copies the eight bytes of a graphic to one character square on the
+. screen.
 R $915A DE Destination screen buffer address
 R $915A HL Source UDG address
   $915A,$02 Set a counter in #REGb for the #N$08 lines of the UDG.
-@ $915C label=CopyUDGToScreen_Loop
+N $915C The pixel lines of a character square are #N$0100 bytes apart on the
+. screen.
+@ $915C label=Copy_UDGToScreen_Loop
   $915C,$02 Copy a line of the UDG to the screen.
   $915E,$01 Move to the next line of the UDG.
   $915F,$01 Move down one pixel line on the screen.
@@ -2536,7 +2716,8 @@ R $915A HL Source UDG address
   $9162,$01 Return.
 
 c $9163 Paint Header And Footer
-@ $9163 label=PaintHeaderFooter
+@ $9163 label=Paint_HeaderAndFooter
+D $9163 Colours everything around the playarea, and sets the border to match.
   $9163,$03 Fetch the header and footer attribute from *#R$99CC.
   $9166,$01 Stash this value temporarily in #REGc.
   $9167,$02,b$01 Keep only bits 3-5.
@@ -2551,7 +2732,9 @@ c $9163 Paint Header And Footer
   $917E,$02 Set a counter in #REGb for the playarea height: #N$12.
   $9180,$03 The rightmost column is #N($001F,$04,$04) cells after the leftmost.
   $9183,$03 Point #REGhl at the first playarea row: #N$5860 (attribute buffer).
-@ $9186 label=PaintRightHandSide_Loop
+N $9186 The header and footer are done, so only the edges of the playarea are
+. left.
+@ $9186 label=Paint_PlayareaEdges_Loop
   $9186,$01 Write the attribute to the leftmost column of this row.
   $9187,$01 Move to the rightmost column.
   $9188,$01 Write the attribute to the rightmost column.
@@ -2561,11 +2744,13 @@ c $9163 Paint Header And Footer
   $918C,$01 Return.
 
 c $918D Handler: Paint Header And Footer
-@ $918D label=Handler_PaintHeaderFooter
+@ $918D label=Handler_PaintHeaderAndFooter
+D $918D Colours three whole lines of the screen.
 R $918D A Attribute value to write
 R $918D HL Attribute buffer address
   $918D,$02 Set a counter in #REGb for #N$03 whole lines.
-@ $918F label=Handler_PaintHeaderFooter_Loop
+N $918F Colour one cell at a time.
+@ $918F label=Handler_PaintHeaderAndFooter_Loop
   $918F,$01 Write the attribute byte to *#REGhl.
   $9190,$01 Move to the next cell.
   $9191,$02 Decrease the counter by one and loop back to #R$918F until the
@@ -2580,6 +2765,7 @@ D $9194 Unpacks the location's collision map into the playarea cells. In each
   $9194,$03 Each cell is #N($0006,$04,$04) bytes long.
   $9197,$03 Point #REGhl at the collision map, using *#R$99CD.
   $919A,$04 Point #REGix at the first playarea cell in #R$6240.
+N $919E Unpack one byte of the map at a time.
 @ $919E label=Build_PlayareaCollisions_Loop
   $919E,$01 Fetch a byte of the collision map.
   $919F,$05 Store the repeat count in #REGb.
@@ -2607,6 +2793,7 @@ N $91CC Do the same for the leftmost and rightmost columns of the playarea.
   $91CC,$02 Set a counter in #REGb for the playarea height: #N$12.
   $91CE,$04 Point #REGix at the first playarea cell in #R$6240.
   $91D2,$03 Set #REGde to #N($00C0,$04,$04), the length of one row of cells.
+N $91D5 Both ends of the row get the same treatment.
 @ $91D5 label=Build_PlayareaEdges_Loop
   $91D5,$08 Set the flags and the priority of the leftmost cell.
   $91DD,$02 Move to the next row.
@@ -2627,9 +2814,12 @@ N $91F3 Work up each column in turn, starting from the bottom.
   $91F3,$03 Stash the counters and the column pointer on the stack.
   $91F6,$02 Start with a priority of #N($06), as the scenery at the bottom has
 . its base off the playarea.
+N $91F8 The priority rises by one for each cell of scenery on the way up, and
+. goes back to zero where there isn't any.
 @ $91F8 label=Build_Priorities_Loop
   $91F8,$06 Jump to #R$9213 if this scenery can hide a sprite.
   $91FE,$02 Reset the priority to #N$00.
+N $9200 The priority for this cell is now in #REGa.
 @ $9200 label=Build_Priorities_Write
   $9200,$03 Write the priority to the cell.
   $9203,$02 Move up one row.
@@ -2699,13 +2889,14 @@ N $925D The whole playarea is about to be drawn, so empty the redraw list.
   $926D,$01 Return.
 
 g $926E Scenery Sprite Length
-@ $926E label=ScenerySpriteLength
+@ $926E label=ScenerySprite_Length
 D $926E The number of bytes needed by each scenery sprite, which is #N$08 for
 . every cell it covers. Used by the routine at #R$9226.
 W $926E,$02
 
 c $9270 Play Sub-Game
 @ $9270 label=Play_SubGame
+D $9270 Runs the current sub-game until it's finished.
 N $9270 Keep the stack pointer, so that the sub-game can be left from anywhere.
   $9270,$04 Write #REGsp to *#R$99AE.
   $9274,$09 Write *#R$99E2 to *#R$99AC and *#R$99AD.
@@ -2735,6 +2926,7 @@ N $92BD Self-modifying code; see #R$9052. This calls the handler for the active
 
 c $92C5 Handler: Trashman
 @ $92C5 label=Handler_Trashman
+D $92C5 Moves Trashman using the controls, and picks up any rubbish in the way.
   $92C5,$06 Return if *#R$7207 is not zero, as it isn't time to move yet.
   $92CB,$06 Write *#R$99EE to *#R$99AA.
   $92D1,$03 Point #REGhl at Trashman's state: #R$7200.
@@ -2843,6 +3035,8 @@ N $9378 This entry point is for when the direction is already in #REGa.
 
 c $939D Collect Rubbish
 @ $939D label=Collect_Rubbish
+D $939D Removes a piece of rubbish from the playarea, and pays the player for
+. it.
 R $939D HL Position of the rubbish
   $939D,$02 Copy the position to #REGbc.
   $939F,$03 Each entry in the list is #N($000A,$04,$04) bytes long.
@@ -2875,6 +3069,7 @@ N $93E3 #HTML(#AUDIO0(rubbish-collected.wav)(#INCLUDE(RubbishCollected)))
 
 c $93E9 Erase Rubbish
 @ $93E9 label=Erase_Rubbish
+D $93E9 Removes the sprite cells of a piece of rubbish from the playarea.
 R $93E9 BC Position of the rubbish
 R $93E9 IX Pointer to the entry in the rubbish list
   $93E9,$08 Point #REGde at the sprite cells of this piece of rubbish.
@@ -2887,6 +3082,7 @@ R $93E9 IX Pointer to the entry in the rubbish list
 
 c $9403 Erase Character
 @ $9403 label=Erase_Character
+D $9403 Removes a character's sprite from its previous position.
 R $9403 BC Pointer to the sprite definitions
 R $9403 IX Pointer to the character
   $9403,$06 Fetch the previous position.
@@ -2899,6 +3095,7 @@ R $9403 IX Pointer to the character
 
 c $941E Draw Character
 @ $941E label=Draw_Character
+D $941E Adds a character's sprite to the playarea, at its current position.
 R $941E BC Pointer to the sprite definitions
 R $941E IX Pointer to the character
   $941E,$06 Fetch the current position.
@@ -2913,7 +3110,7 @@ N $9427 This entry point is for when the position and the frame are already in
   $9438,$01 Return.
 
 c $9439 Prepare To Move Character
-@ $9439 label=PrepareToMoveCharacter
+@ $9439 label=Prepare_ToMoveCharacter
 D $9439 Copies the position and frame of a character to its previous position
 . and frame, then points *#R$99B8 at its sprite cells.
 R $9439 HL Pointer to the character
@@ -2945,12 +3142,13 @@ R $9447 IX Pointer to the sprite definitions
 N $945C Work across the sprite, one column at a time.
 @ $945C label=Process_SpriteCells_Column
   $945C,$03 Stash the counters and the top of this column on the stack.
+N $945F Work down the column, one cell at a time.
 @ $945F label=Process_SpriteCells_Cell
   $945F,$03 Stash the counters and the position on the stack.
 N $9462 Self-modifying code; this jumps to either #R$9478 or #R$94CC.
   $9462,$03 Jump to #R$94CC.
 
-c $9465 Next Sprite Cell
+c $9465 Move To Next Sprite Cell
 @ $9465 label=Next_SpriteCell
 D $9465 The loop control for #R$9447.
 R $9465 DE Pointer to the sprite cell
@@ -3065,6 +3263,7 @@ D $953F Draws every cell in the redraw list at #R$99F0.
   $953F,$0A Return if the redraw list is empty.
   $9549,$03 Divide the length of the list by two, to set a counter in #REGb.
   $954C,$03 Point #REGhl at the start of the redraw list: #R$99F0.
+N $954F Each entry in the list is the position of one cell.
 @ $954F label=Redraw_ChangedCells_Loop
   $954F,$01 Stash the cell counter on the stack.
   $9550,$04 Fetch a position from the list.
@@ -3100,6 +3299,7 @@ N $9582 Merge in the graphics of the items below.
   $9594,$03 Stash its own "item below" pointer on the stack.
   $9597,$02 Set a counter in #REGb for #N$08 pixel lines.
   $9599,$03 Point #REGhl at the buffer for this cell: #R$99BC.
+N $959C Merge the pixels, so that what's below shows through the gaps.
 @ $959C label=Draw_Cell_Merge
   $959C,$03 Merge the pixel line into the buffer.
   $959F,$02 Move to the next pixel line.
@@ -3134,6 +3334,7 @@ R $95C6 IX Pointer to the sprite definitions
   $95C6,$05 Move to the sprite definition for this frame.
   $95CB,$06 Fetch the width and the height.
   $95D1,$02 Start from zero.
+N $95D3 Multiply the width by the height, by adding.
 @ $95D3 label=Build_Sprite_CountCells
   $95D3,$01 Add the height.
   $95D4,$02 Decrease the width by one and loop back to #R$95D3 until it is zero.
@@ -3142,6 +3343,7 @@ R $95C6 IX Pointer to the sprite definitions
   $95DB,$06 Fetch the graphics address.
   $95E1,$06 Fetch the address of the flags and priority bytes.
   $95E7,$04 Point #REGix at the sprite cells, using *#R$99B8.
+N $95EB Fill in one sprite cell at a time.
 @ $95EB label=Build_Sprite_Loop
   $95EB,$01 Stash the cell counter and the attribute on the stack.
   $95EC,$04 Write the flags and the priority to the sprite cell.
@@ -3182,6 +3384,7 @@ R $9619 O:IX Pointer to #R$99A5
   $961D,$04 Rotate bit 0 of the high byte into the carry flag.
   $9621,$06 Jump to #R$9628 if bit 4 of the low byte is not set.
   $9627,$01 Invert the carry flag.
+N $9628 The carry flag is now the new bit for the end of the seed.
 @ $9628 label=Get_RandomNumber_Rotate
   $9628,$08 Rotate the seed left, with the carry flag becoming bit 0.
   $9630,$03 Fetch the low byte of the seed.
@@ -3275,7 +3478,8 @@ N $96EB The player has run out of money.
   $96FD,$01 Return.
 
 c $96FE Spend Money
-@ $96FE label=SpendMoney
+@ $96FE label=Spend_Money
+D $96FE Subtracts one BCD number from another.
 R $96FE B Number of bytes
 R $96FE DE Pointer to the player's cash
 R $96FE HL Pointer to cost to deduct
@@ -3283,7 +3487,8 @@ R $96FE O:F Carry flag set if there wasn't enough cash
 N $96FE See #POKE(dont_spend_money,Don't Spend Money) and
 . #POKE(dont_spend_money_alt,Don't Spend Money (alt)).
   $96FE,$01 Clear the carry flag ready for the subtraction.
-@ $96FF label=SpendMoney_Loop
+N $96FF Subtract two digits at a time, starting with the lowest.
+@ $96FF label=Spend_Money_Loop
   $96FF,$01 Fetch the next two digits of the player's cash.
   $9700,$01 Subtract the two digits of the cost (with the carry flag).
   $9701,$01 Decimal adjust the result, as the cash is stored as BCD.
@@ -3294,12 +3499,14 @@ N $96FE See #POKE(dont_spend_money,Don't Spend Money) and
   $9707,$01 Return.
 
 c $9708 Add Money
-@ $9708 label=AddMoney
+@ $9708 label=Add_Money
+D $9708 Adds one BCD number to another.
 R $9708 B Number of bytes
 R $9708 DE Pointer to the player's cash or score
 R $9708 HL Pointer to the amount to add
   $9708,$01 Clear the carry flag ready for the addition.
-@ $9709 label=AddMoney_Loop
+N $9709 Add two digits at a time, starting with the lowest.
+@ $9709 label=Add_Money_Loop
   $9709,$01 Fetch the next two digits of the player's cash or score.
   $970A,$01 Add the two digits of the amount (with the carry flag).
   $970B,$01 Decimal adjust the result, as the values are stored as BCD.
@@ -3310,18 +3517,21 @@ R $9708 HL Pointer to the amount to add
   $9711,$01 Return.
 
 c $9712 Print Numbers
-@ $9712 label=PrintNumbers
+@ $9712 label=Print_Numbers
+D $9712 Prints a BCD number, with spaces in place of any leading zeroes.
 R $9712 B Number of digits per byte
 R $9712 C Number of bytes
 R $9712 DE Screen buffer address
 R $9712 HL Pointer to the most significant byte of the number
   $9712,$04 Point #REGix at Trashman's state: #R$7200.
   $9716,$04 Set bit 3 of *#R$7200, to skip the leading zeroes.
-@ $971A label=PrintNumbers_Byte
+N $971A Each byte holds two digits, with the higher one first.
+@ $971A label=Print_Numbers_Byte
   $971A,$01 Stash the digit and byte counters on the stack.
   $971B,$02 Set the upper four bits of #REGa so that each digit becomes its
 . character code.
-@ $971D label=PrintNumbers_Digit_Loop
+N $971D Print one digit at a time.
+@ $971D label=Print_Numbers_Digit_Loop
   $971D,$01 Stash the digit and byte counters on the stack.
   $971E,$02 Fetch the next digit from *#REGhl.
   $9720,$02 Stash the number pointer and the digit on the stack.
@@ -3332,12 +3542,13 @@ R $9712 HL Pointer to the most significant byte of the number
   $9730,$02 Jump to #R$973D.
 N $9732 This digit is a zero. Print a space instead if nothing but zeroes have
 . been printed so far.
-@ $9732 label=PrintNumbers_Zero
+@ $9732 label=Print_Numbers_Zero
   $9732,$04 Are the leading zeroes still being skipped?
   $9736,$03 Use the font offset for a space.
   $9739,$02 Jump to #R$973D if this is a leading zero.
   $973B,$02 Use the font offset for "0" instead.
-@ $973D label=PrintNumbers_PrintDigit
+N $973D Turn the digit into the address of its graphic, then print it.
+@ $973D label=Print_Numbers_PrintDigit
   $973D,$04 Point #REGhl at this digit in the font at #R$F840(#N$F740).
   $9741,$01 Stash the screen buffer address on the stack.
   $9742,$03 Call #R$915A.
@@ -3356,6 +3567,8 @@ N $9732 This digit is a zero. Print a space instead if nothing but zeroes have
 
 c $9754 Print Sub-Game Message
 @ $9754 label=Print_SubGameMessage
+D $9754 Prints a message below the playarea, then clears whatever is left of the
+. previous one.
 R $9754 HL Pointer to the message
   $9754,$03 Point #REGde at where to print it: #N$50C1 (screen buffer).
   $9757,$03 Call #R$8A3D.
@@ -3366,6 +3579,7 @@ N $975A Clear the rest of this third of the screen.
 
 c $9762 Drop Rubbish
 @ $9762 label=Drop_Rubbish
+D $9762 Adds a new piece of rubbish to the playarea, if there is room for it.
 R $9762 IX Pointer to the character
   $9762,$06 Fetch the position of the character.
 N $9768 This entry point is for when the position is already in #REGhl.
@@ -3379,6 +3593,7 @@ N $976D Self-modifying code; see #R$BB05. The routine for Munich changes this to
 N $9771 Find an entry in the rubbish list which isn't in use.
   $9771,$03 Each entry in the list is #N($000A,$04,$04) bytes long.
   $9774,$04 Point #REGix at the list of rubbish: #R$7E00.
+N $9778 Bit 0 of the state shows if an entry is in use.
 @ $9778 label=Drop_Rubbish_Loop
   $9778,$06 Jump to #R$9782 if this entry is free.
   $977E,$02 Move to the next entry.
@@ -3467,6 +3682,7 @@ N $9837 The rubbish has moved into the next cell down.
   $983B,$03 Call #R$9403.
   $983E,$04 Point #REGix at the falling rubbish, using *#R$99E7.
   $9842,$0D Move the position down one row.
+N $984F Has it fallen as far as it was meant to?
 @ $984F label=FallingRubbish_CheckLanded
   $984F,$07 Jump to #R$985B if the rubbish hasn't landed yet.
   $9856,$03 Call #R$9762.
@@ -3490,6 +3706,7 @@ N $986F Scroll the graphics down by two pixels, by moving the graphic address of
   $9873,$03 Set a counter in #REGb for the height of the sprite.
   $9876,$09 Point #REGix at the graphic address of the first sprite cell.
   $987F,$02 Each sprite cell is #N$08 bytes long.
+N $9881 Moving the graphic back makes the picture appear lower down in the cell.
 @ $9881 label=FallingRubbish_Scroll_Loop
   $9881,$0E Move the graphic address back by two bytes.
   $988F,$02 Move to the next sprite cell.
@@ -3530,12 +3747,15 @@ N $98CE The rubbish must not land behind the scenery.
   $98E5,$06 Subtract the start of the playarea (#R$78C0) and store the row in
 . #REGh.
   $98EB,$05 Multiply the row by #N$08 to give the number of pixels to fall.
+N $98F0 Both ways of reaching here have one value left on the stack.
 @ $98F0 label=Choose_WhereRubbishLands_Return
   $98F0,$01 Tidy up the stack (or discard the return address).
   $98F1,$01 Return.
 
 c $98F2 Launch Falling Rubbish
 @ $98F2 label=Launch_FallingRubbish
+D $98F2 Sets up a new piece of falling rubbish, with a random delay before the
+. next one.
 R $98F2 BC Starting position
 R $98F2 E Number of pixels to fall
   $98F2,$04 Point #REGix at the falling rubbish, using *#R$99E7.
@@ -3551,7 +3771,9 @@ R $98F2 E Number of pixels to fall
   $9911,$03 Jump to #R$985B.
 
 c $9914 Mark Cell For Redrawing
-@ $9914 label=MarkCellForRedrawing
+@ $9914 label=Mark_CellForRedrawing
+D $9914 Marks the topmost item in a cell as needing to be redrawn, and adds the
+. cell to the redraw list.
 R $9914 HL Position (address in the cell pointer table)
   $9914,$04 Fetch the address of the topmost item in this cell.
   $9918,$02 Mark the item as needing to be redrawn.
@@ -3576,12 +3798,13 @@ N $9929 This entry point is for when there is no old frame to erase.
 
 c $9942 Erase Active Character
 @ $9942 label=Erase_ActiveCharacter
+D $9942 Removes the active character's sprite from its previous position.
   $9942,$04 Point #REGix at the active character, using *#R$99E3.
   $9946,$04 Point #REGbc at the character's sprites, using *#R$99E5.
   $994A,$03 Jump to #R$9403.
 
-c $994D Character Drops Rubbish
-@ $994D label=CharacterDropsRubbish
+c $994D Make Character Drop Rubbish
+@ $994D label=Make_CharacterDropRubbish
 D $994D Drops a piece of rubbish at the position of the active character, unless
 . there is too much on the ground already or there is none left to drop.
   $994D,$06 Return if *#R$99AB is equal to #N$50.
@@ -3633,7 +3856,7 @@ W $99BA,$02 Points to the sprite definitions for Trashman.
 B $99BC,$08 The graphics for a cell are merged here.
 
 g $99C4 Active Sub-Game Data
-@ $99C4 label=ActiveSubGameData
+@ $99C4 label=ActiveSubGame_Data
 D $99C4 A copy of the data for the active location, made by #R$908B:
 . #TABLE(default,centre,centre)
 . { =h Location | =h Data }
@@ -3652,52 +3875,52 @@ D $99C4 A copy of the data for the active location, made by #R$908B:
 . { Sao Paulo | #R$E716 }
 . TABLE#
 W $99C4,$02 Tile map.
-@ $99C6 label=ActiveSubGameTiles
+@ $99C6 label=ActiveSubGame_Tiles
 W $99C6,$02 Tile graphics.
-@ $99C8 label=ActiveSubGameAttributeMap
+@ $99C8 label=ActiveSubGame_AttributeMap
 W $99C8,$02 Attribute map.
-@ $99CA label=ActiveSubGamePalette
+@ $99CA label=ActiveSubGame_Palette
 W $99CA,$02 Palette.
-@ $99CC label=ActiveSubGameHeaderAttribute
+@ $99CC label=ActiveSubGame_HeaderAttribute
 B $99CC,$01 Header and footer attribute. This also holds the border and the
 . speaker bit.
-@ $99CD label=ActiveSubGameCollisionMap
+@ $99CD label=ActiveSubGame_CollisionMap
 W $99CD,$02 Collision map.
-@ $99CF label=ActiveSubGameRubbishSprite
+@ $99CF label=ActiveSubGame_RubbishSprite
 W $99CF,$02 Rubbish sprite.
-@ $99D1 label=ActiveSubGameHandler
+@ $99D1 label=ActiveSubGame_Handler
 W $99D1,$02 Location handler.
-@ $99D3 label=ActiveSubGameInitialisation
+@ $99D3 label=ActiveSubGame_Initialisation
 W $99D3,$02 Pointer to initialisation routine.
-@ $99D5 label=ActiveSubGameStartPosition
+@ $99D5 label=ActiveSubGame_StartPosition
 W $99D5,$02 Trashman's starting position.
-@ $99D7 label=ActiveSubGameGreeting
+@ $99D7 label=ActiveSubGame_Greeting
 W $99D7,$02 Message for bumping into someone.
-@ $99D9 label=ActiveSubGameRunningCosts
+@ $99D9 label=ActiveSubGame_RunningCosts
 B $99D9,$02 Running costs (in BCD); #R$9634 works out the first byte.
-@ $99DB label=ActiveSubGameCashEarned
+@ $99DB label=ActiveSubGame_CashEarned
 B $99DB,$02 Cash earned for each piece of rubbish (in BCD).
-@ $99DD label=ActiveSubGamePointsEarned
+@ $99DD label=ActiveSubGame_PointsEarned
 B $99DD,$03 Points earned for each piece of rubbish (in BCD).
-@ $99E0 label=ActiveSubGameFine
+@ $99E0 label=ActiveSubGame_Fine
 B $99E0,$02 Fine for bumping into someone (in BCD).
-@ $99E2 label=ActiveSubGameRubbishTotal
+@ $99E2 label=ActiveSubGame_RubbishTotal
 B $99E2,$01 Number of pieces of rubbish.
-@ $99E3 label=ActiveSubGameActiveCharacter
+@ $99E3 label=ActiveSubGame_ActiveCharacter
 W $99E3,$02 The character which is being processed.
-@ $99E5 label=ActiveSubGameCharacterSprites
+@ $99E5 label=ActiveSubGame_CharacterSprites
 W $99E5,$02 Character sprites.
-@ $99E7 label=ActiveSubGameFallingRubbish
+@ $99E7 label=ActiveSubGame_FallingRubbish
 W $99E7,$02 Falling rubbish.
-@ $99E9 label=ActiveSubGameFallingRubbishSprites
+@ $99E9 label=ActiveSubGame_FallingRubbishSprites
 W $99E9,$02 Falling rubbish sprites.
-@ $99EB label=ActiveSubGameFallingRubbishArea
+@ $99EB label=ActiveSubGame_FallingRubbishArea
 W $99EB,$02 First position where falling rubbish can land.
-@ $99ED label=ActiveSubGameFallingRubbishDelay
+@ $99ED label=ActiveSubGame_FallingRubbishDelay
 B $99ED,$01 Mask for the random delay between falling rubbish.
-@ $99EE label=ActiveSubGameTrashmanAttribute
+@ $99EE label=ActiveSubGame_TrashmanAttribute
 B $99EE,$01 Attribute for Trashman.
-@ $99EF label=ActiveSubGameTrashmanSpeed
+@ $99EF label=ActiveSubGame_TrashmanSpeed
 B $99EF,$01 Number of frames between moves for Trashman.
 
 g $99F0 Redraw List
@@ -3708,6 +3931,8 @@ W $99F0,$42,$02
 
 b $9A32 Graphics: Trashman
 @ $9A32 label=Graphics_Trashman
+D $9A32 The sprite definitions for Trashman, followed by the tiles which they
+. use.
 N $9A32 Trashman standing, taking a step and bending down.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
@@ -3793,6 +4018,8 @@ L $9E08,$08,$20
 
 b $9F08 Tourist Sprites
 @ $9F08 label=Tourist_Sprites
+D $9F08 The sprite definitions for the tourists in Chichen Itza. The tiles are
+. at #R$9E08.
 W $9F08,$02 Graphics address.
   $9F0A,$02 Width and height.
 W $9F0C,$04,$02 Flags and priority address, and the offset.
@@ -3800,6 +4027,8 @@ L $9F08,$08,$08
 
 b $9F48 Paris Character Sprites
 @ $9F48 label=Paris_CharacterSprites
+D $9F48 The sprite definitions for the characters in Paris, which also appear in
+. Chichen Itza. The tiles are at #R$9D08.
 W $9F48,$02 Graphics address.
   $9F4A,$02 Width and height.
 W $9F4C,$04,$02 Flags and priority address, and the offset.
@@ -3807,6 +4036,8 @@ L $9F48,$08,$08
 
 b $9F88 Munich Character Sprites
 @ $9F88 label=Munich_CharacterSprites
+D $9F88 The sprite definitions for the waitresses in Munich. The tiles are at
+. #R$A139.
 W $9F88,$02 Graphics address.
   $9F8A,$02 Width and height.
 W $9F8C,$04,$02 Flags and priority address, and the offset.
@@ -3814,6 +4045,8 @@ L $9F88,$08,$0C
 
 b $9FE8 Moscow Character Sprites
 @ $9FE8 label=Moscow_CharacterSprites
+D $9FE8 The sprite definitions for the characters in Moscow. The tiles are at
+. #R$A039.
 W $9FE8,$02 Graphics address.
   $9FEA,$02 Width and height.
 W $9FEC,$04,$02 Flags and priority address, and the offset.
@@ -3826,6 +4059,7 @@ D $A028 Shared by the characters in several of the locations.
 
 b $A039 Graphics: Moscow Character Tiles
 @ $A039 label=Graphics_Moscow_CharacterTiles
+D $A039 The tiles for the characters in Moscow.
 N $A039 The assembled sprites, from the definitions at #R$9FE8.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
@@ -3843,6 +4077,7 @@ L $A039,$08,$20
 
 b $A139 Graphics: Munich Character Tiles
 @ $A139 label=Graphics_Munich_CharacterTiles
+D $A139 The tiles for the waitresses in Munich.
 N $A139 The assembled sprites, from the definitions at #R$9F88.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
@@ -3867,6 +4102,7 @@ L $A1FD,$08,$1F
 
 b $A2F5 Munich Character Flags And Priorities
 @ $A2F5 label=Munich_CharacterFlagsAndPriorities
+D $A2F5 Used by the sprite definitions at #R$9F88.
   $A2F5,$14
 
 b $A309 Graphics: Hong Kong Characters
@@ -3894,6 +4130,8 @@ L $A349,$08,$20
 
 b $A449 Graphics: Kanyu Characters
 @ $A449 label=Graphics_Kanyu_Characters
+D $A449 The sprite definitions for the character in Kanyu, followed by the tiles
+. which they use.
 N $A449 The assembled sprites.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
@@ -3941,6 +4179,8 @@ L $A5EF,$08,$26
 
 b $A71F Graphics: Benares Characters
 @ $A71F label=Graphics_Benares_Characters
+D $A71F The sprite definitions for the bathers in Benares, followed by the tiles
+. which they use.
 N $A71F The assembled sprites.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
@@ -3965,6 +4205,8 @@ L $A767,$08,$23
 
 b $A87F Graphics: New Orleans Characters
 @ $A87F label=Graphics_NewOrleans_Characters
+D $A87F The sprite definitions for the musicians in New Orleans, followed by the
+. tiles which they use.
 N $A87F The assembled sprites.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
@@ -3989,15 +4231,18 @@ L $A8C8,$08,$30
 
 b $AA48 Graphics: Hong Kong And New Orleans Rubbish
 @ $AA48 label=Graphics_HongKongAndNewOrleans_Rubbish
+D $AA48 The rubbish for the Hong Kong and New Orleans sub-games. Only New
+. Orleans uses the falling version.
 N $AA48 The version for falling rubbish is two cells tall, so that it can be
 . scrolled down.
 W $AA48,$02 Graphics address.
   $AA4A,$02 Width and height.
 W $AA4C,$04,$02 Flags and priority address, and the offset.
   $AA50,$08 #UDG(#PC)
-L $AA50,$08,$03
+  $AA58,$08 #UDGARRAY1,$38($AA58)(rubbish-hong-kong)
+  $AA60,$08 #UDG(#PC)
   $AA68,$02 Flags and priorities.
-N $AA6A #UDGARRAY1,$38($AA58)(rubbish-hong-kong)
+N $AA6A The version for rubbish on the ground is a single cell.
 @ $AA6A label=HongKong_RubbishSprite
 W $AA6A,$02 Graphics address.
   $AA6C,$02 Width and height.
@@ -4006,28 +4251,31 @@ W $AA6E,$04,$02 Flags and priority address, and the offset.
 
 b $AA73 Graphics: Jerusalem, Moscow And Chichen Itza Rubbish
 @ $AA73 label=Graphics_Jerusalem_Rubbish
+D $AA73 The rubbish for the Jerusalem, Moscow and Chichen Itza sub-games. Only
+. Moscow uses the falling version.
 N $AA73 The version for falling rubbish is two cells tall, so that it can be
 . scrolled down.
 W $AA73,$02 Graphics address.
   $AA75,$02 Width and height.
 W $AA77,$04,$02 Flags and priority address, and the offset.
   $AA7B,$02 Flags and priorities.
-N $AA7D #UDGARRAY1,$38($AA8E)(rubbish-jerusalem)
+N $AA7D The version for rubbish on the ground is a single cell.
 @ $AA7D label=Jerusalem_RubbishSprite
 W $AA7D,$02 Graphics address.
   $AA7F,$02 Width and height.
 W $AA81,$04,$02 Flags and priority address, and the offset.
   $AA85,$01 Flags and priority.
   $AA86,$08 #UDG(#PC)
-L $AA86,$08,$03
+  $AA8E,$08 #UDGARRAY1,$38($AA8E)(rubbish-jerusalem)
+  $AA96,$08 #UDG(#PC)
 
 b $AA9E Graphics: Benares Rubbish
 @ $AA9E label=Graphics_Benares_Rubbish
-N $AA9E #UDGARRAY1,$38($AAA6)(rubbish-benares)
+D $AA9E The rubbish for the Benares sub-game.
 W $AA9E,$02 Graphics address.
   $AAA0,$02 Width and height.
 W $AAA2,$04,$02 Flags and priority address, and the offset.
-  $AAA6,$08 #UDG(#PC)
+  $AAA6,$08 #UDGARRAY1,$38($AAA6)(rubbish-benares)
 
 b $AAAE Sub-Game Data: Paris
 @ $AAAE label=Paris_Data
@@ -4061,6 +4309,7 @@ W $AAD5,$02 First position where falling rubbish can land (not used).
 
 c $AADA Initialise: Paris
 @ $AADA label=Initialise_Paris
+D $AADA Sets up the Paris sub-game.
   $AADA,$0D Clear the #N($0150,$04,$04) bytes from #R$5EB0 onwards.
 N $AAE7 Mark the cells where the characters are allowed to drop rubbish.
   $AAE7,$03 Point #REGhl at the bitmap of these cells: #R$AEAB.
@@ -4082,6 +4331,7 @@ N $AB10 Start from the first entry in the rubbish list.
 
 c $AB17 Handler: Paris
 @ $AB17 label=Handler_Paris
+D $AB17 Moves one piece of rubbish, then one of the characters.
   $AB17,$03 Call #R$AC1B.
   $AB1A,$06 Return if *#R$7207 is zero.
 N $AB20 Move to the next character, going back to the start after the last one.
@@ -4089,6 +4339,7 @@ N $AB20 Move to the next character, going back to the start after the last one.
 . *#R$99E3.
   $AB27,$05 Jump to #R$AB2F if this isn't past the last character.
   $AB2C,$03 Go back to the first character: #R$5EB0.
+N $AB2F Make this the active character, then see what it's doing.
 @ $AB2F label=Paris_Character_Select
   $AB2F,$03 Write #REGhl to *#R$99E3.
   $AB32,$05 Jump to #R$ABE5 if this character isn't in use.
@@ -4182,6 +4433,7 @@ N $AC22 Move to the next entry in the list, going back to the start after the
 @ $AC22 label=Paris_Rubbish_Next
   $AC22,$07 Point #REGhl at the entry #N($000A,$04,$04) bytes after *#R$7239.
   $AC29,$02 Set #REGa to #N($80), the high byte of the address after the list.
+N $AC2B Has the pointer gone past the end of the list?
 @ $AC2B label=Paris_Rubbish_Select
   $AC2B,$01 Compare this with the high byte of the pointer.
   $AC2C,$03 Write the pointer to *#R$7239.
@@ -4245,6 +4497,7 @@ N $ACBA Draw the rubbish without changing its position.
 @ $ACBA label=Paris_Rubbish_Draw
   $ACBA,$03 Call #R$ACCA.
   $ACBD,$04 Point #REGix at this piece of rubbish, using *#R$7239.
+N $ACC1 The position is needed to add the rubbish back to the playarea.
 @ $ACC1 label=Paris_Rubbish_Draw_SamePosition
   $ACC1,$06 Fetch the position of the rubbish.
   $ACC7,$03 Jump to #R$97A7.
@@ -4273,6 +4526,8 @@ N $ACF3 #HTML(#AUDIO0(moving-rubbish.wav)(#INCLUDE(MovingRubbish)))
 
 b $ACFA Paris Rubbish Sprite
 @ $ACFA label=Paris_RubbishSprite
+D $ACFA The sprite definition for the rubbish in Paris, which moves around by
+. itself. The tiles are at #R$AD53.
 W $ACFA,$02 Graphics address; changed by #R$AB17 as the rubbish moves.
   $ACFC,$02 Width and height.
 W $ACFE,$04,$02 Flags and priority address, and the offset.
@@ -4287,6 +4542,8 @@ L $AD03,$04,$14
 
 b $AD53 Graphics: Paris Rubbish
 @ $AD53 label=Graphics_Paris_Rubbish
+D $AD53 One tile for each step of the rubbish as it moves, in the order given by
+. the table at #R$AD03.
   $AD53,$08 #UDG(#PC)
 L $AD53,$08,$0B
 
@@ -4299,6 +4556,8 @@ L $ADAB,$05,$1B
 
 b $AE32 Paris Scenery Sprites
 @ $AE32 label=Paris_ScenerySprites
+D $AE32 The sprite definitions for the scenery at #R$ADAB. Most of the tiles are
+. at #R$AE4A.
 W $AE32,$02 Graphics address.
   $AE34,$02 Width and height.
 W $AE36,$04,$02 Flags and priority address, and the offset.
@@ -4306,16 +4565,19 @@ L $AE32,$08,$03
 
 b $AE4A Graphics: Paris Scenery Tiles
 @ $AE4A label=Graphics_Paris_SceneryTiles
+D $AE4A The tiles for the scenery in Paris. The first picture uses the tiles at
+. #R$AF29 instead.
 N $AE4A #UDGTABLE(default,centre,centre,centre)
 . { #UDGARRAY4,$38($AF29-$AF71-$18;$AF31-$AF79-$18;$AF39-$AF81-$18)(paris-01)
-. | #UDGARRAY2,$38($AE4A;$AE5A;$AE52;$AE62)(paris-scenery-02)
-. | #UDGARRAY2,$38($AE6A;$AE7A;$AE72;$AE82)(paris-scenery-03) }
+. | #UDGARRAY2,$38($AE4A;$AE5A;$AE52;$AE62)(paris-02)
+. | #UDGARRAY2,$38($AE6A;$AE7A;$AE72;$AE82)(paris-03) }
 . UDGTABLE#
   $AE4A,$08 #UDG(#PC)
 L $AE4A,$08,$08
 
 b $AE8A Paris Scenery Flags And Priorities
 @ $AE8A label=Paris_SceneryFlagsAndPriorities
+D $AE8A Used by the sprite definitions at #R$AE32.
   $AE8A,$10
 
 t $AE9A Messaging: Paris Greeting
@@ -4325,8 +4587,8 @@ D $AE9A Displayed for a short while in the Paris sub-game, by #R$9634.
 
 b $AEAB Paris Cell Flags
 @ $AEAB label=Paris_CellFlags
-D $AEAB One bit for each cell of the playarea, in #N$12 rows of #N$20. Used by
-. the routine at #R$B0AE.
+D $AEAB One bit for each cell of the playarea, in #N$12 rows of #N$20. Unpacked
+. by #R$B0AE.
   $AEAB,$48,b$04
 
 b $AEF3 Paris Collision Map
@@ -4337,6 +4599,7 @@ D $AEF3 Unpacked by #R$9194.
 
 b $AF29 Graphics: Paris Tiles
 @ $AF29 label=Graphics_Paris_Tiles
+D $AF29 The tiles which the map at #R$B031 is made from.
   $AF29,$08 #UDG(#PC)
 L $AF29,$08,$10
 
@@ -4365,13 +4628,17 @@ R $B0AE HL Pointer to a bitmap, with one bit for each cell
   $B0AE,$02 Set a counter in #REGc for the #N$48 bytes in the bitmap.
   $B0B0,$04 Point #REGix at the first playarea cell: #R$6240.
   $B0B4,$03 Each cell is #N($0006,$04,$04) bytes long.
+N $B0B7 Each byte of the bitmap covers eight cells.
 @ $B0B7 label=Set_CellFlags_Byte
   $B0B7,$02 Set a counter in #REGb for the #N$08 cells in each byte.
   $B0B9,$01 Fetch the next byte of the bitmap.
+N $B0BA Each bit is for one cell, going from left to right.
 @ $B0BA label=Set_CellFlags_Loop
   $B0BA,$01 Rotate the next bit into the carry flag.
   $B0BB,$02 Jump to #R$B0C1 if this cell shouldn't be marked.
   $B0BD,$04 Set bit 7 of the cell's flags.
+N $B0C1 A cell which has a clear bit comes straight here, so its flags are left
+. alone.
 @ $B0C1 label=Set_CellFlags_Next
   $B0C1,$02 Move to the next cell.
   $B0C3,$02 Decrease the cell counter by one and loop back to #R$B0BA until it
@@ -4418,10 +4685,14 @@ D $B0F6 Displayed for a short while in the Jerusalem sub-game, by #R$9634.
 . #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(greeting-jerusalem)
 
 c $B112 Initialise: Jerusalem
-@ $B112 label=Jerusalem_Initialise
+@ $B112 label=Initialise_Jerusalem
+D $B112 There is nothing to set up for the Jerusalem sub-game.
+  $B112,$01 Return.
 
 c $B113 Handler: Jerusalem
 @ $B113 label=Handler_Jerusalem
+D $B113 Moves the characters, who walk to the wall, stay there for a while and
+. then leave again.
   $B113,$05 Set the attribute to #INK($00), using *#R$99AA.
   $B118,$06 Return if *#R$7207 is zero.
 N $B11E Choose whether to bring in a new character, or to let one leave the
@@ -4441,6 +4712,7 @@ N $B130 Move to the next character, going back to the start after the last one.
 . *#R$99E3.
   $B137,$05 Jump to #R$B13F if this isn't past the last character.
   $B13C,$03 Go back to the first character: #R$7240.
+N $B13F Make this the active character, then see what it's doing.
 @ $B13F label=Jerusalem_Character_Select
   $B13F,$03 Write #REGhl to *#R$99E3.
   $B142,$05 Jump to #R$B1D3 if this character is walking about.
@@ -4489,6 +4761,7 @@ N $B1A2 Use the left or the right edge instead.
   $B1A9,$02 Jump to #R$B1AF if the bit was set.
   $B1AB,$02 Use the left edge instead.
   $B1AD,$02 Set the direction to right.
+N $B1AF The edge has been chosen, so now choose how far down to start.
 @ $B1AF label=Jerusalem_Character_SideRow
   $B1AF,$02,b$01 Keep only bits 6-7 (a random row).
 N $B1B1 Try somewhere else if the position is already taken.
@@ -4608,6 +4881,7 @@ L $B408,$01,$0E
 
 b $B416 Graphics: Jerusalem Tiles
 @ $B416 label=Graphics_Jerusalem_Tiles
+D $B416 The tiles which the map at #R$B28F is made from.
   $B416,$08 #UDG(#PC)
 L $B416,$08,$10
 
@@ -4643,6 +4917,8 @@ W $B4BD,$02 First position where falling rubbish can land.
 
 b $B4C2 Graphics: Madrid Tiles
 @ $B4C2 label=Graphics_Madrid_Tiles
+D $B4C2 The tiles which the map at #R$B512 is made from. The crowd is animated
+. by #R$B7A9.
   $B4C2,$08 #UDG(#PC)
 L $B4C2,$08,$0A
 
@@ -4671,18 +4947,20 @@ D $B575 Unpacked by #R$90FC.
   $B5A6,$01 Terminator.
 
 c $B5A7 Initialise: Madrid
-@ $B5A7 label=Madrid_Initialise
+@ $B5A7 label=Initialise_Madrid
+D $B5A7 Sets up the Madrid sub-game.
 N $B5A7 The crowd fills the top three rows of the playarea. Give each of them
 . random colours.
   $B5A7,$04 Point #REGix at the first playarea cell: #R$6240.
   $B5AB,$02 Set a counter in #REGb for #N$60 cells.
-@ $B5AD label=Madrid_Initialise_Loop
+N $B5AD Check each cell in the top three rows.
+@ $B5AD label=Initialise_Madrid_Loop
   $B5AD,$03 Point #REGde at the tile to look for: #R$B4FA.
   $B5B0,$06 Fetch the graphic address of this cell.
   $B5B6,$05 Jump to #R$B607 if the cell uses this tile.
 N $B5BB Choose a random attribute, using only the bits which were set in the
 . original one.
-@ $B5BB label=Madrid_Initialise_RandomColours
+@ $B5BB label=Initialise_Madrid_RandomColours
   $B5BB,$02 Stash the cell pointer on the stack.
   $B5BD,$03 Call #R$9619.
   $B5C0,$03 Fetch the random number from *#R$99A5.
@@ -4690,7 +4968,8 @@ N $B5BB Choose a random attribute, using only the bits which were set in the
   $B5C5,$03 Keep only the bits which are also set in the cell's attribute.
   $B5C8,$02 Jump back to #R$B5BB to try again if there are none left.
   $B5CA,$04 Jump back to #R$B5BB to try again if this is #COLOUR$40.
-@ $B5CE label=Madrid_Initialise_WriteAttribute
+N $B5CE This colour will show up, so use it.
+@ $B5CE label=Initialise_Madrid_WriteAttribute
   $B5CE,$03 Write the new attribute to the cell.
   $B5D1,$05 Move to the next cell.
   $B5D6,$02 Decrease the cell counter by one and loop back to #R$B5AD until it
@@ -4705,12 +4984,12 @@ N $B5F0 Draw the scenery.
   $B5F0,$04 Point #REGix at the list of scenery: #R$B623.
   $B5F4,$07 Write the length of each sprite (#N($0020,$04,$04) bytes) to
 . *#R$926E.
-  $B5FB,$07 Write #N$7400 to *#R$99B8.
+  $B5FB,$07 Write #R$7400(#N$7400) to *#R$99B8.
   $B602,$02 Set a counter in #REGb for #N$09 sprites.
   $B604,$03 Jump to #R$9226.
 N $B607 This cell uses the same tile as #R$B4FA, so take the attribute from the
 . cell above it and swap the INK with the PAPER.
-@ $B607 label=Madrid_Initialise_SwapColours
+@ $B607 label=Initialise_Madrid_SwapColours
   $B607,$02 Stash the cell pointer on the stack.
   $B609,$03 Set #REGde to minus #N($00BC,$04,$04), the distance to the attribute
 . of the cell above.
@@ -4737,6 +5016,8 @@ L $B623,$05,$09
 
 b $B650 Madrid Scenery Sprites
 @ $B650 label=Madrid_ScenerySprites
+D $B650 The sprite definitions for the scenery at #R$B623. The tiles are at
+. #R$B668.
 W $B650,$02 Graphics address.
   $B652,$02 Width and height.
 W $B654,$04,$02 Flags and priority address, and the offset.
@@ -4744,6 +5025,7 @@ L $B650,$08,$03
 
 b $B668 Graphics: Madrid Scenery Tiles
 @ $B668 label=Graphics_Madrid_SceneryTiles
+D $B668 The tiles for the scenery in Madrid.
 N $B668 #UDGTABLE(default,centre,centre,centre)
 . { #UDGARRAY2,$38($B668;$B678;$B670;$B680)(madrid-scenery-01)
 . | #UDGARRAY1,$38($B688)(madrid-scenery-02)
@@ -4754,10 +5036,12 @@ L $B668,$08,$06
 
 b $B698 Madrid Scenery Flags And Priorities
 @ $B698 label=Madrid_SceneryFlagsAndPriorities
+D $B698 Used by the sprite definitions at #R$B650.
   $B698,$05
 
 c $B69D Handler: Madrid
 @ $B69D label=Handler_Madrid
+D $B69D Runs the crowd, the falling rubbish and the bull.
   $B69D,$03 Call #R$B7A9.
   $B6A0,$03 Call #R$B6A7.
   $B6A3,$03 Call #R$B6BC.
@@ -4778,6 +5062,8 @@ D $B6A7 The crowd throws the rubbish into the bullring.
 
 c $B6BC Handler: Bull
 @ $B6BC label=Handler_Bull
+D $B6BC Moves the bull towards Trashman. The game is over for the player if it
+. hits them.
 N $B6BC See #POKE(the_bull_doesnt_kill,The Bull Doesn't Kill).
   $B6BC,$07 Jump to #R$B6C8 if the player has not been hit by the bull.
   $B6C3,$04 Restore the stack pointer from *#R$99AE, to leave the sub-game.
@@ -4811,6 +5097,7 @@ N $B70F Nothing is in the way, so take a step forward.
 . #N($7A), as this is too close to the top.
   $B714,$06 Write the new position to the bull.
   $B71A,$04 Set the "taking a step" bit in the bull's frame.
+N $B71E Whether or not the bull has moved, it needs to be drawn again.
 @ $B71E label=Handler_Bull_Redraw
   $B71E,$03 Jump to #R$9926.
 N $B721 Finish the step which the bull was taking.
@@ -4904,6 +5191,7 @@ N $B7ED This is one of the crowd, so choose which of the two versions to use.
   $B7F0,$02,b$01 Set bit 4, for the cheering version.
   $B7F2,$04 Jump to #R$B7F8 if the bull is close by.
   $B7F6,$02,b$01 Flip bit 4, for the quiet version.
+N $B7F8 #REGa is now the offset of the tile for this member of the crowd.
 @ $B7F8 label=Madrid_Crowd_WriteTile
   $B7F8,$07 Add the tile offset to #R$B4C2.
   $B7FF,$02 Restore the graphic address pointer from the stack.
@@ -4914,7 +5202,8 @@ N $B7ED This is one of the crowd, so choose which of the two versions to use.
 
 b $B80F Graphics: Madrid Rubbish
 @ $B80F label=Graphics_Madrid_Rubbish
-N $B80F #UDGARRAY1,$38($B828)(rubbish-madrid)
+D $B80F The rubbish for the Madrid sub-game, which the crowd throws into the
+. bullring.
 W $B80F,$02 Graphics address.
   $B811,$02 Width and height.
 W $B813,$04,$02 Flags and priority address, and the offset.
@@ -4925,11 +5214,14 @@ W $B818,$02 Graphics address.
   $B81A,$02 Width and height.
 W $B81C,$04,$02 Flags and priority address, and the offset.
   $B820,$08 #UDG(#PC)
-L $B820,$08,$03
+  $B828,$08 #UDGARRAY1,$38($B828)(rubbish-madrid)
+  $B830,$08 #UDG(#PC)
   $B838,$02 Flags and priorities.
 
 b $B83A Graphics: Bull
 @ $B83A label=Graphics_Bull
+D $B83A The sprite definitions for the bull, followed by the tiles which they
+. use. It is moved by #R$B6BC.
 N $B83A The bull standing, and taking a step.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
@@ -4954,6 +5246,7 @@ N $BA1A Flags and priorities.
 
 b $BA4E Graphics: Bull's Feet
 @ $BA4E label=Graphics_Bull_Feet
+D $BA4E The graphics which make the bull's feet move while it's standing still.
 N $BA4E For each direction, the sprite cell to change and the other graphic to
 . use. These are swapped while the bull is standing still.
 W $BA4E,$10,$02
@@ -4997,19 +5290,24 @@ D $BAA2 Displayed for a short while in the Munich sub-game, by #R$9634.
 
 c $BAB5 Initialise: Munich
 @ $BAB5 label=Initialise_Munich
+D $BAB5 Sets up the Munich sub-game.
 N $BAB5 Set bit 7 of the flags for some of the cells, using a bitmap. This does
 . the same as #R$B0AE.
   $BAB5,$02 Set a counter in #REGc for the #N$48 bytes in the bitmap.
   $BAB7,$04 Point #REGix at the first playarea cell: #R$6240.
   $BABB,$03 Each cell is #N($0006,$04,$04) bytes long.
   $BABE,$03 Point #REGhl at the bitmap: #R$BD4A.
+N $BAC1 Each byte of the bitmap covers eight cells.
 @ $BAC1 label=Initialise_Munich_Byte
   $BAC1,$02 Set a counter in #REGb for the #N$08 cells in each byte.
   $BAC3,$01 Fetch the next byte of the bitmap.
+N $BAC4 Each bit is for one cell, going from left to right.
 @ $BAC4 label=Initialise_Munich_Loop
   $BAC4,$01 Rotate the next bit into the carry flag.
   $BAC5,$02 Jump to #R$BACB if this cell shouldn't be marked.
   $BAC7,$04 Set bit 7 of the cell's flags.
+N $BACB A cell which has a clear bit comes straight here, so its flags are left
+. alone.
 @ $BACB label=Initialise_Munich_Next
   $BACB,$02 Move to the next cell.
   $BACD,$02 Decrease the cell counter by one and loop back to #R$BAC4 until it
@@ -5029,7 +5327,10 @@ N $BAD9 Draw the scenery.
   $BAF2,$07 Write the length of each sprite (#N($0030,$04,$04) bytes) to
 . *#R$926E.
   $BAF9,$03 Call #R$9226.
-  $BAFC,$08 Write #N$07 to: #LIST { *#N$6192 } { *#N$6198 } LIST#
+  $BAFC,$08 Write #N$07 to: #LIST
+. { *#R$6000(#N$6192) }
+. { *#R$6000(#N$6198) }
+. LIST#
   $BB04,$01 Return.
 
 c $BB05 Handler: Munich
@@ -5037,8 +5338,8 @@ c $BB05 Handler: Munich
 D $BB05 The waitresses put full mugs down on the tables, and the mugs are
 . emptied at random. Collecting a full one makes Trashman unsteady; see #R$939D.
   $BB05,$07 Jump to #R$BB13 if *#R$7207 is not zero.
-  $BB0C,$06 Write #N$76E8 to *#R$99E3, which is the entry before the first
-. waitress.
+  $BB0C,$06 Write #R$76E8(#N$76E8) to *#R$99E3, which is the entry before the
+. first waitress.
   $BB12,$01 Return.
 N $BB13 One waitress is moved in each of the last four frames before Trashman
 . moves, and the mugs and the drinkers are updated in the frame before those.
@@ -5090,9 +5391,11 @@ R $BB94 IX Pointer to the group
   $BB9A,$03 Fetch the number of drinkers in the group.
   $BB9D,$03 Copy the sprite cell address to #REGix (using the stack).
   $BBA0,$03 Both the graphics and the sprite cells are #N$08 bytes long.
+N $BBA3 Change the graphics of one drinker at a time.
 @ $BBA3 label=Munich_Drinkers_Draw_Loop
   $BBA3,$01 Stash the graphics pointer on the stack.
   $BBA4,$02 Each drinker is three cells tall.
+N $BBA6 Work down the drinker, one cell at a time.
 @ $BBA6 label=Munich_Drinkers_Draw_Cell
   $BBA6,$04 Mark the cell as needing to be redrawn.
   $BBAA,$06 Write the new graphic address to the cell.
@@ -5109,9 +5412,11 @@ N $BBB9 Add the position of every cell to the redraw list.
   $BBC3,$03 Fetch the number of drinkers in the group.
   $BBC6,$03 Copy the entry address to #REGix (using the stack).
   $BBC9,$03 Point #REGhl at the start of the redraw list: #R$99F0.
+N $BBCC The new graphics won't be seen until the cells are in the redraw list.
 @ $BBCC label=Munich_Drinkers_Redraw_Loop
   $BBCC,$06 Fetch the position of the drinker.
   $BBD2,$02 Each drinker is three cells tall.
+N $BBD4 Add each of the three cells to the list.
 @ $BBD4 label=Munich_Drinkers_Redraw_Cell
   $BBD4,$04 Write the position to the redraw list.
   $BBD8,$03 Decrease the cell counter by one and jump to #R$BBE4 if it is zero.
@@ -5202,6 +5507,7 @@ N $BCB0 Turn to the left or to the right.
 N $BCCE This waitress isn't in use, so bring her in from a random edge.
 @ $BCCE label=Munich_Waitress_Enter
   $BCCE,$03 Call #R$9439.
+N $BCD1 Keep trying until there is a free place to come in from.
 @ $BCD1 label=Munich_Waitress_Enter_Loop
   $BCD1,$03 Call #R$9619.
   $BCD4,$04 Point #REGix at the active waitress, using *#R$99E3.
@@ -5243,6 +5549,7 @@ N $BD1E Start from the left or the right, on a random row.
   $BD27,$05 Start from the left, facing right.
   $BD2C,$02 Jump to #R$BD33 if the left was chosen.
   $BD2E,$05 Start from the right, facing left.
+N $BD33 Move down the chosen edge to a random row.
 @ $BD33 label=Munich_Waitress_Enter_Row
   $BD33,$01 Add the distance to the row.
   $BD34,$02 Jump to #R$BCF4.
@@ -5257,8 +5564,8 @@ L $BD36,$05,$04
 
 b $BD4A Munich Cell Flags
 @ $BD4A label=Munich_CellFlags
-D $BD4A One bit for each cell of the playarea, in #N$12 rows of #N$20. Used by
-. the routine at #R$BAB5.
+D $BD4A One bit for each cell of the playarea, in #N$12 rows of #N$20. Unpacked
+. by #R$BAB5.
   $BD4A,$48,b$04
 
 b $BD92 Munich Scenery
@@ -5270,6 +5577,8 @@ L $BD92,$05,$2B
 
 b $BE69 Munich Scenery Sprites
 @ $BE69 label=Munich_ScenerySprites
+D $BE69 The sprite definitions for the scenery at #R$BD92. The tiles are at
+. #R$BF49.
 W $BE69,$02 Graphics address.
   $BE6B,$02 Width and height.
 W $BE6D,$04,$02 Flags and priority address, and the offset.
@@ -5297,11 +5606,13 @@ D $BE97 Unpacked by #R$90FC.
 
 b $BF09 Graphics: Munich Tiles
 @ $BF09 label=Graphics_Munich_Tiles
+D $BF09 The tiles which the map at #R$BFD9 is made from.
   $BF09,$08 #UDG(#PC)
 L $BF09,$08,$08
 
 b $BF49 Graphics: Munich Scenery Tiles
 @ $BF49 label=Graphics_Munich_SceneryTiles
+D $BF49 The tiles for the scenery in Munich.
 N $BF49 #UDGTABLE(default,centre,centre,centre)
 . { #UDGARRAY2,$38($BF49;$BF61;$BF51;$BF69;$BF59;$BF71)(munich-scenery-01)
 . | #UDGARRAY2,$38($BF79;$BF91;$BF81;$BF99;$BF89;$BFA1)(munich-scenery-02)
@@ -5325,6 +5636,8 @@ D $C09C Unpacked by #R$9194. This has no terminator, so the last two repeat
 
 b $C13D Munich Rubbish Sprite
 @ $C13D label=Munich_RubbishSprite
+D $C13D The sprite definition for the rubbish in Munich. The tile is the first
+. one at #R$BF09.
 N $C13D #UDGARRAY1,$38($BF09)(rubbish-munich)
 W $C13D,$02 Graphics address.
   $C13F,$02 Width and height.
@@ -5362,19 +5675,21 @@ W $C16D,$02 First position where falling rubbish can land (not used).
   $C171,$01 Number of frames between moves for Trashman.
 
 c $C172 Initialise: Hong Kong
-@ $C172 label=HongKong_Initialise
+@ $C172 label=Initialise_HongKong
 D $C172 Builds the dragon, which is three cells wide and ten cells tall with its
 . head at the bottom. Each cell is a separate sprite, using #N$18 bytes; a
 . sprite definition, then a character, then its sprite cell. The graphics are
-. copied to #N($7530), #N$7588 and #N$75E0 (one for each column), so that they
-. can be changed while the dragon moves.
+. copied to #R$7530(#N$7530), #R$7588(#N$7588) and #R$75E0(#N$75E0) (one for
+. each column), so that they can be changed while the dragon moves.
 N $C172 Any scenery which can hide a sprite should always be in front.
   $C172,$03 Point #REGhl at the priority of the first playarea cell.
   $C175,$03 Each cell is #N($0006,$04,$04) bytes long.
-@ $C178 label=HongKong_Initialise_Priority
+N $C178 A priority of zero means there is no scenery here to hide behind.
+@ $C178 label=Initialise_HongKong_Priority
   $C178,$05 Jump to #R$C17F if the priority is zero.
   $C17D,$02 Use the highest priority, #N$07.
-@ $C17F label=HongKong_Initialise_NextCell
+N $C17F Move on, whether or not the priority was changed.
+@ $C17F label=Initialise_HongKong_NextCell
   $C17F,$01 Move to the next cell.
   $C180,$05 Jump to #R$C178 until all of the cells are done.
 N $C185 Build the left, the middle and the right column of the dragon.
@@ -5398,11 +5713,13 @@ N $C1B8 Draw the scales on the body, which starts off straight.
   $C1B8,$03 Point #REGhl at the graphics for the middle column.
   $C1BB,$02 Set a counter in #REGb for #N$20 pairs of pixel lines.
   $C1BD,$02 Write the tip of the tail.
-@ $C1BF label=HongKong_Initialise_Scales
+N $C1BF The same pattern is repeated down the whole of the body.
+@ $C1BF label=Initialise_HongKong_Scales
   $C1BF,$06 Write the next pair of pixel lines.
   $C1C5,$02 Decrease the counter by one and loop back to #R$C1BF until it is
 . zero.
-  $C1C7,$06 Write #N$7230 to *#R$7239, which is the entry before the first cell.
+  $C1C7,$06 Write #R$7230(#N$7230) to *#R$7239, which is the entry before the
+. first cell.
   $C1CD,$05 Write the marker at the start of the table of offsets.
   $C1D2,$05 Set the starting column of the dragon, using *#R$723B.
 N $C1D7 Copy the head to the end of each column.
@@ -5444,7 +5761,7 @@ D $C21A Moves one row of the dragon down by two pixels each frame. Once all of
   $C21A,$07 Point #REGhl at the row #N($0018,$04,$04) bytes after *#R$7239.
   $C221,$05 Jump to #R$C22C if this isn't past the last row.
   $C226,$03 Call #R$C69D.
-  $C229,$03 Go back to the first row of the dragon: #N$7248.
+  $C229,$03 Go back to the first row of the dragon: #R$6000(#N$7248).
 N $C22C The head and the body are different colours.
 @ $C22C label=Handler_Dragon_Row
   $C22C,$03 Write #REGhl to *#R$7239.
@@ -5452,6 +5769,7 @@ N $C22C The head and the body are different colours.
   $C232,$02 Use #INK$02 for the body.
   $C234,$02 Jump to #R$C238 if this is the body.
   $C236,$02 Use #INK$06 for the head.
+N $C238 The colour is now right for this part of the dragon.
 @ $C238 label=Handler_Dragon_SetAttribute
   $C238,$03 Write the attribute to *#R$99AA.
   $C23B,$02 Set a counter in #REGb for the three columns.
@@ -5463,6 +5781,7 @@ N $C22C The head and the body are different colours.
   $C24E,$03 Call #R$C26F.
   $C251,$03 Point #REGhl at this row of the dragon, using *#R$99E7.
   $C254,$02 Set a counter in #REGb for the three columns.
+N $C256 Handle the three cells of this row, one column at a time.
 @ $C256 label=Handler_Dragon_Column
   $C256,$01 Stash the column counter on the stack.
   $C257,$03 Write the cell pointer to *#R$99E7.
@@ -5490,6 +5809,7 @@ N $C27B Only the parts of a cell which matter are tested; the inside halves of
   $C282,$02 Set the mask for the left column.
   $C284,$04 Jump to #R$C28A if this is the left column.
   $C288,$02 Set the mask for the right column.
+N $C28A The mask holds the pixels to test in this column.
 @ $C28A label=Dragon_CheckCollision_Graphic
   $C28A,$06 Fetch the graphic address.
   $C290,$03 Fetch the height of the sprite.
@@ -5497,8 +5817,10 @@ N $C27B Only the parts of a cell which matter are tested; the inside halves of
   $C295,$02 Set a counter in #REGb for #N$08 pixel lines.
   $C297,$04 Jump to #R$C29D if the sprite is one cell tall.
   $C29B,$02 Set a counter in #REGb for #N$10 pixel lines.
+N $C29D Are there any pixels here at all?
 @ $C29D label=Dragon_CheckCollision_Pixels
   $C29D,$02 Start with no pixels set.
+N $C29F Combine the lines, as it only matters if there is a pixel somewhere.
 @ $C29F label=Dragon_CheckCollision_Pixels_Loop
   $C29F,$01 Merge in the next pixel line.
   $C2A0,$01 Apply the mask.
@@ -5574,6 +5896,7 @@ N $C320 Reset the flags of the cells which the dragon passes through below the
   $C328,$03 Call #R$C330.
   $C32B,$03 Point #REGhl at the second row below the playarea.
   $C32E,$02 Set a counter in #REGb for #N$09 cells.
+N $C330 This also clears the flag which asks for the cell to be redrawn.
 @ $C330 label=Dragon_HideBelowPlayarea_Loop
   $C330,$02 Set only the "solid to Trashman" flag.
   $C332,$01 Move to the next cell.
@@ -5584,6 +5907,7 @@ N $C336 This row hasn't entered the playarea yet.
 @ $C336 label=Dragon_EnterRow
   $C336,$02 Jump to #R$C362 if it isn't time to enter.
   $C338,$04 Fetch the column of the dragon from *#R$723B.
+N $C33C Handle the three cells of this row, one column at a time.
 @ $C33C label=Dragon_EnterRow_Loop
   $C33C,$01 Stash the counter and the column on the stack.
   $C33D,$02 Decrease the number of pixels left to move by two.
@@ -5604,6 +5928,7 @@ N $C336 This row hasn't entered the playarea yet.
 N $C362 Just count down.
 @ $C362 label=Dragon_WaitRow
   $C362,$03 Load the distance to the next column into #REGde.
+N $C365 Each of the three columns has its own counter.
 @ $C365 label=Dragon_WaitRow_Loop
   $C365,$02 Decrease the number of pixels left to move by two.
   $C367,$01 Move to the same row of the next column.
@@ -5613,6 +5938,7 @@ N $C362 Just count down.
 
 c $C36B Handler: Hong Kong
 @ $C36B label=Handler_HongKong
+D $C36B Moves the dragon, then one of the characters.
   $C36B,$03 Call #R$C21A.
   $C36E,$06 Return if *#R$7207 is equal to or higher than #N$05.
   $C374,$05 Set the attribute to #INK($06), using *#R$99AA.
@@ -5620,7 +5946,8 @@ N $C379 Move to the next character, going back to the start after the last one.
   $C379,$07 Point #REGhl at the character #N($0038,$04,$04) bytes after
 . *#R$99E3.
   $C380,$05 Jump to #R$C388 if this isn't past the last character.
-  $C385,$03 Go back to the first character: #N$7690.
+  $C385,$03 Go back to the first character: #R$7690(#N$7690).
+N $C388 Make this the active character, then see what it's doing.
 @ $C388 label=HongKong_Character
   $C388,$03 Write #REGhl to *#R$99E3.
   $C38B,$04 Jump to #R$C3FF if this character isn't in use.
@@ -5643,6 +5970,7 @@ N $C3B9 Take the next direction from the table.
 @ $C3B9 label=HongKong_Character_Turn
   $C3B9,$04 Clear the "taking a step" bit from the frame.
   $C3BD,$02 Set a counter in #REGd for #N$08 attempts.
+N $C3BF Try each direction in turn, until there is one which isn't blocked.
 @ $C3BF label=HongKong_Character_Turn_Loop
   $C3BF,$03 Point #REGhl at the table of directions: #R$C450.
   $C3C2,$04 Move to the next entry in the table.
@@ -5704,6 +6032,7 @@ R $C435 O:HL The neighbouring position
   $C446,$03 Fetch Trashman's state from *#R$7200.
   $C449,$02,b$01 Set bit 4 ("bumped into a character").
   $C44B,$03 Write #REGa to *#R$7200.
+N $C44E The caller tests the result, so it has to be put back first.
 @ $C44E label=HongKong_CheckDirection_Return
   $C44E,$01 Restore the result from the stack.
   $C44F,$01 Return.
@@ -5722,11 +6051,14 @@ D $C460 Displayed for a short while in the Hong Kong sub-game, by #R$9634.
 
 b $C46F Graphics: Hong Kong Tiles
 @ $C46F label=Graphics_HongKong_Tiles
+D $C46F The tiles which the map at #R$C523 is made from.
   $C46F,$08 #UDG(#PC)
 L $C46F,$08,$10
 
 b $C4EF Graphics: Dragon
 @ $C4EF label=Graphics_Dragon
+D $C4EF The tiles for the head of the dragon, and the flags and priorities for
+. all of its cells.
 N $C4EF The head of the dragon. The body is made by the routine at #R$C172.
 . #UDGARRAY3,$38($C4EF;$C4FF;$C50F;$C4F7;$C507;$C517)(dragon-head)
   $C4EF,$08 #UDG(#PC)
@@ -5763,8 +6095,8 @@ D $C66D Unpacked by #R$9194.
 c $C69D Wriggle Dragon
 @ $C69D label=Wriggle_Dragon
 D $C69D Moves a random part of the dragon's body left or right by one pixel. The
-. table at #N$7639 holds how far each of the #N$40 pixel lines has been moved,
-. so that the lines next to each other never get too far apart.
+. table at #R$6000(#N$7639) holds how far each of the #N$40 pixel lines has been
+. moved, so that the lines next to each other never get too far apart.
   $C69D,$03 Call #R$9619.
   $C6A0,$02,b$01 Keep only bits 2-5 (the first pixel line).
   $C6A2,$03 Store it in #REGde.
@@ -5784,12 +6116,14 @@ N $C6C5 Move to the left, starting with the right column of graphics.
   $C6C9,$03 Set #REGde to minus #N($0058,$04,$04), the distance to the previous
 . column.
   $C6CC,$09 Return if this line is already further left than the line above.
+N $C6D5 Move this line to the left, unless it's already at the edge.
 @ $C6D5 label=Wriggle_Dragon_Left
   $C6D5,$07 Jump to #R$C6ED if this line can't move any further to the left.
   $C6DC,$03 Decrease the offset by one.
   $C6DF,$01 Stash the graphics pointer on the stack.
   $C6E0,$0C Rotate all three bytes of the pixel line left.
   $C6EC,$01 Restore the graphics pointer from the stack.
+N $C6ED Move on, whether or not this line was moved.
 @ $C6ED label=Wriggle_Dragon_Left_Next
   $C6ED,$03 Move to the next pixel line.
   $C6F0,$05 Jump to #R$C704 if this is the start of the head.
@@ -5807,12 +6141,14 @@ N $C70E Move to the right.
 @ $C70E label=Wriggle_Dragon_ToRight
   $C70E,$09 Return if this line is already further right than the line above.
   $C717,$03 Set #REGde to #N($0058,$04,$04), the distance to the next column.
+N $C71A Move this line to the right, unless it's already at the edge.
 @ $C71A label=Wriggle_Dragon_Right
   $C71A,$07 Jump to #R$C732 if this line can't move any further to the right.
   $C721,$03 Increase the offset by one.
   $C724,$01 Stash the graphics pointer on the stack.
   $C725,$0C Rotate all three bytes of the pixel line right.
   $C731,$01 Restore the graphics pointer from the stack.
+N $C732 Move on, whether or not this line was moved.
 @ $C732 label=Wriggle_Dragon_Right_Next
   $C732,$03 Move to the next pixel line.
   $C735,$05 Jump to #R$C749 if this is the start of the head.
@@ -5858,12 +6194,14 @@ W $C77A,$02 First position where falling rubbish can land.
   $C77E,$01 Number of frames between moves for Trashman.
 
 c $C77F Initialise: Moscow
-@ $C77F label=Moscow_Initialise
+@ $C77F label=Initialise_Moscow
+D $C77F Places the four characters for the Moscow sub-game.
   $C77F,$03 Point #REGhl at the position of the first character: #R$7AC4.
   $C782,$05 Set the attribute to #INK($00), using *#R$99AA.
   $C787,$03 Set a counter in #REGb for #N$04 characters, who all start by facing
 . down (#REGc).
-@ $C78A label=Moscow_Initialise_Loop
+N $C78A Place one character at a time.
+@ $C78A label=Initialise_Moscow_Loop
   $C78A,$04 Point #REGix at the active character, using *#R$99E3.
   $C78E,$06 Write the position to the character.
   $C794,$03 Write the direction to the character's frame.
@@ -5892,7 +6230,8 @@ N $C7C3 Move to the next character, going back to the start after the last one.
   $C7C3,$07 Point #REGhl at the character #N($0038,$04,$04) bytes after
 . *#R$99E3.
   $C7CA,$05 Jump to #R$C7D2 if this isn't past the last character.
-  $C7CF,$03 Go back to the first character: #N$7320.
+  $C7CF,$03 Go back to the first character: #R$7320(#N$7320).
+N $C7D2 Make this the active character, then see what it's doing.
 @ $C7D2 label=Moscow_Character_Move
   $C7D2,$03 Write #REGhl to *#R$99E3.
   $C7D5,$03 Call #R$9439.
@@ -5908,6 +6247,7 @@ N $C7E9 Is it time to turn?
   $C7F3,$01 Start with the horizontal direction.
   $C7F4,$02 Jump to #R$C7F7 if the horizontal distance is higher.
   $C7F6,$01 Use the vertical direction instead.
+N $C7F7 #REGa is now the direction with the longer distance to Trashman.
 @ $C7F7 label=Moscow_Character_Face
   $C7F7,$05 Jump to #R$C801 if the character isn't already facing this way.
   $C7FC,$03 Call #R$C846.
@@ -5941,6 +6281,7 @@ N $C832 Choose the other direction which leads to Trashman.
   $C839,$01 Start with the horizontal direction.
   $C83A,$02 Jump to #R$C83D if the character wasn't already facing that way.
   $C83C,$01 Use the vertical direction instead.
+N $C83D #REGa is now the direction which the character wasn't already facing.
 @ $C83D label=Moscow_Character_SetDirection
   $C83D,$03 Write the direction to the character's frame.
   $C840,$03 Call #R$C846.
@@ -5972,6 +6313,7 @@ D $C869 This is only a space, as bumping into someone in Moscow means being
 
 b $C86A Graphics: Moscow Tiles
 @ $C86A label=Graphics_Moscow_Tiles
+D $C86A The tiles which the map at #R$C8EA is made from.
   $C86A,$08 #UDG(#PC)
 L $C86A,$08,$10
 
@@ -6030,19 +6372,22 @@ W $CA04,$02 First position where falling rubbish can land (not used).
   $CA08,$01 Number of frames between moves for Trashman.
 
 c $CA09 Initialise: Alice Springs
-@ $CA09 label=AliceSprings_Initialise
+@ $CA09 label=Initialise_AliceSprings
 D $CA09 Sets up the sheep pens, #N$10 sheep and #N$08 shearers.
 N $CA09 Change the flags for the pens. The flags are described at #R$6000.
   $CA09,$05 Make the first cell solid to everyone.
   $CA0E,$02 Set a counter in #REGc for #N$06 rows.
   $CA10,$04 Move to the next cell.
-@ $CA14 label=AliceSprings_Initialise_Row
+N $CA14 There are four pens next to each other in every row.
+@ $CA14 label=Initialise_AliceSprings_Row
   $CA14,$02 Set a counter in #REGb for the four pens.
-@ $CA16 label=AliceSprings_Initialise_Pen
+N $CA16 Set the flags for this row of one pen.
+@ $CA16 label=Initialise_AliceSprings_Pen
   $CA16,$01 Stash the counters on the stack.
   $CA17,$02 Each pen is five cells wide.
-@ $CA19 label=AliceSprings_Initialise_PenCell
-  $CA19,$02 Make the cell solid to Trashman only, so that the sheep can use it.
+N $CA19 The sheep can walk about inside the pen, but Trashman can't.
+@ $CA19 label=Initialise_AliceSprings_PenCell
+  $CA19,$02 Make the cell solid to Trashman only.
   $CA1B,$01 Move to the next cell.
   $CA1C,$02 Decrease the cell counter by one and loop back to #R$CA19 until it
 . is zero.
@@ -6056,9 +6401,11 @@ N $CA09 Change the flags for the pens. The flags are described at #R$6000.
 . zero.
 N $CA36 Do the same for the first row below the playarea.
   $CA36,$02 Set a counter in #REGc for the four pens.
-@ $CA38 label=AliceSprings_Initialise_LastRow
+N $CA38 Set the flags below one pen.
+@ $CA38 label=Initialise_AliceSprings_LastRow
   $CA38,$02 Each pen is five cells wide.
-@ $CA3A label=AliceSprings_Initialise_LastRowCell
+N $CA3A Set the flags of one cell at a time.
+@ $CA3A label=Initialise_AliceSprings_LastRowCell
   $CA3A,$02 Make the cell solid to Trashman only.
   $CA3C,$01 Move to the next cell.
   $CA3D,$02 Decrease the cell counter by one and loop back to #R$CA3A until it
@@ -6067,7 +6414,8 @@ N $CA36 Do the same for the first row below the playarea.
   $CA45,$03 Decrease the pen counter by one and jump to #R$CA38 until it is
 . zero.
   $CA48,$02 Set a counter in #REGb for the last #N$23 cells.
-@ $CA4A label=AliceSprings_Initialise_LastCells
+N $CA4A Nothing is allowed to use the rest of the cells.
+@ $CA4A label=Initialise_AliceSprings_LastCells
   $CA4A,$02 Make the cell solid to everyone.
   $CA4C,$01 Move to the next cell.
   $CA4D,$02 Decrease the cell counter by one and loop back to #R$CA4A until it
@@ -6078,10 +6426,11 @@ N $CA4F Share the sheep out between the four pens.
   $CA54,$02 Set the first column.
   $CA56,$03 Each sheep uses #N($0038,$04,$04) bytes.
 N $CA59 Put one row of sheep into the pens.
-@ $CA59 label=AliceSprings_Initialise_Sheep
+@ $CA59 label=Initialise_AliceSprings_Sheep
   $CA59,$02 Set a counter in #REGb for the four pens.
   $CA5B,$01 Stash the column on the stack.
-@ $CA5C label=AliceSprings_Initialise_Sheep_Loop
+N $CA5C There is one sheep in this row of each pen.
+@ $CA5C label=Initialise_AliceSprings_Sheep_Loop
   $CA5C,$01 Write the column of the sheep.
   $CA5D,$02 Move to the next pen.
   $CA5F,$01 Move to the next sheep.
@@ -6095,9 +6444,9 @@ N $CA68 Draw two shearers for each of the pens.
   $CA68,$05 Set the attribute to #INK($07), using *#R$99AA.
   $CA6D,$02 Set a counter in #REGb for the four pens.
   $CA6F,$03 Set the position of the first shearer.
-  $CA72,$04 Point #REGix at the first shearer (#N$75C0).
+  $CA72,$04 Point #REGix at the first shearer (#R$75C0(#N$75C0)).
 N $CA76 Set up one shearer for each pen.
-@ $CA76 label=AliceSprings_Initialise_Shearers
+@ $CA76 label=Initialise_AliceSprings_Shearers
   $CA76,$01 Stash the pen counter on the stack.
   $CA77,$03 Call #R$CAA1.
   $CA7A,$04 Move two cells to the right.
@@ -6109,7 +6458,7 @@ N $CA76 Set up one shearer for each pen.
   $CA90,$02 Decrease the pen counter by one and loop back to #R$CA76 until it is
 . zero.
   $CA92,$07 Write #R$7240 (the first sheep) to *#R$723B.
-  $CA99,$07 Write #N$75C0 (the first shearer) to *#R$7239.
+  $CA99,$07 Write #R$75C0(#N$75C0) (the first shearer) to *#R$7239.
   $CAA0,$01 Return.
 N $CAA1 Set up one shearer.
 @ $CAA1 label=AliceSprings_PlaceShearer
@@ -6145,6 +6494,7 @@ N $CAD7 Move to the next sheep, going back to the start after the last one.
   $CAD7,$07 Point #REGhl at the sheep #N($0038,$04,$04) bytes after *#R$723B.
   $CADE,$05 Jump to #R$CAE6 if this isn't past the last sheep.
   $CAE3,$03 Go back to the first sheep: #R$7240.
+N $CAE6 Make this the active sheep, then see what it's doing.
 @ $CAE6 label=Handler_Sheep_Move
   $CAE6,$03 Write #REGhl to *#R$723B.
   $CAE9,$04 Point #REGix at the active sheep, using *#R$723B.
@@ -6245,7 +6595,8 @@ D $CBA7 Moves one shearer each frame. The state of a shearer is:
 N $CBAA Move to the next shearer, going back to the start after the last one.
   $CBAA,$07 Point #REGhl at the shearer #N($0048,$04,$04) bytes after *#R$7239.
   $CBB1,$05 Jump to #R$CBB9 if this isn't past the last shearer.
-  $CBB6,$03 Go back to the first shearer: #N$75C0.
+  $CBB6,$03 Go back to the first shearer: #R$75C0(#N$75C0).
+N $CBB9 Make this the active shearer, then see what they are doing.
 @ $CBB9 label=Shearer_CheckState
   $CBB9,$03 Write #REGhl to *#R$7239.
   $CBBC,$04 Point #REGix at the active shearer, using *#R$7239.
@@ -6283,6 +6634,7 @@ N $CC1B Open the gate, which is to the left of the shearer.
 @ $CC1B label=Shearer_OpenGate
   $CC1B,$04 Set the state to "waiting at the gate".
   $CC1F,$11 Point #REGhl at the priority of the background cell with the gate.
+N $CC30 #REGhl now points to the gate, so change how it looks.
 @ $CC30 label=Shearer_OpenGate_Draw
   $CC30,$06 Keep the cell address, using two unused bytes in the sprite cells.
   $CC36,$03 Use the graphic for the open gate: #R$CE3E(#N$CE42).
@@ -6305,6 +6657,7 @@ N $CC5E State #N($01): wait for a sheep to walk up to the gate.
   $CC68,$01 Move the position to #REGde.
   $CC69,$02 Set a counter in #REGb for #N$10 sheep.
   $CC6B,$04 Point #REGix at the first sheep (#R$7240).
+N $CC6F Look for a sheep which has come up to the gate.
 @ $CC6F label=Shearer_WaitForSheep_Loop
   $CC6F,$01 Stash the sheep counter on the stack.
   $CC70,$0B Jump to #R$CC84 if the sheep is at this position.
@@ -6459,6 +6812,8 @@ R $CE08 IX Pointer to the sheep
 
 b $CE16 Graphics: Alice Springs Tiles
 @ $CE16 label=Graphics_AliceSprings_Tiles
+D $CE16 The tiles which the map at #R$CE4E is made from, including the open gate
+. used by #R$CBA7.
   $CE16,$08 #UDG(#PC)
 L $CE16,$08,$07
 
@@ -6488,6 +6843,7 @@ D $CF5B Unpacked by #R$9194.
 
 b $CF79 Sheep Sprites
 @ $CF79 label=Sheep_Sprites
+D $CF79 The sprite definitions for the sheep. The tiles are at #R$D00F.
 W $CF79,$02 Graphics address.
   $CF7B,$02 Width and height.
 W $CF7D,$04,$02 Flags and priority address, and the offset.
@@ -6497,6 +6853,7 @@ N $CFB9 Flags and priorities.
 
 b $CFC0 Shearer Sprites
 @ $CFC0 label=Shearer_Sprites
+D $CFC0 The sprite definitions for the shearers. The tiles are at #R$D09F.
 W $CFC0,$02 Graphics address.
   $CFC2,$02 Width and height.
 W $CFC4,$04,$02 Flags and priority address, and the offset.
@@ -6506,23 +6863,28 @@ N $D000 Flags and priorities.
 
 b $D00F Graphics: Sheep
 @ $D00F label=Graphics_Sheep
-N $D00F The assembled sprites, from the definitions at #R$CF79.
-. #UDGTABLE(default,centre,centre,centre,centre)
-. { =h Right | =h Down | =h Left | =h Up }
-. { #UDGARRAY2,$38($D00F;$D017)(sheep-1)
-. | #UDGARRAY1,$38($D02F-$D03F-$08)(sheep-2)
-. | #UDGARRAY2,$38($D057;$D05F)(sheep-3)
-. | #UDGARRAY1,$38($D077-$D087-$08)(sheep-4) }
-. { #UDGARRAY2,$38($D01F;$D027)(sheep-5)
-. | #UDGARRAY1,$38($D047-$D04F-$08)(sheep-6)
-. | #UDGARRAY2,$38($D067;$D06F)(sheep-7)
-. | #UDGARRAY1,$38($D08F-$D097-$08)(sheep-8) }
-. UDGTABLE#
-  $D00F,$08 #UDG(#PC)
-L $D00F,$08,$12
+D $D00F The tiles for the sheep, from the definitions at #R$CF79. They are moved
+. by #R$CAD7.
+N $D00F Facing right.
+  $D00F,$10,$08 #UDGARRAY2,$38($D00F-$D017-$08)(sheep-1)
+N $D01F Facing right, taking a step.
+  $D01F,$10,$08 #UDGARRAY2,$38($D01F-$D027-$08)(sheep-5)
+N $D02F Facing down.
+  $D02F,$18,$08 #UDGARRAY1,$38($D02F-$D03F-$08)(sheep-2)
+N $D047 Facing down, taking a step.
+  $D047,$10,$08 #UDGARRAY1,$38($D047-$D04F-$08)(sheep-6)
+N $D057 Facing left.
+  $D057,$10,$08 #UDGARRAY2,$38($D057-$D05F-$08)(sheep-3)
+N $D067 Facing left, taking a step.
+  $D067,$10,$08 #UDGARRAY2,$38($D067-$D06F-$08)(sheep-7)
+N $D077 Facing up.
+  $D077,$18,$08 #UDGARRAY1,$38($D077-$D087-$08)(sheep-4)
+N $D08F Facing up, taking a step.
+  $D08F,$10,$08 #UDGARRAY1,$38($D08F-$D097-$08)(sheep-8)
 
 b $D09F Graphics: Shearers
 @ $D09F label=Graphics_Shearers
+D $D09F The tiles for the shearers in Alice Springs.
 N $D09F The assembled sprites, from the definitions at #R$CFC0.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Shearing | =h Walking | =h Finished | =h With Sheep }
@@ -6540,12 +6902,12 @@ L $D09F,$08,$27
 
 b $D1D7 Graphics: Alice Springs Rubbish
 @ $D1D7 label=Graphics_AliceSprings_Rubbish
-N $D1D7 #UDGARRAY1,$38($D1E0)(rubbish-alice-springs)
+D $D1D7 The rubbish for the Alice Springs sub-game.
 W $D1D7,$02 Graphics address.
   $D1D9,$02 Width and height.
 W $D1DB,$04,$02 Flags and priority address, and the offset.
   $D1DF,$01 Flags and priority.
-  $D1E0,$08 #UDG(#PC)
+  $D1E0,$08 #UDGARRAY1,$38($D1E0)(rubbish-alice-springs)
 
 b $D1E8 Sub-Game Data: Samoa
 @ $D1E8 label=Samoa_Data
@@ -6578,7 +6940,8 @@ W $D20F,$02 First position where falling rubbish can land.
   $D213,$01 Number of frames between moves for Trashman.
 
 c $D214 Initialise: Samoa
-@ $D214 label=Samoa_Initialise
+@ $D214 label=Initialise_Samoa
+D $D214 There is nothing to set up for the Samoa sub-game.
   $D214,$01 Return.
 
 t $D215 Messaging: Samoa Greeting
@@ -6596,6 +6959,7 @@ D $D223 Unpacked by #R$9194.
 
 b $D2C2 Graphics: Samoa Tiles
 @ $D2C2 label=Graphics_Samoa_Tiles
+D $D2C2 The tiles which the map at #R$D312 is made from.
   $D2C2,$08 #UDG(#PC)
 L $D2C2,$08,$0A
 
@@ -6647,6 +7011,7 @@ N $D5E0 Has the coconut landed on Trashman?
   $D5F0,$02 Move the direction into bits 1-2.
   $D5F2,$02,b$01 Keep only bits 0-2.
   $D5F4,$0A Fetch the distance to the head from #R$D675.
+N $D5FE #REGde is now the distance from Trashman's position to their head.
 @ $D5FE label=Samoa_CheckHit_Compare
   $D5FE,$04 Point #REGhl at the position of Trashman's head.
   $D602,$08 Return if the coconut isn't at this position.
@@ -6680,15 +7045,17 @@ N $D644 Try again on the next frame.
 
 b $D64A Graphics: Samoa Rubbish
 @ $D64A label=Graphics_Samoa_Rubbish
+D $D64A The rubbish for the Samoa sub-game.
 N $D64A The version for falling rubbish is two cells tall, so that it can be
 . scrolled down.
 W $D64A,$02 Graphics address.
   $D64C,$02 Width and height.
 W $D64E,$04,$02 Flags and priority address, and the offset.
   $D652,$08 #UDG(#PC)
-L $D652,$08,$03
+  $D65A,$08 #UDGARRAY1,$38($D65A)(rubbish-samoa)
+  $D662,$08 #UDG(#PC)
   $D66A,$02 Flags and priorities.
-N $D66C #UDGARRAY1,$38($D65A)(rubbish-samoa)
+N $D66C The version for rubbish on the ground is a single cell.
 @ $D66C label=Samoa_RubbishSprite
 W $D66C,$02 Graphics address.
   $D66E,$02 Width and height.
@@ -6732,25 +7099,27 @@ W $D6A4,$02 First position where falling rubbish can land (not used).
   $D6A8,$01 Number of frames between moves for Trashman.
 
 c $D6A9 Initialise: Benares
-@ $D6A9 label=Benares_Initialise
+@ $D6A9 label=Initialise_Benares
 D $D6A9 Sets the priorities at the bottom of the playarea, so that the bathers
 . are hidden more as they get deeper into the river.
   $D6A9,$03 Point #REGhl at the last playarea row, column #N$01.
   $D6AC,$03 Set the distance from a priority to the flags in the row above.
   $D6AF,$02 Set a counter in #REGb for #N$1E columns.
 N $D6B1 Set the priorities for each column, working up from the last row.
-@ $D6B1 label=Benares_Initialise_Column
+@ $D6B1 label=Initialise_Benares_Column
   $D6B1,$01 Stash the column counter on the stack.
   $D6B2,$02 Set a counter in #REGb for five rows.
   $D6B4,$02 Start with a priority of #N$04.
   $D6B6,$01 Stash the cell address on the stack.
-@ $D6B7 label=Benares_Initialise_Row
+N $D6B7 Work up the column, one cell at a time.
+@ $D6B7 label=Initialise_Benares_Row
   $D6B7,$02 Test if this cell is solid to Trashman.
   $D6B9,$01 Move to the priority of the cell.
   $D6BA,$02 Jump to #R$D6C1 if it's solid, to keep the same priority.
   $D6BC,$04 Jump to #R$D6C1 if the priority is already #N$02.
   $D6C0,$01 Decrease the priority by one.
-@ $D6C1 label=Benares_Initialise_Write
+N $D6C1 Either the same priority as the cell below, or one lower.
+@ $D6C1 label=Initialise_Benares_Write
   $D6C1,$01 Write the priority to the cell.
   $D6C2,$01 Move up one row.
   $D6C3,$02 Decrease the row counter by one and loop back to #R$D6B7 until it is
@@ -6786,10 +7155,12 @@ D $D6E2 The bathers walk to the river, take off their clothes, bathe, and then
 N $D6E8 Move to the next bather, going back to the start after the last one.
   $D6E8,$06 Point #REGhl at the active bather, using *#R$99E3, and set #REGde to
 . the length of each bather's data (#N($0038,$04,$04) bytes).
+N $D6EE Come back here if this bather has to wait.
 @ $D6EE label=Benares_Bather_Next
   $D6EE,$01 Move to the next bather.
   $D6EF,$05 Jump to #R$D6F7 if this isn't past the last bather.
   $D6F4,$03 Go back to the first bather: #R$7240.
+N $D6F7 Make this the active bather, then see what they are doing.
 @ $D6F7 label=Benares_Bather_Check
   $D6F7,$03 Write #REGhl to *#R$99E3.
   $D6FA,$05 Jump to #R$D78F if this bather is already moving.
@@ -7025,6 +7396,7 @@ N $D903 Try the opposite direction.
 
 b $D91F Graphics: Benares Tiles
 @ $D91F label=Graphics_Benares_Tiles
+D $D91F The tiles which the map at #R$D99F is made from.
   $D91F,$08 #UDG(#PC)
 L $D91F,$08,$10
 
@@ -7088,12 +7460,14 @@ W $DAB7,$02 First position where falling rubbish can land (not used).
   $DABB,$01 Number of frames between moves for Trashman.
 
 c $DABC Initialise: Chichen Itza
-@ $DABC label=ChichenItza_Initialise
+@ $DABC label=Initialise_ChichenItza
+D $DABC Sets up the Chichen Itza sub-game, by giving four of the cells the
+. highest priority.
   $DABC,$0E Write #N$07 to: #LIST
-. { *#N$65C5 }
-. { *#N$6685 }
-. { *#N$6985 }
-. { *#N$6A45 }
+. { *#R$6000(#N$65C5) }
+. { *#R$6000(#N$6685) }
+. { *#R$6000(#N$6985) }
+. { *#R$6000(#N$6A45) }
 . LIST#
   $DACA,$01 Return.
 
@@ -7111,7 +7485,8 @@ D $DAE2 The delay byte of each tourist also holds what they look like; bit 0 is
 N $DAE2 Move to the next tourist, going back to the start after the last one.
   $DAE2,$07 Point #REGhl at the tourist #N($0038,$04,$04) bytes after *#R$99E3.
   $DAE9,$05 Jump to #R$DAF1 if this isn't past the last tourist.
-  $DAEE,$03 Go back to the first tourist: #N$7260.
+  $DAEE,$03 Go back to the first tourist: #R$6000(#N$7260).
+N $DAF1 Make this the active tourist, then see what they are doing.
 @ $DAF1 label=Tourist_Check
   $DAF1,$03 Write #REGhl to *#R$99E3.
   $DAF4,$05 Jump to #R$DBA7 if this tourist isn't in use.
@@ -7182,6 +7557,7 @@ N $DB89 Stop for a while, for one turn in every four.
 N $DBA7 This tourist isn't in use, so bring in a new one from a random edge.
 @ $DBA7 label=Tourist_Enter
   $DBA7,$03 Call #R$9439.
+N $DBAA Keep trying until there is a free place to come in from.
 @ $DBAA label=Tourist_Enter_Loop
   $DBAA,$03 Call #R$9619.
   $DBAD,$04 Point #REGix at the active tourist, using *#R$99E3.
@@ -7232,6 +7608,7 @@ R $DC0C IX Pointer to the tourist
 
 b $DC28 Graphics: Chichen Itza Tiles
 @ $DC28 label=Graphics_ChichenItza_Tiles
+D $DC28 The tiles which the map at #R$DC78 is made from.
   $DC28,$08 #UDG(#PC)
 L $DC28,$08,$0A
 
@@ -7296,7 +7673,7 @@ D $DE78 Displayed for a short while in the New Orleans sub-game, by #R$9634.
 . #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(greeting-new-orleans)
 
 c $DE8B Initialise: New Orleans
-@ $DE8B label=NewOrleans_Initialise
+@ $DE8B label=Initialise_NewOrleans
 D $DE8B Draws the people who are watching the parade.
   $DE8B,$07 Write #N($0018,$04,$04) to *#R$926E.
   $DE92,$07 Write #R$7240 to *#R$99B8.
@@ -7327,7 +7704,8 @@ N $DEC8 Move to the next musician, going back to the start after the last one.
 @ $DEC8 label=Musician_Next
   $DEC8,$07 Point #REGhl at the musician #N($0038,$04,$04) bytes after *#R$99E3.
   $DECF,$05 Jump to #R$DED7 if this isn't past the last musician.
-  $DED4,$03 Go back to the first musician: #N$72F8.
+  $DED4,$03 Go back to the first musician: #R$6000(#N$72F8).
+N $DED7 Make this the active musician, then see what they are doing.
 @ $DED7 label=Musician_Move
   $DED7,$03 Write #REGhl to *#R$99E3.
   $DEDA,$04 Jump to #R$DF2C if this musician isn't in use.
@@ -7386,6 +7764,7 @@ N $DF2C This musician isn't in use, so they might join the parade on the left.
 
 b $DF68 Graphics: New Orleans Tiles
 @ $DF68 label=Graphics_NewOrleans_Tiles
+D $DF68 The tiles which the map at #R$DFE8 is made from.
   $DF68,$08 #UDG(#PC)
 L $DF68,$08,$10
 
@@ -7451,10 +7830,11 @@ W $E132,$02 First position where falling rubbish can land.
   $E136,$01 Number of frames between moves for Trashman.
 
 c $E137 Initialise: Kanyu
-@ $E137 label=Kanyu_Initialise
-  $E137,$06 Write #N$79D6 to *#N$74E4.
+@ $E137 label=Initialise_Kanyu
+D $E137 Sets up the Kanyu sub-game.
+  $E137,$06 Write #R$79D6(#N$79D6) to *#R$6000(#N$74E4).
   $E13D,$05 Write #N$01 to *#R$723A.
-  $E142,$03 Point #REGhl at the state of this character: #N$74E0.
+  $E142,$03 Point #REGhl at the state of this character: #R$74E0(#N$74E0).
   $E145,$02 Write #N$32 to *#REGhl.
   $E147,$03 Call #R$9439.
   $E14A,$03 Call #R$9929.
@@ -7479,7 +7859,8 @@ c $E137 Initialise: Kanyu
 c $E194 Handler: Kanyu
 @ $E194 label=Handler_Kanyu
 D $E194 Four of the people throw rubbish into the air, and raise their arms when
-. they do. They are the last four sprites in #R$E32F, starting at #N$7408.
+. they do. They are the last four sprites in #R$E32F, starting at
+. #R$7408(#N$7408).
   $E194,$05 Set the attribute to #INK($00), using *#R$99AA.
   $E199,$03 Call #R$E2F2.
   $E19C,$03 Call #R$E259.
@@ -7491,8 +7872,9 @@ N $E19F Is it time for someone to lower their arms?
 . #R$E2D4(#N$E2D8).
   $E1AD,$03 Set a counter in #REGb for the four people, and #REGc to the length
 . of a table entry.
-  $E1B0,$04 Point #REGix at the first person (#N$7408).
+  $E1B0,$04 Point #REGix at the first person (#R$7408(#N$7408)).
   $E1B4,$03 Each person uses #N($0030,$04,$04) bytes.
+N $E1B7 Only one person lowers their arms each time.
 @ $E1B7 label=Kanyu_LowerArms_Loop
   $E1B7,$01 Stash the counter on the stack.
   $E1B8,$06 Jump to #R$E1C8 if this person has their arms raised.
@@ -7508,6 +7890,7 @@ N $E1C8 Lower their arms.
   $E1C9,$02 Decrease the counter by one and jump to #R$E1CC if this isn't the
 . last person.
   $E1CB,$01 Skip over the unused table entry.
+N $E1CC #REGhl now points to the table entry for this person.
 @ $E1CC label=Kanyu_LowerArms_Draw
   $E1CC,$03 The graphic for the right arm is #N($0018,$04,$04) bytes after the
 . left one.
@@ -7571,10 +7954,10 @@ c $E259 Handler: Kanyu Character
 D $E259 Moves the one character in Kanyu who follows Trashman. They stop and
 . start at random.
   $E259,$06 Return if *#R$7207 is not equal to #N$03.
-  $E25F,$04 Point #REGix at the character (#N$74E0).
+  $E25F,$04 Point #REGix at the character (#R$74E0(#N$74E0)).
   $E263,$05 Decrease the state by one and jump to #R$E27A if it is not zero.
   $E268,$03 Call #R$9619.
-  $E26B,$04 Point #REGix at the character (#N$74E0).
+  $E26B,$04 Point #REGix at the character (#R$74E0(#N$74E0)).
   $E26F,$03 Write the random number: bit 7 chooses if they are moving.
   $E272,$02,b$01 Keep only bits 0-3.
   $E274,$04 Add one, and write how long this lasts for as the state.
@@ -7582,10 +7965,11 @@ D $E259 Moves the one character in Kanyu who follows Trashman. They stop and
 N $E27A Are they moving?
 @ $E27A label=Kanyu_Character_CheckMoving
   $E27A,$05 Return if not.
+N $E27F They are moving, so get ready to take a step.
 @ $E27F label=Kanyu_Character_Move
-  $E27F,$03 Point #REGhl at the character (#N$74E0).
+  $E27F,$03 Point #REGhl at the character (#R$74E0(#N$74E0)).
   $E282,$03 Call #R$9439.
-  $E285,$04 Point #REGix at the character (#N$74E0).
+  $E285,$04 Point #REGix at the character (#R$74E0(#N$74E0)).
   $E289,$06 Jump to #R$E296 if they aren't in the middle of a step.
   $E28F,$04 Finish the step.
   $E293,$03 Jump to #R$9926.
@@ -7645,10 +8029,12 @@ D $E2F2 Animates the two people who are pounding at the bottom left, by changing
   $E301,$03 Write #REGa to *#R$7239.
   $E304,$02 Jump to #R$E309 if it's time for the first frame.
   $E306,$03 Use the graphics for the second frame: #R$E3EE.
+N $E309 #REGhl now points to the graphics for this frame.
 @ $E309 label=Animate_Pounding_Draw
   $E309,$02 Set a counter in #REGb for three cells.
   $E30B,$03 Both the graphics and the sprite cells are #N$08 bytes long.
   $E30E,$04 Point #REGix at the middle column of the sprite.
+N $E312 Change one cell at a time.
 @ $E312 label=Animate_Pounding_Loop
   $E312,$06 Write the graphic address to the sprite cell.
   $E318,$03 Move to the next graphic and the next sprite cell.
@@ -7671,6 +8057,8 @@ L $E32F,$05,$14
 
 b $E393 Kanyu Scenery Sprites
 @ $E393 label=Kanyu_ScenerySprites
+D $E393 The sprite definitions for the scenery at #R$E32F. The tiles are at
+. #R$E3D6, #R$E51D and #R$E58D.
 W $E393,$02 Graphics address.
   $E395,$02 Width and height.
 W $E397,$04,$02 Flags and priority address, and the offset.
@@ -7678,18 +8066,19 @@ L $E393,$08,$06
 
 b $E3C3 Kanyu Scenery Flags And Priorities
 @ $E3C3 label=Kanyu_SceneryFlagsAndPriorities
+D $E3C3 Used by the sprite definitions at #R$E393.
   $E3C3,$13
 
 b $E3D6 Graphics: Kanyu Scenery Tiles
 @ $E3D6 label=Graphics_Kanyu_SceneryTiles
 D $E3D6 Some of the tiles are at #R$E58D instead.
 N $E3D6 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-. { #UDGARRAY1,$38($E55D-$E565-$08)(kanyu-scenery-1)
-. | #UDGARRAY1,$38($E5C5-$E5CD-$08)(kanyu-scenery-2)
-. | #UDGARRAY4,$38($E585-$E5B5-$10;$E58D-$E5BD-$10)(kanyu-scenery-3)
-. | #UDGARRAY1,$38($E585)(kanyu-scenery-4)
+. { #UDGARRAY1,$38($E55D-$E565-$08)(kanyu-1)
+. | #UDGARRAY1,$38($E5C5-$E5CD-$08)(kanyu-2)
+. | #UDGARRAY4,$38($E585-$E5B5-$10;$E58D-$E5BD-$10)(kanyu-3)
+. | #UDGARRAY1,$38($E585)(kanyu-4)
 . | #UDGARRAY3,$38($E3D6-$E406-$18;$E3DE-$E40E-$18;$E3E6-$E416-$18)(kanyu-5)
-. | #UDGARRAY2,$38($E436;$E44E;$E43E;$E456;$E446;$E45E)(kanyu-scenery-6) }
+. | #UDGARRAY2,$38($E436;$E44E;$E43E;$E456;$E446;$E45E)(kanyu-6) }
 . UDGTABLE#
   $E3D6,$08 #UDG(#PC)
 L $E3D6,$08,$14
@@ -7701,7 +8090,7 @@ D $E476 Displayed for a short while in the Kanyu sub-game, by #R$9634.
 
 b $E48F Graphics: Kanyu Rubbish
 @ $E48F label=Graphics_Kanyu_Rubbish
-N $E48F #UDGARRAY1,$38($E4AA)(rubbish-kanyu)
+D $E48F The rubbish for the Kanyu sub-game.
 W $E48F,$02 Graphics address.
   $E491,$02 Width and height.
 W $E493,$04,$02 Flags and priority address, and the offset.
@@ -7713,7 +8102,8 @@ W $E498,$02 Graphics address.
 W $E49C,$04,$02 Flags and priority address, and the offset.
   $E4A0,$02 Flags and priorities.
   $E4A2,$08 #UDG(#PC)
-L $E4A2,$08,$03
+  $E4AA,$08 #UDGARRAY1,$38($E4AA)(rubbish-kanyu)
+  $E4B2,$08 #UDG(#PC)
 
 b $E4BA Kanyu Collision Map
 @ $E4BA label=Kanyu_CollisionMap
@@ -7723,11 +8113,15 @@ D $E4BA Unpacked by #R$9194.
 
 b $E51D Graphics: Kanyu Tiles
 @ $E51D label=Graphics_Kanyu_Tiles
+D $E51D The tiles which the map at #R$E5D5 is made from. The scenery uses some
+. of them too.
   $E51D,$08 #UDG(#PC)
 L $E51D,$08,$0E
 
 b $E58D Graphics: More Kanyu Scenery Tiles
 @ $E58D label=Graphics_Kanyu_MoreSceneryTiles
+D $E58D The rest of the tiles for the scenery in Kanyu. The finished pictures
+. are at #R$E3D6.
   $E58D,$08 #UDG(#PC)
 L $E58D,$08,$09
 
@@ -7786,13 +8180,14 @@ D $E742 Displayed for a short while in the Sao Paulo sub-game, by #R$9634.
 . #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(greeting-sao-paulo)
 
 c $E755 Initialise: Sao Paulo
-@ $E755 label=SaoPaulo_Initialise
+@ $E755 label=Initialise_SaoPaulo
+D $E755 Sets up the Sao Paulo sub-game.
 N $E755 Stop the characters from using some of the cells which Trashman can use.
   $E755,$04 Point #REGix at the list of cells: #R$E8A4.
   $E759,$02 Set a counter in #REGb for #N$07 pairs of cells.
   $E75B,$03 Each cell is #N($0006,$04,$04) bytes long.
 N $E75E Stop the characters from using these cells.
-@ $E75E label=SaoPaulo_Initialise_Cells
+@ $E75E label=Initialise_SaoPaulo_Cells
   $E75E,$06 Fetch the address of the first cell in the pair.
   $E764,$02 Make it solid to the characters.
   $E766,$03 Make the next cell solid to the characters too.
@@ -7811,7 +8206,7 @@ N $E77E Draw the #N$08 characters.
   $E781,$02 Set a counter in #REGb for #N$08 characters.
   $E783,$04 Point #REGix at the first character: #R$7240.
 N $E787 Put each of the characters at their starting position.
-@ $E787 label=SaoPaulo_Initialise_Character
+@ $E787 label=Initialise_SaoPaulo_Character
   $E787,$01 Stash the character counter on the stack.
   $E788,$0A Write the starting position to the character.
   $E792,$04 Write the frame: facing down.
@@ -7831,6 +8226,7 @@ N $E7BB Make a run of #N$10 cells solid to everyone.
 R $E7BB DE Distance to the next cell
 R $E7BB HL The cell before the first one
   $E7BB,$02 Set a counter in #REGb for #N$10 cells.
+N $E7BD Set the flags of one cell at a time.
 @ $E7BD label=SaoPaulo_FillCells_Loop
   $E7BD,$01 Move to the next cell.
   $E7BE,$02 Write the flags.
@@ -7853,6 +8249,7 @@ N $E7CF Move to the next character, going back to the start after the last one.
 . *#R$99E3.
   $E7D6,$05 Jump to #R$E7DE if this isn't past the last character.
   $E7DB,$03 Go back to the first character: #R$7240.
+N $E7DE Make this the active character, then see what it's doing.
 @ $E7DE label=SaoPaulo_Character_Move
   $E7DE,$03 Write #REGhl to *#R$99E3.
   $E7E1,$03 Call #R$9439.
@@ -7882,6 +8279,7 @@ N $E819 Go around another character, or turn back from the scenery.
   $E81F,$02 Jump to #R$E823 if it's another character, to try the same direction
 . again.
   $E821,$02,b$01 Use the opposite direction.
+N $E823 The new direction is remembered in case it's needed later.
 @ $E823 label=SaoPaulo_Character_Turn
   $E823,$03 Write the direction to try after the next step.
   $E826,$03 Call #R$9619.
@@ -7941,6 +8339,8 @@ R $E88E O:HL The neighbouring position
 
 b $E89B Sao Paulo Rubbish Sprite
 @ $E89B label=SaoPaulo_RubbishSprite
+D $E89B The sprite definition for the rubbish in Sao Paulo. The tile is one of
+. those at #R$E8C2, and it's blank.
 N $E89B #UDGARRAY1,$38($E902)(rubbish-sao-paulo)
 W $E89B,$02 Graphics address.
   $E89D,$02 Width and height.
@@ -7957,6 +8357,7 @@ W $E8B2,$10,$02
 
 b $E8C2 Graphics: Sao Paulo Tiles
 @ $E8C2 label=Graphics_SaoPaulo_Tiles
+D $E8C2 The tiles which the map at #R$E91A is made from.
   $E8C2,$08 #UDG(#PC)
 L $E8C2,$08,$0B
 
@@ -7986,6 +8387,8 @@ D $EA44 Unpacked by #R$9194.
 
 b $EA94 Graphics: Sao Paulo Characters
 @ $EA94 label=Graphics_SaoPaulo_Characters
+D $EA94 The sprite definitions for the characters in Sao Paulo, followed by the
+. tiles which they use.
 N $EA94 The assembled sprites.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
@@ -8023,7 +8426,7 @@ D $EFDE Points to the next note in #R$8FEB. Used by the routine at #R$8079.
 W $EFDE,$02
 
 g $EFE0 Active Key Map
-@ $EFE0 label=ActiveKeyMap
+@ $EFE0 label=Active_KeyMap
 D $EFE0 Used by the routines at #R$83AA and #R$85E7.
 N $EFE0 Right.
 N $EFE3 Down.
@@ -8044,24 +8447,25 @@ D $EFF2 Points to either #R$8C28 or #R$8C38.
 W $EFF2,$02
 
 g $EFF4 Active Player Score
-@ $EFF4 label=ActivePlayerScore
+@ $EFF4 label=ActivePlayer_Score
 D $EFF4 Held in BCD, with the lowest digits first. Used by the routines at
 . #R$883C and #R$9634.
 B $EFF4,$03,$01
 
 g $EFF7 Active Player Cash
-@ $EFF7 label=ActivePlayerCash_01
+@ $EFF7 label=ActivePlayer_Cash
 D $EFF7 Held in BCD, with the lowest digits first. Used by the routines at
 . #R$883C and #R$9634.
+N $EFF7 See #POKE(9999,£9999).
 B $EFF7,$01
-@ $EFF8 label=ActivePlayerCash_02
+@ $EFF8 label=ActivePlayer_Cash_HighDigits
 B $EFF8,$01
 
 u $EFF9
 B $EFF9,$01
 
-g $EFFA Game State #1
-@ $EFFA label=GameState_1
+g $EFFA Game State: Events
+@ $EFFA label=GameState_Events
 D $EFFA #TABLE(default,centre,centre)
 . { =h Bit | =h Meaning }
 . { #N$00 | Location Cleaned Up }
@@ -8075,12 +8479,12 @@ D $EFFA #TABLE(default,centre,centre)
 . TABLE#
 B $EFFA,$01
 
-g $EFFB Game State #2
-@ $EFFB label=GameState_2
+g $EFFB Game State: Flags
+@ $EFFB label=GameState_Flags
 D $EFFB #TABLE(default,centre,centre)
 . { =h Bit | =h Meaning }
 . { #N$00 | Ticker On/ Off }
-. { #N$01 | Flightpath In-Progress/ Complete }
+. { #N$01 | Flight Path In-Progress/ Complete }
 . { #N$02 | Unused }
 . { #N$03 | Unused }
 . { #N$04 | Used for printing scores/ stripping off leading zeroes }
@@ -8126,10 +8530,13 @@ B $EFFF,$01
 
 b $F000 World Map Data
 @ $F000 label=WorldMap_Data
+D $F000 The world map, stored as the lengths of alternate runs of clear and set
+. pixels. It is unpacked by #R$8146.
   $F000,$0840,$10
 
 b $F840 Font
 @ $F840 label=Font
+D $F840 The game's own font, in ASCII order starting with the space.
   $F840,$08 #UDG(#PC,attr=56)
 L $F840,$08,$5B
 

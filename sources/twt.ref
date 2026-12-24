@@ -131,6 +131,3 @@ GameIndex=The complete<>RAM disassembly (work in progress)
   UNKNOWN,
   0:Not visited,
   3:Completed))
-
-#DEF(#TICKER(bit)
-  #POKES($EFFA,$01<<$bit)#SIM(start=$823B,stop=$839E)#FONT#($F840,attr=$4E,chars=0(#STR($7820,$01,$A0))))

@@ -322,8 +322,8 @@ LIST#
 
 #UDGTABLE(default,centre,centre,centre)
 { #UDGARRAY4,$38($AF29-$AF71-$18;$AF31-$AF79-$18;$AF39-$AF81-$18)(paris-01)
-| #UDGARRAY2,$38($AE4A;$AE5A;$AE52;$AE62)(paris-scenery-02)
-| #UDGARRAY2,$38($AE6A;$AE7A;$AE72;$AE82)(paris-scenery-03) }
+| #UDGARRAY2,$38($AE4A;$AE5A;$AE52;$AE62)(paris-02)
+| #UDGARRAY2,$38($AE6A;$AE7A;$AE72;$AE82)(paris-03) }
 UDGTABLE#
 
 [Graphics:madrid-scenery:Madrid Scenery]
@@ -360,12 +360,12 @@ Found in:
 LIST#
 
 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-{ #UDGARRAY1,$38($E55D-$E565-$08)(kanyu-scenery-1)
-| #UDGARRAY1,$38($E5C5-$E5CD-$08)(kanyu-scenery-2)
-| #UDGARRAY4,$38($E585-$E5B5-$10;$E58D-$E5BD-$10)(kanyu-scenery-3)
-| #UDGARRAY1,$38($E585)(kanyu-scenery-4)
+{ #UDGARRAY1,$38($E55D-$E565-$08)(kanyu-1)
+| #UDGARRAY1,$38($E5C5-$E5CD-$08)(kanyu-2)
+| #UDGARRAY4,$38($E585-$E5B5-$10;$E58D-$E5BD-$10)(kanyu-3)
+| #UDGARRAY1,$38($E585)(kanyu-4)
 | #UDGARRAY3,$38($E3D6-$E406-$18;$E3DE-$E40E-$18;$E3E6-$E416-$18)(kanyu-5)
-| #UDGARRAY2,$38($E436;$E44E;$E43E;$E456;$E446;$E45E)(kanyu-scenery-6) }
+| #UDGARRAY2,$38($E436;$E44E;$E43E;$E456;$E446;$E45E)(kanyu-6) }
 UDGTABLE#
 
 [Graphics:rubbish:Rubbish]

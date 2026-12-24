@@ -37,13 +37,13 @@ LOCATION = """\
 W <00>,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ <02> label={label}_MapCoordinates
   <02>,$02 Map co-ordinates.
-@ <04> label={label}_Destinations_1
+@ <04> label={label}_Destinations_First
 W <04>,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   <06>,$02 Cost: "#MONEY".
-@ <08> label={label}_Destinations_2
+@ <08> label={label}_Destinations_Second
 W <08>,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   <0A>,$02 Cost: "#MONEY".
-@ <0C> label={label}_Destinations_3
+@ <0C> label={label}_Destinations_Third
 W <0C>,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   <0E>,$02 Cost: "#MONEY".
 @ <10> label={label}_State
@@ -53,6 +53,8 @@ W <0C>,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 # London is the first location, and doesn't have a sub-game.
 LONDON = """\
 @ <00> label=London_Location
+D <00> Every location in the game, with the places which can be reached from it
+. and what each flight costs.
 N <00> Location #N$01: London (not a "real" location).
 W <00>,$02 Data: #N((#PEEK(#PC+$01)*$0100)+#PEEK(#PC),$04,$04) (not a level).
 """
@@ -175,6 +177,9 @@ class TravelWithTrashman:
         lines.append('; Label naming is loosely based on Action_ActionName_SubAction e.g. Print_HighScore_Loop.')
         lines.append('')
         lines.append(f't ${addr:04X} Source Code Remnants')
+        lines.append(f'@ ${addr:04X} label=SourceCode_Remnants')
+        lines.append(f'D ${addr:04X} Lines of source code, left in memory from when the game was written. The')
+        lines.append(". game doesn't use them, and writes over them while it runs.")
 
         while addr < end:
             if self.snapshot[addr] == 0x0D:

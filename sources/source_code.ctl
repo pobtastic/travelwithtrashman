@@ -3,6 +3,9 @@
 ; Label naming is loosely based on Action_ActionName_SubAction e.g. Print_HighScore_Loop.
 
 t $7800 Source Code Remnants
+@ $7800 label=SourceCode_Remnants
+D $7800 Lines of source code, left in memory from when the game was written. The
+. game doesn't use them, and writes over them while it runs.
   $7800,$06 "#STR(#PC,$04,$06)".
 B $7806,$01 Newline.
   $7807,$0A "#STR(#PC,$04,$0A)".
