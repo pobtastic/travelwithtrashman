@@ -1264,9 +1264,9 @@ c $8600 Print Header
 @ $8600 label=Print_Header
 D $8600 Prints the active player's name, score, location and cash at the top of
 . the screen.
-N $8600 #SIM(start=$8006,stop=$8020)#POKES($8C33,$10)
+N $8600 #SIM(start=$8006,stop=$8020)#SIM(start=$8026,stop=$802C)#POKES($8C33,$10)
 . #UDGTABLE
-. { #SIM(start=$8026,stop=$8665)#SCR$02{$00,$00,$200,$20}(game-header) }
+. { #SIM(start=$8600,stop=$8665)#SCR$02{$00,$00,$200,$20}(game-header) }
 . UDGTABLE#
 N $8600 Prints "#STR($8C48)".
   $8600,$03 Point #REGhl at the message: #R$8C48.

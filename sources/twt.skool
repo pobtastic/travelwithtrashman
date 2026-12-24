@@ -3663,9 +3663,9 @@ c$85E7 LD E,$00      ; Start with the control code for "right".
 ;
 ; .
 ;
-; #SIM(start=$8006,stop=$8020)#POKES($8C33,$10)
+; #SIM(start=$8006,stop=$8020)#SIM(start=$8026,stop=$802C)#POKES($8C33,$10)
 ; #UDGTABLE
-; { #SIM(start=$8026,stop=$8665)#SCR$02{$00,$00,$200,$20}(game-header) }
+; { #SIM(start=$8600,stop=$8665)#SCR$02{$00,$00,$200,$20}(game-header) }
 ; UDGTABLE#
 ; .
 ; Prints "#STR($8C48)".

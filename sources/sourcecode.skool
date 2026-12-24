@@ -1,6 +1,8 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
-
 ; Source Code Remnants
+;
+; Lines of source code, left in memory from when the game was written. The
+; game doesn't use them, and writes over them while it runs.
+@label=SourceCode_Remnants
 t$7800 DEFM " FFFFH"        ; "#STR(#PC,$04,$06)".
  $7806 DEFB $0D             ; Newline.
  $7807 DEFM "DEFW DFFFH"    ; "#STR(#PC,$04,$0A)".
