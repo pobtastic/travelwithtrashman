@@ -99,7 +99,10 @@ Next: <a href="81B3.html">81B3</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="8003.html">GameInitialise</a> and <a href="883C.html">Handler_SubGame</a>.
+Used by the routines at <a href="8003.html">Initialise_Game</a> and <a href="883C.html">Handler_SubGame</a>.
+</div>
+<div class="paragraph">
+Unpacks the world map into the shadow buffer, then copies it to the screen and sets the attributes.
 </div>
 </div>
 </td>
@@ -404,6 +407,16 @@ Clear the right edge of the map.
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of the number of rows to process (C0).</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="818e"></span>
+<div class="comments">
+<div class="paragraph">
+Only the last pixel of each row needs to be cleared.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">WorldMap_ClearEdge_Loop</td>
 <td class="address-2"><span id="818e"></span>818E</td>
 <td class="instruction">RES 0,(HL)</td>
@@ -502,7 +515,7 @@ BLUE (BRIGHT) to *<span class="register">HL</span>.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="81ab"></span>81AB</td>
 <td class="instruction">LD A,$01</td>
-<td class="comment-1" rowspan="2">Write 01 to *<a href="99C4.html#99cc">ActiveSubGameHeaderAttribute</a>.</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="99C4.html#99cc">ActiveSubGame_HeaderAttribute</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

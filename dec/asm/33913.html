@@ -99,33 +99,36 @@ Next: <a href="33949.html">33949</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="33706.html">GameMenu</a>, <a href="34073.html">Select_Yes/No</a>, <a href="34120.html">PlayerNameInput</a>, <a href="34633.html">Handler_LocationChoice</a> and <a href="35460.html">HighScoreTable</a>.
+Used by the routines at <a href="33706.html">Show_GameMenu</a>, <a href="34073.html">Select_YesOrNo</a>, <a href="34120.html">Input_PlayerName</a>, <a href="34633.html">Handler_LocationChoice</a> and <a href="35460.html">Update_HighScoreTable</a>.
+</div>
+<div class="paragraph">
+Waits until no keys are being pressed. This is checked twice in a row, in case a key bounces.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">WaitForKeyRelease</td>
+<td class="asm-label">Wait_ForKeyRelease</td>
 <td class="address-2"><span id="33913"></span>33913</td>
 <td class="instruction">LD B,1</td>
-<td class="comment-1" rowspan="2">Call <a href="32853.html">WaitWhileUpdatingMap</a> with a count of 1.</td>
+<td class="comment-1" rowspan="2">Call <a href="32853.html">Wait_WhileUpdatingMap</a> with a count of 1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33915"></span>33915</td>
-<td class="instruction">CALL <a href="32853.html">WaitWhileUpdatingMap</a></td>
+<td class="instruction">CALL <a href="32853.html">Wait_WhileUpdatingMap</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33918"></span>33918</td>
-<td class="instruction">CALL <a href="33913.html#33934">WaitForKeyRelease_ReadKeyboard</a></td>
-<td class="comment-1" rowspan="1">Call <a href="33913.html#33934">WaitForKeyRelease_ReadKeyboard</a>.</td>
+<td class="instruction">CALL <a href="33913.html#33934">Wait_ForKeyRelease_ReadKeyboard</a></td>
+<td class="comment-1" rowspan="1">Call <a href="33913.html#33934">Wait_ForKeyRelease_ReadKeyboard</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33921"></span>33921</td>
-<td class="instruction">JR C,<a href="33913.html#33913">WaitForKeyRelease</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="33913.html">WaitForKeyRelease</a> if a key is still being pressed.</td>
+<td class="instruction">JR C,<a href="33913.html#33913">Wait_ForKeyRelease</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="33913.html">Wait_ForKeyRelease</a> if a key is still being pressed.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -141,24 +144,24 @@ Repeat of the above.
 <td class="asm-label"></td>
 <td class="address-1"><span id="33923"></span>33923</td>
 <td class="instruction">LD B,1</td>
-<td class="comment-1" rowspan="2">Call <a href="32853.html">WaitWhileUpdatingMap</a> with a count of 1.</td>
+<td class="comment-1" rowspan="2">Call <a href="32853.html">Wait_WhileUpdatingMap</a> with a count of 1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33925"></span>33925</td>
-<td class="instruction">CALL <a href="32853.html">WaitWhileUpdatingMap</a></td>
+<td class="instruction">CALL <a href="32853.html">Wait_WhileUpdatingMap</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33928"></span>33928</td>
-<td class="instruction">CALL <a href="33913.html#33934">WaitForKeyRelease_ReadKeyboard</a></td>
-<td class="comment-1" rowspan="1">Call <a href="33913.html#33934">WaitForKeyRelease_ReadKeyboard</a>.</td>
+<td class="instruction">CALL <a href="33913.html#33934">Wait_ForKeyRelease_ReadKeyboard</a></td>
+<td class="comment-1" rowspan="1">Call <a href="33913.html#33934">Wait_ForKeyRelease_ReadKeyboard</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33931"></span>33931</td>
-<td class="instruction">JR C,<a href="33913.html#33913">WaitForKeyRelease</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="33913.html">WaitForKeyRelease</a> if a key is still being pressed.</td>
+<td class="instruction">JR C,<a href="33913.html#33913">Wait_ForKeyRelease</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="33913.html">Wait_ForKeyRelease</a> if a key is still being pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -177,13 +180,23 @@ Check if any key on the whole keyboard is being held down.
 </td>
 </tr>
 <tr>
-<td class="asm-label">WaitForKeyRelease_ReadKeyboard</td>
+<td class="asm-label">Wait_ForKeyRelease_ReadKeyboard</td>
 <td class="address-2"><span id="33934"></span>33934</td>
 <td class="instruction">LD BC,65278</td>
 <td class="comment-1" rowspan="1">Start with the first keyboard half-row.</td>
 </tr>
 <tr>
-<td class="asm-label">WaitForKeyRelease_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="33937"></span>
+<div class="comments">
+<div class="paragraph">
+Check each of the eight half-rows of the keyboard.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Wait_ForKeyRelease_Loop</td>
 <td class="address-2"><span id="33937"></span>33937</td>
 <td class="instruction">IN A,(C)</td>
 <td class="comment-1" rowspan="1">Read from the keyboard; <table class="default">
@@ -290,8 +303,8 @@ Check if any key on the whole keyboard is being held down.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33946"></span>33946</td>
-<td class="instruction">JR C,<a href="33913.html#33937">WaitForKeyRelease_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump back to <a href="33913.html#33937">WaitForKeyRelease_Loop</a> until all eight keyboard half-rows have been read.</td>
+<td class="instruction">JR C,<a href="33913.html#33937">Wait_ForKeyRelease_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="33913.html#33937">Wait_ForKeyRelease_Loop</a> until all eight keyboard half-rows have been read.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

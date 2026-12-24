@@ -99,15 +99,8 @@ Next: <a href="8A07.html">8A07</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="8003.html">GameInitialise</a>.
+Used by the routine at <a href="8003.html">Initialise_Game</a>.
 </div>
-</div>
-</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="899c"></span>
-<div class="comments">
 <div class="paragraph">
 This routine uses Bresenham's line algorithm to plot a point between the source and destination co-ordinates to show Trashman travelling from one location to another.
 </div>
@@ -146,8 +139,8 @@ This routine uses Bresenham's line algorithm to plot a point between the source 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="89a3"></span>89A3</td>
-<td class="instruction">CALL <a href="8055.html">WaitWhileUpdatingMap</a></td>
-<td class="comment-1" rowspan="1">Call <a href="8055.html">WaitWhileUpdatingMap</a>.</td>
+<td class="instruction">CALL <a href="8055.html">Wait_WhileUpdatingMap</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8055.html">Wait_WhileUpdatingMap</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -176,19 +169,19 @@ This routine uses Bresenham's line algorithm to plot a point between the source 
 <td class="asm-label"></td>
 <td class="address-1"><span id="89af"></span>89AF</td>
 <td class="instruction">LD BC,($7801)</td>
-<td class="comment-1" rowspan="1">Load the X and Y counters into <span class="register">C</span> and <span class="register">B</span>, from *<a href="7801.html">Flightpath_Counters</a>.</td>
+<td class="comment-1" rowspan="1">Load the X and Y counters into <span class="register">C</span> and <span class="register">B</span>, from *<a href="7801.html">FlightPath_Counters</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="89b3"></span>89B3</td>
 <td class="instruction">LD DE,($7803)</td>
-<td class="comment-1" rowspan="1">Load the X and Y directions into <span class="register">E</span> and <span class="register">D</span>, from *<a href="7801.html#7803">Flightpath_Directions</a>.</td>
+<td class="comment-1" rowspan="1">Load the X and Y directions into <span class="register">E</span> and <span class="register">D</span>, from *<a href="7801.html#7803">FlightPath_Directions</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="89b7"></span>89B7</td>
 <td class="instruction">LD HL,($7805)</td>
-<td class="comment-1" rowspan="1">Load the current position into <span class="register">HL</span>, from *<a href="7805.html">CurrentLocationCoordinates</a>.</td>
+<td class="comment-1" rowspan="1">Load the current position into <span class="register">HL</span>, from *<a href="7805.html">CurrentLocation_Coordinates</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -247,7 +240,7 @@ The X counter is the higher of the two, so move along the X axis.
 <td class="asm-label"></td>
 <td class="address-1"><span id="89c3"></span>89C3</td>
 <td class="instruction">LD A,($780A)</td>
-<td class="comment-1" rowspan="2">Reset the Y counter to the Y distance, using *<a href="7809.html#780a">Flightpath_Y_Distance</a>.</td>
+<td class="comment-1" rowspan="2">Reset the Y counter to the Y distance, using *<a href="7809.html#780a">FlightPath_Y_Distance</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -290,7 +283,7 @@ Is a step in the Y direction due as well?
 <td class="asm-label"></td>
 <td class="address-1"><span id="89cc"></span>89CC</td>
 <td class="instruction">LD A,($7809)</td>
-<td class="comment-1" rowspan="2">Reset the X counter to the X distance, using *<a href="7809.html">Flightpath_X_Distance</a>.</td>
+<td class="comment-1" rowspan="2">Reset the X counter to the X distance, using *<a href="7809.html">FlightPath_X_Distance</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -365,7 +358,7 @@ The Y counter is the higher of the two, so move along the Y axis.
 <td class="asm-label"></td>
 <td class="address-1"><span id="89dd"></span>89DD</td>
 <td class="instruction">LD A,($7809)</td>
-<td class="comment-1" rowspan="2">Reset the X counter to the X distance, using *<a href="7809.html">Flightpath_X_Distance</a>.</td>
+<td class="comment-1" rowspan="2">Reset the X counter to the X distance, using *<a href="7809.html">FlightPath_X_Distance</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -398,7 +391,7 @@ The Y counter is the higher of the two, so move along the Y axis.
 <td class="asm-label"></td>
 <td class="address-1"><span id="89e6"></span>89E6</td>
 <td class="instruction">LD A,($780A)</td>
-<td class="comment-1" rowspan="2">Reset the Y counter to the Y distance, using *<a href="7809.html#780a">Flightpath_Y_Distance</a>.</td>
+<td class="comment-1" rowspan="2">Reset the Y counter to the Y distance, using *<a href="7809.html#780a">FlightPath_Y_Distance</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -409,7 +402,7 @@ The Y counter is the higher of the two, so move along the Y axis.
 <td class="asm-label"></td>
 <td class="address-1"><span id="89ea"></span>89EA</td>
 <td class="instruction">LD A,($7803)</td>
-<td class="comment-1" rowspan="3">Move one step in the X direction, using *<a href="7801.html#7803">Flightpath_Directions</a>.</td>
+<td class="comment-1" rowspan="3">Move one step in the X direction, using *<a href="7801.html#7803">FlightPath_Directions</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -441,13 +434,13 @@ Update position and check if destination reached.
 <td class="asm-label">FlightPath_CheckArrived</td>
 <td class="address-2"><span id="89f1"></span>89F1</td>
 <td class="instruction">LD ($7805),HL</td>
-<td class="comment-1" rowspan="1">Write new X/ Y co-ordinates to *<a href="7805.html">CurrentLocationCoordinates</a>.</td>
+<td class="comment-1" rowspan="1">Write new X/ Y co-ordinates to *<a href="7805.html">CurrentLocation_Coordinates</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="89f4"></span>89F4</td>
 <td class="instruction">LD ($7801),BC</td>
-<td class="comment-1" rowspan="1">Write the updated counters to *<a href="7801.html">Flightpath_Counters</a>.</td>
+<td class="comment-1" rowspan="1">Write the updated counters to *<a href="7801.html">FlightPath_Counters</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -475,7 +468,7 @@ Update position and check if destination reached.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a01"></span>8A01</td>
 <td class="instruction">LD HL,$EFFB</td>
-<td class="comment-1" rowspan="2">Reset bit 1 ("Flightpath Complete") of *<a href="EFFB.html">GameState_2</a>.</td>
+<td class="comment-1" rowspan="2">Reset bit 1 ("Flight Path Complete") of *<a href="EFFB.html">GameState_Flags</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

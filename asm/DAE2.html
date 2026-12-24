@@ -118,7 +118,7 @@ Move to the next tourist, going back to the start after the last one.
 <td class="asm-label">Handler_ChichenItza</td>
 <td class="address-2"><span id="dae2"></span>DAE2</td>
 <td class="instruction">LD HL,($99E3)</td>
-<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the tourist 0038 bytes after *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the tourist 0038 bytes after *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -150,13 +150,23 @@ Move to the next tourist, going back to the start after the last one.
 <td class="asm-label"></td>
 <td class="address-1"><span id="daee"></span>DAEE</td>
 <td class="instruction">LD HL,$7260</td>
-<td class="comment-1" rowspan="1">Go back to the first tourist: 7260.</td>
+<td class="comment-1" rowspan="1">Go back to the first tourist: <a href="6000.html">7260</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="daf1"></span>
+<div class="comments">
+<div class="paragraph">
+Make this the active tourist, then see what they are doing.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Tourist_Check</td>
 <td class="address-2"><span id="daf1"></span>DAF1</td>
 <td class="instruction">LD ($99E3),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -173,7 +183,7 @@ Move to the next tourist, going back to the start after the last one.
 <td class="asm-label"></td>
 <td class="address-1"><span id="daf9"></span>DAF9</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active tourist, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active tourist, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -206,8 +216,8 @@ Move to the next tourist, going back to the start after the last one.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="db09"></span>DB09</td>
-<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="9439.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -388,7 +398,7 @@ Drop some rubbish for one step in every sixteen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="db56"></span>DB56</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active tourist, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active tourist, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -413,14 +423,14 @@ BLACK, using *<a href="99A3.html#99aa">Sprite_Attribute</a>.</td>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="db61"></span>DB61</td>
-<td class="instruction">CALL <a href="994D.html">CharacterDropsRubbish</a></td>
-<td class="comment-1" rowspan="1">Call <a href="994D.html">CharacterDropsRubbish</a>.</td>
+<td class="instruction">CALL <a href="994D.html">Make_CharacterDropRubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="994D.html">Make_CharacterDropRubbish</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="db64"></span>DB64</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active tourist, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active tourist, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -487,7 +497,7 @@ Turn to face a random direction.
 <td class="asm-label"></td>
 <td class="address-1"><span id="db78"></span>DB78</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active tourist, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active tourist, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -538,7 +548,7 @@ Stop for a while, for one turn in every four.
 <td class="asm-label"></td>
 <td class="address-1"><span id="db8c"></span>DB8C</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active tourist, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active tourist, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -618,8 +628,18 @@ This tourist isn't in use, so bring in a new one from a random edge.
 <tr>
 <td class="asm-label">Tourist_Enter</td>
 <td class="address-2"><span id="dba7"></span>DBA7</td>
-<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="9439.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">Prepare_ToMoveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="dbaa"></span>
+<div class="comments">
+<div class="paragraph">
+Keep trying until there is a free place to come in from.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Tourist_Enter_Loop</td>
@@ -631,7 +651,7 @@ This tourist isn't in use, so bring in a new one from a random edge.
 <td class="asm-label"></td>
 <td class="address-1"><span id="dbad"></span>DBAD</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active tourist, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active tourist, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -961,7 +981,7 @@ RED, using *<a href="99A3.html#99aa">Sprite_Attribute</a>.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="dc19"></span>DC19</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="8">Fetch the sprites from <a href="DA88.html">ChichenItza_Tourists</a> and write them to *<a href="99C4.html#99e5">ActiveSubGameCharacterSprites</a>.</td>
+<td class="comment-1" rowspan="8">Fetch the sprites from <a href="DA88.html">ChichenItza_Tourists</a> and write them to *<a href="99C4.html#99e5">ActiveSubGame_CharacterSprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

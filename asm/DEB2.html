@@ -184,7 +184,7 @@ Move to the next musician, going back to the start after the last one.
 <td class="asm-label">Musician_Next</td>
 <td class="address-2"><span id="dec8"></span>DEC8</td>
 <td class="instruction">LD HL,($99E3)</td>
-<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the musician 0038 bytes after *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the musician 0038 bytes after *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -216,13 +216,23 @@ Move to the next musician, going back to the start after the last one.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ded4"></span>DED4</td>
 <td class="instruction">LD HL,$72F8</td>
-<td class="comment-1" rowspan="1">Go back to the first musician: 72F8.</td>
+<td class="comment-1" rowspan="1">Go back to the first musician: <a href="6000.html">72F8</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ded7"></span>
+<div class="comments">
+<div class="paragraph">
+Make this the active musician, then see what they are doing.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Musician_Move</td>
 <td class="address-2"><span id="ded7"></span>DED7</td>
 <td class="instruction">LD ($99E3),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -238,14 +248,14 @@ Move to the next musician, going back to the start after the last one.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="dede"></span>DEDE</td>
-<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="9439.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="dee1"></span>DEE1</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active musician, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active musician, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -358,7 +368,7 @@ Take a step to the right. <span class="register">IX</span> is still pointing at 
 <td class="asm-label"></td>
 <td class="address-1"><span id="df0e"></span>DF0E</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active musician, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active musician, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -447,8 +457,8 @@ This musician isn't in use, so they might join the parade on the left.
 <tr>
 <td class="asm-label">Musician_Enter</td>
 <td class="address-2"><span id="df2c"></span>DF2C</td>
-<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="9439.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -531,7 +541,7 @@ This musician isn't in use, so they might join the parade on the left.
 <td class="asm-label"></td>
 <td class="address-1"><span id="df45"></span>DF45</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active musician, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active musician, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

@@ -99,7 +99,10 @@ Next: <a href="33631.html">33631</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="33236.html">Handler_Ticker</a>, <a href="34406.html">ChooseLocationOrTakeJob</a>, <a href="34633.html">Handler_LocationChoice</a> and <a href="34876.html">Handler_SubGame</a>.
+Used by the routines at <a href="33236.html">Handler_Ticker</a>, <a href="34406.html">Choose_LocationOrTakeJob</a>, <a href="34633.html">Handler_LocationChoice</a> and <a href="34876.html">Handler_SubGame</a>.
+</div>
+<div class="paragraph">
+Builds the next ticker message, using the bits in *<a href="61434.html">GameState_Events</a> to decide what has happened to the player.
 </div>
 </div>
 </td>
@@ -109,7 +112,7 @@ Used by the routines at <a href="33236.html">Handler_Ticker</a>, <a href="34406.
 <span id="33339"></span>
 <div class="comments">
 <div class="paragraph">
-These examples are generated with the location being "London" so obviously aren't possible to see in the actual game (given London isn't a playable level - that's the first game!)
+These examples are generated with the location being "London" so obviously aren't possible to see in the actual game (given London isn't a playable level - that's the first game!).
 </div>
 <div class="paragraph">
 Note, this isn't a complete list - as some vary with the bonus points messaging:   <table class="default">
@@ -118,32 +121,32 @@ Note, this isn't a complete list - as some vary with the bonus points messaging:
 <th colspan="1" rowspan="1">Message</th>
 </tr>
 <tr>
-<td class="" colspan="1" rowspan="1">1</td>
-<td class="" colspan="1" rowspan="1"><img alt="ticker-1" src="../../images/font/ticker-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1">1</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="ticker-1" src="../../images/font/ticker-1.png" /></td>
 </tr>
 <tr>
-<td class="" colspan="1" rowspan="1">2</td>
-<td class="" colspan="1" rowspan="1"><img alt="ticker-2" src="../../images/font/ticker-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="ticker-2" src="../../images/font/ticker-2.png" /></td>
 </tr>
 <tr>
-<td class="" colspan="1" rowspan="1">3</td>
-<td class="" colspan="1" rowspan="1"><img alt="ticker-3" src="../../images/font/ticker-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1">3</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="ticker-3" src="../../images/font/ticker-3.png" /></td>
 </tr>
 <tr>
-<td class="" colspan="1" rowspan="1">4</td>
-<td class="" colspan="1" rowspan="1"><img alt="ticker-4" src="../../images/font/ticker-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="ticker-4" src="../../images/font/ticker-4.png" /></td>
 </tr>
 <tr>
-<td class="" colspan="1" rowspan="1">5</td>
-<td class="" colspan="1" rowspan="1"><img alt="ticker-5" src="../../images/font/ticker-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1">5</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="ticker-5" src="../../images/font/ticker-5.png" /></td>
 </tr>
 <tr>
-<td class="" colspan="1" rowspan="1">6</td>
-<td class="" colspan="1" rowspan="1"><img alt="ticker-6" src="../../images/font/ticker-6.png" /></td>
+<td class="centre" colspan="1" rowspan="1">6</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="ticker-6" src="../../images/font/ticker-6.png" /></td>
 </tr>
 <tr>
-<td class="" colspan="1" rowspan="1">7</td>
-<td class="" colspan="1" rowspan="1"><img alt="ticker-7" src="../../images/font/ticker-7.png" /></td>
+<td class="centre" colspan="1" rowspan="1">7</td>
+<td class="centre" colspan="1" rowspan="1"><img alt="ticker-7" src="../../images/font/ticker-7.png" /></td>
 </tr>
 </table>
 </div>
@@ -153,8 +156,8 @@ Note, this isn't a complete list - as some vary with the bonus points messaging:
 <tr>
 <td class="asm-label">Messaging_GenerateTicker</td>
 <td class="address-2"><span id="33339"></span>33339</td>
-<td class="instruction">CALL <a href="33631.html">InitialiseTickerBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="33631.html">InitialiseTickerBuffer</a>.</td>
+<td class="instruction">CALL <a href="33631.html">Initialise_TickerBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="33631.html">Initialise_TickerBuffer</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -196,23 +199,13 @@ Player has been deported from Russia, so handle displaying the messaging in the 
 <td class="asm-label"></td>
 <td class="address-1"><span id="33349"></span>33349</td>
 <td class="instruction">RES 2,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 2 ("Deported From Russia") in *<a href="61434.html">GameState_1</a>.</td>
+<td class="comment-1" rowspan="1">Reset bit 2 ("Deported From Russia") in *<a href="61434.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33351"></span>33351</td>
 <td class="instruction">RES 0,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 0 ("Location Cleaned Up") of *<a href="61434.html">GameState_1</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="33353"></span>
-<div class="comments">
-<div class="paragraph">
-Build the string in the ticker buffer.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Reset bit 0 ("Location Cleaned Up") of *<a href="61434.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -223,7 +216,7 @@ Build the string in the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33356"></span>33356</td>
-<td class="instruction">CALL <a href="33695.html">AddStringToBuffer</a></td>
+<td class="instruction">CALL <a href="33695.html">Add_StringToBuffer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -235,7 +228,7 @@ Build the string in the ticker buffer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="33361"></span>33361</td>
 <td class="instruction">LD HL,61434</td>
-<td class="comment-1" rowspan="3">Jump to <a href="33663.html">AddSpacingFillTickerBuffer</a> if the player has no bonus points.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="33663.html">Add_SpacingToFillTickerBuffer</a> if the player has no bonus points.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -245,13 +238,13 @@ Build the string in the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33366"></span>33366</td>
-<td class="instruction">JP Z,<a href="33663.html">AddSpacingFillTickerBuffer</a></td>
+<td class="instruction">JP Z,<a href="33663.html">Add_SpacingToFillTickerBuffer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33369"></span>33369</td>
 <td class="instruction">RES 1,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 1 ("Has Bonus Points?") of *<a href="61434.html">GameState_1</a>.</td>
+<td class="comment-1" rowspan="1">Reset bit 1 ("Has Bonus Points?") of *<a href="61434.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -262,12 +255,12 @@ Build the string in the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33374"></span>33374</td>
-<td class="instruction">CALL <a href="33695.html">AddStringToBuffer</a></td>
+<td class="instruction">CALL <a href="33695.html">Add_StringToBuffer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33377"></span>33377</td>
-<td class="instruction">CALL <a href="33339.html#33589">AddBonusPointsToTicker</a></td>
+<td class="instruction">CALL <a href="33339.html#33589">Add_BonusPointsToTicker</a></td>
 <td class="comment-1" rowspan="1">Add the player's bonus points to the ticker buffer.</td>
 </tr>
 <tr>
@@ -279,18 +272,18 @@ Build the string in the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33383"></span>33383</td>
-<td class="instruction">CALL <a href="33695.html">AddStringToBuffer</a></td>
+<td class="instruction">CALL <a href="33695.html">Add_StringToBuffer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33386"></span>33386</td>
 <td class="instruction">LD A,120</td>
-<td class="comment-1" rowspan="2">Set the spacing to 120 and jump to <a href="33663.html">AddSpacingFillTickerBuffer</a>.</td>
+<td class="comment-1" rowspan="2">Set the spacing to 120 and jump to <a href="33663.html">Add_SpacingToFillTickerBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33388"></span>33388</td>
-<td class="instruction">JP <a href="33663.html">AddSpacingFillTickerBuffer</a></td>
+<td class="instruction">JP <a href="33663.html">Add_SpacingToFillTickerBuffer</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -327,23 +320,13 @@ Player has been hit by the bull, so handle displaying the messaging in the ticke
 <td class="asm-label"></td>
 <td class="address-1"><span id="33395"></span>33395</td>
 <td class="instruction">RES 3,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 3 ("Hit By The Bull") of *<a href="61434.html">GameState_1</a>.</td>
+<td class="comment-1" rowspan="1">Reset bit 3 ("Hit By The Bull") of *<a href="61434.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33397"></span>33397</td>
 <td class="instruction">RES 0,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 0 ("Location Cleaned Up") of *<a href="61434.html">GameState_1</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="33399"></span>
-<div class="comments">
-<div class="paragraph">
-Build the string in the ticker buffer.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Reset bit 0 ("Location Cleaned Up") of *<a href="61434.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -354,7 +337,7 @@ Build the string in the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33402"></span>33402</td>
-<td class="instruction">CALL <a href="33695.html">AddStringToBuffer</a></td>
+<td class="instruction">CALL <a href="33695.html">Add_StringToBuffer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -366,7 +349,7 @@ Build the string in the ticker buffer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="33407"></span>33407</td>
 <td class="instruction">LD HL,61434</td>
-<td class="comment-1" rowspan="3">Jump to <a href="33663.html">AddSpacingFillTickerBuffer</a> if the player has no bonus points.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="33663.html">Add_SpacingToFillTickerBuffer</a> if the player has no bonus points.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -376,13 +359,13 @@ Build the string in the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33412"></span>33412</td>
-<td class="instruction">JP Z,<a href="33663.html">AddSpacingFillTickerBuffer</a></td>
+<td class="instruction">JP Z,<a href="33663.html">Add_SpacingToFillTickerBuffer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33415"></span>33415</td>
 <td class="instruction">RES 1,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 1 ("Has Bonus Points?") of *<a href="61434.html">GameState_1</a>.</td>
+<td class="comment-1" rowspan="1">Reset bit 1 ("Has Bonus Points?") of *<a href="61434.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -393,12 +376,12 @@ Build the string in the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33420"></span>33420</td>
-<td class="instruction">CALL <a href="33695.html">AddStringToBuffer</a></td>
+<td class="instruction">CALL <a href="33695.html">Add_StringToBuffer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33423"></span>33423</td>
-<td class="instruction">CALL <a href="33339.html#33589">AddBonusPointsToTicker</a></td>
+<td class="instruction">CALL <a href="33339.html#33589">Add_BonusPointsToTicker</a></td>
 <td class="comment-1" rowspan="1">Add the player's bonus points to the ticker buffer.</td>
 </tr>
 <tr>
@@ -410,18 +393,18 @@ Build the string in the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33429"></span>33429</td>
-<td class="instruction">CALL <a href="33695.html">AddStringToBuffer</a></td>
+<td class="instruction">CALL <a href="33695.html">Add_StringToBuffer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33432"></span>33432</td>
 <td class="instruction">LD A,142</td>
-<td class="comment-1" rowspan="2">Set the spacing to 142 and jump to <a href="33663.html">AddSpacingFillTickerBuffer</a>.</td>
+<td class="comment-1" rowspan="2">Set the spacing to 142 and jump to <a href="33663.html">Add_SpacingToFillTickerBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33434"></span>33434</td>
-<td class="instruction">JP <a href="33663.html">AddSpacingFillTickerBuffer</a></td>
+<td class="instruction">JP <a href="33663.html">Add_SpacingToFillTickerBuffer</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -448,17 +431,7 @@ Did the player manage to complete the sub-game?
 <td class="asm-label"></td>
 <td class="address-1"><span id="33441"></span>33441</td>
 <td class="instruction">RES 0,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 0 ("Location Cleaned Up") of *<a href="61434.html">GameState_1</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="33443"></span>
-<div class="comments">
-<div class="paragraph">
-Build the string in the ticker buffer.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Reset bit 0 ("Location Cleaned Up") of *<a href="61434.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -469,12 +442,12 @@ Build the string in the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33446"></span>33446</td>
-<td class="instruction">CALL <a href="33695.html">AddStringToBuffer</a></td>
+<td class="instruction">CALL <a href="33695.html">Add_StringToBuffer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33449"></span>33449</td>
-<td class="instruction">CALL <a href="33646.html">AddLocationTickerBuffer</a></td>
+<td class="instruction">CALL <a href="33646.html">Add_LocationToTickerBuffer</a></td>
 <td class="comment-1" rowspan="1">Add the current location name to the ticker buffer.</td>
 </tr>
 <tr>
@@ -486,18 +459,18 @@ Build the string in the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33455"></span>33455</td>
-<td class="instruction">CALL <a href="33695.html">AddStringToBuffer</a></td>
+<td class="instruction">CALL <a href="33695.html">Add_StringToBuffer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33458"></span>33458</td>
 <td class="instruction">LD A,90</td>
-<td class="comment-1" rowspan="2">Set the spacing to 90 and jump to <a href="33663.html">AddSpacingFillTickerBuffer</a>.</td>
+<td class="comment-1" rowspan="2">Set the spacing to 90 and jump to <a href="33663.html">Add_SpacingToFillTickerBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33460"></span>33460</td>
-<td class="instruction">JP <a href="33663.html">AddSpacingFillTickerBuffer</a></td>
+<td class="instruction">JP <a href="33663.html">Add_SpacingToFillTickerBuffer</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -534,17 +507,7 @@ Player has completed the sub-game and has bonus points, so handle displaying the
 <td class="asm-label"></td>
 <td class="address-1"><span id="33467"></span>33467</td>
 <td class="instruction">RES 1,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 1 ("Has Bonus Points?") of *<a href="61434.html">GameState_1</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="33469"></span>
-<div class="comments">
-<div class="paragraph">
-Build the string in the ticker buffer.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Reset bit 1 ("Has Bonus Points?") of *<a href="61434.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -555,12 +518,12 @@ Build the string in the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33472"></span>33472</td>
-<td class="instruction">CALL <a href="33695.html">AddStringToBuffer</a></td>
+<td class="instruction">CALL <a href="33695.html">Add_StringToBuffer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33475"></span>33475</td>
-<td class="instruction">CALL <a href="33646.html">AddLocationTickerBuffer</a></td>
+<td class="instruction">CALL <a href="33646.html">Add_LocationToTickerBuffer</a></td>
 <td class="comment-1" rowspan="1">Add the current location name to the ticker buffer.</td>
 </tr>
 <tr>
@@ -572,12 +535,12 @@ Build the string in the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33481"></span>33481</td>
-<td class="instruction">CALL <a href="33695.html">AddStringToBuffer</a></td>
+<td class="instruction">CALL <a href="33695.html">Add_StringToBuffer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33484"></span>33484</td>
-<td class="instruction">CALL <a href="33339.html#33589">AddBonusPointsToTicker</a></td>
+<td class="instruction">CALL <a href="33339.html#33589">Add_BonusPointsToTicker</a></td>
 <td class="comment-1" rowspan="1">Add the player's bonus points to the ticker buffer.</td>
 </tr>
 <tr>
@@ -589,18 +552,18 @@ Build the string in the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33490"></span>33490</td>
-<td class="instruction">CALL <a href="33695.html">AddStringToBuffer</a></td>
+<td class="instruction">CALL <a href="33695.html">Add_StringToBuffer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33493"></span>33493</td>
 <td class="instruction">LD A,110</td>
-<td class="comment-1" rowspan="2">Set the spacing to 110 and jump to <a href="33663.html">AddSpacingFillTickerBuffer</a>.</td>
+<td class="comment-1" rowspan="2">Set the spacing to 110 and jump to <a href="33663.html">Add_SpacingToFillTickerBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33495"></span>33495</td>
-<td class="instruction">JP <a href="33663.html">AddSpacingFillTickerBuffer</a></td>
+<td class="instruction">JP <a href="33663.html">Add_SpacingToFillTickerBuffer</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -637,17 +600,7 @@ Player is stranded in their current location, so handle displaying the messaging
 <td class="asm-label"></td>
 <td class="address-1"><span id="33502"></span>33502</td>
 <td class="instruction">RES 4,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 4 ("Stranded") of *<a href="61434.html">GameState_1</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="33504"></span>
-<div class="comments">
-<div class="paragraph">
-Build the string in the ticker buffer.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Reset bit 4 ("Stranded") of *<a href="61434.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -658,12 +611,12 @@ Build the string in the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33507"></span>33507</td>
-<td class="instruction">CALL <a href="33695.html">AddStringToBuffer</a></td>
+<td class="instruction">CALL <a href="33695.html">Add_StringToBuffer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33510"></span>33510</td>
-<td class="instruction">CALL <a href="33646.html">AddLocationTickerBuffer</a></td>
+<td class="instruction">CALL <a href="33646.html">Add_LocationToTickerBuffer</a></td>
 <td class="comment-1" rowspan="1">Add the current location name to the ticker buffer.</td>
 </tr>
 <tr>
@@ -675,18 +628,18 @@ Build the string in the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33516"></span>33516</td>
-<td class="instruction">CALL <a href="33695.html">AddStringToBuffer</a></td>
+<td class="instruction">CALL <a href="33695.html">Add_StringToBuffer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33519"></span>33519</td>
 <td class="instruction">LD A,80</td>
-<td class="comment-1" rowspan="2">Set the spacing to 80 and jump to <a href="33663.html">AddSpacingFillTickerBuffer</a>.</td>
+<td class="comment-1" rowspan="2">Set the spacing to 80 and jump to <a href="33663.html">Add_SpacingToFillTickerBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33521"></span>33521</td>
-<td class="instruction">JP <a href="33663.html">AddSpacingFillTickerBuffer</a></td>
+<td class="instruction">JP <a href="33663.html">Add_SpacingToFillTickerBuffer</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -723,17 +676,7 @@ The player is broke and can't afford to fly to a new destination, so handle disp
 <td class="asm-label"></td>
 <td class="address-1"><span id="33528"></span>33528</td>
 <td class="instruction">RES 5,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 5 ("Can't Afford To Fly") of *<a href="61434.html">GameState_1</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="33530"></span>
-<div class="comments">
-<div class="paragraph">
-Build the string in the ticker buffer.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Reset bit 5 ("Can't Afford To Fly") of *<a href="61434.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -744,12 +687,12 @@ Build the string in the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33533"></span>33533</td>
-<td class="instruction">CALL <a href="33695.html">AddStringToBuffer</a></td>
+<td class="instruction">CALL <a href="33695.html">Add_StringToBuffer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33536"></span>33536</td>
-<td class="instruction">CALL <a href="33646.html">AddLocationTickerBuffer</a></td>
+<td class="instruction">CALL <a href="33646.html">Add_LocationToTickerBuffer</a></td>
 <td class="comment-1" rowspan="1">Add the current location name to the ticker buffer.</td>
 </tr>
 <tr>
@@ -761,18 +704,18 @@ Build the string in the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33542"></span>33542</td>
-<td class="instruction">CALL <a href="33695.html">AddStringToBuffer</a></td>
+<td class="instruction">CALL <a href="33695.html">Add_StringToBuffer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33545"></span>33545</td>
 <td class="instruction">LD A,90</td>
-<td class="comment-1" rowspan="2">Set the spacing to 90 and jump to <a href="33663.html">AddSpacingFillTickerBuffer</a>.</td>
+<td class="comment-1" rowspan="2">Set the spacing to 90 and jump to <a href="33663.html">Add_SpacingToFillTickerBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33547"></span>33547</td>
-<td class="instruction">JP <a href="33663.html">AddSpacingFillTickerBuffer</a></td>
+<td class="instruction">JP <a href="33663.html">Add_SpacingToFillTickerBuffer</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -809,17 +752,7 @@ Player has completed all the sub-games, so handle displaying the messaging in th
 <td class="asm-label"></td>
 <td class="address-1"><span id="33554"></span>33554</td>
 <td class="instruction">RES 6,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 6 ("Completed All Locations") of *<a href="61434.html">GameState_1</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="33556"></span>
-<div class="comments">
-<div class="paragraph">
-Build the string in the ticker buffer.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Reset bit 6 ("Completed All Locations") of *<a href="61434.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -830,24 +763,24 @@ Build the string in the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33559"></span>33559</td>
-<td class="instruction">CALL <a href="33695.html">AddStringToBuffer</a></td>
+<td class="instruction">CALL <a href="33695.html">Add_StringToBuffer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33562"></span>33562</td>
-<td class="instruction">CALL <a href="33646.html">AddLocationTickerBuffer</a></td>
+<td class="instruction">CALL <a href="33646.html">Add_LocationToTickerBuffer</a></td>
 <td class="comment-1" rowspan="1">Add the current location name to the ticker buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33565"></span>33565</td>
 <td class="instruction">LD A,120</td>
-<td class="comment-1" rowspan="2">Set the spacing to 120 and jump to <a href="33663.html">AddSpacingFillTickerBuffer</a>.</td>
+<td class="comment-1" rowspan="2">Set the spacing to 120 and jump to <a href="33663.html">Add_SpacingToFillTickerBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33567"></span>33567</td>
-<td class="instruction">JP <a href="33663.html">AddSpacingFillTickerBuffer</a></td>
+<td class="instruction">JP <a href="33663.html">Add_SpacingToFillTickerBuffer</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -884,17 +817,7 @@ Player is flying to a new destination, so handle displaying the messaging in the
 <td class="asm-label"></td>
 <td class="address-1"><span id="33573"></span>33573</td>
 <td class="instruction">RES 7,(HL)</td>
-<td class="comment-1" rowspan="1">Reset bit 7 ("Flying To New Destination") of *<a href="61434.html">GameState_1</a>.</td>
-</tr>
-<tr>
-<td class="routine-comment" colspan="5">
-<span id="33575"></span>
-<div class="comments">
-<div class="paragraph">
-Build the string in the ticker buffer.
-</div>
-</div>
-</td>
+<td class="comment-1" rowspan="1">Reset bit 7 ("Flying To New Destination") of *<a href="61434.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -905,24 +828,24 @@ Build the string in the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33578"></span>33578</td>
-<td class="instruction">CALL <a href="33695.html">AddStringToBuffer</a></td>
+<td class="instruction">CALL <a href="33695.html">Add_StringToBuffer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33581"></span>33581</td>
-<td class="instruction">CALL <a href="33646.html">AddLocationTickerBuffer</a></td>
+<td class="instruction">CALL <a href="33646.html">Add_LocationToTickerBuffer</a></td>
 <td class="comment-1" rowspan="1">Add the current location name to the ticker buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33584"></span>33584</td>
 <td class="instruction">LD A,70</td>
-<td class="comment-1" rowspan="2">Set the spacing to 70 and jump to <a href="33663.html">AddSpacingFillTickerBuffer</a>.</td>
+<td class="comment-1" rowspan="2">Set the spacing to 70 and jump to <a href="33663.html">Add_SpacingToFillTickerBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33586"></span>33586</td>
-<td class="instruction">JP <a href="33663.html">AddSpacingFillTickerBuffer</a></td>
+<td class="instruction">JP <a href="33663.html">Add_SpacingToFillTickerBuffer</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -935,16 +858,16 @@ Add the player's bonus points count to the ticker.
 </td>
 </tr>
 <tr>
-<td class="asm-label">AddBonusPointsToTicker</td>
+<td class="asm-label">Add_BonusPointsToTicker</td>
 <td class="address-2"><span id="33589"></span>33589</td>
 <td class="instruction">LD HL,61432</td>
-<td class="comment-1" rowspan="1">Start with the high byte of the profit, at <a href="61431.html#61432">ActivePlayerCash_02</a>.</td>
+<td class="comment-1" rowspan="1">Start with the high byte of the profit, at <a href="61431.html#61432">ActivePlayer_Cash_HighDigits</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33592"></span>33592</td>
 <td class="instruction">LD IX,61435</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the game state: <a href="61435.html">GameState_2</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the game state: <a href="61435.html">GameState_Flags</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -959,13 +882,33 @@ Add the player's bonus points count to the ticker.
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> for the number of bytes (2).</td>
 </tr>
 <tr>
-<td class="asm-label">ProcessBonusPointsDigit_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="33602"></span>
+<div class="comments">
+<div class="paragraph">
+Each byte holds two digits, with the higher one first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_BonusPointsDigit_Loop</td>
 <td class="address-2"><span id="33602"></span>33602</td>
 <td class="instruction">LD B,2</td>
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the number of digits in each byte (2).</td>
 </tr>
 <tr>
-<td class="asm-label">ProcessBonusPoints_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="33604"></span>
+<div class="comments">
+<div class="paragraph">
+Turn the digit into its ASCII character.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_BonusPoints_Loop</td>
 <td class="address-2"><span id="33604"></span>33604</td>
 <td class="instruction">LD A,48</td>
 <td class="comment-1" rowspan="1">Load <span class="register">A</span> with ASCII "0" (48).</td>
@@ -981,7 +924,7 @@ Add the player's bonus points count to the ticker.
 <span id="33608"></span>
 <div class="comments">
 <div class="paragraph">
-Don't print any zeros while bit 4 is set, it's only unset when a printable digit is "found" (i.e. not a zero). Once it is, then the zero characters are set freely (e.g. we won't print 001, but we will print 100).
+Don't print any zeroes while bit 4 is set, it's only unset when a printable digit is "found" (i.e. not a zero). Once it is, then the zero characters are set freely (e.g. we won't print 001, but we will print 100).
 </div>
 </div>
 </td>
@@ -990,19 +933,19 @@ Don't print any zeros while bit 4 is set, it's only unset when a printable digit
 <td class="asm-label"></td>
 <td class="address-1"><span id="33608"></span>33608</td>
 <td class="instruction">BIT 4,(IX+0)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="33339.html#33622">WriteDigitToTickerBuffer</a> if bit 4 of *<span class="register">IX</span>+0 is not set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="33339.html#33622">Write_DigitToTickerBuffer</a> if bit 4 of *<span class="register">IX</span>+0 is not set.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33612"></span>33612</td>
-<td class="instruction">JR Z,<a href="33339.html#33622">WriteDigitToTickerBuffer</a></td>
+<td class="instruction">JR Z,<a href="33339.html#33622">Write_DigitToTickerBuffer</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="33614"></span>
 <div class="comments">
 <div class="paragraph">
-Strip off leading zeros.
+Strip off leading zeroes.
 </div>
 </div>
 </td>
@@ -1011,12 +954,12 @@ Strip off leading zeros.
 <td class="asm-label"></td>
 <td class="address-1"><span id="33614"></span>33614</td>
 <td class="instruction">CP 48</td>
-<td class="comment-1" rowspan="2">Jump to <a href="33339.html#33624">BonusPointsProcessNextNumber</a> if the current digit is "0".</td>
+<td class="comment-1" rowspan="2">Jump to <a href="33339.html#33624">Process_BonusPoints_NextNumber</a> if the current digit is "0".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33616"></span>33616</td>
-<td class="instruction">JR Z,<a href="33339.html#33624">BonusPointsProcessNextNumber</a></td>
+<td class="instruction">JR Z,<a href="33339.html#33624">Process_BonusPoints_NextNumber</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -1045,7 +988,7 @@ Any zeroes after the first digit are printed too.
 </td>
 </tr>
 <tr>
-<td class="asm-label">WriteDigitToTickerBuffer</td>
+<td class="asm-label">Write_DigitToTickerBuffer</td>
 <td class="address-2"><span id="33622"></span>33622</td>
 <td class="instruction">LD (DE),A</td>
 <td class="comment-1" rowspan="1">Write the digit to the ticker buffer.</td>
@@ -1057,10 +1000,20 @@ Any zeroes after the first digit are printed too.
 <td class="comment-1" rowspan="1">Increment the ticker buffer pointer by one.</td>
 </tr>
 <tr>
-<td class="asm-label">BonusPointsProcessNextNumber</td>
+<td class="routine-comment" colspan="5">
+<span id="33624"></span>
+<div class="comments">
+<div class="paragraph">
+Leading zeroes come straight here, so they aren't added to the message.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Process_BonusPoints_NextNumber</td>
 <td class="address-2"><span id="33624"></span>33624</td>
-<td class="instruction">DJNZ <a href="33339.html#33604">ProcessBonusPoints_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the digit counter by one and loop back to <a href="33339.html#33604">ProcessBonusPoints_Loop</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="33339.html#33604">Process_BonusPoints_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the digit counter by one and loop back to <a href="33339.html#33604">Process_BonusPoints_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -1087,8 +1040,8 @@ The low byte is stored first, so work backwards from the high byte.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33628"></span>33628</td>
-<td class="instruction">JR NZ,<a href="33339.html#33602">ProcessBonusPointsDigit_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="33339.html#33602">ProcessBonusPointsDigit_Loop</a> until both bytes of the profit have been processed.</td>
+<td class="instruction">JR NZ,<a href="33339.html#33602">Process_BonusPointsDigit_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="33339.html#33602">Process_BonusPointsDigit_Loop</a> until both bytes of the profit have been processed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

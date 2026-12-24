@@ -101,6 +101,9 @@ Next: <a href="883C.html">883C</a>
 <div class="paragraph">
 Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 </div>
+<div class="paragraph">
+Prints the arrow next to the current choice.
+</div>
 </div>
 </td>
 </tr>
@@ -109,7 +112,7 @@ Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 <span id="8830"></span>
 <div class="comments">
 <div class="paragraph">
-*<a href="7811.html">TemporaryScreenLocation</a> holds the low byte of the screen address, which is always in the bottom third of the screen.
+*<a href="7811.html">Temporary_ScreenLocation</a> holds the low byte of the screen address, which is always in the bottom third of the screen.
 </div>
 </div>
 </td>
@@ -118,7 +121,7 @@ Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 <td class="asm-label">Print_ArrowSymbol</td>
 <td class="address-2"><span id="8830"></span>8830</td>
 <td class="instruction">LD A,($7811)</td>
-<td class="comment-1" rowspan="3">Point <span class="register">DE</span> at where to print the arrow, using *<a href="7811.html">TemporaryScreenLocation</a>.</td>
+<td class="comment-1" rowspan="3">Point <span class="register">DE</span> at where to print the arrow, using *<a href="7811.html">Temporary_ScreenLocation</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

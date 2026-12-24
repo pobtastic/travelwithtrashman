@@ -99,7 +99,7 @@ Next: <a href="39408.html">39408</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-A copy of the data for the active location, made by <a href="37003.html">CopySubGameData</a>: <table class="default">
+A copy of the data for the active location, made by <a href="37003.html">Copy_SubGameData</a>: <table class="default">
 <tr>
 <th colspan="1" rowspan="1">Location</th>
 <th colspan="1" rowspan="1">Data</th>
@@ -162,145 +162,145 @@ A copy of the data for the active location, made by <a href="37003.html">CopySub
 </td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameData</td>
+<td class="asm-label">ActiveSubGame_Data</td>
 <td class="address-1"><span id="39364"></span>39364</td>
 <td class="instruction">DEFW 0</td>
 <td class="comment-1" rowspan="1">Tile map.</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameTiles</td>
+<td class="asm-label">ActiveSubGame_Tiles</td>
 <td class="address-1"><span id="39366"></span>39366</td>
 <td class="instruction">DEFW 0</td>
 <td class="comment-1" rowspan="1">Tile graphics.</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameAttributeMap</td>
+<td class="asm-label">ActiveSubGame_AttributeMap</td>
 <td class="address-1"><span id="39368"></span>39368</td>
 <td class="instruction">DEFW 0</td>
 <td class="comment-1" rowspan="1">Attribute map.</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGamePalette</td>
+<td class="asm-label">ActiveSubGame_Palette</td>
 <td class="address-1"><span id="39370"></span>39370</td>
 <td class="instruction">DEFW 0</td>
 <td class="comment-1" rowspan="1">Palette.</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameHeaderAttribute</td>
+<td class="asm-label">ActiveSubGame_HeaderAttribute</td>
 <td class="address-1"><span id="39372"></span>39372</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-1" rowspan="1">Header and footer attribute. This also holds the border and the speaker bit.</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameCollisionMap</td>
+<td class="asm-label">ActiveSubGame_CollisionMap</td>
 <td class="address-1"><span id="39373"></span>39373</td>
 <td class="instruction">DEFW 0</td>
 <td class="comment-1" rowspan="1">Collision map.</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameRubbishSprite</td>
+<td class="asm-label">ActiveSubGame_RubbishSprite</td>
 <td class="address-1"><span id="39375"></span>39375</td>
 <td class="instruction">DEFW 0</td>
 <td class="comment-1" rowspan="1">Rubbish sprite.</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameHandler</td>
+<td class="asm-label">ActiveSubGame_Handler</td>
 <td class="address-1"><span id="39377"></span>39377</td>
 <td class="instruction">DEFW 0</td>
 <td class="comment-1" rowspan="1">Location handler.</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameInitialisation</td>
+<td class="asm-label">ActiveSubGame_Initialisation</td>
 <td class="address-1"><span id="39379"></span>39379</td>
 <td class="instruction">DEFW 0</td>
 <td class="comment-1" rowspan="1">Pointer to initialisation routine.</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameStartPosition</td>
+<td class="asm-label">ActiveSubGame_StartPosition</td>
 <td class="address-1"><span id="39381"></span>39381</td>
 <td class="instruction">DEFW 0</td>
 <td class="comment-1" rowspan="1">Trashman's starting position.</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameGreeting</td>
+<td class="asm-label">ActiveSubGame_Greeting</td>
 <td class="address-1"><span id="39383"></span>39383</td>
 <td class="instruction">DEFW 0</td>
 <td class="comment-1" rowspan="1">Message for bumping into someone.</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameRunningCosts</td>
+<td class="asm-label">ActiveSubGame_RunningCosts</td>
 <td class="address-1"><span id="39385"></span>39385</td>
 <td class="instruction">DEFB 0,0</td>
 <td class="comment-1" rowspan="1">Running costs (in BCD); <a href="38452.html">Handler_CashAndScore</a> works out the first byte.</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameCashEarned</td>
+<td class="asm-label">ActiveSubGame_CashEarned</td>
 <td class="address-1"><span id="39387"></span>39387</td>
 <td class="instruction">DEFB 0,0</td>
 <td class="comment-1" rowspan="1">Cash earned for each piece of rubbish (in BCD).</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGamePointsEarned</td>
+<td class="asm-label">ActiveSubGame_PointsEarned</td>
 <td class="address-1"><span id="39389"></span>39389</td>
 <td class="instruction">DEFB 0,0,0</td>
 <td class="comment-1" rowspan="1">Points earned for each piece of rubbish (in BCD).</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameFine</td>
+<td class="asm-label">ActiveSubGame_Fine</td>
 <td class="address-1"><span id="39392"></span>39392</td>
 <td class="instruction">DEFB 0,0</td>
 <td class="comment-1" rowspan="1">Fine for bumping into someone (in BCD).</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameRubbishTotal</td>
+<td class="asm-label">ActiveSubGame_RubbishTotal</td>
 <td class="address-1"><span id="39394"></span>39394</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-1" rowspan="1">Number of pieces of rubbish.</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameActiveCharacter</td>
+<td class="asm-label">ActiveSubGame_ActiveCharacter</td>
 <td class="address-1"><span id="39395"></span>39395</td>
 <td class="instruction">DEFW 0</td>
 <td class="comment-1" rowspan="1">The character which is being processed.</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameCharacterSprites</td>
+<td class="asm-label">ActiveSubGame_CharacterSprites</td>
 <td class="address-1"><span id="39397"></span>39397</td>
 <td class="instruction">DEFW 0</td>
 <td class="comment-1" rowspan="1">Character sprites.</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameFallingRubbish</td>
+<td class="asm-label">ActiveSubGame_FallingRubbish</td>
 <td class="address-1"><span id="39399"></span>39399</td>
 <td class="instruction">DEFW 0</td>
 <td class="comment-1" rowspan="1">Falling rubbish.</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameFallingRubbishSprites</td>
+<td class="asm-label">ActiveSubGame_FallingRubbishSprites</td>
 <td class="address-1"><span id="39401"></span>39401</td>
 <td class="instruction">DEFW 0</td>
 <td class="comment-1" rowspan="1">Falling rubbish sprites.</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameFallingRubbishArea</td>
+<td class="asm-label">ActiveSubGame_FallingRubbishArea</td>
 <td class="address-1"><span id="39403"></span>39403</td>
 <td class="instruction">DEFW 0</td>
 <td class="comment-1" rowspan="1">First position where falling rubbish can land.</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameFallingRubbishDelay</td>
+<td class="asm-label">ActiveSubGame_FallingRubbishDelay</td>
 <td class="address-1"><span id="39405"></span>39405</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-1" rowspan="1">Mask for the random delay between falling rubbish.</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameTrashmanAttribute</td>
+<td class="asm-label">ActiveSubGame_TrashmanAttribute</td>
 <td class="address-1"><span id="39406"></span>39406</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-1" rowspan="1">Attribute for Trashman.</td>
 </tr>
 <tr>
-<td class="asm-label">ActiveSubGameTrashmanSpeed</td>
+<td class="asm-label">ActiveSubGame_TrashmanSpeed</td>
 <td class="address-1"><span id="39407"></span>39407</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-1" rowspan="1">Number of frames between moves for Trashman.</td>

@@ -99,7 +99,10 @@ Next: <a href="34005.html">34005</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="32771.html">GameInitialise</a>.
+Used by the routine at <a href="32771.html">Initialise_Game</a>.
+</div>
+<div class="paragraph">
+Resets the details of both players, and makes 1UP the active player.
 </div>
 </div>
 </td>
@@ -123,7 +126,7 @@ Clears the 1UP/ 2UP game data for: <ul class="">
 <td class="asm-label">Initialise_NewGame</td>
 <td class="address-2"><span id="33949"></span>33949</td>
 <td class="instruction">LD HL,35888</td>
-<td class="comment-1" rowspan="1">Start at <a href="35880.html#35888">1UP_Location</a> (stored in <span class="register">HL</span>), as the player name is retained (probably as it's a pain to enter!)</td>
+<td class="comment-1" rowspan="1">Start at <a href="35880.html#35888">1UP_Location</a> (stored in <span class="register">HL</span>), as the player name is retained.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -142,7 +145,7 @@ Loop through the player variables and reset them all to 0, ready for the new gam
 </td>
 </tr>
 <tr>
-<td class="asm-label">Clear1UPStats_Loop</td>
+<td class="asm-label">Clear_1UPStats_Loop</td>
 <td class="address-2"><span id="33954"></span>33954</td>
 <td class="instruction">LD (HL),0</td>
 <td class="comment-1" rowspan="1">Write 0 to *<span class="register">HL</span>.</td>
@@ -156,8 +159,8 @@ Loop through the player variables and reset them all to 0, ready for the new gam
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33957"></span>33957</td>
-<td class="instruction">DJNZ <a href="33949.html#33954">Clear1UPStats_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="33949.html#33954">Clear1UPStats_Loop</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="33949.html#33954">Clear_1UPStats_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="33949.html#33954">Clear_1UPStats_Loop</a> until counter is zero.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">

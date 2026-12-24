@@ -149,7 +149,7 @@ Moves one row of the dragon down by two pixels each frame. Once all of it has le
 <td class="asm-label"></td>
 <td class="address-1"><span id="c229"></span>C229</td>
 <td class="instruction">LD HL,$7248</td>
-<td class="comment-1" rowspan="1">Go back to the first row of the dragon: 7248.</td>
+<td class="comment-1" rowspan="1">Go back to the first row of the dragon: <a href="6000.html">7248</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -203,6 +203,16 @@ RED for the body.</td>
 YELLOW for the head.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="c238"></span>
+<div class="comments">
+<div class="paragraph">
+The colour is now right for this part of the dragon.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Handler_Dragon_SetAttribute</td>
 <td class="address-2"><span id="c238"></span>C238</td>
 <td class="instruction">LD ($99AA),A</td>
@@ -246,7 +256,7 @@ YELLOW for the head.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c248"></span>C248</td>
 <td class="instruction">LD ($99E7),HL</td>
-<td class="comment-1" rowspan="1">Store the cell pointer at *<a href="99C4.html#99e7">ActiveSubGameFallingRubbish</a>.</td>
+<td class="comment-1" rowspan="1">Store the cell pointer at *<a href="99C4.html#99e7">ActiveSubGame_FallingRubbish</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -264,13 +274,23 @@ YELLOW for the head.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c251"></span>C251</td>
 <td class="instruction">LD HL,($99E7)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at this row of the dragon, using *<a href="99C4.html#99e7">ActiveSubGameFallingRubbish</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at this row of the dragon, using *<a href="99C4.html#99e7">ActiveSubGame_FallingRubbish</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c254"></span>C254</td>
 <td class="instruction">LD B,$03</td>
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the three columns.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c256"></span>
+<div class="comments">
+<div class="paragraph">
+Handle the three cells of this row, one column at a time.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_Dragon_Column</td>
@@ -282,13 +302,13 @@ YELLOW for the head.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c257"></span>C257</td>
 <td class="instruction">LD ($99E7),HL</td>
-<td class="comment-1" rowspan="1">Write the cell pointer to *<a href="99C4.html#99e7">ActiveSubGameFallingRubbish</a>.</td>
+<td class="comment-1" rowspan="1">Write the cell pointer to *<a href="99C4.html#99e7">ActiveSubGame_FallingRubbish</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c25a"></span>C25A</td>
 <td class="instruction">LD BC,$FFF8</td>
-<td class="comment-1" rowspan="3">Write the address of its sprite definition to *<a href="99C4.html#99e9">ActiveSubGameFallingRubbishSprites</a>.</td>
+<td class="comment-1" rowspan="3">Write the address of its sprite definition to *<a href="99C4.html#99e9">ActiveSubGame_FallingRubbishSprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -437,6 +457,16 @@ Only the parts of a cell which matter are tested; the inside halves of the left 
 <td class="comment-1" rowspan="1">Set the mask for the right column.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="c28a"></span>
+<div class="comments">
+<div class="paragraph">
+The mask holds the pixels to test in this column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Dragon_CheckCollision_Graphic</td>
 <td class="address-2"><span id="c28a"></span>C28A</td>
 <td class="instruction">LD L,(IX-$08)</td>
@@ -483,10 +513,30 @@ Only the parts of a cell which matter are tested; the inside halves of the left 
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 10 pixel lines.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="c29d"></span>
+<div class="comments">
+<div class="paragraph">
+Are there any pixels here at all?
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Dragon_CheckCollision_Pixels</td>
 <td class="address-2"><span id="c29d"></span>C29D</td>
 <td class="instruction">LD A,$00</td>
 <td class="comment-1" rowspan="1">Start with no pixels set.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c29f"></span>
+<div class="comments">
+<div class="paragraph">
+Combine the lines, as it only matters if there is a pixel somewhere.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Dragon_CheckCollision_Pixels_Loop</td>
@@ -887,8 +937,8 @@ Erase the three cells of this row.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c309"></span>C309</td>
-<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="9439.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1005,6 +1055,16 @@ Reset the flags of the cells which the dragon passes through below the playarea,
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 09 cells.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="c330"></span>
+<div class="comments">
+<div class="paragraph">
+This also clears the flag which asks for the cell to be redrawn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Dragon_HideBelowPlayarea_Loop</td>
 <td class="address-2"><span id="c330"></span>C330</td>
 <td class="instruction">LD (HL),$01</td>
@@ -1056,6 +1116,16 @@ This row hasn't entered the playarea yet.
 <td class="instruction">LD C,A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="c33c"></span>
+<div class="comments">
+<div class="paragraph">
+Handle the three cells of this row, one column at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Dragon_EnterRow_Loop</td>
 <td class="address-2"><span id="c33c"></span>C33C</td>
 <td class="instruction">PUSH BC</td>
@@ -1092,8 +1162,8 @@ This row hasn't entered the playarea yet.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c342"></span>C342</td>
-<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="9439.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1200,6 +1270,16 @@ Just count down.
 <td class="address-2"><span id="c362"></span>C362</td>
 <td class="instruction">LD DE,$00F8</td>
 <td class="comment-1" rowspan="1">Load the distance to the next column into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c365"></span>
+<div class="comments">
+<div class="paragraph">
+Each of the three columns has its own counter.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Dragon_WaitRow_Loop</td>

@@ -93,13 +93,16 @@ Next: <a href="8A3D.html">8A3D</a>
 </td>
 </tr>
 </table>
-<div class="description">8A37: Underline</div>
+<div class="description">8A37: Draw Underline</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="83AA.html">GameMenu</a>, <a href="84D5.html">Select1Or2PlayerGame</a>, <a href="8666.html">ChooseLocationOrTakeJob</a> and <a href="8A84.html">HighScoreTable</a>.
+Used by the routines at <a href="83AA.html">Show_GameMenu</a>, <a href="84D5.html">Select_1Or2PlayerGame</a>, <a href="8666.html">Choose_LocationOrTakeJob</a> and <a href="8A84.html">Update_HighScoreTable</a>.
+</div>
+<div class="paragraph">
+Draws a solid line, one character block at a time.
 </div>
 </div>
 <table class="input">
@@ -118,7 +121,7 @@ Used by the routines at <a href="83AA.html">GameMenu</a>, <a href="84D5.html">Se
 </td>
 </tr>
 <tr>
-<td class="asm-label">Underline</td>
+<td class="asm-label">Draw_Underline</td>
 <td class="address-2"><span id="8a37"></span>8A37</td>
 <td class="instruction">LD (HL),$FF</td>
 <td class="comment-1" rowspan="1">Write FF to *<span class="register">HL</span>.</td>
@@ -132,8 +135,8 @@ Used by the routines at <a href="83AA.html">GameMenu</a>, <a href="84D5.html">Se
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a3a"></span>8A3A</td>
-<td class="instruction">DJNZ <a href="8A37.html#8a37">Underline</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="8A37.html">Underline</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="8A37.html#8a37">Draw_Underline</a></td>
+<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="8A37.html">Draw_Underline</a> until counter is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

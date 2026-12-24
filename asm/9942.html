@@ -101,6 +101,9 @@ Next: <a href="994D.html">994D</a>
 <div class="paragraph">
 Used by the routines at <a href="9926.html">Redraw_Character</a>, <a href="AB17.html">Handler_Paris</a>, <a href="B113.html">Handler_Jerusalem</a>, <a href="BB05.html">Handler_Munich</a>, <a href="C36B.html">Handler_HongKong</a>, <a href="CBA7.html">Handler_AliceSprings</a>, <a href="D6E2.html">Handler_Benares</a>, <a href="DAE2.html">Handler_ChichenItza</a> and <a href="DEB2.html">Handler_NewOrleans</a>.
 </div>
+<div class="paragraph">
+Removes the active character's sprite from its previous position.
+</div>
 </div>
 </td>
 </tr>
@@ -108,13 +111,13 @@ Used by the routines at <a href="9926.html">Redraw_Character</a>, <a href="AB17.
 <td class="asm-label">Erase_ActiveCharacter</td>
 <td class="address-2"><span id="9942"></span>9942</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9946"></span>9946</td>
 <td class="instruction">LD BC,($99E5)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at the character's sprites, using *<a href="99C4.html#99e5">ActiveSubGameCharacterSprites</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at the character's sprites, using *<a href="99C4.html#99e5">ActiveSubGame_CharacterSprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

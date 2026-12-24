@@ -99,7 +99,10 @@ Next: <a href="34406.html">34406</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="32771.html">GameInitialise</a> and <a href="34876.html">Handler_SubGame</a>.
+Used by the routines at <a href="32771.html">Initialise_Game</a> and <a href="34876.html">Handler_SubGame</a>.
+</div>
+<div class="paragraph">
+Prints the active player's name, score, location and cash at the top of the screen.
 </div>
 </div>
 </td>
@@ -203,8 +206,8 @@ Prints the player's score.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34332"></span>34332</td>
-<td class="instruction">CALL <a href="38674.html">PrintNumbers</a></td>
-<td class="comment-1" rowspan="1">Call <a href="38674.html">PrintNumbers</a>.</td>
+<td class="instruction">CALL <a href="38674.html">Print_Numbers</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38674.html">Print_Numbers</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -291,7 +294,7 @@ Prepare to fetch and print the location name.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34359"></span>34359</td>
 <td class="instruction">LD (30725),DE</td>
-<td class="comment-1" rowspan="1">Write them to *<a href="30725.html">CurrentLocationCoordinates</a>.</td>
+<td class="comment-1" rowspan="1">Write them to *<a href="30725.html">CurrentLocation_Coordinates</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -368,8 +371,8 @@ Clear anything left over from a longer name.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34380"></span>34380</td>
-<td class="instruction">CALL <a href="35425.html#35446">ClearScreenArea</a></td>
-<td class="comment-1" rowspan="1">Call <a href="35425.html#35446">ClearScreenArea</a>.</td>
+<td class="instruction">CALL <a href="35425.html#35446">Clear_ScreenArea</a></td>
+<td class="comment-1" rowspan="1">Call <a href="35425.html#35446">Clear_ScreenArea</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -391,7 +394,7 @@ Prints "£".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34386"></span>34386</td>
 <td class="instruction">LD HL,35878</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="35878.html">Messaging_£</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="35878.html">Messaging_PoundSymbol</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -434,8 +437,8 @@ Prints the amount of cash remaining for the active player.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34402"></span>34402</td>
-<td class="instruction">CALL <a href="38674.html">PrintNumbers</a></td>
-<td class="comment-1" rowspan="1">Call <a href="38674.html">PrintNumbers</a>.</td>
+<td class="instruction">CALL <a href="38674.html">Print_Numbers</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38674.html">Print_Numbers</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

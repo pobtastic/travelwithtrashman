@@ -173,6 +173,16 @@ Move to the next sheep, going back to the start after the last one.
 <td class="comment-1" rowspan="1">Go back to the first sheep: <a href="6000.html#7240">SubGame_Sprites</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="cae6"></span>
+<div class="comments">
+<div class="paragraph">
+Make this the active sheep, then see what it's doing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Handler_Sheep_Move</td>
 <td class="address-2"><span id="cae6"></span>CAE6</td>
 <td class="instruction">LD ($723B),HL</td>
@@ -213,8 +223,8 @@ Bring the sheep in from the bottom of the pen.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="caf2"></span>CAF2</td>
-<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="9439.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -334,8 +344,8 @@ Leave the sheep alone if it has been caught.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cb22"></span>CB22</td>
-<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="9439.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

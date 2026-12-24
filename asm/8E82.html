@@ -98,6 +98,9 @@ Next: <a href="8FEB.html">8FEB</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Every location in the game, with the places which can be reached from it and what each flight costs.
+</div>
 </div>
 </td>
 </tr>
@@ -124,7 +127,7 @@ Location 01: London (not a "real" location).
 <td class="comment-1" rowspan="1">Map co-ordinates.</td>
 </tr>
 <tr>
-<td class="asm-label">London_Destinations_1</td>
+<td class="asm-label">London_Destinations_First</td>
 <td class="address-1"><span id="8e86"></span>8E86</td>
 <td class="instruction">DEFW <a href="8E82.html#8eb2">Paris_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8eb2">Paris_Location</a>.</td>
@@ -136,7 +139,7 @@ Location 01: London (not a "real" location).
 <td class="comment-1" rowspan="1">Cost: "£100".</td>
 </tr>
 <tr>
-<td class="asm-label">London_Destinations_2</td>
+<td class="asm-label">London_Destinations_Second</td>
 <td class="address-1"><span id="8e8a"></span>8E8A</td>
 <td class="instruction">DEFW <a href="8E82.html#8ec9">Munich_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8ec9">Munich_Location</a>.</td>
@@ -148,7 +151,7 @@ Location 01: London (not a "real" location).
 <td class="comment-1" rowspan="1">Cost: "£150".</td>
 </tr>
 <tr>
-<td class="asm-label">London_Destinations_3</td>
+<td class="asm-label">London_Destinations_Third</td>
 <td class="address-1"><span id="8e8e"></span>8E8E</td>
 <td class="instruction">DEFW <a href="8E82.html#8e9a">Madrid_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8e9a">Madrid_Location</a>.</td>
@@ -194,7 +197,7 @@ Location 02: Madrid.
 <td class="comment-1" rowspan="1">Map co-ordinates.</td>
 </tr>
 <tr>
-<td class="asm-label">Madrid_Destinations_1</td>
+<td class="asm-label">Madrid_Destinations_First</td>
 <td class="address-1"><span id="8e9e"></span>8E9E</td>
 <td class="instruction">DEFW <a href="8E82.html#8eb2">Paris_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8eb2">Paris_Location</a>.</td>
@@ -206,7 +209,7 @@ Location 02: Madrid.
 <td class="comment-1" rowspan="1">Cost: "£100".</td>
 </tr>
 <tr>
-<td class="asm-label">Madrid_Destinations_2</td>
+<td class="asm-label">Madrid_Destinations_Second</td>
 <td class="address-1"><span id="8ea2"></span>8EA2</td>
 <td class="instruction">DEFW <a href="8E82.html#8f9c">NewOrleans_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8f9c">NewOrleans_Location</a>.</td>
@@ -218,7 +221,7 @@ Location 02: Madrid.
 <td class="comment-1" rowspan="1">Cost: "£600".</td>
 </tr>
 <tr>
-<td class="asm-label">Madrid_Destinations_3</td>
+<td class="asm-label">Madrid_Destinations_Third</td>
 <td class="address-1"><span id="8ea6"></span>8EA6</td>
 <td class="instruction">DEFW <a href="8E82.html#8fb9">Kanyu_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8fb9">Kanyu_Location</a>.</td>
@@ -264,7 +267,7 @@ Location 03: Paris.
 <td class="comment-1" rowspan="1">Map co-ordinates.</td>
 </tr>
 <tr>
-<td class="asm-label">Paris_Destinations_1</td>
+<td class="asm-label">Paris_Destinations_First</td>
 <td class="address-1"><span id="8eb6"></span>8EB6</td>
 <td class="instruction">DEFW <a href="8E82.html#8e9a">Madrid_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8e9a">Madrid_Location</a>.</td>
@@ -276,7 +279,7 @@ Location 03: Paris.
 <td class="comment-1" rowspan="1">Cost: "£100".</td>
 </tr>
 <tr>
-<td class="asm-label">Paris_Destinations_2</td>
+<td class="asm-label">Paris_Destinations_Second</td>
 <td class="address-1"><span id="8eba"></span>8EBA</td>
 <td class="instruction">DEFW <a href="8E82.html#8ec9">Munich_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8ec9">Munich_Location</a>.</td>
@@ -288,7 +291,7 @@ Location 03: Paris.
 <td class="comment-1" rowspan="1">Cost: "£100".</td>
 </tr>
 <tr>
-<td class="asm-label">Paris_Destinations_3</td>
+<td class="asm-label">Paris_Destinations_Third</td>
 <td class="address-1"><span id="8ebe"></span>8EBE</td>
 <td class="instruction">DEFW <a href="8E82.html#8ef9">Jerusalem_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8ef9">Jerusalem_Location</a>.</td>
@@ -334,7 +337,7 @@ Location 04: Munich.
 <td class="comment-1" rowspan="1">Map co-ordinates.</td>
 </tr>
 <tr>
-<td class="asm-label">Munich_Destinations_1</td>
+<td class="asm-label">Munich_Destinations_First</td>
 <td class="address-1"><span id="8ecd"></span>8ECD</td>
 <td class="instruction">DEFW <a href="8E82.html#8eb2">Paris_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8eb2">Paris_Location</a>.</td>
@@ -346,7 +349,7 @@ Location 04: Munich.
 <td class="comment-1" rowspan="1">Cost: "£100".</td>
 </tr>
 <tr>
-<td class="asm-label">Munich_Destinations_2</td>
+<td class="asm-label">Munich_Destinations_Second</td>
 <td class="address-1"><span id="8ed1"></span>8ED1</td>
 <td class="instruction">DEFW <a href="8E82.html#8ee1">Moscow_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8ee1">Moscow_Location</a>.</td>
@@ -358,7 +361,7 @@ Location 04: Munich.
 <td class="comment-1" rowspan="1">Cost: "£250".</td>
 </tr>
 <tr>
-<td class="asm-label">Munich_Destinations_3</td>
+<td class="asm-label">Munich_Destinations_Third</td>
 <td class="address-1"><span id="8ed5"></span>8ED5</td>
 <td class="instruction">DEFW <a href="8E82.html#8ef9">Jerusalem_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8ef9">Jerusalem_Location</a>.</td>
@@ -404,7 +407,7 @@ Location 05: Moscow.
 <td class="comment-1" rowspan="1">Map co-ordinates.</td>
 </tr>
 <tr>
-<td class="asm-label">Moscow_Destinations_1</td>
+<td class="asm-label">Moscow_Destinations_First</td>
 <td class="address-1"><span id="8ee5"></span>8EE5</td>
 <td class="instruction">DEFW <a href="8E82.html#8ef9">Jerusalem_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8ef9">Jerusalem_Location</a>.</td>
@@ -416,7 +419,7 @@ Location 05: Moscow.
 <td class="comment-1" rowspan="1">Cost: "£300".</td>
 </tr>
 <tr>
-<td class="asm-label">Moscow_Destinations_2</td>
+<td class="asm-label">Moscow_Destinations_Second</td>
 <td class="address-1"><span id="8ee9"></span>8EE9</td>
 <td class="instruction">DEFW <a href="8E82.html#8f14">Benares_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8f14">Benares_Location</a>.</td>
@@ -428,7 +431,7 @@ Location 05: Moscow.
 <td class="comment-1" rowspan="1">Cost: "£450".</td>
 </tr>
 <tr>
-<td class="asm-label">Moscow_Destinations_3</td>
+<td class="asm-label">Moscow_Destinations_Third</td>
 <td class="address-1"><span id="8eed"></span>8EED</td>
 <td class="instruction">DEFW <a href="8E82.html#8f2d">HongKong_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8f2d">HongKong_Location</a>.</td>
@@ -474,7 +477,7 @@ Location 06: Jerusalem.
 <td class="comment-1" rowspan="1">Map co-ordinates.</td>
 </tr>
 <tr>
-<td class="asm-label">Jerusalem_Destinations_1</td>
+<td class="asm-label">Jerusalem_Destinations_First</td>
 <td class="address-1"><span id="8efd"></span>8EFD</td>
 <td class="instruction">DEFW <a href="8E82.html#8ec9">Munich_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8ec9">Munich_Location</a>.</td>
@@ -486,7 +489,7 @@ Location 06: Jerusalem.
 <td class="comment-1" rowspan="1">Cost: "£300".</td>
 </tr>
 <tr>
-<td class="asm-label">Jerusalem_Destinations_2</td>
+<td class="asm-label">Jerusalem_Destinations_Second</td>
 <td class="address-1"><span id="8f01"></span>8F01</td>
 <td class="instruction">DEFW <a href="8E82.html#8f14">Benares_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8f14">Benares_Location</a>.</td>
@@ -498,7 +501,7 @@ Location 06: Jerusalem.
 <td class="comment-1" rowspan="1">Cost: "£400".</td>
 </tr>
 <tr>
-<td class="asm-label">Jerusalem_Destinations_3</td>
+<td class="asm-label">Jerusalem_Destinations_Third</td>
 <td class="address-1"><span id="8f05"></span>8F05</td>
 <td class="instruction">DEFW <a href="8E82.html#8fb9">Kanyu_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8fb9">Kanyu_Location</a>.</td>
@@ -544,7 +547,7 @@ Location 07: Benares.
 <td class="comment-1" rowspan="1">Map co-ordinates.</td>
 </tr>
 <tr>
-<td class="asm-label">Benares_Destinations_1</td>
+<td class="asm-label">Benares_Destinations_First</td>
 <td class="address-1"><span id="8f18"></span>8F18</td>
 <td class="instruction">DEFW <a href="8E82.html#8f2d">HongKong_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8f2d">HongKong_Location</a>.</td>
@@ -556,7 +559,7 @@ Location 07: Benares.
 <td class="comment-1" rowspan="1">Cost: "£300".</td>
 </tr>
 <tr>
-<td class="asm-label">Benares_Destinations_2</td>
+<td class="asm-label">Benares_Destinations_Second</td>
 <td class="address-1"><span id="8f1c"></span>8F1C</td>
 <td class="instruction">DEFW <a href="8E82.html#8ef9">Jerusalem_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8ef9">Jerusalem_Location</a>.</td>
@@ -568,7 +571,7 @@ Location 07: Benares.
 <td class="comment-1" rowspan="1">Cost: "£400".</td>
 </tr>
 <tr>
-<td class="asm-label">Benares_Destinations_3</td>
+<td class="asm-label">Benares_Destinations_Third</td>
 <td class="address-1"><span id="8f20"></span>8F20</td>
 <td class="instruction">DEFW <a href="8E82.html#8fb9">Kanyu_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8fb9">Kanyu_Location</a>.</td>
@@ -614,7 +617,7 @@ Location 08: Hong Kong.
 <td class="comment-1" rowspan="1">Map co-ordinates.</td>
 </tr>
 <tr>
-<td class="asm-label">HongKong_Destinations_1</td>
+<td class="asm-label">HongKong_Destinations_First</td>
 <td class="address-1"><span id="8f31"></span>8F31</td>
 <td class="instruction">DEFW <a href="8E82.html#8f14">Benares_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8f14">Benares_Location</a>.</td>
@@ -626,7 +629,7 @@ Location 08: Hong Kong.
 <td class="comment-1" rowspan="1">Cost: "£300".</td>
 </tr>
 <tr>
-<td class="asm-label">HongKong_Destinations_2</td>
+<td class="asm-label">HongKong_Destinations_Second</td>
 <td class="address-1"><span id="8f35"></span>8F35</td>
 <td class="instruction">DEFW <a href="8E82.html#8f48">AliceSprings_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8f48">AliceSprings_Location</a>.</td>
@@ -638,7 +641,7 @@ Location 08: Hong Kong.
 <td class="comment-1" rowspan="1">Cost: "£400".</td>
 </tr>
 <tr>
-<td class="asm-label">HongKong_Destinations_3</td>
+<td class="asm-label">HongKong_Destinations_Third</td>
 <td class="address-1"><span id="8f39"></span>8F39</td>
 <td class="instruction">DEFW <a href="8E82.html#8f7e">ChichenItza_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8f7e">ChichenItza_Location</a>.</td>
@@ -684,7 +687,7 @@ Location 09: Alice Springs.
 <td class="comment-1" rowspan="1">Map co-ordinates.</td>
 </tr>
 <tr>
-<td class="asm-label">AliceSprings_Destinations_1</td>
+<td class="asm-label">AliceSprings_Destinations_First</td>
 <td class="address-1"><span id="8f4c"></span>8F4C</td>
 <td class="instruction">DEFW <a href="8E82.html#8f2d">HongKong_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8f2d">HongKong_Location</a>.</td>
@@ -696,7 +699,7 @@ Location 09: Alice Springs.
 <td class="comment-1" rowspan="1">Cost: "£400".</td>
 </tr>
 <tr>
-<td class="asm-label">AliceSprings_Destinations_2</td>
+<td class="asm-label">AliceSprings_Destinations_Second</td>
 <td class="address-1"><span id="8f50"></span>8F50</td>
 <td class="instruction">DEFW <a href="8E82.html#8f67">Samoa_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8f67">Samoa_Location</a>.</td>
@@ -708,7 +711,7 @@ Location 09: Alice Springs.
 <td class="comment-1" rowspan="1">Cost: "£400".</td>
 </tr>
 <tr>
-<td class="asm-label">AliceSprings_Destinations_3</td>
+<td class="asm-label">AliceSprings_Destinations_Third</td>
 <td class="address-1"><span id="8f54"></span>8F54</td>
 <td class="instruction">DEFW <a href="8E82.html#8fb9">Kanyu_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8fb9">Kanyu_Location</a>.</td>
@@ -754,7 +757,7 @@ Location 0A: Samoa.
 <td class="comment-1" rowspan="1">Map co-ordinates.</td>
 </tr>
 <tr>
-<td class="asm-label">Samoa_Destinations_1</td>
+<td class="asm-label">Samoa_Destinations_First</td>
 <td class="address-1"><span id="8f6b"></span>8F6B</td>
 <td class="instruction">DEFW <a href="8E82.html#8f48">AliceSprings_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8f48">AliceSprings_Location</a>.</td>
@@ -766,7 +769,7 @@ Location 0A: Samoa.
 <td class="comment-1" rowspan="1">Cost: "£400".</td>
 </tr>
 <tr>
-<td class="asm-label">Samoa_Destinations_2</td>
+<td class="asm-label">Samoa_Destinations_Second</td>
 <td class="address-1"><span id="8f6f"></span>8F6F</td>
 <td class="instruction">DEFW <a href="8E82.html#8f7e">ChichenItza_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8f7e">ChichenItza_Location</a>.</td>
@@ -778,7 +781,7 @@ Location 0A: Samoa.
 <td class="comment-1" rowspan="1">Cost: "£500".</td>
 </tr>
 <tr>
-<td class="asm-label">Samoa_Destinations_3</td>
+<td class="asm-label">Samoa_Destinations_Third</td>
 <td class="address-1"><span id="8f73"></span>8F73</td>
 <td class="instruction">DEFW <a href="8E82.html#8fd0">SaoPaulo_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8fd0">SaoPaulo_Location</a>.</td>
@@ -824,7 +827,7 @@ Location 0B: Chichen Itza.
 <td class="comment-1" rowspan="1">Map co-ordinates.</td>
 </tr>
 <tr>
-<td class="asm-label">ChichenItza_Destinations_1</td>
+<td class="asm-label">ChichenItza_Destinations_First</td>
 <td class="address-1"><span id="8f82"></span>8F82</td>
 <td class="instruction">DEFW <a href="8E82.html#8f9c">NewOrleans_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8f9c">NewOrleans_Location</a>.</td>
@@ -836,7 +839,7 @@ Location 0B: Chichen Itza.
 <td class="comment-1" rowspan="1">Cost: "£150".</td>
 </tr>
 <tr>
-<td class="asm-label">ChichenItza_Destinations_2</td>
+<td class="asm-label">ChichenItza_Destinations_Second</td>
 <td class="address-1"><span id="8f86"></span>8F86</td>
 <td class="instruction">DEFW <a href="8E82.html#8f67">Samoa_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8f67">Samoa_Location</a>.</td>
@@ -848,7 +851,7 @@ Location 0B: Chichen Itza.
 <td class="comment-1" rowspan="1">Cost: "£500".</td>
 </tr>
 <tr>
-<td class="asm-label">ChichenItza_Destinations_3</td>
+<td class="asm-label">ChichenItza_Destinations_Third</td>
 <td class="address-1"><span id="8f8a"></span>8F8A</td>
 <td class="instruction">DEFW <a href="8E82.html#8fd0">SaoPaulo_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8fd0">SaoPaulo_Location</a>.</td>
@@ -894,7 +897,7 @@ Location 0C: New Orleans.
 <td class="comment-1" rowspan="1">Map co-ordinates.</td>
 </tr>
 <tr>
-<td class="asm-label">NewOrleans_Destinations_1</td>
+<td class="asm-label">NewOrleans_Destinations_First</td>
 <td class="address-1"><span id="8fa0"></span>8FA0</td>
 <td class="instruction">DEFW <a href="8E82.html#8f7e">ChichenItza_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8f7e">ChichenItza_Location</a>.</td>
@@ -906,7 +909,7 @@ Location 0C: New Orleans.
 <td class="comment-1" rowspan="1">Cost: "£150".</td>
 </tr>
 <tr>
-<td class="asm-label">NewOrleans_Destinations_2</td>
+<td class="asm-label">NewOrleans_Destinations_Second</td>
 <td class="address-1"><span id="8fa4"></span>8FA4</td>
 <td class="instruction">DEFW <a href="8E82.html#8e9a">Madrid_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8e9a">Madrid_Location</a>.</td>
@@ -918,7 +921,7 @@ Location 0C: New Orleans.
 <td class="comment-1" rowspan="1">Cost: "£600".</td>
 </tr>
 <tr>
-<td class="asm-label">NewOrleans_Destinations_3</td>
+<td class="asm-label">NewOrleans_Destinations_Third</td>
 <td class="address-1"><span id="8fa8"></span>8FA8</td>
 <td class="instruction">DEFW <a href="8E82.html#8f67">Samoa_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8f67">Samoa_Location</a>.</td>
@@ -964,7 +967,7 @@ Location 0D: Kanyu.
 <td class="comment-1" rowspan="1">Map co-ordinates.</td>
 </tr>
 <tr>
-<td class="asm-label">Kanyu_Destinations_1</td>
+<td class="asm-label">Kanyu_Destinations_First</td>
 <td class="address-1"><span id="8fbd"></span>8FBD</td>
 <td class="instruction">DEFW <a href="8E82.html#8f14">Benares_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8f14">Benares_Location</a>.</td>
@@ -976,7 +979,7 @@ Location 0D: Kanyu.
 <td class="comment-1" rowspan="1">Cost: "£600".</td>
 </tr>
 <tr>
-<td class="asm-label">Kanyu_Destinations_2</td>
+<td class="asm-label">Kanyu_Destinations_Second</td>
 <td class="address-1"><span id="8fc1"></span>8FC1</td>
 <td class="instruction">DEFW <a href="8E82.html#8fd0">SaoPaulo_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8fd0">SaoPaulo_Location</a>.</td>
@@ -988,7 +991,7 @@ Location 0D: Kanyu.
 <td class="comment-1" rowspan="1">Cost: "£600".</td>
 </tr>
 <tr>
-<td class="asm-label">Kanyu_Destinations_3</td>
+<td class="asm-label">Kanyu_Destinations_Third</td>
 <td class="address-1"><span id="8fc5"></span>8FC5</td>
 <td class="instruction">DEFW <a href="8E82.html#8ef9">Jerusalem_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8ef9">Jerusalem_Location</a>.</td>
@@ -1034,7 +1037,7 @@ Location 0E: Sao Paulo.
 <td class="comment-1" rowspan="1">Map co-ordinates.</td>
 </tr>
 <tr>
-<td class="asm-label">SaoPaulo_Destinations_1</td>
+<td class="asm-label">SaoPaulo_Destinations_First</td>
 <td class="address-1"><span id="8fd4"></span>8FD4</td>
 <td class="instruction">DEFW <a href="8E82.html#8fb9">Kanyu_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8fb9">Kanyu_Location</a>.</td>
@@ -1046,7 +1049,7 @@ Location 0E: Sao Paulo.
 <td class="comment-1" rowspan="1">Cost: "£600".</td>
 </tr>
 <tr>
-<td class="asm-label">SaoPaulo_Destinations_2</td>
+<td class="asm-label">SaoPaulo_Destinations_Second</td>
 <td class="address-1"><span id="8fd8"></span>8FD8</td>
 <td class="instruction">DEFW <a href="8E82.html#8f7e">ChichenItza_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8f7e">ChichenItza_Location</a>.</td>
@@ -1058,7 +1061,7 @@ Location 0E: Sao Paulo.
 <td class="comment-1" rowspan="1">Cost: "£600".</td>
 </tr>
 <tr>
-<td class="asm-label">SaoPaulo_Destinations_3</td>
+<td class="asm-label">SaoPaulo_Destinations_Third</td>
 <td class="address-1"><span id="8fdc"></span>8FDC</td>
 <td class="instruction">DEFW <a href="8E82.html#8f67">Samoa_Location</a></td>
 <td class="comment-1" rowspan="1">Location: <a href="8E82.html#8f67">Samoa_Location</a>.</td>

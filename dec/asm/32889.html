@@ -99,7 +99,7 @@ Next: <a href="33084.html">33084</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="32853.html">WaitWhileUpdatingMap</a> and <a href="37488.html">Play_SubGame</a>.
+Used by the routines at <a href="32853.html">Wait_WhileUpdatingMap</a> and <a href="37488.html">Play_SubGame</a>.
 </div>
 <div class="paragraph">
 Plays one frame of whichever sound is requested in *<a href="61439.html">Sound_Requests</a>, then returns when the next frame starts. This also sets the speed of the game.
@@ -636,6 +636,16 @@ Toggle the speaker at the requested pitch until the next frame.
 <td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the delay counter: <a href="61437.html">Sound_DelayCounter</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="33029"></span>
+<div class="comments">
+<div class="paragraph">
+The delay sets the pitch, as the speaker is only toggled when it runs out.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Sound_Tone_Loop</td>
 <td class="address-2"><span id="33029"></span>33029</td>
 <td class="instruction">LD A,(23672)</td>
@@ -678,7 +688,7 @@ Toggle the speaker at the requested pitch until the next frame.
 <td class="asm-label"></td>
 <td class="address-1"><span id="33041"></span>33041</td>
 <td class="instruction">LD A,(39372)</td>
-<td class="comment-1" rowspan="1">Fetch the border and speaker bits from *<a href="39364.html#39372">ActiveSubGameHeaderAttribute</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the border and speaker bits from *<a href="39364.html#39372">ActiveSubGame_HeaderAttribute</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -690,7 +700,7 @@ Toggle the speaker at the requested pitch until the next frame.
 <td class="asm-label"></td>
 <td class="address-1"><span id="33045"></span>33045</td>
 <td class="instruction">LD (39372),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="39364.html#39372">ActiveSubGameHeaderAttribute</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="39364.html#39372">ActiveSubGame_HeaderAttribute</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -731,6 +741,16 @@ Make a noise by using a random delay, until the next frame.
 <td class="address-1"><span id="33057"></span>33057</td>
 <td class="instruction">LD HL,61437</td>
 <td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the delay counter: <a href="61437.html">Sound_DelayCounter</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="33060"></span>
+<div class="comments">
+<div class="paragraph">
+This works like the tone above, but the delay is random each time.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Sound_Noise_Loop</td>
@@ -782,7 +802,7 @@ Make a noise by using a random delay, until the next frame.
 <td class="asm-label"></td>
 <td class="address-1"><span id="33073"></span>33073</td>
 <td class="instruction">LD A,(39372)</td>
-<td class="comment-1" rowspan="1">Fetch the border and speaker bits from *<a href="39364.html#39372">ActiveSubGameHeaderAttribute</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the border and speaker bits from *<a href="39364.html#39372">ActiveSubGame_HeaderAttribute</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -794,7 +814,7 @@ Make a noise by using a random delay, until the next frame.
 <td class="asm-label"></td>
 <td class="address-1"><span id="33077"></span>33077</td>
 <td class="instruction">LD (39372),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="39364.html#39372">ActiveSubGameHeaderAttribute</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="39364.html#39372">ActiveSubGame_HeaderAttribute</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

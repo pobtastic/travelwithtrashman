@@ -99,7 +99,10 @@ Next: <a href="823B.html">823B</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="8055.html">WaitWhileUpdatingMap</a>.
+Used by the routine at <a href="8055.html">Wait_WhileUpdatingMap</a>.
+</div>
+<div class="paragraph">
+Scrolls the ticker message to the left by one pixel, and fetches the next character or message when it's needed.
 </div>
 </div>
 </td>
@@ -154,12 +157,12 @@ Is the current character still being scrolled onto the screen?
 <td class="asm-label"></td>
 <td class="address-1"><span id="81dd"></span>81DD</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="2">Decrease *<a href="7815.html">Ticker_SpeedCounter</a> by one and jump to <a href="81D4.html#8220">TickerRotate</a> if it is not zero.</td>
+<td class="comment-1" rowspan="2">Decrease *<a href="7815.html">Ticker_SpeedCounter</a> by one and jump to <a href="81D4.html#8220">Rotate_Ticker</a> if it is not zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="81de"></span>81DE</td>
-<td class="instruction">JR NZ,<a href="81D4.html#8220">TickerRotate</a></td>
+<td class="instruction">JR NZ,<a href="81D4.html#8220">Rotate_Ticker</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -198,7 +201,7 @@ Is there any more of the message left?
 <td class="asm-label"></td>
 <td class="address-1"><span id="81e8"></span>81E8</td>
 <td class="instruction">LD HL,$EFFB</td>
-<td class="comment-1" rowspan="3">Jump to <a href="81D4.html#81fe">Handler_Ticker_Repeat</a> if bit 1 ("Flightpath In-Progress") of *<a href="EFFB.html">GameState_2</a> is set.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="81D4.html#81fe">Handler_Ticker_Repeat</a> if bit 1 ("Flight Path In-Progress") of *<a href="EFFB.html">GameState_Flags</a> is set.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -214,7 +217,7 @@ Is there any more of the message left?
 <td class="asm-label"></td>
 <td class="address-1"><span id="81ef"></span>81EF</td>
 <td class="instruction">LD A,($EFFA)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="81D4.html#81fb">TickerAnimation_Complete</a> if there are no more messages to show (*<a href="EFFA.html">GameState_1</a> is zero).</td>
+<td class="comment-1" rowspan="3">Jump to <a href="81D4.html#81fb">TickerAnimation_Complete</a> if there are no more messages to show (*<a href="EFFA.html">GameState_Events</a> is zero).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -252,7 +255,7 @@ The ticker animation is complete, so reset the state flag.
 <td class="asm-label">TickerAnimation_Complete</td>
 <td class="address-2"><span id="81fb"></span>81FB</td>
 <td class="instruction">RES 0,(HL)</td>
-<td class="comment-1" rowspan="1">Set the ticker bit in *<a href="EFFB.html">GameState_2</a> to "ticker OFF".</td>
+<td class="comment-1" rowspan="1">Set the ticker bit in *<a href="EFFB.html">GameState_Flags</a> to "ticker OFF".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -279,8 +282,8 @@ Flying, so repeat the same message until the flight is over.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8201"></span>8201</td>
-<td class="instruction">CALL <a href="837F.html#8388">DoneFillingTickerBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="837F.html#8388">DoneFillingTickerBuffer</a>.</td>
+<td class="instruction">CALL <a href="837F.html#8388">Add_SpacingToFillTickerBuffer_Done</a></td>
+<td class="comment-1" rowspan="1">Call <a href="837F.html#8388">Add_SpacingToFillTickerBuffer_Done</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -302,13 +305,13 @@ Fetch the next character of the message.
 <td class="asm-label">Handler_Ticker_NextCharacter</td>
 <td class="address-2"><span id="8207"></span>8207</td>
 <td class="instruction">LD HL,($7813)</td>
-<td class="comment-1" rowspan="1">Fetch the pointer to the next character from *<a href="7813.html">TickerCharacter_Pointer</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the pointer to the next character from *<a href="7813.html">Pointer_TickerCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="820a"></span>820A</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="2">Increment *<a href="7813.html">TickerCharacter_Pointer</a> by one.</td>
+<td class="comment-1" rowspan="2">Increment *<a href="7813.html">Pointer_TickerCharacter</a> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -379,7 +382,7 @@ Rotate the messaging left across the screen.
 </td>
 </tr>
 <tr>
-<td class="asm-label">TickerRotate</td>
+<td class="asm-label">Rotate_Ticker</td>
 <td class="address-2"><span id="8220"></span>8220</td>
 <td class="instruction">LD C,$08</td>
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> for the lines (bytes) in a character (08).</td>
@@ -397,7 +400,17 @@ Rotate the messaging left across the screen.
 <td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the right-hand end of the ticker, 50DF (screen buffer).</td>
 </tr>
 <tr>
-<td class="asm-label">TickerRotate_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="8228"></span>
+<div class="comments">
+<div class="paragraph">
+Each line of the ticker takes its new pixel from the same line of the waiting character.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Rotate_Ticker_Loop</td>
 <td class="address-2"><span id="8228"></span>8228</td>
 <td class="instruction">RLC (HL)</td>
 <td class="comment-1" rowspan="1">Rotate the next pixel of the character into the carry flag.</td>
@@ -431,7 +444,17 @@ Rotate the current line.
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the number of characters in a line (20).</td>
 </tr>
 <tr>
-<td class="asm-label">TickerRotateLine_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="822e"></span>
+<div class="comments">
+<div class="paragraph">
+Each character passes its leftmost pixel on to the one before it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Rotate_TickerLine_Loop</td>
 <td class="address-2"><span id="822e"></span>822E</td>
 <td class="instruction">RL (HL)</td>
 <td class="comment-1" rowspan="1">Rotate the pixels left by one, bringing in the pixel from the right.</td>
@@ -445,8 +468,8 @@ Rotate the current line.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8231"></span>8231</td>
-<td class="instruction">DJNZ <a href="81D4.html#822e">TickerRotateLine_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the character counter by one and loop back to <a href="81D4.html#822e">TickerRotateLine_Loop</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="81D4.html#822e">Rotate_TickerLine_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the character counter by one and loop back to <a href="81D4.html#822e">Rotate_TickerLine_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -476,12 +499,12 @@ Rotate the current line.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8237"></span>8237</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="2">Decrease the line counter by one and jump back to <a href="81D4.html#8228">TickerRotate_Loop</a> until it is zero.</td>
+<td class="comment-1" rowspan="2">Decrease the line counter by one and jump back to <a href="81D4.html#8228">Rotate_Ticker_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8238"></span>8238</td>
-<td class="instruction">JR NZ,<a href="81D4.html#8228">TickerRotate_Loop</a></td>
+<td class="instruction">JR NZ,<a href="81D4.html#8228">Rotate_Ticker_Loop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>

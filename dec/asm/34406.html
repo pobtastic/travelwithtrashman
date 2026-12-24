@@ -99,7 +99,10 @@ Next: <a href="34633.html">34633</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="32771.html">GameInitialise</a>.
+Used by the routine at <a href="32771.html">Initialise_Game</a>.
+</div>
+<div class="paragraph">
+Lists the places which the active player can fly to from here and what each one costs, along with the job at this location if it hasn't been done.
 </div>
 </div>
 </td>
@@ -119,21 +122,21 @@ Used by the routine at <a href="32771.html">GameInitialise</a>.
 </td>
 </tr>
 <tr>
-<td class="asm-label">ChooseLocationOrTakeJob</td>
+<td class="asm-label">Choose_LocationOrTakeJob</td>
 <td class="address-2"><span id="34406"></span>34406</td>
 <td class="instruction">LD B,1</td>
-<td class="comment-1" rowspan="2">Call <a href="32853.html">WaitWhileUpdatingMap</a> with a count of 1.</td>
+<td class="comment-1" rowspan="2">Call <a href="32853.html">Wait_WhileUpdatingMap</a> with a count of 1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34408"></span>34408</td>
-<td class="instruction">CALL <a href="32853.html">WaitWhileUpdatingMap</a></td>
+<td class="instruction">CALL <a href="32853.html">Wait_WhileUpdatingMap</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34411"></span>34411</td>
 <td class="instruction">LD HL,61435</td>
-<td class="comment-1" rowspan="3">Jump to <a href="34406.html">ChooseLocationOrTakeJob</a> if bit 0 ("Ticker On/ Off") of *<a href="61435.html">GameState_2</a> is set.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="34406.html">Choose_LocationOrTakeJob</a> if bit 0 ("Ticker On/ Off") of *<a href="61435.html">GameState_Flags</a> is set.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -143,13 +146,13 @@ Used by the routine at <a href="32771.html">GameInitialise</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34416"></span>34416</td>
-<td class="instruction">JR NZ,<a href="34406.html#34406">ChooseLocationOrTakeJob</a></td>
+<td class="instruction">JR NZ,<a href="34406.html#34406">Choose_LocationOrTakeJob</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34418"></span>34418</td>
-<td class="instruction">CALL <a href="35425.html">ClearMenuScreenAreas</a></td>
-<td class="comment-1" rowspan="1">Call <a href="35425.html">ClearMenuScreenAreas</a>.</td>
+<td class="instruction">CALL <a href="35425.html">Clear_MenuScreenAreas</a></td>
+<td class="comment-1" rowspan="1">Call <a href="35425.html">Clear_MenuScreenAreas</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -189,12 +192,12 @@ Prints "Destination   Fare".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34433"></span>34433</td>
 <td class="instruction">LD B,11</td>
-<td class="comment-1" rowspan="2"><a href="35383.html">Underline</a> the header with 11 character blocks of 255.</td>
+<td class="comment-1" rowspan="2"><a href="35383.html">Draw_Underline</a> the header with 11 character blocks of 255.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34435"></span>34435</td>
-<td class="instruction">CALL <a href="35383.html">Underline</a></td>
+<td class="instruction">CALL <a href="35383.html">Draw_Underline</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -206,18 +209,18 @@ Prints "Destination   Fare".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34441"></span>34441</td>
 <td class="instruction">LD B,4</td>
-<td class="comment-1" rowspan="2"><a href="35383.html">Underline</a> the header with 4 character blocks of 255.</td>
+<td class="comment-1" rowspan="2"><a href="35383.html">Draw_Underline</a> the header with 4 character blocks of 255.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34443"></span>34443</td>
-<td class="instruction">CALL <a href="35383.html">Underline</a></td>
+<td class="instruction">CALL <a href="35383.html">Draw_Underline</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34446"></span>34446</td>
 <td class="instruction">LD A,128</td>
-<td class="comment-1" rowspan="2">Initialise *<a href="30737.html">TemporaryScreenLocation</a> to 128.</td>
+<td class="comment-1" rowspan="2">Initialise *<a href="30737.html">Temporary_ScreenLocation</a> to 128.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -272,7 +275,7 @@ Prints "Destination   Fare".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34474"></span>34474</td>
 <td class="instruction">LD (30725),HL</td>
-<td class="comment-1" rowspan="1">Write the current location's map co-ordinates to *<a href="30725.html">CurrentLocationCoordinates</a>.</td>
+<td class="comment-1" rowspan="1">Write the current location's map co-ordinates to *<a href="30725.html">CurrentLocation_Coordinates</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -291,7 +294,17 @@ Prints each destination (and cost) to the screen.
 <td class="comment-1" rowspan="1">Set the increment value in <span class="register">BC</span> so <span class="register">IX</span> will point to the first flight destination from where the player is located.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintDestinations_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="34480"></span>
+<div class="comments">
+<div class="paragraph">
+Each destination is a location address followed by its cost.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Destinations_Loop</td>
 <td class="address-2"><span id="34480"></span>34480</td>
 <td class="instruction">ADD IX,BC</td>
 <td class="comment-1" rowspan="1">Move the pointer in <span class="register">IX</span> by the increment value in <span class="register">BC</span>.</td>
@@ -311,7 +324,7 @@ Prints each destination (and cost) to the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34488"></span>34488</td>
 <td class="instruction">LD A,96</td>
-<td class="comment-1" rowspan="3">Jump to <a href="34406.html#34553">AllDestinationsPrinted</a> if all destinations have been printed.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="34406.html#34553">Print_Destinations_Done</a> if all destinations have been printed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -321,7 +334,7 @@ Prints each destination (and cost) to the screen.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34491"></span>34491</td>
-<td class="instruction">JR NC,<a href="34406.html#34553">AllDestinationsPrinted</a></td>
+<td class="instruction">JR NC,<a href="34406.html#34553">Print_Destinations_Done</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -354,7 +367,7 @@ Load the screen position for printing into <span class="register">DE</span>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34499"></span>34499</td>
 <td class="instruction">LD A,(30737)</td>
-<td class="comment-1" rowspan="1">Fetch the current line from *<a href="30737.html">TemporaryScreenLocation</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the current line from *<a href="30737.html">Temporary_ScreenLocation</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -428,7 +441,7 @@ Calculate where to print the cost.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34516"></span>34516</td>
 <td class="instruction">ADD A,32</td>
-<td class="comment-1" rowspan="2">Move down one line, and write this to *<a href="30737.html">TemporaryScreenLocation</a> for the next destination.</td>
+<td class="comment-1" rowspan="2">Move down one line, and write this to *<a href="30737.html">Temporary_ScreenLocation</a> for the next destination.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -477,8 +490,8 @@ Calculate where to print the cost.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34532"></span>34532</td>
-<td class="instruction">CALL <a href="38674.html">PrintNumbers</a></td>
-<td class="comment-1" rowspan="1">Call <a href="38674.html">PrintNumbers</a>.</td>
+<td class="instruction">CALL <a href="38674.html">Print_Numbers</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38674.html">Print_Numbers</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -516,7 +529,7 @@ Now print "£".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34542"></span>34542</td>
 <td class="instruction">LD HL,35878</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="35878.html">Messaging_£</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="35878.html">Messaging_PoundSymbol</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -533,8 +546,8 @@ Now print "£".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34551"></span>34551</td>
-<td class="instruction">JR <a href="34406.html#34480">PrintDestinations_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="34406.html#34480">PrintDestinations_Loop</a>.</td>
+<td class="instruction">JR <a href="34406.html#34480">Print_Destinations_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34406.html#34480">Print_Destinations_Loop</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -547,7 +560,7 @@ Now deduce if the current location has a playable game or not.
 </td>
 </tr>
 <tr>
-<td class="asm-label">AllDestinationsPrinted</td>
+<td class="asm-label">Print_Destinations_Done</td>
 <td class="address-2"><span id="34553"></span>34553</td>
 <td class="instruction">POP HL</td>
 <td class="comment-1" rowspan="1">Restore the current location into <span class="register">HL</span> (from the stack).</td>
@@ -572,7 +585,7 @@ Now deduce if the current location has a playable game or not.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34559"></span>34559</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="5">Jump to <a href="34406.html#34571">ShiftLocationState</a> if *<a href="61426.html">Pointer_ActivePlayer</a> is pointing to <a href="35880.html">1UP_Name</a> (is this player one?)</td>
+<td class="comment-1" rowspan="5">Jump to <a href="34406.html#34571">Shift_LocationState</a> if *<a href="61426.html">Pointer_ActivePlayer</a> is pointing to <a href="35880.html">1UP_Name</a> (is this player one?).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -592,7 +605,7 @@ Now deduce if the current location has a playable game or not.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34568"></span>34568</td>
-<td class="instruction">JR Z,<a href="34406.html#34571">ShiftLocationState</a></td>
+<td class="instruction">JR Z,<a href="34406.html#34571">Shift_LocationState</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -611,7 +624,17 @@ This is player two, so shift the location state right through two positions.
 <td class="comment-1" rowspan="1">Move 2UP's bit down into bit 0.</td>
 </tr>
 <tr>
-<td class="asm-label">ShiftLocationState</td>
+<td class="routine-comment" colspan="5">
+<span id="34571"></span>
+<div class="comments">
+<div class="paragraph">
+Bit 0 is now the one for the active player, whichever player that is.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Shift_LocationState</td>
 <td class="address-2"><span id="34571"></span>34571</td>
 <td class="instruction">RRCA</td>
 <td class="comment-1" rowspan="1">Set the carry flag if this player has completed the sub-game at this location.</td>
@@ -641,8 +664,8 @@ Decide which message to print; "Job completed" or "Accept job offered".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34577"></span>34577</td>
-<td class="instruction">JR C,<a href="34406.html#34584">PrintJobMessaging</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="34406.html#34584">PrintJobMessaging</a> if the game at this location has already been completed.</td>
+<td class="instruction">JR C,<a href="34406.html#34584">Print_JobMessaging</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34406.html#34584">Print_JobMessaging</a> if the game at this location has already been completed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -667,10 +690,10 @@ Calculate where to print the messaging.
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintJobMessaging</td>
+<td class="asm-label">Print_JobMessaging</td>
 <td class="address-2"><span id="34584"></span>34584</td>
 <td class="instruction">LD A,(30737)</td>
-<td class="comment-1" rowspan="1">Fetch the current line from *<a href="30737.html">TemporaryScreenLocation</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the current line from *<a href="30737.html">Temporary_ScreenLocation</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -699,7 +722,7 @@ Calculate where to print the messaging.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34594"></span>34594</td>
 <td class="instruction">ADD A,B</td>
-<td class="comment-1" rowspan="2">Write the line of the last choice to *<a href="30737.html">TemporaryScreenLocation</a>.</td>
+<td class="comment-1" rowspan="2">Write the line of the last choice to *<a href="30737.html">Temporary_ScreenLocation</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -793,18 +816,18 @@ The active player can't afford to fly anywhere.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34618"></span>34618</td>
 <td class="instruction">LD B,100</td>
-<td class="comment-1" rowspan="2">Call <a href="32853.html">WaitWhileUpdatingMap</a> with a count of 100.</td>
+<td class="comment-1" rowspan="2">Call <a href="32853.html">Wait_WhileUpdatingMap</a> with a count of 100.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34620"></span>34620</td>
-<td class="instruction">CALL <a href="32853.html">WaitWhileUpdatingMap</a></td>
+<td class="instruction">CALL <a href="32853.html">Wait_WhileUpdatingMap</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34623"></span>34623</td>
-<td class="instruction">CALL <a href="35425.html">ClearMenuScreenAreas</a></td>
-<td class="comment-1" rowspan="1">Call <a href="35425.html">ClearMenuScreenAreas</a>.</td>
+<td class="instruction">CALL <a href="35425.html">Clear_MenuScreenAreas</a></td>
+<td class="comment-1" rowspan="1">Call <a href="35425.html">Clear_MenuScreenAreas</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

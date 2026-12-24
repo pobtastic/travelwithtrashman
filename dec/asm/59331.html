@@ -169,7 +169,7 @@ Move to the next character, going back to the start after the last one.
 <td class="asm-label">SaoPaulo_Character_Next</td>
 <td class="address-2"><span id="59343"></span>59343</td>
 <td class="instruction">LD HL,(39395)</td>
-<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the character 0056 bytes after *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the character 0056 bytes after *<a href="39364.html#39395">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -204,22 +204,32 @@ Move to the next character, going back to the start after the last one.
 <td class="comment-1" rowspan="1">Go back to the first character: <a href="24576.html#29248">SubGame_Sprites</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="59358"></span>
+<div class="comments">
+<div class="paragraph">
+Make this the active character, then see what it's doing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">SaoPaulo_Character_Move</td>
 <td class="address-2"><span id="59358"></span>59358</td>
 <td class="instruction">LD (39395),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="39364.html#39395">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59361"></span>59361</td>
-<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="37945.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59364"></span>59364</td>
 <td class="instruction">LD IX,(39395)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="39364.html#39395">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -395,6 +405,16 @@ Go around another character, or turn back from the scenery.
 <td class="comment-1" rowspan="1">Use the opposite direction.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="59427"></span>
+<div class="comments">
+<div class="paragraph">
+The new direction is remembered in case it's needed later.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">SaoPaulo_Character_Turn</td>
 <td class="address-2"><span id="59427"></span>59427</td>
 <td class="instruction">LD (IX+7),A</td>
@@ -410,7 +430,7 @@ Go around another character, or turn back from the scenery.
 <td class="asm-label"></td>
 <td class="address-1"><span id="59433"></span>59433</td>
 <td class="instruction">LD IX,(39395)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="39364.html#39395">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -623,7 +643,7 @@ There is no rubbish left, so this location is complete.
 <td class="asm-label">SaoPaulo_Complete</td>
 <td class="address-2"><span id="59500"></span>59500</td>
 <td class="instruction">LD HL,61434</td>
-<td class="comment-1" rowspan="2">Set bit 0 ("Location Cleaned Up") of *<a href="61434.html">GameState_1</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 0 ("Location Cleaned Up") of *<a href="61434.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -687,8 +707,8 @@ WHITE, using *<a href="39331.html#39338">Sprite_Attribute</a>.</td>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="59523"></span>59523</td>
-<td class="instruction">CALL <a href="39245.html">CharacterDropsRubbish</a></td>
-<td class="comment-1" rowspan="1">Call <a href="39245.html">CharacterDropsRubbish</a>.</td>
+<td class="instruction">CALL <a href="39245.html">Make_CharacterDropRubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39245.html">Make_CharacterDropRubbish</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

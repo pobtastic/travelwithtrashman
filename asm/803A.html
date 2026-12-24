@@ -99,7 +99,10 @@ Next: <a href="8055.html">8055</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="8003.html">GameInitialise</a>.
+Used by the routine at <a href="8003.html">Initialise_Game</a>.
+</div>
+<div class="paragraph">
+Marks every location as not visited, ready for a new game.
 </div>
 </div>
 </td>
@@ -109,7 +112,7 @@ Used by the routine at <a href="8003.html">GameInitialise</a>.
 <span id="803a"></span>
 <div class="comments">
 <div class="paragraph">
-Start with Madrid, as it's the first location in the table Trashman can travel to (London doesn't count, that's the first game!)
+Start with Madrid, as it's the first location in the table Trashman can travel to (London doesn't count, that's the first game!).
 </div>
 </div>
 </td>
@@ -133,6 +136,16 @@ Start with Madrid, as it's the first location in the table Trashman can travel t
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of the number of locations which have a playable level for Trashman (0D - one less than the total which includes London).</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="8042"></span>
+<div class="comments">
+<div class="paragraph">
+Bits 0 and 1 of the state are for 1UP and 2UP, so this clears it for both of them.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Initialise_LocationState</td>
 <td class="address-2"><span id="8042"></span>8042</td>
 <td class="instruction">LD (HL),$00</td>
@@ -149,7 +162,7 @@ Keep moving forward one byte until the termination bit is found, signifying the 
 </td>
 </tr>
 <tr>
-<td class="asm-label">FindEndCharacter_Loop</td>
+<td class="asm-label">Find_EndCharacter_Loop</td>
 <td class="address-2"><span id="8044"></span>8044</td>
 <td class="instruction">INC HL</td>
 <td class="comment-1" rowspan="1">Move forward one byte.</td>
@@ -158,12 +171,12 @@ Keep moving forward one byte until the termination bit is found, signifying the 
 <td class="asm-label"></td>
 <td class="address-1"><span id="8045"></span>8045</td>
 <td class="instruction">BIT 7,(HL)</td>
-<td class="comment-1" rowspan="2">Jump to <a href="803A.html#8044">FindEndCharacter_Loop</a> if the terminator bit is not set.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="803A.html#8044">Find_EndCharacter_Loop</a> if the terminator bit is not set.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8047"></span>8047</td>
-<td class="instruction">JR Z,<a href="803A.html#8044">FindEndCharacter_Loop</a></td>
+<td class="instruction">JR Z,<a href="803A.html#8044">Find_EndCharacter_Loop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -181,7 +194,7 @@ Keep moving forward one byte until the termination bit is found, signifying the 
 <td class="asm-label"></td>
 <td class="address-1"><span id="804c"></span>804C</td>
 <td class="instruction">LD A,($EFFB)</td>
-<td class="comment-1" rowspan="3">Reset all the bits in *<a href="EFFB.html">GameState_2</a> except for the 1UP/ 2UP choice.</td>
+<td class="comment-1" rowspan="3">Reset all the bits in *<a href="EFFB.html">GameState_Flags</a> except for the 1UP/ 2UP choice.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

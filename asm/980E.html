@@ -99,7 +99,7 @@ Next: <a href="98AB.html">98AB</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="B6A7.html">Handler_Madrid_FallingRubbish</a>, <a href="C21A.html">Handler_Dragon</a>, <a href="C7B6.html">Handler_Moscow</a>, <a href="D5AC.html">Handler_Samoa</a>, <a href="DE8B.html">NewOrleans_Initialise</a> and <a href="E194.html">Handler_Kanyu</a>.
+Used by the routines at <a href="B6A7.html">Handler_Madrid_FallingRubbish</a>, <a href="C21A.html">Handler_Dragon</a>, <a href="C7B6.html">Handler_Moscow</a>, <a href="D5AC.html">Handler_Samoa</a>, <a href="DE8B.html">Initialise_NewOrleans</a> and <a href="E194.html">Handler_Kanyu</a>.
 </div>
 <div class="paragraph">
 Moves the piece of rubbish which is falling into the playarea by two pixels. This only returns to the calling routine when it's time to launch another piece; at any other time it discards the return address, and so returns from the calling routine too.
@@ -111,7 +111,7 @@ Moves the piece of rubbish which is falling into the playarea by two pixels. Thi
 <td class="asm-label">Handler_FallingRubbish</td>
 <td class="address-2"><span id="980e"></span>980E</td>
 <td class="instruction">LD HL,($99E7)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the falling rubbish, using *<a href="99C4.html#99e7">ActiveSubGameFallingRubbish</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the falling rubbish, using *<a href="99C4.html#99e7">ActiveSubGame_FallingRubbish</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -149,7 +149,7 @@ Moves the piece of rubbish which is falling into the playarea by two pixels. Thi
 <td class="asm-label"></td>
 <td class="address-1"><span id="981d"></span>981D</td>
 <td class="instruction">LD IX,($99E7)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish, using *<a href="99C4.html#99e7">ActiveSubGameFallingRubbish</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish, using *<a href="99C4.html#99e7">ActiveSubGame_FallingRubbish</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -192,14 +192,14 @@ Move the falling rubbish.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9829"></span>9829</td>
-<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="9439.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="982c"></span>982C</td>
 <td class="instruction">LD IX,($99E7)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish, using *<a href="99C4.html#99e7">ActiveSubGameFallingRubbish</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish, using *<a href="99C4.html#99e7">ActiveSubGame_FallingRubbish</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -233,7 +233,7 @@ The rubbish has moved into the next cell down.
 <td class="asm-label"></td>
 <td class="address-1"><span id="9837"></span>9837</td>
 <td class="instruction">LD BC,($99E9)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at the falling rubbish sprites, using *<a href="99C4.html#99e9">ActiveSubGameFallingRubbishSprites</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at the falling rubbish sprites, using *<a href="99C4.html#99e9">ActiveSubGame_FallingRubbishSprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -245,7 +245,7 @@ The rubbish has moved into the next cell down.
 <td class="asm-label"></td>
 <td class="address-1"><span id="983e"></span>983E</td>
 <td class="instruction">LD IX,($99E7)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish, using *<a href="99C4.html#99e7">ActiveSubGameFallingRubbish</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish, using *<a href="99C4.html#99e7">ActiveSubGame_FallingRubbish</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -272,6 +272,16 @@ The rubbish has moved into the next cell down.
 <td class="asm-label"></td>
 <td class="address-1"><span id="984c"></span>984C</td>
 <td class="instruction">INC (IX+$05)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="984f"></span>
+<div class="comments">
+<div class="paragraph">
+Has it fallen as far as it was meant to?
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">FallingRubbish_CheckLanded</td>
@@ -324,7 +334,7 @@ Draw the falling rubbish at its new position.
 <td class="asm-label">Draw_FallingRubbish</td>
 <td class="address-2"><span id="985b"></span>985B</td>
 <td class="instruction">LD IX,($99E9)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish sprites, using *<a href="99C4.html#99e9">ActiveSubGameFallingRubbishSprites</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish sprites, using *<a href="99C4.html#99e9">ActiveSubGame_FallingRubbishSprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -336,13 +346,13 @@ Draw the falling rubbish at its new position.
 <td class="asm-label"></td>
 <td class="address-1"><span id="9862"></span>9862</td>
 <td class="instruction">LD IX,($99E7)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish, using *<a href="99C4.html#99e7">ActiveSubGameFallingRubbish</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish, using *<a href="99C4.html#99e7">ActiveSubGame_FallingRubbish</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9866"></span>9866</td>
 <td class="instruction">LD BC,($99E9)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at the falling rubbish sprites, using *<a href="99C4.html#99e9">ActiveSubGameFallingRubbishSprites</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at the falling rubbish sprites, using *<a href="99C4.html#99e9">ActiveSubGame_FallingRubbishSprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -386,7 +396,7 @@ Scroll the graphics down by two pixels, by moving the graphic address of every s
 <td class="asm-label">FallingRubbish_Scroll</td>
 <td class="address-2"><span id="986f"></span>986F</td>
 <td class="instruction">LD IX,($99E9)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish sprites, using *<a href="99C4.html#99e9">ActiveSubGameFallingRubbishSprites</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish sprites, using *<a href="99C4.html#99e9">ActiveSubGame_FallingRubbishSprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -415,6 +425,16 @@ Scroll the graphics down by two pixels, by moving the graphic address of every s
 <td class="address-1"><span id="987f"></span>987F</td>
 <td class="instruction">LD E,$08</td>
 <td class="comment-1" rowspan="1">Each sprite cell is 08 bytes long.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9881"></span>
+<div class="comments">
+<div class="paragraph">
+Moving the graphic back makes the picture appear lower down in the cell.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">FallingRubbish_Scroll_Loop</td>
@@ -484,8 +504,8 @@ Scroll the graphics down by two pixels, by moving the graphic address of every s
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="989e"></span>989E</td>
-<td class="instruction">CALL <a href="9914.html">MarkCellForRedrawing</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9914.html">MarkCellForRedrawing</a>.</td>
+<td class="instruction">CALL <a href="9914.html">Mark_CellForRedrawing</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9914.html">Mark_CellForRedrawing</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -507,8 +527,8 @@ Scroll the graphics down by two pixels, by moving the graphic address of every s
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="98a6"></span>98A6</td>
-<td class="instruction">CALL <a href="9914.html">MarkCellForRedrawing</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9914.html">MarkCellForRedrawing</a>.</td>
+<td class="instruction">CALL <a href="9914.html">Mark_CellForRedrawing</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9914.html">Mark_CellForRedrawing</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

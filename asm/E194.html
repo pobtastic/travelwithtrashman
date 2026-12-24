@@ -99,7 +99,7 @@ Next: <a href="E259.html">E259</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Four of the people throw rubbish into the air, and raise their arms when they do. They are the last four sprites in <a href="E32F.html">Kanyu_Scenery</a>, starting at 7408.
+Four of the people throw rubbish into the air, and raise their arms when they do. They are the last four sprites in <a href="E32F.html">Kanyu_Scenery</a>, starting at <a href="6000.html#7408">7408</a>.
 </div>
 </div>
 </td>
@@ -188,13 +188,23 @@ Is it time for someone to lower their arms?
 <td class="asm-label"></td>
 <td class="address-1"><span id="e1b0"></span>E1B0</td>
 <td class="instruction">LD IX,$7408</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first person (7408).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first person (<a href="6000.html#7408">7408</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e1b4"></span>E1B4</td>
 <td class="instruction">LD DE,$0030</td>
 <td class="comment-1" rowspan="1">Each person uses 0030 bytes.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e1b7"></span>
+<div class="comments">
+<div class="paragraph">
+Only one person lowers their arms each time.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Kanyu_LowerArms_Loop</td>
@@ -275,6 +285,16 @@ Lower their arms.
 <td class="address-1"><span id="e1cb"></span>E1CB</td>
 <td class="instruction">ADD HL,BC</td>
 <td class="comment-1" rowspan="1">Skip over the unused table entry.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e1cc"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">HL</span> now points to the table entry for this person.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Kanyu_LowerArms_Draw</td>
@@ -679,8 +699,8 @@ Change the graphics for a person's arms.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e250"></span>E250</td>
-<td class="instruction">CALL <a href="9914.html">MarkCellForRedrawing</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9914.html">MarkCellForRedrawing</a>.</td>
+<td class="instruction">CALL <a href="9914.html">Mark_CellForRedrawing</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9914.html">Mark_CellForRedrawing</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -702,8 +722,8 @@ Change the graphics for a person's arms.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e256"></span>E256</td>
-<td class="instruction">JP <a href="9914.html">MarkCellForRedrawing</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9914.html">MarkCellForRedrawing</a>.</td>
+<td class="instruction">JP <a href="9914.html">Mark_CellForRedrawing</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9914.html">Mark_CellForRedrawing</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">

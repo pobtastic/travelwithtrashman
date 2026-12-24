@@ -99,7 +99,10 @@ Next: <a href="83AA.html">83AA</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="823B.html">Messaging_GenerateTicker</a>, <a href="835F.html">InitialiseTickerBuffer</a> and <a href="836E.html">AddLocationTickerBuffer</a>.
+Used by the routines at <a href="823B.html">Messaging_GenerateTicker</a>, <a href="835F.html">Initialise_TickerBuffer</a> and <a href="836E.html">Add_LocationToTickerBuffer</a>.
+</div>
+<div class="paragraph">
+Copies a string which ends with bit 7 set, leaving that bit out of the copy.
 </div>
 </div>
 <table class="input">
@@ -118,7 +121,7 @@ Used by the routines at <a href="823B.html">Messaging_GenerateTicker</a>, <a hre
 </td>
 </tr>
 <tr>
-<td class="asm-label">AddStringToBuffer</td>
+<td class="asm-label">Add_StringToBuffer</td>
 <td class="address-2"><span id="839f"></span>839F</td>
 <td class="instruction">LD A,(HL)</td>
 <td class="comment-1" rowspan="1">Fetch a character from the string and store it in <span class="register">A</span>.</td>
@@ -156,8 +159,8 @@ Used by the routines at <a href="823B.html">Messaging_GenerateTicker</a>, <a hre
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="83a7"></span>83A7</td>
-<td class="instruction">JR Z,<a href="839F.html#839f">AddStringToBuffer</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="839F.html">AddStringToBuffer</a> until the termination bit is set.</td>
+<td class="instruction">JR Z,<a href="839F.html#839f">Add_StringToBuffer</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="839F.html">Add_StringToBuffer</a> until the termination bit is set.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

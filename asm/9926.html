@@ -118,7 +118,7 @@ Moves the active character, by erasing the old frame and drawing the new one.
 <span id="9929"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routines at <a href="AB17.html">Handler_Paris</a>, <a href="B113.html">Handler_Jerusalem</a>, <a href="B5A7.html">Madrid_Initialise</a>, <a href="BB05.html">Handler_Munich</a>, <a href="C36B.html">Handler_HongKong</a>, <a href="C77F.html">Moscow_Initialise</a>, <a href="CA09.html">AliceSprings_Initialise</a>, <a href="CBA7.html">Handler_AliceSprings</a>, <a href="D6E2.html">Handler_Benares</a>, <a href="DAE2.html">Handler_ChichenItza</a>, <a href="DEB2.html">Handler_NewOrleans</a>, <a href="E137.html">Kanyu_Initialise</a> and <a href="E755.html">SaoPaulo_Initialise</a>.
+This entry point is used by the routines at <a href="AB17.html">Handler_Paris</a>, <a href="B113.html">Handler_Jerusalem</a>, <a href="B5A7.html">Initialise_Madrid</a>, <a href="BB05.html">Handler_Munich</a>, <a href="C36B.html">Handler_HongKong</a>, <a href="C77F.html">Initialise_Moscow</a>, <a href="CA09.html">Initialise_AliceSprings</a>, <a href="CBA7.html">Handler_AliceSprings</a>, <a href="D6E2.html">Handler_Benares</a>, <a href="DAE2.html">Handler_ChichenItza</a>, <a href="DEB2.html">Handler_NewOrleans</a>, <a href="E137.html">Initialise_Kanyu</a> and <a href="E755.html">Initialise_SaoPaulo</a>.
 </div>
 <div class="paragraph">
 This entry point is for when there is no old frame to erase.
@@ -130,7 +130,7 @@ This entry point is for when there is no old frame to erase.
 <td class="asm-label">Draw_ActiveCharacter</td>
 <td class="address-2"><span id="9929"></span>9929</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -142,7 +142,7 @@ This entry point is for when there is no old frame to erase.
 <td class="asm-label"></td>
 <td class="address-1"><span id="9930"></span>9930</td>
 <td class="instruction">LD IX,($99E5)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the character's sprites, using *<a href="99C4.html#99e5">ActiveSubGameCharacterSprites</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the character's sprites, using *<a href="99C4.html#99e5">ActiveSubGame_CharacterSprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -154,13 +154,13 @@ This entry point is for when there is no old frame to erase.
 <td class="asm-label"></td>
 <td class="address-1"><span id="9937"></span>9937</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="993b"></span>993B</td>
 <td class="instruction">LD BC,($99E5)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at the character's sprites, using *<a href="99C4.html#99e5">ActiveSubGameCharacterSprites</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at the character's sprites, using *<a href="99C4.html#99e5">ActiveSubGame_CharacterSprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

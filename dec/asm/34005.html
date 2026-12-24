@@ -99,16 +99,19 @@ Next: <a href="34073.html">34073</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="32771.html">GameInitialise</a>.
+Used by the routine at <a href="32771.html">Initialise_Game</a>.
+</div>
+<div class="paragraph">
+Asks for the name of the first player, then whether there is a second player and what their name is.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Select1Or2PlayerGame</td>
+<td class="asm-label">Select_1Or2PlayerGame</td>
 <td class="address-2"><span id="34005"></span>34005</td>
-<td class="instruction">CALL <a href="35425.html#35441">ClearBottomScreenArea</a></td>
-<td class="comment-1" rowspan="1">Call <a href="35425.html#35441">ClearBottomScreenArea</a>.</td>
+<td class="instruction">CALL <a href="35425.html#35441">Clear_BottomScreenArea</a></td>
+<td class="comment-1" rowspan="1">Call <a href="35425.html#35441">Clear_BottomScreenArea</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -148,12 +151,12 @@ Prints "Visa Application".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34020"></span>34020</td>
 <td class="instruction">LD B,16</td>
-<td class="comment-1" rowspan="2"><a href="35383.html">Underline</a> the header with 16 character blocks of 255.</td>
+<td class="comment-1" rowspan="2"><a href="35383.html">Draw_Underline</a> the header with 16 character blocks of 255.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34022"></span>34022</td>
-<td class="instruction">CALL <a href="35383.html">Underline</a></td>
+<td class="instruction">CALL <a href="35383.html">Draw_Underline</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -207,14 +210,14 @@ Get the 1UP player's name.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34040"></span>34040</td>
-<td class="instruction">CALL <a href="34120.html">PlayerNameInput</a></td>
-<td class="comment-1" rowspan="1">Call <a href="34120.html">PlayerNameInput</a>.</td>
+<td class="instruction">CALL <a href="34120.html">Input_PlayerName</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34120.html">Input_PlayerName</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34043"></span>34043</td>
 <td class="instruction">LD HL,61435</td>
-<td class="comment-1" rowspan="2">Write 00000000 to *<a href="61435.html">GameState_2</a> to set this as a 1UP only game.</td>
+<td class="comment-1" rowspan="2">Write 00000000 to *<a href="61435.html">GameState_Flags</a> to set this as a 1UP only game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -252,8 +255,8 @@ Prints "Another form reqd?".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34057"></span>34057</td>
-<td class="instruction">CALL <a href="34073.html">Select_Yes/No</a></td>
-<td class="comment-1" rowspan="1">Call <a href="34073.html">Select_Yes/No</a>.</td>
+<td class="instruction">CALL <a href="34073.html">Select_YesOrNo</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34073.html">Select_YesOrNo</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -266,7 +269,7 @@ Prints "Another form reqd?".
 <span id="34061"></span>
 <div class="comments">
 <div class="paragraph">
-There is a 2UP player! Get their name and set *<a href="61435.html">GameState_2</a> accordingly.
+There is a 2UP player! Get their name and set *<a href="61435.html">GameState_Flags</a> accordingly.
 </div>
 </div>
 </td>
@@ -280,14 +283,14 @@ There is a 2UP player! Get their name and set *<a href="61435.html">GameState_2<
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34064"></span>34064</td>
-<td class="instruction">CALL <a href="34120.html">PlayerNameInput</a></td>
-<td class="comment-1" rowspan="1">Call <a href="34120.html">PlayerNameInput</a>.</td>
+<td class="instruction">CALL <a href="34120.html">Input_PlayerName</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34120.html">Input_PlayerName</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34067"></span>34067</td>
 <td class="instruction">LD HL,61435</td>
-<td class="comment-1" rowspan="2">Write 00100000 to *<a href="61435.html">GameState_2</a> to set this as a 2 player game.</td>
+<td class="comment-1" rowspan="2">Write 00100000 to *<a href="61435.html">GameState_Flags</a> to set this as a 2 player game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

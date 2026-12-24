@@ -98,14 +98,17 @@ Next: <a href="E194.html">E194</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Sets up the Kanyu sub-game.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Kanyu_Initialise</td>
+<td class="asm-label">Initialise_Kanyu</td>
 <td class="address-2"><span id="e137"></span>E137</td>
 <td class="instruction">LD HL,$79D6</td>
-<td class="comment-1" rowspan="2">Write 79D6 to *74E4.</td>
+<td class="comment-1" rowspan="2">Write <a href="78C0.html#79d6">79D6</a> to *<a href="6000.html">74E4</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -127,7 +130,7 @@ Next: <a href="E194.html">E194</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e142"></span>E142</td>
 <td class="instruction">LD HL,$74E0</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the state of this character: 74E0.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the state of this character: <a href="6000.html#74e0">74E0</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -138,8 +141,8 @@ Next: <a href="E194.html">E194</a>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e147"></span>E147</td>
-<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="9439.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -162,7 +165,7 @@ Next: <a href="E194.html">E194</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e154"></span>E154</td>
 <td class="instruction">LD DE,$0040</td>
-<td class="comment-1" rowspan="2">Write 0040 to *<a href="926E.html">ScenerySpriteLength</a>.</td>
+<td class="comment-1" rowspan="2">Write 0040 to *<a href="926E.html">ScenerySprite_Length</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -191,7 +194,7 @@ Next: <a href="E194.html">E194</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e164"></span>E164</td>
 <td class="instruction">LD DE,$0010</td>
-<td class="comment-1" rowspan="2">Write 0010 to *<a href="926E.html">ScenerySpriteLength</a>.</td>
+<td class="comment-1" rowspan="2">Write 0010 to *<a href="926E.html">ScenerySprite_Length</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -214,7 +217,7 @@ Next: <a href="E194.html">E194</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e170"></span>E170</td>
 <td class="instruction">LD DE,$0008</td>
-<td class="comment-1" rowspan="2">Write 0008 to *<a href="926E.html">ScenerySpriteLength</a>.</td>
+<td class="comment-1" rowspan="2">Write 0008 to *<a href="926E.html">ScenerySprite_Length</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -237,7 +240,7 @@ Next: <a href="E194.html">E194</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e17c"></span>E17C</td>
 <td class="instruction">LD DE,$0048</td>
-<td class="comment-1" rowspan="2">Write 0048 to *<a href="926E.html">ScenerySpriteLength</a>.</td>
+<td class="comment-1" rowspan="2">Write 0048 to *<a href="926E.html">ScenerySprite_Length</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -260,7 +263,7 @@ Next: <a href="E194.html">E194</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e188"></span>E188</td>
 <td class="instruction">LD DE,$0030</td>
-<td class="comment-1" rowspan="2">Write 0030 to *<a href="926E.html">ScenerySpriteLength</a>.</td>
+<td class="comment-1" rowspan="2">Write 0030 to *<a href="926E.html">ScenerySprite_Length</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

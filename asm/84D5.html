@@ -99,16 +99,19 @@ Next: <a href="8519.html">8519</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="8003.html">GameInitialise</a>.
+Used by the routine at <a href="8003.html">Initialise_Game</a>.
+</div>
+<div class="paragraph">
+Asks for the name of the first player, then whether there is a second player and what their name is.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Select1Or2PlayerGame</td>
+<td class="asm-label">Select_1Or2PlayerGame</td>
 <td class="address-2"><span id="84d5"></span>84D5</td>
-<td class="instruction">CALL <a href="8A61.html#8a71">ClearBottomScreenArea</a></td>
-<td class="comment-1" rowspan="1">Call <a href="8A61.html#8a71">ClearBottomScreenArea</a>.</td>
+<td class="instruction">CALL <a href="8A61.html#8a71">Clear_BottomScreenArea</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8A61.html#8a71">Clear_BottomScreenArea</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -148,12 +151,12 @@ Prints "Visa Application".
 <td class="asm-label"></td>
 <td class="address-1"><span id="84e4"></span>84E4</td>
 <td class="instruction">LD B,$10</td>
-<td class="comment-1" rowspan="2"><a href="8A37.html">Underline</a> the header with 10 character blocks of FF.</td>
+<td class="comment-1" rowspan="2"><a href="8A37.html">Draw_Underline</a> the header with 10 character blocks of FF.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="84e6"></span>84E6</td>
-<td class="instruction">CALL <a href="8A37.html">Underline</a></td>
+<td class="instruction">CALL <a href="8A37.html">Draw_Underline</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -207,14 +210,14 @@ Get the 1UP player's name.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="84f8"></span>84F8</td>
-<td class="instruction">CALL <a href="8548.html">PlayerNameInput</a></td>
-<td class="comment-1" rowspan="1">Call <a href="8548.html">PlayerNameInput</a>.</td>
+<td class="instruction">CALL <a href="8548.html">Input_PlayerName</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8548.html">Input_PlayerName</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="84fb"></span>84FB</td>
 <td class="instruction">LD HL,$EFFB</td>
-<td class="comment-1" rowspan="2">Write 00000000 to *<a href="EFFB.html">GameState_2</a> to set this as a 1UP only game.</td>
+<td class="comment-1" rowspan="2">Write 00000000 to *<a href="EFFB.html">GameState_Flags</a> to set this as a 1UP only game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -252,8 +255,8 @@ Prints "Another form reqd?".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8509"></span>8509</td>
-<td class="instruction">CALL <a href="8519.html">Select_Yes/No</a></td>
-<td class="comment-1" rowspan="1">Call <a href="8519.html">Select_Yes/No</a>.</td>
+<td class="instruction">CALL <a href="8519.html">Select_YesOrNo</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8519.html">Select_YesOrNo</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -266,7 +269,7 @@ Prints "Another form reqd?".
 <span id="850d"></span>
 <div class="comments">
 <div class="paragraph">
-There is a 2UP player! Get their name and set *<a href="EFFB.html">GameState_2</a> accordingly.
+There is a 2UP player! Get their name and set *<a href="EFFB.html">GameState_Flags</a> accordingly.
 </div>
 </div>
 </td>
@@ -280,14 +283,14 @@ There is a 2UP player! Get their name and set *<a href="EFFB.html">GameState_2</
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8510"></span>8510</td>
-<td class="instruction">CALL <a href="8548.html">PlayerNameInput</a></td>
-<td class="comment-1" rowspan="1">Call <a href="8548.html">PlayerNameInput</a>.</td>
+<td class="instruction">CALL <a href="8548.html">Input_PlayerName</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8548.html">Input_PlayerName</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8513"></span>8513</td>
 <td class="instruction">LD HL,$EFFB</td>
-<td class="comment-1" rowspan="2">Write 00100000 to *<a href="EFFB.html">GameState_2</a> to set this as a 2 player game.</td>
+<td class="comment-1" rowspan="2">Write 00100000 to *<a href="EFFB.html">GameState_Flags</a> to set this as a 2 player game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

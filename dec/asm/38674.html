@@ -99,7 +99,10 @@ Next: <a href="38740.html">38740</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="34304.html">Print_Header</a>, <a href="34406.html">ChooseLocationOrTakeJob</a>, <a href="34633.html">Handler_LocationChoice</a>, <a href="35460.html">HighScoreTable</a> and <a href="38452.html">Handler_CashAndScore</a>.
+Used by the routines at <a href="34304.html">Print_Header</a>, <a href="34406.html">Choose_LocationOrTakeJob</a>, <a href="34633.html">Handler_LocationChoice</a>, <a href="35460.html">Update_HighScoreTable</a> and <a href="38452.html">Handler_CashAndScore</a>.
+</div>
+<div class="paragraph">
+Prints a BCD number, with spaces in place of any leading zeroes.
 </div>
 </div>
 <table class="input">
@@ -126,7 +129,7 @@ Used by the routines at <a href="34304.html">Print_Header</a>, <a href="34406.ht
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintNumbers</td>
+<td class="asm-label">Print_Numbers</td>
 <td class="address-2"><span id="38674"></span>38674</td>
 <td class="instruction">LD IX,29184</td>
 <td class="comment-1" rowspan="1">Point <span class="register">IX</span> at Trashman's state: <a href="24576.html#29184">Trashman_State</a>.</td>
@@ -138,7 +141,17 @@ Used by the routines at <a href="34304.html">Print_Header</a>, <a href="34406.ht
 <td class="comment-1" rowspan="1">Set bit 3 of *<a href="24576.html#29184">Trashman_State</a>, to skip the leading zeroes.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintNumbers_Byte</td>
+<td class="routine-comment" colspan="5">
+<span id="38682"></span>
+<div class="comments">
+<div class="paragraph">
+Each byte holds two digits, with the higher one first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Numbers_Byte</td>
 <td class="address-2"><span id="38682"></span>38682</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash the digit and byte counters on the stack.</td>
@@ -150,7 +163,17 @@ Used by the routines at <a href="34304.html">Print_Header</a>, <a href="34406.ht
 <td class="comment-1" rowspan="1">Set the upper four bits of <span class="register">A</span> so that each digit becomes its character code.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintNumbers_Digit_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="38685"></span>
+<div class="comments">
+<div class="paragraph">
+Print one digit at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Numbers_Digit_Loop</td>
 <td class="address-2"><span id="38685"></span>38685</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash the digit and byte counters on the stack.</td>
@@ -176,12 +199,12 @@ Used by the routines at <a href="34304.html">Print_Header</a>, <a href="34406.ht
 <td class="asm-label"></td>
 <td class="address-1"><span id="38690"></span>38690</td>
 <td class="instruction">CP 48</td>
-<td class="comment-1" rowspan="2">Jump to <a href="38674.html#38706">PrintNumbers_Zero</a> if the digit is "0".</td>
+<td class="comment-1" rowspan="2">Jump to <a href="38674.html#38706">Print_Numbers_Zero</a> if the digit is "0".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38692"></span>38692</td>
-<td class="instruction">JR Z,<a href="38674.html#38706">PrintNumbers_Zero</a></td>
+<td class="instruction">JR Z,<a href="38674.html#38706">Print_Numbers_Zero</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -218,8 +241,8 @@ Used by the routines at <a href="34304.html">Print_Header</a>, <a href="34406.ht
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38704"></span>38704</td>
-<td class="instruction">JR <a href="38674.html#38717">PrintNumbers_PrintDigit</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="38674.html#38717">PrintNumbers_PrintDigit</a>.</td>
+<td class="instruction">JR <a href="38674.html#38717">Print_Numbers_PrintDigit</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="38674.html#38717">Print_Numbers_PrintDigit</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -232,7 +255,7 @@ This digit is a zero. Print a space instead if nothing but zeroes have been prin
 </td>
 </tr>
 <tr>
-<td class="asm-label">PrintNumbers_Zero</td>
+<td class="asm-label">Print_Numbers_Zero</td>
 <td class="address-2"><span id="38706"></span>38706</td>
 <td class="instruction">BIT 3,(IX+0)</td>
 <td class="comment-1" rowspan="1">Are the leading zeroes still being skipped?</td>
@@ -246,8 +269,8 @@ This digit is a zero. Print a space instead if nothing but zeroes have been prin
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38713"></span>38713</td>
-<td class="instruction">JR NZ,<a href="38674.html#38717">PrintNumbers_PrintDigit</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="38674.html#38717">PrintNumbers_PrintDigit</a> if this is a leading zero.</td>
+<td class="instruction">JR NZ,<a href="38674.html#38717">Print_Numbers_PrintDigit</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="38674.html#38717">Print_Numbers_PrintDigit</a> if this is a leading zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -256,7 +279,17 @@ This digit is a zero. Print a space instead if nothing but zeroes have been prin
 <td class="comment-1" rowspan="1">Use the font offset for "0" instead.</td>
 </tr>
 <tr>
-<td class="asm-label">PrintNumbers_PrintDigit</td>
+<td class="routine-comment" colspan="5">
+<span id="38717"></span>
+<div class="comments">
+<div class="paragraph">
+Turn the digit into the address of its graphic, then print it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_Numbers_PrintDigit</td>
 <td class="address-2"><span id="38717"></span>38717</td>
 <td class="instruction">LD BC,63296</td>
 <td class="comment-1" rowspan="2">Point <span class="register">HL</span> at this digit in the font at <a href="63552.html">63296</a>.</td>
@@ -275,8 +308,8 @@ This digit is a zero. Print a space instead if nothing but zeroes have been prin
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38722"></span>38722</td>
-<td class="instruction">CALL <a href="37210.html">CopyUDGToScreen</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37210.html">CopyUDGToScreen</a>.</td>
+<td class="instruction">CALL <a href="37210.html">Copy_UDGToScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37210.html">Copy_UDGToScreen</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -309,8 +342,8 @@ This digit is a zero. Print a space instead if nothing but zeroes have been prin
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38730"></span>38730</td>
-<td class="instruction">DJNZ <a href="38674.html#38685">PrintNumbers_Digit_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the digit counter by one and loop back to <a href="38674.html#38685">PrintNumbers_Digit_Loop</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="38674.html#38685">Print_Numbers_Digit_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the digit counter by one and loop back to <a href="38674.html#38685">Print_Numbers_Digit_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -334,12 +367,12 @@ This digit is a zero. Print a space instead if nothing but zeroes have been prin
 <td class="asm-label"></td>
 <td class="address-1"><span id="38736"></span>38736</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="2">Decrease the byte counter by one and jump back to <a href="38674.html#38682">PrintNumbers_Byte</a> until it is zero.</td>
+<td class="comment-1" rowspan="2">Decrease the byte counter by one and jump back to <a href="38674.html#38682">Print_Numbers_Byte</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38737"></span>38737</td>
-<td class="instruction">JR NZ,<a href="38674.html#38682">PrintNumbers_Byte</a></td>
+<td class="instruction">JR NZ,<a href="38674.html#38682">Print_Numbers_Byte</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>

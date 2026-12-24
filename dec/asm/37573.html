@@ -101,6 +101,9 @@ Next: <a href="37749.html">37749</a>
 <div class="paragraph">
 Used by the routine at <a href="37488.html">Play_SubGame</a>.
 </div>
+<div class="paragraph">
+Moves Trashman using the controls, and picks up any rubbish in the way.
+</div>
 </div>
 </td>
 </tr>
@@ -124,7 +127,7 @@ Used by the routine at <a href="37488.html">Play_SubGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="37579"></span>37579</td>
 <td class="instruction">LD A,(39406)</td>
-<td class="comment-1" rowspan="2">Write *<a href="39364.html#39406">ActiveSubGameTrashmanAttribute</a> to *<a href="39331.html#39338">Sprite_Attribute</a>.</td>
+<td class="comment-1" rowspan="2">Write *<a href="39364.html#39406">ActiveSubGame_TrashmanAttribute</a> to *<a href="39331.html#39338">Sprite_Attribute</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -140,8 +143,8 @@ Used by the routine at <a href="37488.html">Play_SubGame</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37588"></span>37588</td>
-<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="37945.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

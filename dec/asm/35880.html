@@ -98,6 +98,9 @@ Next: <a href="35912.html">35912</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The details of both players. *<a href="61426.html">Pointer_ActivePlayer</a> points to the one whose turn it is.
+</div>
 </div>
 </td>
 </tr>
@@ -105,9 +108,6 @@ Next: <a href="35912.html">35912</a>
 <td class="routine-comment" colspan="5">
 <span id="35880"></span>
 <div class="comments">
-<div class="paragraph">
-See <a href="../reference/pokes.html#9999">£9999</a>.
-</div>
 <div class="paragraph">
 1UP variables.
 </div>
@@ -117,8 +117,8 @@ See <a href="../reference/pokes.html#9999">£9999</a>.
 <tr>
 <td class="asm-label">1UP_Name</td>
 <td class="address-1"><span id="35880"></span>35880</td>
-<td class="instruction">DEFM "       ",160</td>
-<td class="comment-1" rowspan="1">1UP Player name.</td>
+<td class="instruction">DEFM "       "," "+128</td>
+<td class="comment-1" rowspan="1">1UP Player name: <img alt="1up-name" src="../../images/font/1up-name.png" />.</td>
 </tr>
 <tr>
 <td class="asm-label">1UP_Location</td>
@@ -131,6 +131,16 @@ See <a href="../reference/pokes.html#9999">£9999</a>.
 <td class="address-1"><span id="35890"></span>35890</td>
 <td class="instruction">DEFB 0,0,0</td>
 <td class="comment-1" rowspan="1">1UP Score.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="35893"></span>
+<div class="comments">
+<div class="paragraph">
+See <a href="../reference/pokes.html#9999">£9999</a>.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">1UP_Cash</td>
@@ -157,8 +167,8 @@ See <a href="../reference/pokes.html#9999">£9999</a>.
 <tr>
 <td class="asm-label">2UP_Name</td>
 <td class="address-1"><span id="35896"></span>35896</td>
-<td class="instruction">DEFM "       ",160</td>
-<td class="comment-1" rowspan="1">2UP Player name.</td>
+<td class="instruction">DEFM "       "," "+128</td>
+<td class="comment-1" rowspan="1">2UP Player name: <img alt="2up-name" src="../../images/font/2up-name.png" />.</td>
 </tr>
 <tr>
 <td class="asm-label">2UP_Location</td>

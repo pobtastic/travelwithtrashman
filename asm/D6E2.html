@@ -159,12 +159,22 @@ Move to the next bather, going back to the start after the last one.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d6e8"></span>D6E8</td>
 <td class="instruction">LD HL,($99E3)</td>
-<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>, and set <span class="register">DE</span> to the length of each bather's data (0038 bytes).</td>
+<td class="comment-1" rowspan="2">Point <span class="register">HL</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>, and set <span class="register">DE</span> to the length of each bather's data (0038 bytes).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d6eb"></span>D6EB</td>
 <td class="instruction">LD DE,$0038</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d6ee"></span>
+<div class="comments">
+<div class="paragraph">
+Come back here if this bather has to wait.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Benares_Bather_Next</td>
@@ -195,10 +205,20 @@ Move to the next bather, going back to the start after the last one.
 <td class="comment-1" rowspan="1">Go back to the first bather: <a href="6000.html#7240">SubGame_Sprites</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="d6f7"></span>
+<div class="comments">
+<div class="paragraph">
+Make this the active bather, then see what they are doing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Benares_Bather_Check</td>
 <td class="address-2"><span id="d6f7"></span>D6F7</td>
 <td class="instruction">LD ($99E3),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -247,14 +267,14 @@ Move to the next bather, going back to the start after the last one.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d70c"></span>D70C</td>
-<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="9439.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d70f"></span>D70F</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -355,7 +375,7 @@ Set up the bather at the chosen edge.
 <td class="asm-label">Benares_Bather_Enter</td>
 <td class="address-2"><span id="d72d"></span>D72D</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -647,14 +667,14 @@ Move this bather.
 <tr>
 <td class="asm-label">Benares_Bather_Move</td>
 <td class="address-2"><span id="d78f"></span>D78F</td>
-<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="9439.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d792"></span>D792</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -913,7 +933,7 @@ There is no rubbish left, so this location is complete.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d7f9"></span>D7F9</td>
 <td class="instruction">LD HL,$EFFA</td>
-<td class="comment-1" rowspan="2">Set bit 0 ("Location Cleaned Up") of *<a href="EFFA.html">GameState_1</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 0 ("Location Cleaned Up") of *<a href="EFFA.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1025,7 +1045,7 @@ Start the next step.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d821"></span>D821</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1129,14 +1149,14 @@ BLACK, using *<a href="99A3.html#99aa">Sprite_Attribute</a>.</td>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d84b"></span>D84B</td>
-<td class="instruction">CALL <a href="994D.html">CharacterDropsRubbish</a></td>
-<td class="comment-1" rowspan="1">Call <a href="994D.html">CharacterDropsRubbish</a>.</td>
+<td class="instruction">CALL <a href="994D.html">Make_CharacterDropRubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="994D.html">Make_CharacterDropRubbish</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d84e"></span>D84E</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1625,7 +1645,7 @@ Find a way around something.
 <td class="asm-label"></td>
 <td class="address-1"><span id="d8e5"></span>D8E5</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active bather, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">

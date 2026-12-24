@@ -93,13 +93,16 @@ Next: <a href="896C.html">896C</a>
 </td>
 </tr>
 </table>
-<div class="description">894F: Afford To Fly Check</div>
+<div class="description">894F: Check Afford To Fly</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="8666.html">ChooseLocationOrTakeJob</a> and <a href="883C.html">Handler_SubGame</a>.
+Used by the routines at <a href="8666.html">Choose_LocationOrTakeJob</a> and <a href="883C.html">Handler_SubGame</a>.
+</div>
+<div class="paragraph">
+Tests if the player has enough cash for the first destination in the list for their current location.
 </div>
 </div>
 <table class="input">
@@ -208,7 +211,7 @@ Else, the player is stuck in their current destination. Set the flag for this.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8969"></span>8969</td>
 <td class="instruction">SET 5,(HL)</td>
-<td class="comment-1" rowspan="1">Set bit 5 ("Can't Afford To Fly") of *<a href="EFFA.html">GameState_1</a>.</td>
+<td class="comment-1" rowspan="1">Set bit 5 ("Can't Afford To Fly") of *<a href="EFFA.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

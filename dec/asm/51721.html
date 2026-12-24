@@ -115,7 +115,7 @@ Change the flags for the pens. The flags are described at <a href="24576.html">S
 </td>
 </tr>
 <tr>
-<td class="asm-label">AliceSprings_Initialise</td>
+<td class="asm-label">Initialise_AliceSprings</td>
 <td class="address-2"><span id="51721"></span>51721</td>
 <td class="instruction">LD HL,27456</td>
 <td class="comment-1" rowspan="2">Make the first cell solid to everyone.</td>
@@ -143,13 +143,33 @@ Change the flags for the pens. The flags are described at <a href="24576.html">S
 <td class="instruction">ADD HL,DE</td>
 </tr>
 <tr>
-<td class="asm-label">AliceSprings_Initialise_Row</td>
+<td class="routine-comment" colspan="5">
+<span id="51732"></span>
+<div class="comments">
+<div class="paragraph">
+There are four pens next to each other in every row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_AliceSprings_Row</td>
 <td class="address-2"><span id="51732"></span>51732</td>
 <td class="instruction">LD B,4</td>
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the four pens.</td>
 </tr>
 <tr>
-<td class="asm-label">AliceSprings_Initialise_Pen</td>
+<td class="routine-comment" colspan="5">
+<span id="51734"></span>
+<div class="comments">
+<div class="paragraph">
+Set the flags for this row of one pen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_AliceSprings_Pen</td>
 <td class="address-2"><span id="51734"></span>51734</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash the counters on the stack.</td>
@@ -161,10 +181,20 @@ Change the flags for the pens. The flags are described at <a href="24576.html">S
 <td class="comment-1" rowspan="1">Each pen is five cells wide.</td>
 </tr>
 <tr>
-<td class="asm-label">AliceSprings_Initialise_PenCell</td>
+<td class="routine-comment" colspan="5">
+<span id="51737"></span>
+<div class="comments">
+<div class="paragraph">
+The sheep can walk about inside the pen, but Trashman can't.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_AliceSprings_PenCell</td>
 <td class="address-2"><span id="51737"></span>51737</td>
 <td class="instruction">LD (HL),5</td>
-<td class="comment-1" rowspan="1">Make the cell solid to Trashman only, so that the sheep can use it.</td>
+<td class="comment-1" rowspan="1">Make the cell solid to Trashman only.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -175,8 +205,8 @@ Change the flags for the pens. The flags are described at <a href="24576.html">S
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51740"></span>51740</td>
-<td class="instruction">DJNZ <a href="51721.html#51737">AliceSprings_Initialise_PenCell</a></td>
-<td class="comment-1" rowspan="1">Decrease the cell counter by one and loop back to <a href="51721.html#51737">AliceSprings_Initialise_PenCell</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="51721.html#51737">Initialise_AliceSprings_PenCell</a></td>
+<td class="comment-1" rowspan="1">Decrease the cell counter by one and loop back to <a href="51721.html#51737">Initialise_AliceSprings_PenCell</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -208,8 +238,8 @@ Change the flags for the pens. The flags are described at <a href="24576.html">S
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51749"></span>51749</td>
-<td class="instruction">DJNZ <a href="51721.html#51734">AliceSprings_Initialise_Pen</a></td>
-<td class="comment-1" rowspan="1">Decrease the pen counter by one and loop back to <a href="51721.html#51734">AliceSprings_Initialise_Pen</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="51721.html#51734">Initialise_AliceSprings_Pen</a></td>
+<td class="comment-1" rowspan="1">Decrease the pen counter by one and loop back to <a href="51721.html#51734">Initialise_AliceSprings_Pen</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -257,12 +287,12 @@ Change the flags for the pens. The flags are described at <a href="24576.html">S
 <td class="asm-label"></td>
 <td class="address-1"><span id="51763"></span>51763</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="2">Decrease the row counter by one and jump to <a href="51721.html#51732">AliceSprings_Initialise_Row</a> until it is zero.</td>
+<td class="comment-1" rowspan="2">Decrease the row counter by one and jump to <a href="51721.html#51732">Initialise_AliceSprings_Row</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51764"></span>51764</td>
-<td class="instruction">JR NZ,<a href="51721.html#51732">AliceSprings_Initialise_Row</a></td>
+<td class="instruction">JR NZ,<a href="51721.html#51732">Initialise_AliceSprings_Row</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -281,13 +311,33 @@ Do the same for the first row below the playarea.
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">C</span> for the four pens.</td>
 </tr>
 <tr>
-<td class="asm-label">AliceSprings_Initialise_LastRow</td>
+<td class="routine-comment" colspan="5">
+<span id="51768"></span>
+<div class="comments">
+<div class="paragraph">
+Set the flags below one pen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_AliceSprings_LastRow</td>
 <td class="address-2"><span id="51768"></span>51768</td>
 <td class="instruction">LD B,5</td>
 <td class="comment-1" rowspan="1">Each pen is five cells wide.</td>
 </tr>
 <tr>
-<td class="asm-label">AliceSprings_Initialise_LastRowCell</td>
+<td class="routine-comment" colspan="5">
+<span id="51770"></span>
+<div class="comments">
+<div class="paragraph">
+Set the flags of one cell at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_AliceSprings_LastRowCell</td>
 <td class="address-2"><span id="51770"></span>51770</td>
 <td class="instruction">LD (HL),5</td>
 <td class="comment-1" rowspan="1">Make the cell solid to Trashman only.</td>
@@ -301,8 +351,8 @@ Do the same for the first row below the playarea.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51773"></span>51773</td>
-<td class="instruction">DJNZ <a href="51721.html#51770">AliceSprings_Initialise_LastRowCell</a></td>
-<td class="comment-1" rowspan="1">Decrease the cell counter by one and loop back to <a href="51721.html#51770">AliceSprings_Initialise_LastRowCell</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="51721.html#51770">Initialise_AliceSprings_LastRowCell</a></td>
+<td class="comment-1" rowspan="1">Decrease the cell counter by one and loop back to <a href="51721.html#51770">Initialise_AliceSprings_LastRowCell</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -329,12 +379,12 @@ Do the same for the first row below the playarea.
 <td class="asm-label"></td>
 <td class="address-1"><span id="51781"></span>51781</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="2">Decrease the pen counter by one and jump to <a href="51721.html#51768">AliceSprings_Initialise_LastRow</a> until it is zero.</td>
+<td class="comment-1" rowspan="2">Decrease the pen counter by one and jump to <a href="51721.html#51768">Initialise_AliceSprings_LastRow</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51782"></span>51782</td>
-<td class="instruction">JR NZ,<a href="51721.html#51768">AliceSprings_Initialise_LastRow</a></td>
+<td class="instruction">JR NZ,<a href="51721.html#51768">Initialise_AliceSprings_LastRow</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -343,7 +393,17 @@ Do the same for the first row below the playarea.
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the last 35 cells.</td>
 </tr>
 <tr>
-<td class="asm-label">AliceSprings_Initialise_LastCells</td>
+<td class="routine-comment" colspan="5">
+<span id="51786"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing is allowed to use the rest of the cells.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_AliceSprings_LastCells</td>
 <td class="address-2"><span id="51786"></span>51786</td>
 <td class="instruction">LD (HL),7</td>
 <td class="comment-1" rowspan="1">Make the cell solid to everyone.</td>
@@ -357,8 +417,8 @@ Do the same for the first row below the playarea.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51789"></span>51789</td>
-<td class="instruction">DJNZ <a href="51721.html#51786">AliceSprings_Initialise_LastCells</a></td>
-<td class="comment-1" rowspan="1">Decrease the cell counter by one and loop back to <a href="51721.html#51786">AliceSprings_Initialise_LastCells</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="51721.html#51786">Initialise_AliceSprings_LastCells</a></td>
+<td class="comment-1" rowspan="1">Decrease the cell counter by one and loop back to <a href="51721.html#51786">Initialise_AliceSprings_LastCells</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -405,7 +465,7 @@ Put one row of sheep into the pens.
 </td>
 </tr>
 <tr>
-<td class="asm-label">AliceSprings_Initialise_Sheep</td>
+<td class="asm-label">Initialise_AliceSprings_Sheep</td>
 <td class="address-2"><span id="51801"></span>51801</td>
 <td class="instruction">LD B,4</td>
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the four pens.</td>
@@ -417,7 +477,17 @@ Put one row of sheep into the pens.
 <td class="comment-1" rowspan="1">Stash the column on the stack.</td>
 </tr>
 <tr>
-<td class="asm-label">AliceSprings_Initialise_Sheep_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="51804"></span>
+<div class="comments">
+<div class="paragraph">
+There is one sheep in this row of each pen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_AliceSprings_Sheep_Loop</td>
 <td class="address-2"><span id="51804"></span>51804</td>
 <td class="instruction">LD (HL),A</td>
 <td class="comment-1" rowspan="1">Write the column of the sheep.</td>
@@ -437,8 +507,8 @@ Put one row of sheep into the pens.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51808"></span>51808</td>
-<td class="instruction">DJNZ <a href="51721.html#51804">AliceSprings_Initialise_Sheep_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the pen counter by one and loop back to <a href="51721.html#51804">AliceSprings_Initialise_Sheep_Loop</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="51721.html#51804">Initialise_AliceSprings_Sheep_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pen counter by one and loop back to <a href="51721.html#51804">Initialise_AliceSprings_Sheep_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -456,12 +526,12 @@ Put one row of sheep into the pens.
 <td class="asm-label"></td>
 <td class="address-1"><span id="51813"></span>51813</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="2">Decrease the sheep counter by one and jump to <a href="51721.html#51801">AliceSprings_Initialise_Sheep</a> until it is zero.</td>
+<td class="comment-1" rowspan="2">Decrease the sheep counter by one and jump to <a href="51721.html#51801">Initialise_AliceSprings_Sheep</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51814"></span>51814</td>
-<td class="instruction">JR NZ,<a href="51721.html#51801">AliceSprings_Initialise_Sheep</a></td>
+<td class="instruction">JR NZ,<a href="51721.html#51801">Initialise_AliceSprings_Sheep</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -503,7 +573,7 @@ WHITE, using *<a href="39331.html#39338">Sprite_Attribute</a>.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51826"></span>51826</td>
 <td class="instruction">LD IX,30144</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first shearer (30144).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first shearer (<a href="24576.html#30144">30144</a>).</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -516,7 +586,7 @@ Set up one shearer for each pen.
 </td>
 </tr>
 <tr>
-<td class="asm-label">AliceSprings_Initialise_Shearers</td>
+<td class="asm-label">Initialise_AliceSprings_Shearers</td>
 <td class="address-2"><span id="51830"></span>51830</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash the pen counter on the stack.</td>
@@ -586,8 +656,8 @@ Set up one shearer for each pen.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51856"></span>51856</td>
-<td class="instruction">DJNZ <a href="51721.html#51830">AliceSprings_Initialise_Shearers</a></td>
-<td class="comment-1" rowspan="1">Decrease the pen counter by one and loop back to <a href="51721.html#51830">AliceSprings_Initialise_Shearers</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="51721.html#51830">Initialise_AliceSprings_Shearers</a></td>
+<td class="comment-1" rowspan="1">Decrease the pen counter by one and loop back to <a href="51721.html#51830">Initialise_AliceSprings_Shearers</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -604,7 +674,7 @@ Set up one shearer for each pen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="51865"></span>51865</td>
 <td class="instruction">LD DE,30144</td>
-<td class="comment-1" rowspan="2">Write 30144 (the first shearer) to *<a href="24576.html#29241">SubGame_Workspace</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="24576.html#30144">30144</a> (the first shearer) to *<a href="24576.html#29241">SubGame_Workspace</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -654,7 +724,7 @@ Set up one shearer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="51887"></span>51887</td>
 <td class="instruction">LD (39395),IX</td>
-<td class="comment-1" rowspan="1">Write the shearer pointer to *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Write the shearer pointer to *<a href="39364.html#39395">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -688,7 +758,7 @@ Set up one shearer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="51904"></span>51904</td>
 <td class="instruction">LD IX,(39395)</td>
-<td class="comment-1" rowspan="1">Restore the shearer pointer from *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Restore the shearer pointer from *<a href="39364.html#39395">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

@@ -98,11 +98,14 @@ Next: <a href="C7B6.html">C7B6</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Places the four characters for the Moscow sub-game.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Moscow_Initialise</td>
+<td class="asm-label">Initialise_Moscow</td>
 <td class="address-2"><span id="c77f"></span>C77F</td>
 <td class="instruction">LD HL,$7AC4</td>
 <td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the position of the first character: <a href="78C0.html#7ac4">7AC4</a>.</td>
@@ -128,10 +131,20 @@ BLACK, using *<a href="99A3.html#99aa">Sprite_Attribute</a>.</td>
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 04 characters, who all start by facing down (<span class="register">C</span>).</td>
 </tr>
 <tr>
-<td class="asm-label">Moscow_Initialise_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="c78a"></span>
+<div class="comments">
+<div class="paragraph">
+Place one character at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_Moscow_Loop</td>
 <td class="address-2"><span id="c78a"></span>C78A</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -171,13 +184,13 @@ BLACK, using *<a href="99A3.html#99aa">Sprite_Attribute</a>.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c79c"></span>C79C</td>
 <td class="instruction">LD HL,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c79f"></span>C79F</td>
-<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="9439.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -199,7 +212,7 @@ Move on to the next character, who starts one cell to the right.
 <td class="asm-label"></td>
 <td class="address-1"><span id="c7a5"></span>C7A5</td>
 <td class="instruction">LD HL,($99E3)</td>
-<td class="comment-1" rowspan="4">Add 0038 to *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="4">Add 0038 to *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -241,8 +254,8 @@ Move on to the next character, who starts one cell to the right.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c7b3"></span>C7B3</td>
-<td class="instruction">DJNZ <a href="C77F.html#c78a">Moscow_Initialise_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the character counter by one and loop back to <a href="C77F.html#c78a">Moscow_Initialise_Loop</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="C77F.html#c78a">Initialise_Moscow_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the character counter by one and loop back to <a href="C77F.html#c78a">Initialise_Moscow_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

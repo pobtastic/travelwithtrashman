@@ -185,7 +185,17 @@ Move to the next shearer, going back to the start after the last one.
 <td class="asm-label"></td>
 <td class="address-1"><span id="52150"></span>52150</td>
 <td class="instruction">LD HL,30144</td>
-<td class="comment-1" rowspan="1">Go back to the first shearer: 30144.</td>
+<td class="comment-1" rowspan="1">Go back to the first shearer: <a href="24576.html#30144">30144</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52153"></span>
+<div class="comments">
+<div class="paragraph">
+Make this the active shearer, then see what they are doing.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Shearer_CheckState</td>
@@ -295,8 +305,8 @@ State 0: walk down to the pen.
 <tr>
 <td class="asm-label">Shearer_WalkToPen</td>
 <td class="address-2"><span id="52195"></span>52195</td>
-<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="37945.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -496,6 +506,16 @@ Open the gate, which is to the left of the shearer.
 <td class="instruction">INC H</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="52272"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">HL</span> now points to the gate, so change how it looks.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Shearer_OpenGate_Draw</td>
 <td class="address-2"><span id="52272"></span>52272</td>
 <td class="instruction">LD (IX+31),L</td>
@@ -620,8 +640,8 @@ Redraw the gate.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52307"></span>52307</td>
-<td class="instruction">CALL <a href="39188.html">MarkCellForRedrawing</a></td>
-<td class="comment-1" rowspan="1">Call <a href="39188.html">MarkCellForRedrawing</a>.</td>
+<td class="instruction">CALL <a href="39188.html">Mark_CellForRedrawing</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39188.html">Mark_CellForRedrawing</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -643,8 +663,8 @@ Redraw the gate.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52315"></span>52315</td>
-<td class="instruction">JP <a href="39188.html">MarkCellForRedrawing</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="39188.html">MarkCellForRedrawing</a>.</td>
+<td class="instruction">JP <a href="39188.html">Mark_CellForRedrawing</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39188.html">Mark_CellForRedrawing</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -694,6 +714,16 @@ State 1: wait for a sheep to walk up to the gate.
 <td class="address-1"><span id="52331"></span>52331</td>
 <td class="instruction">LD IX,29248</td>
 <td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first sheep (<a href="24576.html#29248">SubGame_Sprites</a>).</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="52335"></span>
+<div class="comments">
+<div class="paragraph">
+Look for a sheep which has come up to the gate.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Shearer_WaitForSheep_Loop</td>
@@ -803,8 +833,8 @@ There is a sheep at the gate, so catch it.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52367"></span>52367</td>
-<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="37945.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -929,8 +959,8 @@ State 2: bring the sheep out through the gate.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52419"></span>52419</td>
-<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="37945.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1131,8 +1161,8 @@ From here, the shearer's own sprite includes the sheep.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52491"></span>52491</td>
-<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="37945.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1165,8 +1195,8 @@ State 3: walk back up to the wall.
 <tr>
 <td class="asm-label">Shearer_ReturnToWall</td>
 <td class="address-2"><span id="52505"></span>52505</td>
-<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="37945.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1405,8 +1435,8 @@ State 4: shear the sheep.
 <tr>
 <td class="asm-label">Shearer_Shear</td>
 <td class="address-2"><span id="52590"></span>52590</td>
-<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="37945.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1606,8 +1636,8 @@ State 5: let the sheep go.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52673"></span>52673</td>
-<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="37945.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1683,13 +1713,13 @@ Move a sheep.
 <td class="asm-label">Redraw_Sheep</td>
 <td class="address-2"><span id="52702"></span>52702</td>
 <td class="instruction">LD (39395),IX</td>
-<td class="comment-1" rowspan="1">Make the sheep the active character, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Make the sheep the active character, using *<a href="39364.html#39395">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52706"></span>52706</td>
 <td class="instruction">LD DE,53113</td>
-<td class="comment-1" rowspan="2">Write <a href="53113.html">Sheep_Sprites</a> to *<a href="39364.html#39397">ActiveSubGameCharacterSprites</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="53113.html">Sheep_Sprites</a> to *<a href="39364.html#39397">ActiveSubGame_CharacterSprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1716,13 +1746,13 @@ Move a shearer.
 <td class="asm-label">Redraw_Shearer</td>
 <td class="address-2"><span id="52716"></span>52716</td>
 <td class="instruction">LD (39395),IX</td>
-<td class="comment-1" rowspan="1">Make the shearer the active character, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Make the shearer the active character, using *<a href="39364.html#39395">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52720"></span>52720</td>
 <td class="instruction">LD DE,53184</td>
-<td class="comment-1" rowspan="2">Write <a href="53184.html">Shearer_Sprites</a> to *<a href="39364.html#39397">ActiveSubGameCharacterSprites</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="53184.html">Shearer_Sprites</a> to *<a href="39364.html#39397">ActiveSubGame_CharacterSprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1752,13 +1782,13 @@ Draw a sheep which isn't on the screen yet.
 <td class="asm-label">Draw_Sheep</td>
 <td class="address-2"><span id="52730"></span>52730</td>
 <td class="instruction">LD (39395),IX</td>
-<td class="comment-1" rowspan="1">Make the sheep the active character, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Make the sheep the active character, using *<a href="39364.html#39395">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52734"></span>52734</td>
 <td class="instruction">LD DE,53113</td>
-<td class="comment-1" rowspan="2">Write <a href="53113.html">Sheep_Sprites</a> to *<a href="39364.html#39397">ActiveSubGameCharacterSprites</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="53113.html">Sheep_Sprites</a> to *<a href="39364.html#39397">ActiveSubGame_CharacterSprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1785,13 +1815,13 @@ Erase a sheep.
 <td class="asm-label">Erase_Sheep</td>
 <td class="address-2"><span id="52744"></span>52744</td>
 <td class="instruction">LD (39395),IX</td>
-<td class="comment-1" rowspan="1">Make the sheep the active character, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Make the sheep the active character, using *<a href="39364.html#39395">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="52748"></span>52748</td>
 <td class="instruction">LD DE,53113</td>
-<td class="comment-1" rowspan="2">Write <a href="53113.html">Sheep_Sprites</a> to *<a href="39364.html#39397">ActiveSubGameCharacterSprites</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="53113.html">Sheep_Sprites</a> to *<a href="39364.html#39397">ActiveSubGame_CharacterSprites</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

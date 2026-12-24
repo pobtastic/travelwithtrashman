@@ -150,7 +150,7 @@ Move to the next character, going back to the start after the last one.
 <td class="asm-label">Moscow_Character_Next</td>
 <td class="address-2"><span id="51139"></span>51139</td>
 <td class="instruction">LD HL,(39395)</td>
-<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the character 0056 bytes after *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the character 0056 bytes after *<a href="39364.html#39395">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -182,25 +182,35 @@ Move to the next character, going back to the start after the last one.
 <td class="asm-label"></td>
 <td class="address-1"><span id="51151"></span>51151</td>
 <td class="instruction">LD HL,29472</td>
-<td class="comment-1" rowspan="1">Go back to the first character: 29472.</td>
+<td class="comment-1" rowspan="1">Go back to the first character: <a href="24576.html#29472">29472</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51154"></span>
+<div class="comments">
+<div class="paragraph">
+Make this the active character, then see what it's doing.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Moscow_Character_Move</td>
 <td class="address-2"><span id="51154"></span>51154</td>
 <td class="instruction">LD (39395),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="39364.html#39395">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51157"></span>51157</td>
-<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="37945.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="51160"></span>51160</td>
 <td class="instruction">LD IX,(39395)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="39364.html#39395">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -280,6 +290,16 @@ Is it time to turn?
 <td class="address-1"><span id="51190"></span>51190</td>
 <td class="instruction">LD A,B</td>
 <td class="comment-1" rowspan="1">Use the vertical direction instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51191"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> is now the direction with the longer distance to Trashman.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Moscow_Character_Face</td>
@@ -422,7 +442,7 @@ See <a href="../reference/pokes.html#not_deported_from_moscow">Not Deported From
 <td class="asm-label"></td>
 <td class="address-1"><span id="51240"></span>51240</td>
 <td class="instruction">LD HL,61434</td>
-<td class="comment-1" rowspan="2">Set bit 2 ("Deported From Russia") of *<a href="61434.html">GameState_1</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 2 ("Deported From Russia") of *<a href="61434.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -486,6 +506,16 @@ Choose the other direction which leads to Trashman.
 <td class="address-1"><span id="51260"></span>51260</td>
 <td class="instruction">LD A,B</td>
 <td class="comment-1" rowspan="1">Use the vertical direction instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="51261"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> is now the direction which the character wasn't already facing.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Moscow_Character_SetDirection</td>

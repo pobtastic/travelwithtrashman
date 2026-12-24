@@ -99,7 +99,10 @@ Next: <a href="38871.html">38871</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="38926.html">Handler_FallingRubbish</a> and <a href="39245.html">CharacterDropsRubbish</a>.
+Used by the routines at <a href="38926.html">Handler_FallingRubbish</a> and <a href="39245.html">Make_CharacterDropRubbish</a>.
+</div>
+<div class="paragraph">
+Adds a new piece of rubbish to the playarea, if there is room for it.
 </div>
 </div>
 <table class="input">
@@ -207,6 +210,16 @@ Find an entry in the rubbish list which isn't in use.
 <td class="address-1"><span id="38772"></span>38772</td>
 <td class="instruction">LD IX,32256</td>
 <td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the list of rubbish: <a href="32256.html">RubbishList</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38776"></span>
+<div class="comments">
+<div class="paragraph">
+Bit 0 of the state shows if an entry is in use.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Drop_Rubbish_Loop</td>
@@ -392,7 +405,7 @@ Draw a piece of rubbish.
 <td class="asm-label"></td>
 <td class="address-1"><span id="38836"></span>38836</td>
 <td class="instruction">LD IX,(39375)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the rubbish sprite, using *<a href="39364.html#39375">ActiveSubGameRubbishSprite</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the rubbish sprite, using *<a href="39364.html#39375">ActiveSubGame_RubbishSprite</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -444,7 +457,7 @@ Draw a piece of rubbish.
 <td class="asm-label"></td>
 <td class="address-1"><span id="38864"></span>38864</td>
 <td class="instruction">LD IX,(39375)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the rubbish sprite, using *<a href="39364.html#39375">ActiveSubGameRubbishSprite</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the rubbish sprite, using *<a href="39364.html#39375">ActiveSubGame_RubbishSprite</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

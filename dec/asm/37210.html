@@ -99,7 +99,10 @@ Next: <a href="37219.html">37219</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="38242.html">Draw_Cell</a> and <a href="38674.html">PrintNumbers</a>.
+Used by the routines at <a href="38242.html">Draw_Cell</a> and <a href="38674.html">Print_Numbers</a>.
+</div>
+<div class="paragraph">
+Copies the eight bytes of a graphic to one character square on the screen.
 </div>
 </div>
 <table class="input">
@@ -118,13 +121,23 @@ Used by the routines at <a href="38242.html">Draw_Cell</a> and <a href="38674.ht
 </td>
 </tr>
 <tr>
-<td class="asm-label">CopyUDGToScreen</td>
+<td class="asm-label">Copy_UDGToScreen</td>
 <td class="address-2"><span id="37210"></span>37210</td>
 <td class="instruction">LD B,8</td>
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 8 lines of the UDG.</td>
 </tr>
 <tr>
-<td class="asm-label">CopyUDGToScreen_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="37212"></span>
+<div class="comments">
+<div class="paragraph">
+The pixel lines of a character square are 256 bytes apart on the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_UDGToScreen_Loop</td>
 <td class="address-2"><span id="37212"></span>37212</td>
 <td class="instruction">LD A,(HL)</td>
 <td class="comment-1" rowspan="2">Copy a line of the UDG to the screen.</td>
@@ -149,8 +162,8 @@ Used by the routines at <a href="38242.html">Draw_Cell</a> and <a href="38674.ht
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37216"></span>37216</td>
-<td class="instruction">DJNZ <a href="37210.html#37212">CopyUDGToScreen_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="37210.html#37212">CopyUDGToScreen_Loop</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="37210.html#37212">Copy_UDGToScreen_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="37210.html#37212">Copy_UDGToScreen_Loop</a> until counter is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

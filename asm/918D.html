@@ -99,7 +99,10 @@ Next: <a href="9194.html">9194</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="9163.html">PaintHeaderFooter</a>.
+Used by the routine at <a href="9163.html">Paint_HeaderAndFooter</a>.
+</div>
+<div class="paragraph">
+Colours three whole lines of the screen.
 </div>
 </div>
 <table class="input">
@@ -118,13 +121,23 @@ Used by the routine at <a href="9163.html">PaintHeaderFooter</a>.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_PaintHeaderFooter</td>
+<td class="asm-label">Handler_PaintHeaderAndFooter</td>
 <td class="address-2"><span id="918d"></span>918D</td>
 <td class="instruction">LD B,$60</td>
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 03 whole lines.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_PaintHeaderFooter_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="918f"></span>
+<div class="comments">
+<div class="paragraph">
+Colour one cell at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Handler_PaintHeaderAndFooter_Loop</td>
 <td class="address-2"><span id="918f"></span>918F</td>
 <td class="instruction">LD (HL),A</td>
 <td class="comment-1" rowspan="1">Write the attribute byte to *<span class="register">HL</span>.</td>
@@ -138,8 +151,8 @@ Used by the routine at <a href="9163.html">PaintHeaderFooter</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9191"></span>9191</td>
-<td class="instruction">DJNZ <a href="918D.html#918f">Handler_PaintHeaderFooter_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="918D.html#918f">Handler_PaintHeaderFooter_Loop</a> until the counter is zero.</td>
+<td class="instruction">DJNZ <a href="918D.html#918f">Handler_PaintHeaderAndFooter_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="918D.html#918f">Handler_PaintHeaderAndFooter_Loop</a> until the counter is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

@@ -101,6 +101,9 @@ Next: <a href="38664.html">38664</a>
 <div class="paragraph">
 Used by the routines at <a href="34633.html">Handler_LocationChoice</a>, <a href="34876.html">Handler_SubGame</a> and <a href="38452.html">Handler_CashAndScore</a>.
 </div>
+<div class="paragraph">
+Subtracts one BCD number from another.
+</div>
 </div>
 <table class="input">
 <tr class="asm-input-header">
@@ -141,13 +144,23 @@ See <a href="../reference/pokes.html#dont_spend_money">Don't Spend Money</a> and
 </td>
 </tr>
 <tr>
-<td class="asm-label">SpendMoney</td>
+<td class="asm-label">Spend_Money</td>
 <td class="address-2"><span id="38654"></span>38654</td>
 <td class="instruction">AND A</td>
 <td class="comment-1" rowspan="1">Clear the carry flag ready for the subtraction.</td>
 </tr>
 <tr>
-<td class="asm-label">SpendMoney_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="38655"></span>
+<div class="comments">
+<div class="paragraph">
+Subtract two digits at a time, starting with the lowest.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Spend_Money_Loop</td>
 <td class="address-2"><span id="38655"></span>38655</td>
 <td class="instruction">LD A,(DE)</td>
 <td class="comment-1" rowspan="1">Fetch the next two digits of the player's cash.</td>
@@ -184,8 +197,8 @@ See <a href="../reference/pokes.html#dont_spend_money">Don't Spend Money</a> and
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38661"></span>38661</td>
-<td class="instruction">DJNZ <a href="38654.html#38655">SpendMoney_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="38654.html#38655">SpendMoney_Loop</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="38654.html#38655">Spend_Money_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="38654.html#38655">Spend_Money_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

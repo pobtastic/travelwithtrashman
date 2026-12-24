@@ -98,6 +98,9 @@ Next: <a href="46627.html">46627</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Sets up the Madrid sub-game.
+</div>
 </div>
 </td>
 </tr>
@@ -112,7 +115,7 @@ The crowd fills the top three rows of the playarea. Give each of them random col
 </td>
 </tr>
 <tr>
-<td class="asm-label">Madrid_Initialise</td>
+<td class="asm-label">Initialise_Madrid</td>
 <td class="address-2"><span id="46503"></span>46503</td>
 <td class="instruction">LD IX,25152</td>
 <td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first playarea cell: <a href="24576.html#25152">Playarea_Cells</a>.</td>
@@ -124,7 +127,17 @@ The crowd fills the top three rows of the playarea. Give each of them random col
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 96 cells.</td>
 </tr>
 <tr>
-<td class="asm-label">Madrid_Initialise_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="46509"></span>
+<div class="comments">
+<div class="paragraph">
+Check each cell in the top three rows.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_Madrid_Loop</td>
 <td class="address-2"><span id="46509"></span>46509</td>
 <td class="instruction">LD DE,46330</td>
 <td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the tile to look for: <a href="46274.html#46330">46330</a>.</td>
@@ -144,7 +157,7 @@ The crowd fills the top three rows of the playarea. Give each of them random col
 <td class="asm-label"></td>
 <td class="address-1"><span id="46518"></span>46518</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="3">Jump to <a href="46503.html#46599">Madrid_Initialise_SwapColours</a> if the cell uses this tile.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="46503.html#46599">Initialise_Madrid_SwapColours</a> if the cell uses this tile.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -154,7 +167,7 @@ The crowd fills the top three rows of the playarea. Give each of them random col
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46521"></span>46521</td>
-<td class="instruction">JR Z,<a href="46503.html#46599">Madrid_Initialise_SwapColours</a></td>
+<td class="instruction">JR Z,<a href="46503.html#46599">Initialise_Madrid_SwapColours</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -167,7 +180,7 @@ Choose a random attribute, using only the bits which were set in the original on
 </td>
 </tr>
 <tr>
-<td class="asm-label">Madrid_Initialise_RandomColours</td>
+<td class="asm-label">Initialise_Madrid_RandomColours</td>
 <td class="address-2"><span id="46523"></span>46523</td>
 <td class="instruction">PUSH IX</td>
 <td class="comment-1" rowspan="1">Stash the cell pointer on the stack.</td>
@@ -199,14 +212,14 @@ Choose a random attribute, using only the bits which were set in the original on
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46536"></span>46536</td>
-<td class="instruction">JR Z,<a href="46503.html#46523">Madrid_Initialise_RandomColours</a></td>
-<td class="comment-1" rowspan="1">Jump back to <a href="46503.html#46523">Madrid_Initialise_RandomColours</a> to try again if there are none left.</td>
+<td class="instruction">JR Z,<a href="46503.html#46523">Initialise_Madrid_RandomColours</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="46503.html#46523">Initialise_Madrid_RandomColours</a> to try again if there are none left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46538"></span>46538</td>
 <td class="instruction">CP 64</td>
-<td class="comment-1" rowspan="2">Jump back to <a href="46503.html#46523">Madrid_Initialise_RandomColours</a> to try again if this is INK:
+<td class="comment-1" rowspan="2">Jump back to <a href="46503.html#46523">Initialise_Madrid_RandomColours</a> to try again if this is INK:
 BLACK,
 PAPER:
 BLACK (BRIGHT).</td>
@@ -214,10 +227,20 @@ BLACK (BRIGHT).</td>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46540"></span>46540</td>
-<td class="instruction">JR Z,<a href="46503.html#46523">Madrid_Initialise_RandomColours</a></td>
+<td class="instruction">JR Z,<a href="46503.html#46523">Initialise_Madrid_RandomColours</a></td>
 </tr>
 <tr>
-<td class="asm-label">Madrid_Initialise_WriteAttribute</td>
+<td class="routine-comment" colspan="5">
+<span id="46542"></span>
+<div class="comments">
+<div class="paragraph">
+This colour will show up, so use it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_Madrid_WriteAttribute</td>
 <td class="address-2"><span id="46542"></span>46542</td>
 <td class="instruction">LD (IX+4),A</td>
 <td class="comment-1" rowspan="1">Write the new attribute to the cell.</td>
@@ -236,8 +259,8 @@ BLACK (BRIGHT).</td>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46550"></span>46550</td>
-<td class="instruction">DJNZ <a href="46503.html#46509">Madrid_Initialise_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the cell counter by one and loop back to <a href="46503.html#46509">Madrid_Initialise_Loop</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="46503.html#46509">Initialise_Madrid_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the cell counter by one and loop back to <a href="46503.html#46509">Initialise_Madrid_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -322,7 +345,7 @@ Draw the scenery.
 <td class="asm-label"></td>
 <td class="address-1"><span id="46580"></span>46580</td>
 <td class="instruction">LD DE,32</td>
-<td class="comment-1" rowspan="2">Write the length of each sprite (0032 bytes) to *<a href="37486.html">ScenerySpriteLength</a>.</td>
+<td class="comment-1" rowspan="2">Write the length of each sprite (0032 bytes) to *<a href="37486.html">ScenerySprite_Length</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -333,7 +356,7 @@ Draw the scenery.
 <td class="asm-label"></td>
 <td class="address-1"><span id="46587"></span>46587</td>
 <td class="instruction">LD DE,29696</td>
-<td class="comment-1" rowspan="2">Write 29696 to *<a href="39331.html#39352">SpriteCells_Pointer</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="24576.html#29696">29696</a> to *<a href="39331.html#39352">SpriteCells_Pointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -363,7 +386,7 @@ This cell uses the same tile as <a href="46274.html#46330">46330</a>, so take th
 </td>
 </tr>
 <tr>
-<td class="asm-label">Madrid_Initialise_SwapColours</td>
+<td class="asm-label">Initialise_Madrid_SwapColours</td>
 <td class="address-2"><span id="46599"></span>46599</td>
 <td class="instruction">PUSH IX</td>
 <td class="comment-1" rowspan="1">Stash the cell pointer on the stack.</td>
@@ -479,8 +502,8 @@ This cell uses the same tile as <a href="46274.html#46330">46330</a>, so take th
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46625"></span>46625</td>
-<td class="instruction">JR <a href="46503.html#46542">Madrid_Initialise_WriteAttribute</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="46503.html#46542">Madrid_Initialise_WriteAttribute</a>.</td>
+<td class="instruction">JR <a href="46503.html#46542">Initialise_Madrid_WriteAttribute</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="46503.html#46542">Initialise_Madrid_WriteAttribute</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">

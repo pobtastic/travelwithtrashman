@@ -99,7 +99,7 @@ Next: <a href="C21A.html">C21A</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Builds the dragon, which is three cells wide and ten cells tall with its head at the bottom. Each cell is a separate sprite, using 18 bytes; a sprite definition, then a character, then its sprite cell. The graphics are copied to 7530, 7588 and 75E0 (one for each column), so that they can be changed while the dragon moves.
+Builds the dragon, which is three cells wide and ten cells tall with its head at the bottom. Each cell is a separate sprite, using 18 bytes; a sprite definition, then a character, then its sprite cell. The graphics are copied to <a href="6000.html#7530">7530</a>, <a href="6000.html#7588">7588</a> and <a href="6000.html#75e0">75E0</a> (one for each column), so that they can be changed while the dragon moves.
 </div>
 </div>
 </td>
@@ -115,7 +115,7 @@ Any scenery which can hide a sprite should always be in front.
 </td>
 </tr>
 <tr>
-<td class="asm-label">HongKong_Initialise</td>
+<td class="asm-label">Initialise_HongKong</td>
 <td class="address-2"><span id="c172"></span>C172</td>
 <td class="instruction">LD HL,$6241</td>
 <td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the priority of the first playarea cell.</td>
@@ -127,10 +127,20 @@ Any scenery which can hide a sprite should always be in front.
 <td class="comment-1" rowspan="1">Each cell is 0006 bytes long.</td>
 </tr>
 <tr>
-<td class="asm-label">HongKong_Initialise_Priority</td>
+<td class="routine-comment" colspan="5">
+<span id="c178"></span>
+<div class="comments">
+<div class="paragraph">
+A priority of zero means there is no scenery here to hide behind.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_HongKong_Priority</td>
 <td class="address-2"><span id="c178"></span>C178</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="C172.html#c17f">HongKong_Initialise_NextCell</a> if the priority is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C172.html#c17f">Initialise_HongKong_NextCell</a> if the priority is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -140,7 +150,7 @@ Any scenery which can hide a sprite should always be in front.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c17b"></span>C17B</td>
-<td class="instruction">JR Z,<a href="C172.html#c17f">HongKong_Initialise_NextCell</a></td>
+<td class="instruction">JR Z,<a href="C172.html#c17f">Initialise_HongKong_NextCell</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -149,7 +159,17 @@ Any scenery which can hide a sprite should always be in front.
 <td class="comment-1" rowspan="1">Use the highest priority, 07.</td>
 </tr>
 <tr>
-<td class="asm-label">HongKong_Initialise_NextCell</td>
+<td class="routine-comment" colspan="5">
+<span id="c17f"></span>
+<div class="comments">
+<div class="paragraph">
+Move on, whether or not the priority was changed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_HongKong_NextCell</td>
 <td class="address-2"><span id="c17f"></span>C17F</td>
 <td class="instruction">ADD HL,DE</td>
 <td class="comment-1" rowspan="1">Move to the next cell.</td>
@@ -158,7 +178,7 @@ Any scenery which can hide a sprite should always be in front.
 <td class="asm-label"></td>
 <td class="address-1"><span id="c180"></span>C180</td>
 <td class="instruction">LD A,$72</td>
-<td class="comment-1" rowspan="3">Jump to <a href="C172.html#c178">HongKong_Initialise_Priority</a> until all of the cells are done.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="C172.html#c178">Initialise_HongKong_Priority</a> until all of the cells are done.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -168,7 +188,7 @@ Any scenery which can hide a sprite should always be in front.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c183"></span>C183</td>
-<td class="instruction">JR NZ,<a href="C172.html#c178">HongKong_Initialise_Priority</a></td>
+<td class="instruction">JR NZ,<a href="C172.html#c178">Initialise_HongKong_Priority</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -315,7 +335,17 @@ Draw the scales on the body, which starts off straight.
 <td class="comment-1" rowspan="1">Write the tip of the tail.</td>
 </tr>
 <tr>
-<td class="asm-label">HongKong_Initialise_Scales</td>
+<td class="routine-comment" colspan="5">
+<span id="c1bf"></span>
+<div class="comments">
+<div class="paragraph">
+The same pattern is repeated down the whole of the body.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_HongKong_Scales</td>
 <td class="address-2"><span id="c1bf"></span>C1BF</td>
 <td class="instruction">INC HL</td>
 <td class="comment-1" rowspan="4">Write the next pair of pixel lines.</td>
@@ -338,14 +368,14 @@ Draw the scales on the body, which starts off straight.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c1c5"></span>C1C5</td>
-<td class="instruction">DJNZ <a href="C172.html#c1bf">HongKong_Initialise_Scales</a></td>
-<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="C172.html#c1bf">HongKong_Initialise_Scales</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="C172.html#c1bf">Initialise_HongKong_Scales</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="C172.html#c1bf">Initialise_HongKong_Scales</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c1c7"></span>C1C7</td>
 <td class="instruction">LD HL,$7230</td>
-<td class="comment-1" rowspan="2">Write 7230 to *<a href="6000.html#7239">SubGame_Workspace</a>, which is the entry before the first cell.</td>
+<td class="comment-1" rowspan="2">Write <a href="6000.html#7230">7230</a> to *<a href="6000.html#7239">SubGame_Workspace</a>, which is the entry before the first cell.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

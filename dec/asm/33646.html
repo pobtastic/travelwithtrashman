@@ -101,11 +101,14 @@ Next: <a href="33663.html">33663</a>
 <div class="paragraph">
 Used by the routine at <a href="33339.html">Messaging_GenerateTicker</a>.
 </div>
+<div class="paragraph">
+Adds the name of the active player's current location to the ticker message.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">AddLocationTickerBuffer</td>
+<td class="asm-label">Add_LocationToTickerBuffer</td>
 <td class="address-2"><span id="33646"></span>33646</td>
 <td class="instruction">LD IX,(61426)</td>
 <td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active player's data, using *<a href="61426.html">Pointer_ActivePlayer</a>.</td>
@@ -148,8 +151,8 @@ The location names vary in length but the data for them does not.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="33660"></span>33660</td>
-<td class="instruction">JP <a href="33695.html">AddStringToBuffer</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="33695.html">AddStringToBuffer</a>.</td>
+<td class="instruction">JP <a href="33695.html">Add_StringToBuffer</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="33695.html">Add_StringToBuffer</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">

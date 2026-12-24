@@ -101,6 +101,9 @@ Next: <a href="93E9.html">93E9</a>
 <div class="paragraph">
 Used by the routines at <a href="92C5.html">Handler_Trashman</a>, <a href="D6E2.html">Handler_Benares</a> and <a href="E7C3.html">Handler_SaoPaulo</a>.
 </div>
+<div class="paragraph">
+Removes a piece of rubbish from the playarea, and pays the player for it.
+</div>
 </div>
 <table class="input">
 <tr class="asm-input-header">
@@ -230,7 +233,7 @@ Rubbish which uses the first tile of the location's own tile set makes Trashman 
 <td class="asm-label"></td>
 <td class="address-1"><span id="93c1"></span>93C1</td>
 <td class="instruction">LD DE,($99C6)</td>
-<td class="comment-1" rowspan="1">Fetch the address of the first tile from *<a href="99C4.html#99c6">ActiveSubGameTiles</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the address of the first tile from *<a href="99C4.html#99c6">ActiveSubGame_Tiles</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

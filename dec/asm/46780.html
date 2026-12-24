@@ -101,6 +101,9 @@ Next: <a href="47017.html">47017</a>
 <div class="paragraph">
 Used by the routine at <a href="46749.html">Handler_Madrid</a>.
 </div>
+<div class="paragraph">
+Moves the bull towards Trashman. The game is over for the player if it hits them.
+</div>
 </div>
 </td>
 </tr>
@@ -235,8 +238,8 @@ It's the bull's turn to move.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="46824"></span>46824</td>
-<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="37945.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -314,7 +317,7 @@ See <a href="../reference/pokes.html#the_bull_doesnt_kill">The Bull Doesn't Kill
 <td class="asm-label"></td>
 <td class="address-1"><span id="46855"></span>46855</td>
 <td class="instruction">LD A,8</td>
-<td class="comment-1" rowspan="2">Write 00001000 ("Hit By The Bull") to *<a href="61434.html">GameState_1</a>.</td>
+<td class="comment-1" rowspan="2">Write 00001000 ("Hit By The Bull") to *<a href="61434.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -369,6 +372,16 @@ Nothing is in the way, so take a step forward.
 <td class="address-1"><span id="46874"></span>46874</td>
 <td class="instruction">SET 5,(IX+6)</td>
 <td class="comment-1" rowspan="1">Set the "taking a step" bit in the bull's frame.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="46878"></span>
+<div class="comments">
+<div class="paragraph">
+Whether or not the bull has moved, it needs to be drawn again.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_Bull_Redraw</td>
@@ -749,8 +762,8 @@ The bull is standing still. Swap the graphics for its feet once every four times
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="47013"></span>47013</td>
-<td class="instruction">CALL <a href="39188.html">MarkCellForRedrawing</a></td>
-<td class="comment-1" rowspan="1">Call <a href="39188.html">MarkCellForRedrawing</a>.</td>
+<td class="instruction">CALL <a href="39188.html">Mark_CellForRedrawing</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39188.html">Mark_CellForRedrawing</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

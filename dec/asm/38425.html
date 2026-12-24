@@ -99,7 +99,7 @@ Next: <a href="38452.html">38452</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="32889.html">Handler_Sound</a>, <a href="37573.html">Handler_Trashman</a>, <a href="39083.html">Choose_WhereRubbishLands</a>, <a href="39154.html">Launch_FallingRubbish</a>, <a href="43799.html">Handler_Paris</a>, <a href="45331.html">Handler_Jerusalem</a>, <a href="46503.html">Madrid_Initialise</a>, <a href="46780.html">Handler_Bull</a>, <a href="47017.html">Handler_Madrid_Crowd</a>, <a href="47877.html">Handler_Munich</a>, <a href="49690.html">Handler_Dragon</a>, <a href="50027.html">Handler_HongKong</a>, <a href="50845.html">Wriggle_Dragon</a>, <a href="51126.html">Handler_Moscow</a>, <a href="51927.html">Handler_Sheep</a>, <a href="55010.html">Handler_Benares</a>, <a href="56034.html">Handler_ChichenItza</a>, <a href="57010.html">Handler_NewOrleans</a>, <a href="57945.html">Handler_Kanyu_Character</a> and <a href="59331.html">Handler_SaoPaulo</a>.
+Used by the routines at <a href="32889.html">Handler_Sound</a>, <a href="37573.html">Handler_Trashman</a>, <a href="39083.html">Choose_WhereRubbishLands</a>, <a href="39154.html">Launch_FallingRubbish</a>, <a href="43799.html">Handler_Paris</a>, <a href="45331.html">Handler_Jerusalem</a>, <a href="46503.html">Initialise_Madrid</a>, <a href="46780.html">Handler_Bull</a>, <a href="47017.html">Handler_Madrid_Crowd</a>, <a href="47877.html">Handler_Munich</a>, <a href="49690.html">Handler_Dragon</a>, <a href="50027.html">Handler_HongKong</a>, <a href="50845.html">Wriggle_Dragon</a>, <a href="51126.html">Handler_Moscow</a>, <a href="51927.html">Handler_Sheep</a>, <a href="55010.html">Handler_Benares</a>, <a href="56034.html">Handler_ChichenItza</a>, <a href="57010.html">Handler_NewOrleans</a>, <a href="57945.html">Handler_Kanyu_Character</a> and <a href="59331.html">Handler_SaoPaulo</a>.
 </div>
 <div class="paragraph">
 Rotates the 16-bit value at <a href="39331.html#39333">RandomSeed</a> left by one bit. The new bit 0 is bit 8 exclusive-ORed with bit 4.
@@ -148,6 +148,16 @@ Rotates the 16-bit value at <a href="39331.html#39333">RandomSeed</a> left by on
 <td class="address-1"><span id="38439"></span>38439</td>
 <td class="instruction">CCF</td>
 <td class="comment-1" rowspan="1">Invert the carry flag.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38440"></span>
+<div class="comments">
+<div class="paragraph">
+The carry flag is now the new bit for the end of the seed.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Get_RandomNumber_Rotate</td>

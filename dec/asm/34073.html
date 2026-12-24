@@ -99,16 +99,19 @@ Next: <a href="34120.html">34120</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="34005.html">Select1Or2PlayerGame</a> and <a href="34876.html">Handler_SubGame</a>.
+Used by the routines at <a href="34005.html">Select_1Or2PlayerGame</a> and <a href="34876.html">Handler_SubGame</a>.
+</div>
+<div class="paragraph">
+Lets the player switch between "No" and "Yes". The carry flag is clear on return if "No" was chosen, and set for "Yes".
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Select_Yes/No</td>
+<td class="asm-label">Select_YesOrNo</td>
 <td class="address-2"><span id="34073"></span>34073</td>
-<td class="instruction">CALL <a href="33913.html">WaitForKeyRelease</a></td>
-<td class="comment-1" rowspan="1">Call <a href="33913.html">WaitForKeyRelease</a>.</td>
+<td class="instruction">CALL <a href="33913.html">Wait_ForKeyRelease</a></td>
+<td class="comment-1" rowspan="1">Call <a href="33913.html">Wait_ForKeyRelease</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -217,15 +220,15 @@ Keep looping round until the player either chooses, or changes their choice.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Select_Yes/No_Loop</td>
+<td class="asm-label">Select_YesOrNo_Loop</td>
 <td class="address-2"><span id="34101"></span>34101</td>
 <td class="instruction">LD B,10</td>
-<td class="comment-1" rowspan="2">Call <a href="32853.html">WaitWhileUpdatingMap</a> with a count of 10.</td>
+<td class="comment-1" rowspan="2">Call <a href="32853.html">Wait_WhileUpdatingMap</a> with a count of 10.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34103"></span>34103</td>
-<td class="instruction">CALL <a href="32853.html">WaitWhileUpdatingMap</a></td>
+<td class="instruction">CALL <a href="32853.html">Wait_WhileUpdatingMap</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -260,18 +263,28 @@ Keep looping round until the player either chooses, or changes their choice.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34115"></span>34115</td>
 <td class="instruction">CP 40</td>
-<td class="comment-1" rowspan="2">Jump to <a href="34073.html#34101">Select_Yes/No_Loop</a> if there was no input from the player.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="34073.html#34101">Select_YesOrNo_Loop</a> if there was no input from the player.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34117"></span>34117</td>
-<td class="instruction">JR Z,<a href="34073.html#34101">Select_Yes/No_Loop</a></td>
+<td class="instruction">JR Z,<a href="34073.html#34101">Select_YesOrNo_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="34119"></span>
+<div class="comments">
+<div class="paragraph">
+"Fire", "left" or "right" was pressed, so keep the current choice.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34119"></span>34119</td>
 <td class="instruction">RET</td>
-<td class="comment-1" rowspan="1">Else, "fire", "left" or "right" was pressed - just return.</td>
+<td class="comment-1" rowspan="1">Return.</td>
 </tr>
 </table>
 <table class="asm-navigation">

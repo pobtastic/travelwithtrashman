@@ -99,7 +99,7 @@ Next: <a href="95C6.html">95C6</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="9134.html">CopyBufferToScreen</a> and <a href="953F.html">Redraw_ChangedCells</a>.
+Used by the routines at <a href="9134.html">Copy_BufferToScreen</a> and <a href="953F.html">Redraw_ChangedCells</a>.
 </div>
 <div class="paragraph">
 Merges the graphics of every item at a position, then draws the result to the screen. Does nothing if the cell hasn't changed since it was last drawn.
@@ -332,6 +332,16 @@ Merge in the graphics of the items below.
 <td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the buffer for this cell: <a href="99A3.html#99bc">Buffer_Cell</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="959c"></span>
+<div class="comments">
+<div class="paragraph">
+Merge the pixels, so that what's below shows through the gaps.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Draw_Cell_Merge</td>
 <td class="address-2"><span id="959c"></span>959C</td>
 <td class="instruction">LD A,(DE)</td>
@@ -486,8 +496,8 @@ The graphic is ready, so work out where it goes on the screen.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="95c2"></span>95C2</td>
-<td class="instruction">CALL <a href="915A.html">CopyUDGToScreen</a></td>
-<td class="comment-1" rowspan="1">Call <a href="915A.html">CopyUDGToScreen</a>.</td>
+<td class="instruction">CALL <a href="915A.html">Copy_UDGToScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="915A.html">Copy_UDGToScreen</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

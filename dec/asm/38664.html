@@ -101,6 +101,9 @@ Next: <a href="38674.html">38674</a>
 <div class="paragraph">
 Used by the routines at <a href="34876.html">Handler_SubGame</a> and <a href="38452.html">Handler_CashAndScore</a>.
 </div>
+<div class="paragraph">
+Adds one BCD number to another.
+</div>
 </div>
 <table class="input">
 <tr class="asm-input-header">
@@ -122,13 +125,23 @@ Used by the routines at <a href="34876.html">Handler_SubGame</a> and <a href="38
 </td>
 </tr>
 <tr>
-<td class="asm-label">AddMoney</td>
+<td class="asm-label">Add_Money</td>
 <td class="address-2"><span id="38664"></span>38664</td>
 <td class="instruction">AND A</td>
 <td class="comment-1" rowspan="1">Clear the carry flag ready for the addition.</td>
 </tr>
 <tr>
-<td class="asm-label">AddMoney_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="38665"></span>
+<div class="comments">
+<div class="paragraph">
+Add two digits at a time, starting with the lowest.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Add_Money_Loop</td>
 <td class="address-2"><span id="38665"></span>38665</td>
 <td class="instruction">LD A,(DE)</td>
 <td class="comment-1" rowspan="1">Fetch the next two digits of the player's cash or score.</td>
@@ -165,8 +178,8 @@ Used by the routines at <a href="34876.html">Handler_SubGame</a> and <a href="38
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38671"></span>38671</td>
-<td class="instruction">DJNZ <a href="38664.html#38665">AddMoney_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="38664.html#38665">AddMoney_Loop</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="38664.html#38665">Add_Money_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="38664.html#38665">Add_Money_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

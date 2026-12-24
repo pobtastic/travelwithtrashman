@@ -101,11 +101,14 @@ Next: <a href="915A.html">915A</a>
 <div class="paragraph">
 Used by the routine at <a href="9052.html">Initialise_SubGame</a>.
 </div>
+<div class="paragraph">
+Draws every cell in the playarea.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">CopyBufferToScreen</td>
+<td class="asm-label">Copy_BufferToScreen</td>
 <td class="address-2"><span id="9134"></span>9134</td>
 <td class="instruction">LD BC,$2012</td>
 <td class="comment-1" rowspan="1">Set the size of the playarea in <span class="register">BC</span> (width 20, height 12).</td>
@@ -117,7 +120,17 @@ Used by the routine at <a href="9052.html">Initialise_SubGame</a>.
 <td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the playarea cell pointers: <a href="78C0.html">Playarea_CellPointers</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">CopyBufferToScreen_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="913a"></span>
+<div class="comments">
+<div class="paragraph">
+Draw one row of the playarea at a time, from left to right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Copy_BufferToScreen_Loop</td>
 <td class="address-2"><span id="913a"></span>913A</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="2">Stash the playarea size and the cell position on the stack.</td>
@@ -159,8 +172,8 @@ Used by the routine at <a href="9052.html">Initialise_SubGame</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9143"></span>9143</td>
-<td class="instruction">DJNZ <a href="9134.html#913a">CopyBufferToScreen_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the playarea width counter by one and loop back to <a href="9134.html#913a">CopyBufferToScreen_Loop</a> until the whole width has been drawn for this line.</td>
+<td class="instruction">DJNZ <a href="9134.html#913a">Copy_BufferToScreen_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the playarea width counter by one and loop back to <a href="9134.html#913a">Copy_BufferToScreen_Loop</a> until the whole width has been drawn for this line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -177,8 +190,8 @@ Used by the routine at <a href="9052.html">Initialise_SubGame</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9148"></span>9148</td>
-<td class="instruction">JR NZ,<a href="9134.html#913a">CopyBufferToScreen_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9134.html#913a">CopyBufferToScreen_Loop</a> until all the playarea lines have been drawn.</td>
+<td class="instruction">JR NZ,<a href="9134.html#913a">Copy_BufferToScreen_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9134.html#913a">Copy_BufferToScreen_Loop</a> until all the playarea lines have been drawn.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -195,8 +208,8 @@ Used by the routine at <a href="9052.html">Initialise_SubGame</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="914f"></span>914F</td>
-<td class="instruction">CALL <a href="8A61.html#8a76">ClearScreenArea</a></td>
-<td class="comment-1" rowspan="1">Call <a href="8A61.html#8a76">ClearScreenArea</a>.</td>
+<td class="instruction">CALL <a href="8A61.html#8a76">Clear_ScreenArea</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8A61.html#8a76">Clear_ScreenArea</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -213,8 +226,8 @@ Used by the routine at <a href="9052.html">Initialise_SubGame</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9157"></span>9157</td>
-<td class="instruction">JP <a href="8A61.html#8a76">ClearScreenArea</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="8A61.html#8a76">ClearScreenArea</a>.</td>
+<td class="instruction">JP <a href="8A61.html#8a76">Clear_ScreenArea</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8A61.html#8a76">Clear_ScreenArea</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">

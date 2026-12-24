@@ -150,7 +150,7 @@ Move to the next character, going back to the start after the last one.
 <td class="asm-label">Moscow_Character_Next</td>
 <td class="address-2"><span id="c7c3"></span>C7C3</td>
 <td class="instruction">LD HL,($99E3)</td>
-<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the character 0038 bytes after *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the character 0038 bytes after *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -182,25 +182,35 @@ Move to the next character, going back to the start after the last one.
 <td class="asm-label"></td>
 <td class="address-1"><span id="c7cf"></span>C7CF</td>
 <td class="instruction">LD HL,$7320</td>
-<td class="comment-1" rowspan="1">Go back to the first character: 7320.</td>
+<td class="comment-1" rowspan="1">Go back to the first character: <a href="6000.html#7320">7320</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c7d2"></span>
+<div class="comments">
+<div class="paragraph">
+Make this the active character, then see what it's doing.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Moscow_Character_Move</td>
 <td class="address-2"><span id="c7d2"></span>C7D2</td>
 <td class="instruction">LD ($99E3),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c7d5"></span>C7D5</td>
-<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="9439.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c7d8"></span>C7D8</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -280,6 +290,16 @@ Is it time to turn?
 <td class="address-1"><span id="c7f6"></span>C7F6</td>
 <td class="instruction">LD A,B</td>
 <td class="comment-1" rowspan="1">Use the vertical direction instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c7f7"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> is now the direction with the longer distance to Trashman.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Moscow_Character_Face</td>
@@ -422,7 +442,7 @@ See <a href="../reference/pokes.html#not_deported_from_moscow">Not Deported From
 <td class="asm-label"></td>
 <td class="address-1"><span id="c828"></span>C828</td>
 <td class="instruction">LD HL,$EFFA</td>
-<td class="comment-1" rowspan="2">Set bit 2 ("Deported From Russia") of *<a href="EFFA.html">GameState_1</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 2 ("Deported From Russia") of *<a href="EFFA.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -486,6 +506,16 @@ Choose the other direction which leads to Trashman.
 <td class="address-1"><span id="c83c"></span>C83C</td>
 <td class="instruction">LD A,B</td>
 <td class="comment-1" rowspan="1">Use the vertical direction instead.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c83d"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> is now the direction which the character wasn't already facing.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Moscow_Character_SetDirection</td>

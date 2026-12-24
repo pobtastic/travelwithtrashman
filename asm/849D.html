@@ -99,7 +99,10 @@ Next: <a href="84D5.html">84D5</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="8003.html">GameInitialise</a>.
+Used by the routine at <a href="8003.html">Initialise_Game</a>.
+</div>
+<div class="paragraph">
+Resets the details of both players, and makes 1UP the active player.
 </div>
 </div>
 </td>
@@ -123,7 +126,7 @@ Clears the 1UP/ 2UP game data for: <ul class="">
 <td class="asm-label">Initialise_NewGame</td>
 <td class="address-2"><span id="849d"></span>849D</td>
 <td class="instruction">LD HL,$8C30</td>
-<td class="comment-1" rowspan="1">Start at <a href="8C28.html#8c30">1UP_Location</a> (stored in <span class="register">HL</span>), as the player name is retained (probably as it's a pain to enter!)</td>
+<td class="comment-1" rowspan="1">Start at <a href="8C28.html#8c30">1UP_Location</a> (stored in <span class="register">HL</span>), as the player name is retained.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -142,7 +145,7 @@ Loop through the player variables and reset them all to 00, ready for the new ga
 </td>
 </tr>
 <tr>
-<td class="asm-label">Clear1UPStats_Loop</td>
+<td class="asm-label">Clear_1UPStats_Loop</td>
 <td class="address-2"><span id="84a2"></span>84A2</td>
 <td class="instruction">LD (HL),$00</td>
 <td class="comment-1" rowspan="1">Write 00 to *<span class="register">HL</span>.</td>
@@ -156,8 +159,8 @@ Loop through the player variables and reset them all to 00, ready for the new ga
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="84a5"></span>84A5</td>
-<td class="instruction">DJNZ <a href="849D.html#84a2">Clear1UPStats_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="849D.html#84a2">Clear1UPStats_Loop</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="849D.html#84a2">Clear_1UPStats_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="849D.html#84a2">Clear_1UPStats_Loop</a> until counter is zero.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">

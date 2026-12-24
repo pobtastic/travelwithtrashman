@@ -99,7 +99,10 @@ Next: <a href="81D4.html">81D4</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="8055.html">WaitWhileUpdatingMap</a>.
+Used by the routine at <a href="8055.html">Wait_WhileUpdatingMap</a>.
+</div>
+<div class="paragraph">
+Toggles the point on the map for every location, which makes them all flash.
 </div>
 </div>
 </td>
@@ -115,7 +118,7 @@ Starting with the first location, London.
 </td>
 </tr>
 <tr>
-<td class="asm-label">FlashLocationMapPoints</td>
+<td class="asm-label">Flash_LocationMapPoints</td>
 <td class="address-2"><span id="81b3"></span>81B3</td>
 <td class="instruction">LD IX,$8E82</td>
 <td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first location: <a href="8E82.html">London_Location</a>.</td>
@@ -127,7 +130,17 @@ Starting with the first location, London.
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the total number of locations (0E).</td>
 </tr>
 <tr>
-<td class="asm-label">FlashLocationMapPoints_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="81b9"></span>
+<div class="comments">
+<div class="paragraph">
+Toggle the point for this location, then find the next one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Flash_LocationMapPoints_Loop</td>
 <td class="address-2"><span id="81b9"></span>81B9</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash the locations count on the stack.</td>
@@ -146,8 +159,8 @@ Starting with the first location, London.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="81c0"></span>81C0</td>
-<td class="instruction">CALL <a href="8A07.html">ToggleMapPoint</a></td>
-<td class="comment-1" rowspan="1">Call <a href="8A07.html">ToggleMapPoint</a>.</td>
+<td class="instruction">CALL <a href="8A07.html">Toggle_MapPoint</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8A07.html">Toggle_MapPoint</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -171,7 +184,7 @@ All locations end with the string for the location name, so now move through the
 </td>
 </tr>
 <tr>
-<td class="asm-label">CheckTerminator_Loop</td>
+<td class="asm-label">Check_Terminator_Loop</td>
 <td class="address-2"><span id="81c8"></span>81C8</td>
 <td class="instruction">BIT 7,(IX+$00)</td>
 <td class="comment-1" rowspan="1">Is this the last character of the location name?</td>
@@ -185,8 +198,8 @@ All locations end with the string for the location name, so now move through the
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="81ce"></span>81CE</td>
-<td class="instruction">JR Z,<a href="81B3.html#81c8">CheckTerminator_Loop</a></td>
-<td class="comment-1" rowspan="1">Keep jumping back to <a href="81B3.html#81c8">CheckTerminator_Loop</a> until the terminating bit 7 is found.</td>
+<td class="instruction">JR Z,<a href="81B3.html#81c8">Check_Terminator_Loop</a></td>
+<td class="comment-1" rowspan="1">Keep jumping back to <a href="81B3.html#81c8">Check_Terminator_Loop</a> until the terminating bit 7 is found.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -197,8 +210,8 @@ All locations end with the string for the location name, so now move through the
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="81d1"></span>81D1</td>
-<td class="instruction">DJNZ <a href="81B3.html#81b9">FlashLocationMapPoints_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the locations count by one and loop back to <a href="81B3.html#81b9">FlashLocationMapPoints_Loop</a> until locations have been processed.</td>
+<td class="instruction">DJNZ <a href="81B3.html#81b9">Flash_LocationMapPoints_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the locations count by one and loop back to <a href="81B3.html#81b9">Flash_LocationMapPoints_Loop</a> until locations have been processed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

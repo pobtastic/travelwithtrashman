@@ -99,7 +99,10 @@ Next: <a href="8600.html">8600</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="8519.html">Select_Yes/No</a>, <a href="8548.html">PlayerNameInput</a>, <a href="8749.html">Handler_LocationChoice</a>, <a href="8A84.html">HighScoreTable</a> and <a href="92C5.html">Handler_Trashman</a>.
+Used by the routines at <a href="8519.html">Select_YesOrNo</a>, <a href="8548.html">Input_PlayerName</a>, <a href="8749.html">Handler_LocationChoice</a>, <a href="8A84.html">Update_HighScoreTable</a> and <a href="92C5.html">Handler_Trashman</a>.
+</div>
+<div class="paragraph">
+Checks each of the five controls in turn, using the keys in <a href="EFE0.html">Active_KeyMap</a>.
 </div>
 </div>
 <table class="output">
@@ -169,7 +172,17 @@ Used by the routines at <a href="8519.html">Select_Yes/No</a>, <a href="8548.htm
 <td class="asm-label"></td>
 <td class="address-1"><span id="85e9"></span>85E9</td>
 <td class="instruction">LD HL,$EFE0</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the keys for the active controls in <a href="EFE0.html">ActiveKeyMap</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the keys for the active controls in <a href="EFE0.html">Active_KeyMap</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="85ec"></span>
+<div class="comments">
+<div class="paragraph">
+Each entry holds the port to read, followed by the bit to test.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_Controls_Loop</td>
@@ -218,13 +231,13 @@ Used by the routines at <a href="8519.html">Select_Yes/No</a>, <a href="8548.htm
 <span id="85f4"></span>
 <div class="comments">
 <div class="paragraph">
-Self-modifying code; see <a href="83AA.html#840a">SetNoOperation</a>, <a href="83AA.html#840c">SetActiveKeyMap</a> and <a href="83AA.html#8418">SetKempstonJoystick</a>.
+Self-modifying code; see <a href="83AA.html#840a">Set_NoOperation</a>, <a href="83AA.html#840c">Set_ActiveKeyMap</a> and <a href="83AA.html#8418">Set_KempstonJoystick</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">HandleControlBits</td>
+<td class="asm-label">Handle_ControlBits</td>
 <td class="address-1"><span id="85f4"></span>85F4</td>
 <td class="instruction">NOP</td>
 <td class="comment-1" rowspan="1">Will be either "no operation" or "invert the bits".</td>

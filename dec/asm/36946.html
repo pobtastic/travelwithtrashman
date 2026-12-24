@@ -101,20 +101,23 @@ Next: <a href="37003.html">37003</a>
 <div class="paragraph">
 Used by the routine at <a href="34876.html">Handler_SubGame</a>.
 </div>
+<div class="paragraph">
+Draws the playarea for the current location, then sets up its sub-game and plays it.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="asm-label">Initialise_SubGame</td>
 <td class="address-2"><span id="36946"></span>36946</td>
-<td class="instruction">CALL <a href="37003.html">CopySubGameData</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37003.html">CopySubGameData</a>.</td>
+<td class="instruction">CALL <a href="37003.html">Copy_SubGameData</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37003.html">Copy_SubGameData</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="36949"></span>36949</td>
-<td class="instruction">CALL <a href="37158.html">ClearShadowBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37158.html">ClearShadowBuffer</a>.</td>
+<td class="instruction">CALL <a href="37158.html">Clear_ShadowBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37158.html">Clear_ShadowBuffer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -138,7 +141,7 @@ Used by the routine at <a href="34876.html">Handler_SubGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="36961"></span>36961</td>
 <td class="instruction">LD HL,(39377)</td>
-<td class="comment-1" rowspan="2">Write *<a href="39364.html#39377">ActiveSubGameHandler</a> to *<a href="37488.html#37565">37566</a>.</td>
+<td class="comment-1" rowspan="2">Write *<a href="39364.html#39377">ActiveSubGame_Handler</a> to *<a href="37488.html#37565">37566</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -149,7 +152,7 @@ Used by the routine at <a href="34876.html">Handler_SubGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="36967"></span>36967</td>
 <td class="instruction">LD HL,(39381)</td>
-<td class="comment-1" rowspan="2">Write *<a href="39364.html#39381">ActiveSubGameStartPosition</a> to *<a href="24576.html#29188">Trashman_Position</a>.</td>
+<td class="comment-1" rowspan="2">Write *<a href="39364.html#39381">ActiveSubGame_StartPosition</a> to *<a href="24576.html#29188">Trashman_Position</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -192,7 +195,7 @@ Self-modifying code; this alters the <code>CALL</code> below.
 <td class="asm-label"></td>
 <td class="address-1"><span id="36985"></span>36985</td>
 <td class="instruction">LD HL,(39379)</td>
-<td class="comment-1" rowspan="3">Call the routine pointed to by *<a href="39364.html#39379">ActiveSubGameInitialisation</a>.</td>
+<td class="comment-1" rowspan="3">Call the routine pointed to by *<a href="39364.html#39379">ActiveSubGame_Initialisation</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -207,14 +210,14 @@ Self-modifying code; this alters the <code>CALL</code> below.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="36994"></span>36994</td>
-<td class="instruction">CALL <a href="37172.html">CopyBufferToScreen</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37172.html">CopyBufferToScreen</a>.</td>
+<td class="instruction">CALL <a href="37172.html">Copy_BufferToScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37172.html">Copy_BufferToScreen</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="36997"></span>36997</td>
-<td class="instruction">CALL <a href="37219.html">PaintHeaderFooter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37219.html">PaintHeaderFooter</a>.</td>
+<td class="instruction">CALL <a href="37219.html">Paint_HeaderAndFooter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37219.html">Paint_HeaderAndFooter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

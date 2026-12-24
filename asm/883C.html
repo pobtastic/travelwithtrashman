@@ -101,6 +101,9 @@ Next: <a href="894F.html">894F</a>
 <div class="paragraph">
 Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 </div>
+<div class="paragraph">
+Runs the sub-game for the current location, then updates the player's score and cash and works out what happens to them next.
+</div>
 </div>
 </td>
 </tr>
@@ -130,7 +133,7 @@ Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8844"></span>8844</td>
 <td class="instruction">LD DE,$EFF4</td>
-<td class="comment-1" rowspan="3">Copy the 0005 bytes of data for the score and cash balance from *<span class="register">HL</span> to *<a href="EFF4.html">ActivePlayerScore</a>/ *<a href="EFF7.html">ActivePlayerCash_01</a>.</td>
+<td class="comment-1" rowspan="3">Copy the 0005 bytes of data for the score and cash balance from *<span class="register">HL</span> to *<a href="EFF4.html">ActivePlayer_Score</a>/ *<a href="EFF7.html">ActivePlayer_Cash</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -206,7 +209,7 @@ The sub-game has finished.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8860"></span>8860</td>
 <td class="instruction">LD A,($EFF4)</td>
-<td class="comment-1" rowspan="6">Copy the three bytes of *<a href="EFF4.html">ActivePlayerScore</a> to the current player's score storage.</td>
+<td class="comment-1" rowspan="6">Copy the three bytes of *<a href="EFF4.html">ActivePlayer_Score</a> to the current player's score storage.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -263,7 +266,7 @@ Work out the profit, by subtracting the cash which the player started with from 
 <td class="asm-label"></td>
 <td class="address-1"><span id="8879"></span>8879</td>
 <td class="instruction">LD DE,$EFF7</td>
-<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the cash they have now: <a href="EFF7.html">ActivePlayerCash_01</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the cash they have now: <a href="EFF7.html">ActivePlayer_Cash</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -285,8 +288,8 @@ Work out the profit, by subtracting the cash which the player started with from 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8883"></span>8883</td>
-<td class="instruction">CALL <a href="96FE.html">SpendMoney</a></td>
-<td class="comment-1" rowspan="1">Call <a href="96FE.html">SpendMoney</a>.</td>
+<td class="instruction">CALL <a href="96FE.html">Spend_Money</a></td>
+<td class="comment-1" rowspan="1">Call <a href="96FE.html">Spend_Money</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -325,7 +328,7 @@ See <a href="../reference/pokes.html#game_doesnt_end_when_cash_is_0000">Game Doe
 <td class="asm-label"></td>
 <td class="address-1"><span id="888f"></span>888F</td>
 <td class="instruction">LD BC,($EFF7)</td>
-<td class="comment-1" rowspan="4">Jump to <a href="883C.html#88ab">Handler_SubGame_CheckOutcome</a> if the profit at *<a href="EFF7.html">ActivePlayerCash_01</a> is zero.</td>
+<td class="comment-1" rowspan="4">Jump to <a href="883C.html#88ab">Handler_SubGame_CheckOutcome</a> if the profit at *<a href="EFF7.html">ActivePlayer_Cash</a> is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -367,7 +370,7 @@ The player made a profit, so add it to their score as bonus points.
 <td class="asm-label"></td>
 <td class="address-1"><span id="889b"></span>889B</td>
 <td class="instruction">LD DE,$EFF7</td>
-<td class="comment-1" rowspan="2">Set <span class="register">DE</span> to the player's score, and <span class="register">HL</span> to <a href="EFF7.html">ActivePlayerCash_01</a>.</td>
+<td class="comment-1" rowspan="2">Set <span class="register">DE</span> to the player's score, and <span class="register">HL</span> to <a href="EFF7.html">ActivePlayer_Cash</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -383,14 +386,14 @@ The player made a profit, so add it to their score as bonus points.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88a1"></span>88A1</td>
-<td class="instruction">CALL <a href="9708.html">AddMoney</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9708.html">AddMoney</a>.</td>
+<td class="instruction">CALL <a href="9708.html">Add_Money</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9708.html">Add_Money</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="88a4"></span>88A4</td>
 <td class="instruction">LD HL,$EFFA</td>
-<td class="comment-1" rowspan="2">Set bit 1 ("Has Bonus Points?") of *<a href="EFFA.html">GameState_1</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 1 ("Has Bonus Points?") of *<a href="EFFA.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -417,7 +420,7 @@ Did the player leave for any other reason than finishing the job?
 <td class="asm-label">Handler_SubGame_CheckOutcome</td>
 <td class="address-2"><span id="88ab"></span>88AB</td>
 <td class="instruction">LD HL,$EFFA</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the game state: <a href="EFFA.html">GameState_1</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the game state: <a href="EFFA.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -595,6 +598,16 @@ Has this player completed every location now?
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 0E locations.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="88e7"></span>
+<div class="comments">
+<div class="paragraph">
+One location which hasn't been completed is enough to carry on playing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Handler_SubGame_CheckCompleted_Loop</td>
 <td class="address-2"><span id="88e7"></span>88E7</td>
 <td class="instruction">LD A,C</td>
@@ -610,6 +623,16 @@ Has this player completed every location now?
 <td class="address-1"><span id="88e9"></span>88E9</td>
 <td class="instruction">JR Z,<a href="883C.html#88fc">Handler_SubGame_ShowMap</a></td>
 <td class="comment-1" rowspan="1">Jump to <a href="883C.html#88fc">Handler_SubGame_ShowMap</a> if they haven't completed it.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="88eb"></span>
+<div class="comments">
+<div class="paragraph">
+The names have different lengths, so look for the end of this one.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Handler_SubGame_SkipName_Loop</td>
@@ -643,7 +666,7 @@ Has this player completed every location now?
 <td class="asm-label"></td>
 <td class="address-1"><span id="88f3"></span>88F3</td>
 <td class="instruction">LD HL,$EFFA</td>
-<td class="comment-1" rowspan="2">Set bit 6 ("Completed All Locations") of *<a href="EFFA.html">GameState_1</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 6 ("Completed All Locations") of *<a href="EFFA.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -689,7 +712,7 @@ The result is known now, so go back to the map.
 <span id="8903"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="8666.html">ChooseLocationOrTakeJob</a>.
+This entry point is used by the routine at <a href="8666.html">Choose_LocationOrTakeJob</a>.
 </div>
 <div class="paragraph">
 Tell the player what happened, and wait for the ticker to finish.
@@ -704,15 +727,25 @@ Tell the player what happened, and wait for the ticker to finish.
 <td class="comment-1" rowspan="1">Call <a href="823B.html">Messaging_GenerateTicker</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="8906"></span>
+<div class="comments">
+<div class="paragraph">
+Keep the ticker moving until the whole message has been shown.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Handler_SubGame_Ticker_Loop</td>
 <td class="address-2"><span id="8906"></span>8906</td>
 <td class="instruction">LD B,$01</td>
-<td class="comment-1" rowspan="2">Call <a href="8055.html">WaitWhileUpdatingMap</a> with a count of 01.</td>
+<td class="comment-1" rowspan="2">Call <a href="8055.html">Wait_WhileUpdatingMap</a> with a count of 01.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8908"></span>8908</td>
-<td class="instruction">CALL <a href="8055.html">WaitWhileUpdatingMap</a></td>
+<td class="instruction">CALL <a href="8055.html">Wait_WhileUpdatingMap</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -750,12 +783,12 @@ It's the other player's turn, if they are still in the game.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8916"></span>8916</td>
 <td class="instruction">BIT 7,(IX+$0F)</td>
-<td class="comment-1" rowspan="2">Call <a href="8A84.html">HighScoreTable</a> if this player is out of the game.</td>
+<td class="comment-1" rowspan="2">Call <a href="8A84.html">Update_HighScoreTable</a> if this player is out of the game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="891a"></span>891A</td>
-<td class="instruction">CALL Z,<a href="8A84.html">HighScoreTable</a></td>
+<td class="instruction">CALL Z,<a href="8A84.html">Update_HighScoreTable</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -766,8 +799,8 @@ It's the other player's turn, if they are still in the game.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8920"></span>8920</td>
-<td class="instruction">JP NZ,<a href="8003.html#802c">GameLoop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="8003.html#802c">GameLoop</a> if the newly active player is still in the game.</td>
+<td class="instruction">JP NZ,<a href="8003.html#802c">Game_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8003.html#802c">Game_Loop</a> if the newly active player is still in the game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -778,8 +811,8 @@ It's the other player's turn, if they are still in the game.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8926"></span>8926</td>
-<td class="instruction">JP NZ,<a href="8003.html#802c">GameLoop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="8003.html#802c">GameLoop</a> if the newly active player is still in the game.</td>
+<td class="instruction">JP NZ,<a href="8003.html#802c">Game_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8003.html#802c">Game_Loop</a> if the newly active player is still in the game.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -795,7 +828,7 @@ There is nobody left, so the game is over.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8929"></span>8929</td>
 <td class="instruction">LD HL,$EFFB</td>
-<td class="comment-1" rowspan="3">Call <a href="8A84.html#8ae1">HighScoreTable_Display</a> if the high scores haven't just been shown (bit 6 of *<a href="EFFB.html">GameState_2</a> is not set).</td>
+<td class="comment-1" rowspan="3">Call <a href="8A84.html#8ae1">Display_HighScoreTable</a> if the high scores haven't just been shown (bit 6 of *<a href="EFFB.html">GameState_Flags</a> is not set).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -805,13 +838,13 @@ There is nobody left, so the game is over.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="892e"></span>892E</td>
-<td class="instruction">CALL Z,<a href="8A84.html#8ae1">HighScoreTable_Display</a></td>
+<td class="instruction">CALL Z,<a href="8A84.html#8ae1">Display_HighScoreTable</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8931"></span>8931</td>
-<td class="instruction">CALL <a href="8A61.html">ClearMenuScreenAreas</a></td>
-<td class="comment-1" rowspan="1">Call <a href="8A61.html">ClearMenuScreenAreas</a>.</td>
+<td class="instruction">CALL <a href="8A61.html">Clear_MenuScreenAreas</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8A61.html">Clear_MenuScreenAreas</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -872,20 +905,20 @@ Prints "or players reqd.".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8946"></span>8946</td>
-<td class="instruction">CALL <a href="8519.html">Select_Yes/No</a></td>
-<td class="comment-1" rowspan="1">Call <a href="8519.html">Select_Yes/No</a>.</td>
+<td class="instruction">CALL <a href="8519.html">Select_YesOrNo</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8519.html">Select_YesOrNo</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8949"></span>8949</td>
-<td class="instruction">JP C,<a href="8003.html#800f">ShowMenu</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="8003.html#800f">ShowMenu</a> if "Yes" was selected.</td>
+<td class="instruction">JP C,<a href="8003.html#800f">Show_Menu</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8003.html#800f">Show_Menu</a> if "Yes" was selected.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="894c"></span>894C</td>
-<td class="instruction">JP <a href="8003.html#8026">NewGame</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="8003.html#8026">NewGame</a>.</td>
+<td class="instruction">JP <a href="8003.html#8026">Start_NewGame</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8003.html#8026">Start_NewGame</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">

@@ -93,13 +93,16 @@ Next: <a href="34254.html">34254</a>
 </td>
 </tr>
 </table>
-<div class="description">34120: Player Name Input</div>
+<div class="description">34120: Input Player Name</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="34005.html">Select1Or2PlayerGame</a>.
+Used by the routine at <a href="34005.html">Select_1Or2PlayerGame</a>.
+</div>
+<div class="paragraph">
+Lets the active player enter their name, by choosing one letter at a time.
 </div>
 </div>
 </td>
@@ -115,7 +118,7 @@ Prints "Name....(&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;)".
 </td>
 </tr>
 <tr>
-<td class="asm-label">PlayerNameInput</td>
+<td class="asm-label">Input_PlayerName</td>
 <td class="address-2"><span id="34120"></span>34120</td>
 <td class="instruction">LD HL,35816</td>
 <td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="35779.html#35816">Messaging_Name</a>.</td>
@@ -202,8 +205,8 @@ Draw an underline to show the "cursor".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34148"></span>34148</td>
-<td class="instruction">CALL <a href="33913.html">WaitForKeyRelease</a></td>
-<td class="comment-1" rowspan="1">Call <a href="33913.html">WaitForKeyRelease</a>.</td>
+<td class="instruction">CALL <a href="33913.html">Wait_ForKeyRelease</a></td>
+<td class="comment-1" rowspan="1">Call <a href="33913.html">Wait_ForKeyRelease</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -216,16 +219,26 @@ Wait for a moment before checking the controls again.
 </td>
 </tr>
 <tr>
-<td class="asm-label">PlayerNameInput_Fire</td>
+<td class="asm-label">Input_PlayerName_Fire</td>
 <td class="address-2"><span id="34151"></span>34151</td>
 <td class="instruction">LD B,10</td>
 <td class="comment-1" rowspan="1">Set a count of 10 frames in <span class="register">B</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">PlayerNameInput_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="34153"></span>
+<div class="comments">
+<div class="paragraph">
+Keep the map and the sound going while waiting for the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Input_PlayerName_Loop</td>
 <td class="address-2"><span id="34153"></span>34153</td>
-<td class="instruction">CALL <a href="32853.html">WaitWhileUpdatingMap</a></td>
-<td class="comment-1" rowspan="1">Call <a href="32853.html">WaitWhileUpdatingMap</a>.</td>
+<td class="instruction">CALL <a href="32853.html">Wait_WhileUpdatingMap</a></td>
+<td class="comment-1" rowspan="1">Call <a href="32853.html">Wait_WhileUpdatingMap</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -237,7 +250,7 @@ Wait for a moment before checking the controls again.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34159"></span>34159</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3">Jump to <a href="34120.html#34199">PlayerNameInput_Up</a> if "up" was pressed.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="34120.html#34199">Input_PlayerName_Up</a> if "up" was pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -247,29 +260,29 @@ Wait for a moment before checking the controls again.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34162"></span>34162</td>
-<td class="instruction">JR Z,<a href="34120.html#34199">PlayerNameInput_Up</a></td>
+<td class="instruction">JR Z,<a href="34120.html#34199">Input_PlayerName_Up</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34164"></span>34164</td>
 <td class="instruction">CP 8</td>
-<td class="comment-1" rowspan="2">Jump to <a href="34120.html#34219">PlayerNameInput_Down</a> if "down" was pressed.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="34120.html#34219">Input_PlayerName_Down</a> if "down" was pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34166"></span>34166</td>
-<td class="instruction">JR Z,<a href="34120.html#34219">PlayerNameInput_Down</a></td>
+<td class="instruction">JR Z,<a href="34120.html#34219">Input_PlayerName_Down</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34168"></span>34168</td>
 <td class="instruction">CP 32</td>
-<td class="comment-1" rowspan="2">Jump to <a href="34120.html#34151">PlayerNameInput_Fire</a> if anything other than "fire" was pressed.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="34120.html#34151">Input_PlayerName_Fire</a> if anything other than "fire" was pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34170"></span>34170</td>
-<td class="instruction">JR NZ,<a href="34120.html#34151">PlayerNameInput_Fire</a></td>
+<td class="instruction">JR NZ,<a href="34120.html#34151">Input_PlayerName_Fire</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -375,8 +388,8 @@ Wait for a moment before checking the controls again.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34197"></span>34197</td>
-<td class="instruction">JR <a href="34120.html#34153">PlayerNameInput_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="34120.html#34153">PlayerNameInput_Loop</a>.</td>
+<td class="instruction">JR <a href="34120.html#34153">Input_PlayerName_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34120.html#34153">Input_PlayerName_Loop</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -389,7 +402,7 @@ Wait for a moment before checking the controls again.
 </td>
 </tr>
 <tr>
-<td class="asm-label">PlayerNameInput_Up</td>
+<td class="asm-label">Input_PlayerName_Up</td>
 <td class="address-2"><span id="34199"></span>34199</td>
 <td class="instruction">POP HL</td>
 <td class="comment-1" rowspan="1">Restore the name pointer from the stack.</td>
@@ -421,8 +434,8 @@ Wait for a moment before checking the controls again.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34207"></span>34207</td>
-<td class="instruction">JR Z,<a href="34120.html#34237">PlayerNameInput_WriteCharacter</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="34120.html#34237">PlayerNameInput_WriteCharacter</a> if so.</td>
+<td class="instruction">JR Z,<a href="34120.html#34237">Input_PlayerName_WriteCharacter</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34120.html#34237">Input_PlayerName_WriteCharacter</a> if so.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -439,8 +452,8 @@ Wait for a moment before checking the controls again.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34213"></span>34213</td>
-<td class="instruction">JR Z,<a href="34120.html#34237">PlayerNameInput_WriteCharacter</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="34120.html#34237">PlayerNameInput_WriteCharacter</a> if so.</td>
+<td class="instruction">JR Z,<a href="34120.html#34237">Input_PlayerName_WriteCharacter</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34120.html#34237">Input_PlayerName_WriteCharacter</a> if so.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -456,8 +469,8 @@ Wait for a moment before checking the controls again.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34217"></span>34217</td>
-<td class="instruction">JR <a href="34120.html#34237">PlayerNameInput_WriteCharacter</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="34120.html#34237">PlayerNameInput_WriteCharacter</a>.</td>
+<td class="instruction">JR <a href="34120.html#34237">Input_PlayerName_WriteCharacter</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34120.html#34237">Input_PlayerName_WriteCharacter</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -470,7 +483,7 @@ Wait for a moment before checking the controls again.
 </td>
 </tr>
 <tr>
-<td class="asm-label">PlayerNameInput_Down</td>
+<td class="asm-label">Input_PlayerName_Down</td>
 <td class="address-2"><span id="34219"></span>34219</td>
 <td class="instruction">POP HL</td>
 <td class="comment-1" rowspan="1">Restore the name pointer from the stack.</td>
@@ -502,8 +515,8 @@ Wait for a moment before checking the controls again.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34227"></span>34227</td>
-<td class="instruction">JR Z,<a href="34120.html#34237">PlayerNameInput_WriteCharacter</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="34120.html#34237">PlayerNameInput_WriteCharacter</a> if so.</td>
+<td class="instruction">JR Z,<a href="34120.html#34237">Input_PlayerName_WriteCharacter</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34120.html#34237">Input_PlayerName_WriteCharacter</a> if so.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -520,8 +533,8 @@ Wait for a moment before checking the controls again.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34233"></span>34233</td>
-<td class="instruction">JR Z,<a href="34120.html#34237">PlayerNameInput_WriteCharacter</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="34120.html#34237">PlayerNameInput_WriteCharacter</a> if so.</td>
+<td class="instruction">JR Z,<a href="34120.html#34237">Input_PlayerName_WriteCharacter</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34120.html#34237">Input_PlayerName_WriteCharacter</a> if so.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -545,7 +558,7 @@ Write the new character, and print the name again.
 </td>
 </tr>
 <tr>
-<td class="asm-label">PlayerNameInput_WriteCharacter</td>
+<td class="asm-label">Input_PlayerName_WriteCharacter</td>
 <td class="address-2"><span id="34237"></span>34237</td>
 <td class="instruction">LD A,128</td>
 <td class="comment-1" rowspan="4">Write the new character to the name, but keep bit 7 as it was, as this marks the end of the name.</td>
@@ -592,8 +605,8 @@ Write the new character, and print the name again.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34252"></span>34252</td>
-<td class="instruction">JR <a href="34120.html#34151">PlayerNameInput_Fire</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="34120.html#34151">PlayerNameInput_Fire</a>.</td>
+<td class="instruction">JR <a href="34120.html#34151">Input_PlayerName_Fire</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34120.html#34151">Input_PlayerName_Fire</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">

@@ -117,7 +117,17 @@ Unpacks the location's tile map into the playarea cells. In each byte of the map
 <td class="asm-label"></td>
 <td class="address-1"><span id="90a6"></span>90A6</td>
 <td class="instruction">LD HL,($99C4)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the tile map, using *<a href="99C4.html">ActiveSubGameData</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the tile map, using *<a href="99C4.html">ActiveSubGame_Data</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="90a9"></span>
+<div class="comments">
+<div class="paragraph">
+Unpack one byte of the map at a time.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Build_PlayareaTiles_Loop</td>
@@ -285,6 +295,16 @@ The tiles are done, so point every entry of the cell pointer table at its own ba
 <td class="comment-1" rowspan="1">Each cell is 0006 bytes long.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="90d7"></span>
+<div class="comments">
+<div class="paragraph">
+The background is the only thing in each cell so far.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Build_CellPointers_Loop</td>
 <td class="address-2"><span id="90d7"></span>90D7</td>
 <td class="instruction">LD (IX+$01),L</td>
@@ -353,7 +373,7 @@ Write the tile graphic address to one cell.
 <td class="asm-label">Build_PlayareaTile</td>
 <td class="address-2"><span id="90e8"></span>90E8</td>
 <td class="instruction">LD DE,($99C6)</td>
-<td class="comment-1" rowspan="4">Add the tile offset to *<a href="99C4.html#99c6">ActiveSubGameTiles</a> (its low byte is in <span class="register">A</span>).</td>
+<td class="comment-1" rowspan="4">Add the tile offset to *<a href="99C4.html#99c6">ActiveSubGame_Tiles</a> (its low byte is in <span class="register">A</span>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -369,6 +389,16 @@ Write the tile graphic address to one cell.
 <td class="asm-label"></td>
 <td class="address-1"><span id="90ef"></span>90EF</td>
 <td class="instruction">INC D</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="90f0"></span>
+<div class="comments">
+<div class="paragraph">
+The low byte of the address is in <span class="register">A</span>, and <span class="register">D</span> has any carry added.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Build_PlayareaTile_Write</td>

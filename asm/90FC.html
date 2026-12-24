@@ -111,7 +111,7 @@ Unpacks the location's attribute map into the playarea cells. In each byte of th
 <td class="asm-label">Build_PlayareaAttributes</td>
 <td class="address-2"><span id="90fc"></span>90FC</td>
 <td class="instruction">LD HL,($99C8)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the attribute map, using *<a href="99C4.html#99c8">ActiveSubGameAttributeMap</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the attribute map, using *<a href="99C4.html#99c8">ActiveSubGame_AttributeMap</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -175,7 +175,7 @@ The three nibble rotations leave the attribute map unchanged.
 <td class="asm-label"></td>
 <td class="address-1"><span id="910e"></span>910E</td>
 <td class="instruction">LD DE,($99CA)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the palette, using *<a href="99C4.html#99ca">ActiveSubGamePalette</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the palette, using *<a href="99C4.html#99ca">ActiveSubGame_Palette</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -197,6 +197,16 @@ The three nibble rotations leave the attribute map unchanged.
 <td class="asm-label"></td>
 <td class="address-1"><span id="9116"></span>9116</td>
 <td class="instruction">INC D</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9117"></span>
+<div class="comments">
+<div class="paragraph">
+The palette pointer is ready, so look up the colour.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Build_PlayareaAttributes_Fetch</td>

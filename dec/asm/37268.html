@@ -117,13 +117,23 @@ Unpacks the location's collision map into the playarea cells. In each byte of th
 <td class="asm-label"></td>
 <td class="address-1"><span id="37271"></span>37271</td>
 <td class="instruction">LD HL,(39373)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the collision map, using *<a href="39364.html#39373">ActiveSubGameCollisionMap</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the collision map, using *<a href="39364.html#39373">ActiveSubGame_CollisionMap</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37274"></span>37274</td>
 <td class="instruction">LD IX,25152</td>
 <td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first playarea cell in <a href="24576.html#25152">Playarea_Cells</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37278"></span>
+<div class="comments">
+<div class="paragraph">
+Unpack one byte of the map at a time.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Build_PlayareaCollisions_Loop</td>
@@ -293,6 +303,16 @@ Do the same for the leftmost and rightmost columns of the playarea.
 <td class="comment-1" rowspan="1">Set <span class="register">DE</span> to 0192, the length of one row of cells.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37333"></span>
+<div class="comments">
+<div class="paragraph">
+Both ends of the row get the same treatment.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Build_PlayareaEdges_Loop</td>
 <td class="address-2"><span id="37333"></span>37333</td>
 <td class="instruction">LD (IX+0),5</td>
@@ -382,6 +402,16 @@ Work up each column in turn, starting from the bottom.
 <td class="comment-1" rowspan="1">Start with a priority of 6, as the scenery at the bottom has its base off the playarea.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37368"></span>
+<div class="comments">
+<div class="paragraph">
+The priority rises by one for each cell of scenery on the way up, and goes back to zero where there isn't any.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Build_Priorities_Loop</td>
 <td class="address-2"><span id="37368"></span>37368</td>
 <td class="instruction">BIT 0,(IX+1)</td>
@@ -397,6 +427,16 @@ Work up each column in turn, starting from the bottom.
 <td class="address-1"><span id="37374"></span>37374</td>
 <td class="instruction">LD A,0</td>
 <td class="comment-1" rowspan="1">Reset the priority to 0.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37376"></span>
+<div class="comments">
+<div class="paragraph">
+The priority for this cell is now in <span class="register">A</span>.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Build_Priorities_Write</td>

@@ -93,13 +93,16 @@ Next: <a href="35633.html">35633</a>
 </td>
 </tr>
 </table>
-<div class="description">35460: High Score Table</div>
+<div class="description">35460: Update High Score Table</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
 Used by the routine at <a href="34876.html">Handler_SubGame</a>.
+</div>
+<div class="paragraph">
+Adds the active player to the high score table, if their score is high enough.
 </div>
 </div>
 </td>
@@ -122,7 +125,7 @@ Compare the player's score with each entry in the table. The scores are three by
 </td>
 </tr>
 <tr>
-<td class="asm-label">HighScoreTable</td>
+<td class="asm-label">Update_HighScoreTable</td>
 <td class="address-2"><span id="35460"></span>35460</td>
 <td class="instruction">LD B,4</td>
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 4 entries.</td>
@@ -134,7 +137,17 @@ Compare the player's score with each entry in the table. The scores are three by
 <td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the first high score entry: <a href="36360.html">Messaging_HighScores</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">HighScoreTable_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="35466"></span>
+<div class="comments">
+<div class="paragraph">
+Look for the first entry which the player has beaten.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_HighScoreTable_Loop</td>
 <td class="address-2"><span id="35466"></span>35466</td>
 <td class="instruction">LD HL,(61426)</td>
 <td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the most significant byte of the player's score.</td>
@@ -153,7 +166,7 @@ Compare the player's score with each entry in the table. The scores are three by
 <td class="asm-label"></td>
 <td class="address-1"><span id="35473"></span>35473</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="35460.html#35492">HighScoreTable_CompareLowerDigits</a> if this is equal to or higher than the entry's.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="35460.html#35492">Update_HighScoreTable_CompareLowerDigits</a> if this is equal to or higher than the entry's.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -163,7 +176,7 @@ Compare the player's score with each entry in the table. The scores are three by
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35477"></span>35477</td>
-<td class="instruction">JR NC,<a href="35460.html#35492">HighScoreTable_CompareLowerDigits</a></td>
+<td class="instruction">JR NC,<a href="35460.html#35492">Update_HighScoreTable_CompareLowerDigits</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -176,7 +189,7 @@ The player's score is too low for this entry.
 </td>
 </tr>
 <tr>
-<td class="asm-label">HighScoreTable_NextEntry</td>
+<td class="asm-label">Update_HighScoreTable_NextEntry</td>
 <td class="address-2"><span id="35479"></span>35479</td>
 <td class="instruction">LD DE,11</td>
 <td class="comment-1" rowspan="2">Move to the next entry.</td>
@@ -189,14 +202,14 @@ The player's score is too low for this entry.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35484"></span>35484</td>
-<td class="instruction">DJNZ <a href="35460.html#35466">HighScoreTable_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the entry counter by one and loop back to <a href="35460.html#35466">HighScoreTable_Loop</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="35460.html#35466">Update_HighScoreTable_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the entry counter by one and loop back to <a href="35460.html#35466">Update_HighScoreTable_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35486"></span>35486</td>
 <td class="instruction">LD HL,61435</td>
-<td class="comment-1" rowspan="2">Reset bit 6 ("High Scores Shown") of *<a href="61435.html">GameState_2</a>.</td>
+<td class="comment-1" rowspan="2">Reset bit 6 ("High Scores Shown") of *<a href="61435.html">GameState_Flags</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -220,10 +233,10 @@ The upper digits are at least as high, so compare the lower digits.
 </td>
 </tr>
 <tr>
-<td class="asm-label">HighScoreTable_CompareLowerDigits</td>
+<td class="asm-label">Update_HighScoreTable_CompareLowerDigits</td>
 <td class="address-2"><span id="35492"></span>35492</td>
-<td class="instruction">JR NZ,<a href="35460.html#35512">HighScoreTable_MakeRoom</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="35460.html#35512">HighScoreTable_MakeRoom</a> if the player's upper digits are higher.</td>
+<td class="instruction">JR NZ,<a href="35460.html#35512">Update_HighScoreTable_MakeRoom</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="35460.html#35512">Update_HighScoreTable_MakeRoom</a> if the player's upper digits are higher.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -235,7 +248,7 @@ The upper digits are at least as high, so compare the lower digits.
 <td class="asm-label"></td>
 <td class="address-1"><span id="35495"></span>35495</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="35460.html#35479">HighScoreTable_NextEntry</a> if this is lower than the entry's.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="35460.html#35479">Update_HighScoreTable_NextEntry</a> if this is lower than the entry's.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -245,13 +258,13 @@ The upper digits are at least as high, so compare the lower digits.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35499"></span>35499</td>
-<td class="instruction">JR C,<a href="35460.html#35479">HighScoreTable_NextEntry</a></td>
+<td class="instruction">JR C,<a href="35460.html#35479">Update_HighScoreTable_NextEntry</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35501"></span>35501</td>
-<td class="instruction">JR NZ,<a href="35460.html#35512">HighScoreTable_MakeRoom</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="35460.html#35512">HighScoreTable_MakeRoom</a> if it is higher than the entry's.</td>
+<td class="instruction">JR NZ,<a href="35460.html#35512">Update_HighScoreTable_MakeRoom</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="35460.html#35512">Update_HighScoreTable_MakeRoom</a> if it is higher than the entry's.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -263,7 +276,7 @@ The upper digits are at least as high, so compare the lower digits.
 <td class="asm-label"></td>
 <td class="address-1"><span id="35504"></span>35504</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="35460.html#35479">HighScoreTable_NextEntry</a> if this is lower than the entry's.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="35460.html#35479">Update_HighScoreTable_NextEntry</a> if this is lower than the entry's.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -273,13 +286,13 @@ The upper digits are at least as high, so compare the lower digits.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35508"></span>35508</td>
-<td class="instruction">JR C,<a href="35460.html#35479">HighScoreTable_NextEntry</a></td>
+<td class="instruction">JR C,<a href="35460.html#35479">Update_HighScoreTable_NextEntry</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35510"></span>35510</td>
-<td class="instruction">JR Z,<a href="35460.html#35479">HighScoreTable_NextEntry</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="35460.html#35479">HighScoreTable_NextEntry</a> if the scores are the same.</td>
+<td class="instruction">JR Z,<a href="35460.html#35479">Update_HighScoreTable_NextEntry</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="35460.html#35479">Update_HighScoreTable_NextEntry</a> if the scores are the same.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -292,7 +305,7 @@ The player's score goes here. Move all of the entries from here onwards down by 
 </td>
 </tr>
 <tr>
-<td class="asm-label">HighScoreTable_MakeRoom</td>
+<td class="asm-label">Update_HighScoreTable_MakeRoom</td>
 <td class="address-2"><span id="35512"></span>35512</td>
 <td class="instruction">DEC B</td>
 <td class="comment-1" rowspan="1">Count the entries which need to move.</td>
@@ -300,8 +313,8 @@ The player's score goes here. Move all of the entries from here onwards down by 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35513"></span>35513</td>
-<td class="instruction">JR Z,<a href="35460.html#35530">HighScoreTable_WriteEntry</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="35460.html#35530">HighScoreTable_WriteEntry</a> if there aren't any, as this is the last entry.</td>
+<td class="instruction">JR Z,<a href="35460.html#35530">Update_HighScoreTable_WriteEntry</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="35460.html#35530">Update_HighScoreTable_WriteEntry</a> if there aren't any, as this is the last entry.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -310,7 +323,17 @@ The player's score goes here. Move all of the entries from here onwards down by 
 <td class="comment-1" rowspan="1">Start from zero.</td>
 </tr>
 <tr>
-<td class="asm-label">HighScoreTable_MakeRoom_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="35517"></span>
+<div class="comments">
+<div class="paragraph">
+Multiply the number of entries by the length of an entry.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Update_HighScoreTable_MakeRoom_Loop</td>
 <td class="address-2"><span id="35517"></span>35517</td>
 <td class="instruction">ADD A,11</td>
 <td class="comment-1" rowspan="1">Add the length of one entry.</td>
@@ -318,8 +341,8 @@ The player's score goes here. Move all of the entries from here onwards down by 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35519"></span>35519</td>
-<td class="instruction">DJNZ <a href="35460.html#35517">HighScoreTable_MakeRoom_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the entry counter by one and loop back to <a href="35460.html#35517">HighScoreTable_MakeRoom_Loop</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="35460.html#35517">Update_HighScoreTable_MakeRoom_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the entry counter by one and loop back to <a href="35460.html#35517">Update_HighScoreTable_MakeRoom_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -356,7 +379,7 @@ Write the player's name and score to the table.
 </td>
 </tr>
 <tr>
-<td class="asm-label">HighScoreTable_WriteEntry</td>
+<td class="asm-label">Update_HighScoreTable_WriteEntry</td>
 <td class="address-2"><span id="35530"></span>35530</td>
 <td class="instruction">PUSH IX</td>
 <td class="comment-1" rowspan="2">Copy the entry pointer to <span class="register">DE</span> (using the stack).</td>
@@ -409,7 +432,7 @@ Write the player's name and score to the table.
 <td class="asm-label"></td>
 <td class="address-1"><span id="35548"></span>35548</td>
 <td class="instruction">LD HL,61435</td>
-<td class="comment-1" rowspan="2">Set bit 6 ("High Scores Shown") of *<a href="61435.html">GameState_2</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 6 ("High Scores Shown") of *<a href="61435.html">GameState_Flags</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -430,10 +453,10 @@ Display the high score table.
 </td>
 </tr>
 <tr>
-<td class="asm-label">HighScoreTable_Display</td>
+<td class="asm-label">Display_HighScoreTable</td>
 <td class="address-2"><span id="35553"></span>35553</td>
-<td class="instruction">CALL <a href="35425.html">ClearMenuScreenAreas</a></td>
-<td class="comment-1" rowspan="1">Call <a href="35425.html">ClearMenuScreenAreas</a>.</td>
+<td class="instruction">CALL <a href="35425.html">Clear_MenuScreenAreas</a></td>
+<td class="comment-1" rowspan="1">Call <a href="35425.html">Clear_MenuScreenAreas</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -473,12 +496,12 @@ Prints "FAMOUS TRASHMEN".
 <td class="asm-label"></td>
 <td class="address-1"><span id="35568"></span>35568</td>
 <td class="instruction">LD B,15</td>
-<td class="comment-1" rowspan="2"><a href="35383.html">Underline</a> the header with 15 character blocks of 255.</td>
+<td class="comment-1" rowspan="2"><a href="35383.html">Draw_Underline</a> the header with 15 character blocks of 255.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35570"></span>35570</td>
-<td class="instruction">CALL <a href="35383.html">Underline</a></td>
+<td class="instruction">CALL <a href="35383.html">Draw_Underline</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -509,7 +532,17 @@ Cycle through each high score and print the details.
 <td class="comment-1" rowspan="1">Point <span class="register">DE</span> at where to print it: 20617 (screen buffer).</td>
 </tr>
 <tr>
-<td class="asm-label">PrintHighScore_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="35581"></span>
+<div class="comments">
+<div class="paragraph">
+Print the name, followed by the score.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_HighScore_Loop</td>
 <td class="address-2"><span id="35581"></span>35581</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="3">Stash the entry counter, the entry pointer and the screen buffer address on the stack.</td>
@@ -561,8 +594,8 @@ Cycle through each high score and print the details.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35594"></span>35594</td>
-<td class="instruction">CALL <a href="38674.html">PrintNumbers</a></td>
-<td class="comment-1" rowspan="1">Call <a href="38674.html">PrintNumbers</a>.</td>
+<td class="instruction">CALL <a href="38674.html">Print_Numbers</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38674.html">Print_Numbers</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -612,8 +645,8 @@ Cycle through each high score and print the details.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35609"></span>35609</td>
-<td class="instruction">DJNZ <a href="35460.html#35581">PrintHighScore_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the entry counter by one and loop back to <a href="35460.html#35581">PrintHighScore_Loop</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="35460.html#35581">Print_HighScore_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the entry counter by one and loop back to <a href="35460.html#35581">Print_HighScore_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -629,29 +662,39 @@ Leave the table on the screen until "fire" is pressed.
 <td class="asm-label"></td>
 <td class="address-1"><span id="35611"></span>35611</td>
 <td class="instruction">LD B,100</td>
-<td class="comment-1" rowspan="2">Call <a href="32853.html">WaitWhileUpdatingMap</a> with a count of 100.</td>
+<td class="comment-1" rowspan="2">Call <a href="32853.html">Wait_WhileUpdatingMap</a> with a count of 100.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35613"></span>35613</td>
-<td class="instruction">CALL <a href="32853.html">WaitWhileUpdatingMap</a></td>
+<td class="instruction">CALL <a href="32853.html">Wait_WhileUpdatingMap</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35616"></span>35616</td>
-<td class="instruction">CALL <a href="33913.html">WaitForKeyRelease</a></td>
-<td class="comment-1" rowspan="1">Call <a href="33913.html">WaitForKeyRelease</a>.</td>
+<td class="instruction">CALL <a href="33913.html">Wait_ForKeyRelease</a></td>
+<td class="comment-1" rowspan="1">Call <a href="33913.html">Wait_ForKeyRelease</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">HighScoreTable_WaitForFire_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="35619"></span>
+<div class="comments">
+<div class="paragraph">
+Keep the map and the sound going while waiting for the player.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Display_HighScoreTable_WaitForFire_Loop</td>
 <td class="address-2"><span id="35619"></span>35619</td>
 <td class="instruction">LD B,1</td>
-<td class="comment-1" rowspan="2">Call <a href="32853.html">WaitWhileUpdatingMap</a> with a count of 1.</td>
+<td class="comment-1" rowspan="2">Call <a href="32853.html">Wait_WhileUpdatingMap</a> with a count of 1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35621"></span>35621</td>
-<td class="instruction">CALL <a href="32853.html">WaitWhileUpdatingMap</a></td>
+<td class="instruction">CALL <a href="32853.html">Wait_WhileUpdatingMap</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -663,7 +706,7 @@ Leave the table on the screen until "fire" is pressed.
 <td class="asm-label"></td>
 <td class="address-1"><span id="35627"></span>35627</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3">Jump back to <a href="35460.html#35619">HighScoreTable_WaitForFire_Loop</a> until "fire" is pressed.</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="35460.html#35619">Display_HighScoreTable_WaitForFire_Loop</a> until "fire" is pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -673,7 +716,7 @@ Leave the table on the screen until "fire" is pressed.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="35630"></span>35630</td>
-<td class="instruction">JR NZ,<a href="35460.html#35619">HighScoreTable_WaitForFire_Loop</a></td>
+<td class="instruction">JR NZ,<a href="35460.html#35619">Display_HighScoreTable_WaitForFire_Loop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>

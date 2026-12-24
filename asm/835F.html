@@ -101,6 +101,9 @@ Next: <a href="836E.html">836E</a>
 <div class="paragraph">
 Used by the routine at <a href="823B.html">Messaging_GenerateTicker</a>.
 </div>
+<div class="paragraph">
+Starts every ticker message with " ....  STOP PRESS  .... Trashman " and the player's name.
+</div>
 </div>
 </td>
 </tr>
@@ -115,7 +118,7 @@ Add " ....  STOP PRESS  .... Trashman " into the ticker buffer.
 </td>
 </tr>
 <tr>
-<td class="asm-label">InitialiseTickerBuffer</td>
+<td class="asm-label">Initialise_TickerBuffer</td>
 <td class="address-2"><span id="835f"></span>835F</td>
 <td class="instruction">LD HL,$8C99</td>
 <td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the message: <a href="8C99.html">Messaging_StopPress</a>.</td>
@@ -129,8 +132,8 @@ Add " ....  STOP PRESS  .... Trashman " into the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8365"></span>8365</td>
-<td class="instruction">CALL <a href="839F.html">AddStringToBuffer</a></td>
-<td class="comment-1" rowspan="1">Call <a href="839F.html">AddStringToBuffer</a>.</td>
+<td class="instruction">CALL <a href="839F.html">Add_StringToBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="839F.html">Add_StringToBuffer</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -151,8 +154,8 @@ Add the active player's name into the ticker buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="836b"></span>836B</td>
-<td class="instruction">JP <a href="839F.html">AddStringToBuffer</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="839F.html">AddStringToBuffer</a>.</td>
+<td class="instruction">JP <a href="839F.html">Add_StringToBuffer</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="839F.html">Add_StringToBuffer</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">

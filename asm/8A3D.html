@@ -99,7 +99,10 @@ Next: <a href="8A61.html">8A61</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="83AA.html">GameMenu</a>, <a href="84D5.html">Select1Or2PlayerGame</a>, <a href="8519.html">Select_Yes/No</a>, <a href="8548.html">PlayerNameInput</a>, <a href="8600.html">Print_Header</a>, <a href="8666.html">ChooseLocationOrTakeJob</a>, <a href="8749.html">Handler_LocationChoice</a>, <a href="8824.html">Erase_ArrowSymbol</a>, <a href="8830.html">Print_ArrowSymbol</a>, <a href="883C.html">Handler_SubGame</a>, <a href="8A84.html">HighScoreTable</a> and <a href="9754.html">Print_SubGameMessage</a>.
+Used by the routines at <a href="83AA.html">Show_GameMenu</a>, <a href="84D5.html">Select_1Or2PlayerGame</a>, <a href="8519.html">Select_YesOrNo</a>, <a href="8548.html">Input_PlayerName</a>, <a href="8600.html">Print_Header</a>, <a href="8666.html">Choose_LocationOrTakeJob</a>, <a href="8749.html">Handler_LocationChoice</a>, <a href="8824.html">Erase_ArrowSymbol</a>, <a href="8830.html">Print_ArrowSymbol</a>, <a href="883C.html">Handler_SubGame</a>, <a href="8A84.html">Update_HighScoreTable</a> and <a href="9754.html">Print_SubGameMessage</a>.
+</div>
+<div class="paragraph">
+Prints a string in the game's own font. The last character of the string has bit 7 set.
 </div>
 </div>
 <table class="input">
@@ -256,6 +259,16 @@ Printing routine.
 <td class="address-1"><span id="8a58"></span>8A58</td>
 <td class="instruction">PUSH DE</td>
 <td class="comment-1" rowspan="1">Stash the screen buffer pointer on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="8a59"></span>
+<div class="comments">
+<div class="paragraph">
+Copy one line of the character at a time.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Print_Character_Loop</td>

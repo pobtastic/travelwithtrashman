@@ -135,6 +135,16 @@ Sets bit 7 of the flags for some of the cells in the playarea.
 <td class="comment-1" rowspan="1">Each cell is 0006 bytes long.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="45239"></span>
+<div class="comments">
+<div class="paragraph">
+Each byte of the bitmap covers eight cells.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Set_CellFlags_Byte</td>
 <td class="address-2"><span id="45239"></span>45239</td>
 <td class="instruction">LD B,8</td>
@@ -145,6 +155,16 @@ Sets bit 7 of the flags for some of the cells in the playarea.
 <td class="address-1"><span id="45241"></span>45241</td>
 <td class="instruction">LD A,(HL)</td>
 <td class="comment-1" rowspan="1">Fetch the next byte of the bitmap.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45242"></span>
+<div class="comments">
+<div class="paragraph">
+Each bit is for one cell, going from left to right.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Set_CellFlags_Loop</td>
@@ -163,6 +183,16 @@ Sets bit 7 of the flags for some of the cells in the playarea.
 <td class="address-1"><span id="45245"></span>45245</td>
 <td class="instruction">SET 7,(IX+0)</td>
 <td class="comment-1" rowspan="1">Set bit 7 of the cell's flags.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="45249"></span>
+<div class="comments">
+<div class="paragraph">
+A cell which has a clear bit comes straight here, so its flags are left alone.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Set_CellFlags_Next</td>

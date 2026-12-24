@@ -93,7 +93,7 @@ Next: <a href="39273.html">39273</a>
 </td>
 </tr>
 </table>
-<div class="description">39245: Character Drops Rubbish</div>
+<div class="description">39245: Make Character Drop Rubbish</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -108,7 +108,7 @@ Drops a piece of rubbish at the position of the active character, unless there i
 </td>
 </tr>
 <tr>
-<td class="asm-label">CharacterDropsRubbish</td>
+<td class="asm-label">Make_CharacterDropRubbish</td>
 <td class="address-2"><span id="39245"></span>39245</td>
 <td class="instruction">LD A,(39339)</td>
 <td class="comment-1" rowspan="3">Return if *<a href="39331.html#39339">Rubbish_OnGround</a> is equal to 80.</td>
@@ -154,7 +154,7 @@ Drops a piece of rubbish at the position of the active character, unless there i
 <td class="asm-label"></td>
 <td class="address-1"><span id="39261"></span>39261</td>
 <td class="instruction">LD IX,(39395)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="39364.html#39395">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

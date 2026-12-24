@@ -210,8 +210,8 @@ Is there a message which needs to be cleared?
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38488"></span>38488</td>
-<td class="instruction">CALL <a href="35425.html#35446">ClearScreenArea</a></td>
-<td class="comment-1" rowspan="1">Call <a href="35425.html#35446">ClearScreenArea</a>.</td>
+<td class="instruction">CALL <a href="35425.html#35446">Clear_ScreenArea</a></td>
+<td class="comment-1" rowspan="1">Call <a href="35425.html#35446">Clear_ScreenArea</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -227,7 +227,7 @@ Take the running costs, which are one more than the tens digit of the number of 
 <td class="asm-label">Handler_RunningCosts</td>
 <td class="address-2"><span id="38491"></span>38491</td>
 <td class="instruction">LD HL,39385</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the running costs: <a href="39364.html#39385">ActiveSubGameRunningCosts</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the running costs: <a href="39364.html#39385">ActiveSubGame_RunningCosts</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -266,13 +266,13 @@ Take the running costs, which are one more than the tens digit of the number of 
 <td class="asm-label"></td>
 <td class="address-1"><span id="38506"></span>38506</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write the cost to *<a href="39364.html#39385">ActiveSubGameRunningCosts</a>.</td>
+<td class="comment-1" rowspan="1">Write the cost to *<a href="39364.html#39385">ActiveSubGame_RunningCosts</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38507"></span>38507</td>
 <td class="instruction">LD DE,61431</td>
-<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the player's cash balance: <a href="61431.html">ActivePlayerCash_01</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the player's cash balance: <a href="61431.html">ActivePlayer_Cash</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -283,8 +283,8 @@ Take the running costs, which are one more than the tens digit of the number of 
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38512"></span>38512</td>
-<td class="instruction">CALL <a href="38654.html">SpendMoney</a></td>
-<td class="comment-1" rowspan="1">Call <a href="38654.html">SpendMoney</a>.</td>
+<td class="instruction">CALL <a href="38654.html">Spend_Money</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38654.html">Spend_Money</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -323,13 +323,13 @@ Has Trashman collected any rubbish?
 <td class="asm-label"></td>
 <td class="address-1"><span id="38527"></span>38527</td>
 <td class="instruction">LD DE,61431</td>
-<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the player's cash balance: <a href="61431.html">ActivePlayerCash_01</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the player's cash balance: <a href="61431.html">ActivePlayer_Cash</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38530"></span>38530</td>
 <td class="instruction">LD HL,39387</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the cash earned: <a href="39364.html#39387">ActiveSubGameCashEarned</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the cash earned: <a href="39364.html#39387">ActiveSubGame_CashEarned</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -340,20 +340,20 @@ Has Trashman collected any rubbish?
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38535"></span>38535</td>
-<td class="instruction">CALL <a href="38664.html">AddMoney</a></td>
-<td class="comment-1" rowspan="1">Call <a href="38664.html">AddMoney</a>.</td>
+<td class="instruction">CALL <a href="38664.html">Add_Money</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38664.html">Add_Money</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38538"></span>38538</td>
 <td class="instruction">LD DE,61428</td>
-<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the player's score: <a href="61428.html">ActivePlayerScore</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the player's score: <a href="61428.html">ActivePlayer_Score</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38541"></span>38541</td>
 <td class="instruction">LD HL,39389</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the points earned: <a href="39364.html#39389">ActiveSubGamePointsEarned</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the points earned: <a href="39364.html#39389">ActiveSubGame_PointsEarned</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -364,8 +364,8 @@ Has Trashman collected any rubbish?
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38546"></span>38546</td>
-<td class="instruction">CALL <a href="38664.html">AddMoney</a></td>
-<td class="comment-1" rowspan="1">Call <a href="38664.html">AddMoney</a>.</td>
+<td class="instruction">CALL <a href="38664.html">Add_Money</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38664.html">Add_Money</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -398,8 +398,8 @@ Print the new score.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38558"></span>38558</td>
-<td class="instruction">CALL <a href="38674.html">PrintNumbers</a></td>
-<td class="comment-1" rowspan="1">Call <a href="38674.html">PrintNumbers</a>.</td>
+<td class="instruction">CALL <a href="38674.html">Print_Numbers</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38674.html">Print_Numbers</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -431,7 +431,7 @@ Everything has been collected, so this location is complete.
 <td class="asm-label"></td>
 <td class="address-1"><span id="38567"></span>38567</td>
 <td class="instruction">LD HL,61434</td>
-<td class="comment-1" rowspan="2">Set bit 0 ("Location Cleaned Up") of *<a href="61434.html">GameState_1</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 0 ("Location Cleaned Up") of *<a href="61434.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -502,13 +502,13 @@ Trashman bumped into someone, so pay the fine and print what they say.
 <td class="asm-label">Handler_PayFine</td>
 <td class="address-2"><span id="38591"></span>38591</td>
 <td class="instruction">LD DE,61431</td>
-<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the player's cash balance: <a href="61431.html">ActivePlayerCash_01</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the player's cash balance: <a href="61431.html">ActivePlayer_Cash</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38594"></span>38594</td>
 <td class="instruction">LD HL,39392</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the fine: <a href="39364.html#39392">ActiveSubGameFine</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the fine: <a href="39364.html#39392">ActiveSubGame_Fine</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -519,8 +519,8 @@ Trashman bumped into someone, so pay the fine and print what they say.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38599"></span>38599</td>
-<td class="instruction">CALL <a href="38654.html">SpendMoney</a></td>
-<td class="comment-1" rowspan="1">Call <a href="38654.html">SpendMoney</a>.</td>
+<td class="instruction">CALL <a href="38654.html">Spend_Money</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38654.html">Spend_Money</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -543,7 +543,7 @@ Trashman bumped into someone, so pay the fine and print what they say.
 <td class="asm-label"></td>
 <td class="address-1"><span id="38609"></span>38609</td>
 <td class="instruction">LD HL,(39383)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at what they say, using *<a href="39364.html#39383">ActiveSubGameGreeting</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at what they say, using *<a href="39364.html#39383">ActiveSubGame_Greeting</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -583,13 +583,13 @@ Print the new cash balance.
 <td class="asm-label"></td>
 <td class="address-1"><span id="38624"></span>38624</td>
 <td class="instruction">LD HL,61432</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the most significant byte of the cash balance: <a href="61431.html#61432">ActivePlayerCash_02</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the most significant byte of the cash balance: <a href="61431.html#61432">ActivePlayer_Cash_HighDigits</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38627"></span>38627</td>
-<td class="instruction">CALL <a href="38674.html">PrintNumbers</a></td>
-<td class="comment-1" rowspan="1">Call <a href="38674.html">PrintNumbers</a>.</td>
+<td class="instruction">CALL <a href="38674.html">Print_Numbers</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38674.html">Print_Numbers</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -627,7 +627,7 @@ The player has run out of money.
 <td class="asm-label">Handler_OutOfCash</td>
 <td class="address-2"><span id="38635"></span>38635</td>
 <td class="instruction">LD HL,0</td>
-<td class="comment-1" rowspan="2">Write 0000 to *<a href="61431.html">ActivePlayerCash_01</a>.</td>
+<td class="comment-1" rowspan="2">Write 0000 to *<a href="61431.html">ActivePlayer_Cash</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -644,7 +644,7 @@ The player has run out of money.
 <td class="asm-label"></td>
 <td class="address-1"><span id="38644"></span>38644</td>
 <td class="instruction">LD HL,61434</td>
-<td class="comment-1" rowspan="2">Set bit 4 ("Stranded") of *<a href="61434.html">GameState_1</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 4 ("Stranded") of *<a href="61434.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

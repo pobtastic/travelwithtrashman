@@ -99,7 +99,10 @@ Next: <a href="8A84.html">8A84</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="8003.html">GameInitialise</a>, <a href="8666.html">ChooseLocationOrTakeJob</a>, <a href="8749.html">Handler_LocationChoice</a>, <a href="883C.html">Handler_SubGame</a> and <a href="8A84.html">HighScoreTable</a>.
+Used by the routines at <a href="8003.html">Initialise_Game</a>, <a href="8666.html">Choose_LocationOrTakeJob</a>, <a href="8749.html">Handler_LocationChoice</a>, <a href="883C.html">Handler_SubGame</a> and <a href="8A84.html">Update_HighScoreTable</a>.
+</div>
+<div class="paragraph">
+Clears the parts of the screen which the menus use, leaving the rest of the map alone.
 </div>
 </div>
 </td>
@@ -119,7 +122,7 @@ Used by the routines at <a href="8003.html">GameInitialise</a>, <a href="8666.ht
 </td>
 </tr>
 <tr>
-<td class="asm-label">ClearMenuScreenAreas</td>
+<td class="asm-label">Clear_MenuScreenAreas</td>
 <td class="address-2"><span id="8a61"></span>8A61</td>
 <td class="instruction">LD HL,$5049</td>
 <td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the header line: 5049 (screen buffer).</td>
@@ -133,8 +136,8 @@ Used by the routines at <a href="8003.html">GameInitialise</a>, <a href="8666.ht
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a66"></span>8A66</td>
-<td class="instruction">CALL <a href="8A61.html#8a76">ClearScreenArea</a></td>
-<td class="comment-1" rowspan="1">Call <a href="8A61.html#8a76">ClearScreenArea</a>.</td>
+<td class="instruction">CALL <a href="8A61.html#8a76">Clear_ScreenArea</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8A61.html#8a76">Clear_ScreenArea</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -151,15 +154,15 @@ Used by the routines at <a href="8003.html">GameInitialise</a>, <a href="8666.ht
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a6e"></span>8A6E</td>
-<td class="instruction">CALL <a href="8A61.html#8a76">ClearScreenArea</a></td>
-<td class="comment-1" rowspan="1">Call <a href="8A61.html#8a76">ClearScreenArea</a>.</td>
+<td class="instruction">CALL <a href="8A61.html#8a76">Clear_ScreenArea</a></td>
+<td class="comment-1" rowspan="1">Call <a href="8A61.html#8a76">Clear_ScreenArea</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="8a71"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routines at <a href="83AA.html">GameMenu</a> and <a href="84D5.html">Select1Or2PlayerGame</a>.
+This entry point is used by the routines at <a href="83AA.html">Show_GameMenu</a> and <a href="84D5.html">Select_1Or2PlayerGame</a>.
 </div>
 <div class="paragraph">
 <table class="">
@@ -172,7 +175,7 @@ This entry point is used by the routines at <a href="83AA.html">GameMenu</a> and
 </td>
 </tr>
 <tr>
-<td class="asm-label">ClearBottomScreenArea</td>
+<td class="asm-label">Clear_BottomScreenArea</td>
 <td class="address-2"><span id="8a71"></span>8A71</td>
 <td class="instruction">LD HL,$5088</td>
 <td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the rest of the menu: 5088 (screen buffer).</td>
@@ -188,7 +191,7 @@ This entry point is used by the routines at <a href="83AA.html">GameMenu</a> and
 <span id="8a76"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routines at <a href="8600.html">Print_Header</a>, <a href="9134.html">CopyBufferToScreen</a>, <a href="9634.html">Handler_CashAndScore</a> and <a href="9754.html">Print_SubGameMessage</a>.
+This entry point is used by the routines at <a href="8600.html">Print_Header</a>, <a href="9134.html">Copy_BufferToScreen</a>, <a href="9634.html">Handler_CashAndScore</a> and <a href="9754.html">Print_SubGameMessage</a>.
 </div>
 <div class="paragraph">
 Clear <span class="register">C</span> characters, starting from the screen buffer address in <span class="register">HL</span>.
@@ -197,7 +200,7 @@ Clear <span class="register">C</span> characters, starting from the screen buffe
 </td>
 </tr>
 <tr>
-<td class="asm-label">ClearScreenArea</td>
+<td class="asm-label">Clear_ScreenArea</td>
 <td class="address-2"><span id="8a76"></span>8A76</td>
 <td class="instruction">LD B,$08</td>
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for 08 pixel lines.</td>
@@ -209,7 +212,17 @@ Clear <span class="register">C</span> characters, starting from the screen buffe
 <td class="comment-1" rowspan="1">Stash the screen buffer address on the stack.</td>
 </tr>
 <tr>
-<td class="asm-label">ClearScreenArea_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="8a79"></span>
+<div class="comments">
+<div class="paragraph">
+Every pixel line of the character is cleared.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Clear_ScreenArea_Loop</td>
 <td class="address-2"><span id="8a79"></span>8A79</td>
 <td class="instruction">LD (HL),$00</td>
 <td class="comment-1" rowspan="1">Clear this pixel line.</td>
@@ -223,8 +236,8 @@ Clear <span class="register">C</span> characters, starting from the screen buffe
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a7c"></span>8A7C</td>
-<td class="instruction">DJNZ <a href="8A61.html#8a79">ClearScreenArea_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease the pixel line counter by one and loop back to <a href="8A61.html#8a79">ClearScreenArea_Loop</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="8A61.html#8a79">Clear_ScreenArea_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pixel line counter by one and loop back to <a href="8A61.html#8a79">Clear_ScreenArea_Loop</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -242,12 +255,12 @@ Clear <span class="register">C</span> characters, starting from the screen buffe
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a80"></span>8A80</td>
 <td class="instruction">DEC C</td>
-<td class="comment-1" rowspan="2">Decrease the character counter by one and jump back to <a href="8A61.html#8a76">ClearScreenArea</a> until it is zero.</td>
+<td class="comment-1" rowspan="2">Decrease the character counter by one and jump back to <a href="8A61.html#8a76">Clear_ScreenArea</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8a81"></span>8A81</td>
-<td class="instruction">JR NZ,<a href="8A61.html#8a76">ClearScreenArea</a></td>
+<td class="instruction">JR NZ,<a href="8A61.html#8a76">Clear_ScreenArea</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>

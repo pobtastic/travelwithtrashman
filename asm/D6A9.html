@@ -105,7 +105,7 @@ Sets the priorities at the bottom of the playarea, so that the bathers are hidde
 </td>
 </tr>
 <tr>
-<td class="asm-label">Benares_Initialise</td>
+<td class="asm-label">Initialise_Benares</td>
 <td class="address-2"><span id="d6a9"></span>D6A9</td>
 <td class="instruction">LD HL,$6F06</td>
 <td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the last playarea row, column 01.</td>
@@ -133,7 +133,7 @@ Set the priorities for each column, working up from the last row.
 </td>
 </tr>
 <tr>
-<td class="asm-label">Benares_Initialise_Column</td>
+<td class="asm-label">Initialise_Benares_Column</td>
 <td class="address-2"><span id="d6b1"></span>D6B1</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash the column counter on the stack.</td>
@@ -157,7 +157,17 @@ Set the priorities for each column, working up from the last row.
 <td class="comment-1" rowspan="1">Stash the cell address on the stack.</td>
 </tr>
 <tr>
-<td class="asm-label">Benares_Initialise_Row</td>
+<td class="routine-comment" colspan="5">
+<span id="d6b7"></span>
+<div class="comments">
+<div class="paragraph">
+Work up the column, one cell at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_Benares_Row</td>
 <td class="address-2"><span id="d6b7"></span>D6B7</td>
 <td class="instruction">BIT 0,(HL)</td>
 <td class="comment-1" rowspan="1">Test if this cell is solid to Trashman.</td>
@@ -171,19 +181,19 @@ Set the priorities for each column, working up from the last row.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d6ba"></span>D6BA</td>
-<td class="instruction">JR NZ,<a href="D6A9.html#d6c1">Benares_Initialise_Write</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="D6A9.html#d6c1">Benares_Initialise_Write</a> if it's solid, to keep the same priority.</td>
+<td class="instruction">JR NZ,<a href="D6A9.html#d6c1">Initialise_Benares_Write</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="D6A9.html#d6c1">Initialise_Benares_Write</a> if it's solid, to keep the same priority.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d6bc"></span>D6BC</td>
 <td class="instruction">CP $02</td>
-<td class="comment-1" rowspan="2">Jump to <a href="D6A9.html#d6c1">Benares_Initialise_Write</a> if the priority is already 02.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="D6A9.html#d6c1">Initialise_Benares_Write</a> if the priority is already 02.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d6be"></span>D6BE</td>
-<td class="instruction">JR Z,<a href="D6A9.html#d6c1">Benares_Initialise_Write</a></td>
+<td class="instruction">JR Z,<a href="D6A9.html#d6c1">Initialise_Benares_Write</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -192,7 +202,17 @@ Set the priorities for each column, working up from the last row.
 <td class="comment-1" rowspan="1">Decrease the priority by one.</td>
 </tr>
 <tr>
-<td class="asm-label">Benares_Initialise_Write</td>
+<td class="routine-comment" colspan="5">
+<span id="d6c1"></span>
+<div class="comments">
+<div class="paragraph">
+Either the same priority as the cell below, or one lower.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Initialise_Benares_Write</td>
 <td class="address-2"><span id="d6c1"></span>D6C1</td>
 <td class="instruction">LD (HL),A</td>
 <td class="comment-1" rowspan="1">Write the priority to the cell.</td>
@@ -206,8 +226,8 @@ Set the priorities for each column, working up from the last row.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d6c3"></span>D6C3</td>
-<td class="instruction">DJNZ <a href="D6A9.html#d6b7">Benares_Initialise_Row</a></td>
-<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="D6A9.html#d6b7">Benares_Initialise_Row</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="D6A9.html#d6b7">Initialise_Benares_Row</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="D6A9.html#d6b7">Initialise_Benares_Row</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -235,8 +255,8 @@ Set the priorities for each column, working up from the last row.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="d6cb"></span>D6CB</td>
-<td class="instruction">DJNZ <a href="D6A9.html#d6b1">Benares_Initialise_Column</a></td>
-<td class="comment-1" rowspan="1">Decrease the column counter by one and loop back to <a href="D6A9.html#d6b1">Benares_Initialise_Column</a> until it is zero.</td>
+<td class="instruction">DJNZ <a href="D6A9.html#d6b1">Initialise_Benares_Column</a></td>
+<td class="comment-1" rowspan="1">Decrease the column counter by one and loop back to <a href="D6A9.html#d6b1">Initialise_Benares_Column</a> until it is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

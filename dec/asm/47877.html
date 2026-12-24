@@ -124,7 +124,7 @@ The waitresses put full mugs down on the tables, and the mugs are emptied at ran
 <td class="asm-label"></td>
 <td class="address-1"><span id="47884"></span>47884</td>
 <td class="instruction">LD HL,30440</td>
-<td class="comment-1" rowspan="2">Write 30440 to *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>, which is the entry before the first waitress.</td>
+<td class="comment-1" rowspan="2">Write <a href="24576.html#30440">30440</a> to *<a href="39364.html#39395">ActiveSubGame_ActiveCharacter</a>, which is the entry before the first waitress.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -338,8 +338,8 @@ Choose a random entry from the rubbish list.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="47942"></span>47942</td>
-<td class="instruction">JP <a href="39188.html">MarkCellForRedrawing</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="39188.html">MarkCellForRedrawing</a>.</td>
+<td class="instruction">JP <a href="39188.html">Mark_CellForRedrawing</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39188.html">Mark_CellForRedrawing</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -600,6 +600,16 @@ Change the graphics for a group of drinkers.
 <td class="comment-1" rowspan="1">Both the graphics and the sprite cells are 8 bytes long.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="48035"></span>
+<div class="comments">
+<div class="paragraph">
+Change the graphics of one drinker at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Munich_Drinkers_Draw_Loop</td>
 <td class="address-2"><span id="48035"></span>48035</td>
 <td class="instruction">PUSH HL</td>
@@ -610,6 +620,16 @@ Change the graphics for a group of drinkers.
 <td class="address-1"><span id="48036"></span>48036</td>
 <td class="instruction">LD C,3</td>
 <td class="comment-1" rowspan="1">Each drinker is three cells tall.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48038"></span>
+<div class="comments">
+<div class="paragraph">
+Work down the drinker, one cell at a time.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Munich_Drinkers_Draw_Cell</td>
@@ -714,6 +734,16 @@ Add the position of every cell to the redraw list.
 <td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the start of the redraw list: <a href="39408.html">RedrawList</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="48076"></span>
+<div class="comments">
+<div class="paragraph">
+The new graphics won't be seen until the cells are in the redraw list.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Munich_Drinkers_Redraw_Loop</td>
 <td class="address-2"><span id="48076"></span>48076</td>
 <td class="instruction">LD E,(IX+2)</td>
@@ -729,6 +759,16 @@ Add the position of every cell to the redraw list.
 <td class="address-1"><span id="48082"></span>48082</td>
 <td class="instruction">LD C,3</td>
 <td class="comment-1" rowspan="1">Each drinker is three cells tall.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48084"></span>
+<div class="comments">
+<div class="paragraph">
+Add each of the three cells to the list.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Munich_Drinkers_Redraw_Cell</td>
@@ -878,7 +918,7 @@ RED, using *<a href="39331.html#39338">Sprite_Attribute</a>.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="48118"></span>48118</td>
 <td class="instruction">LD HL,(39395)</td>
-<td class="comment-1" rowspan="4">Add 0056 to *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="4">Add 0056 to *<a href="39364.html#39395">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -909,14 +949,14 @@ RED, using *<a href="39331.html#39338">Sprite_Attribute</a>.</td>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="48133"></span>48133</td>
-<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="37945.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="48136"></span>48136</td>
 <td class="instruction">LD IX,(39395)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active waitress, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active waitress, using *<a href="39364.html#39395">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1150,14 +1190,14 @@ BLACK, using *<a href="39331.html#39338">Sprite_Attribute</a>.</td>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="48232"></span>48232</td>
-<td class="instruction">CALL <a href="39245.html">CharacterDropsRubbish</a></td>
-<td class="comment-1" rowspan="1">Call <a href="39245.html">CharacterDropsRubbish</a>.</td>
+<td class="instruction">CALL <a href="39245.html">Make_CharacterDropRubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="39245.html">Make_CharacterDropRubbish</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="48235"></span>48235</td>
 <td class="instruction">LD IX,(39395)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active waitress, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active waitress, using *<a href="39364.html#39395">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1360,7 +1400,7 @@ Turn to the left or to the right.
 <td class="asm-label"></td>
 <td class="address-1"><span id="48311"></span>48311</td>
 <td class="instruction">LD IX,(39395)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active waitress, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active waitress, using *<a href="39364.html#39395">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1415,8 +1455,18 @@ This waitress isn't in use, so bring her in from a random edge.
 <tr>
 <td class="asm-label">Munich_Waitress_Enter</td>
 <td class="address-2"><span id="48334"></span>48334</td>
-<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="37945.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">Prepare_ToMoveCharacter</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48337"></span>
+<div class="comments">
+<div class="paragraph">
+Keep trying until there is a free place to come in from.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Munich_Waitress_Enter_Loop</td>
@@ -1428,7 +1478,7 @@ This waitress isn't in use, so bring her in from a random edge.
 <td class="asm-label"></td>
 <td class="address-1"><span id="48340"></span>48340</td>
 <td class="instruction">LD IX,(39395)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active waitress, using *<a href="39364.html#39395">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active waitress, using *<a href="39364.html#39395">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1702,6 +1752,16 @@ Start from the left or the right, on a random row.
 <td class="asm-label"></td>
 <td class="address-1"><span id="48432"></span>48432</td>
 <td class="instruction">LD DE,30974</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="48435"></span>
+<div class="comments">
+<div class="paragraph">
+Move down the chosen edge to a random row.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Munich_Waitress_Enter_Row</td>

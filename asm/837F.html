@@ -101,6 +101,9 @@ Next: <a href="839F.html">839F</a>
 <div class="paragraph">
 Used by the routine at <a href="823B.html">Messaging_GenerateTicker</a>.
 </div>
+<div class="paragraph">
+Fills the rest of the ticker message with spaces so that it scrolls off the screen, then turns the ticker on.
+</div>
 </div>
 <table class="input">
 <tr class="asm-input-header">
@@ -118,21 +121,31 @@ Used by the routine at <a href="823B.html">Messaging_GenerateTicker</a>.
 </td>
 </tr>
 <tr>
-<td class="asm-label">AddSpacingFillTickerBuffer</td>
+<td class="asm-label">Add_SpacingToFillTickerBuffer</td>
 <td class="address-2"><span id="837f"></span>837F</td>
 <td class="instruction">EX DE,HL</td>
 <td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
 </tr>
 <tr>
-<td class="asm-label">AddSpacingFillTickerBuffer_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="8380"></span>
+<div class="comments">
+<div class="paragraph">
+Add one space at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Add_SpacingToFillTickerBuffer_Loop</td>
 <td class="address-2"><span id="8380"></span>8380</td>
 <td class="instruction">CP L</td>
-<td class="comment-1" rowspan="2">Jump to <a href="837F.html#8388">DoneFillingTickerBuffer</a> if the spaces have reached the final position.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="837F.html#8388">Add_SpacingToFillTickerBuffer_Done</a> if the spaces have reached the final position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8381"></span>8381</td>
-<td class="instruction">JR Z,<a href="837F.html#8388">DoneFillingTickerBuffer</a></td>
+<td class="instruction">JR Z,<a href="837F.html#8388">Add_SpacingToFillTickerBuffer_Done</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -149,8 +162,8 @@ Used by the routine at <a href="823B.html">Messaging_GenerateTicker</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8386"></span>8386</td>
-<td class="instruction">JR <a href="837F.html#8380">AddSpacingFillTickerBuffer_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="837F.html#8380">AddSpacingFillTickerBuffer_Loop</a>.</td>
+<td class="instruction">JR <a href="837F.html#8380">Add_SpacingToFillTickerBuffer_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="837F.html#8380">Add_SpacingToFillTickerBuffer_Loop</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -166,7 +179,7 @@ This entry point is for repeating a message which is already in the buffer.
 </td>
 </tr>
 <tr>
-<td class="asm-label">DoneFillingTickerBuffer</td>
+<td class="asm-label">Add_SpacingToFillTickerBuffer_Done</td>
 <td class="address-2"><span id="8388"></span>8388</td>
 <td class="instruction">LD HL,$7815</td>
 <td class="comment-1" rowspan="2">Write 01 to *<a href="7815.html">Ticker_SpeedCounter</a>.</td>
@@ -194,7 +207,7 @@ This entry point is for repeating a message which is already in the buffer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8393"></span>8393</td>
 <td class="instruction">LD HL,$781F</td>
-<td class="comment-1" rowspan="2">Write <a href="781F.html">Buffer_Ticker_Start</a> to *<a href="7813.html">TickerCharacter_Pointer</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="781F.html">Buffer_Ticker_Start</a> to *<a href="7813.html">Pointer_TickerCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -205,7 +218,7 @@ This entry point is for repeating a message which is already in the buffer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="8399"></span>8399</td>
 <td class="instruction">LD HL,$EFFB</td>
-<td class="comment-1" rowspan="2">Set bit 0 ("Ticker On/ Off") of *<a href="EFFB.html">GameState_2</a> to turn the ticker on.</td>
+<td class="comment-1" rowspan="2">Set bit 0 ("Ticker On/ Off") of *<a href="EFFB.html">GameState_Flags</a> to turn the ticker on.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

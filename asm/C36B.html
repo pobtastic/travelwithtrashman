@@ -98,6 +98,9 @@ Next: <a href="C450.html">C450</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Moves the dragon, then one of the characters.
+</div>
 </div>
 </td>
 </tr>
@@ -151,7 +154,7 @@ Move to the next character, going back to the start after the last one.
 <td class="asm-label"></td>
 <td class="address-1"><span id="c379"></span>C379</td>
 <td class="instruction">LD HL,($99E3)</td>
-<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the character 0038 bytes after *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the character 0038 bytes after *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -183,13 +186,23 @@ Move to the next character, going back to the start after the last one.
 <td class="asm-label"></td>
 <td class="address-1"><span id="c385"></span>C385</td>
 <td class="instruction">LD HL,$7690</td>
-<td class="comment-1" rowspan="1">Go back to the first character: 7690.</td>
+<td class="comment-1" rowspan="1">Go back to the first character: <a href="6000.html#7690">7690</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c388"></span>
+<div class="comments">
+<div class="paragraph">
+Make this the active character, then see what it's doing.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">HongKong_Character</td>
 <td class="address-2"><span id="c388"></span>C388</td>
 <td class="instruction">LD ($99E3),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -205,14 +218,14 @@ Move to the next character, going back to the start after the last one.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c38f"></span>C38F</td>
-<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="9439.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c392"></span>C392</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -321,6 +334,16 @@ Take the next direction from the table.
 <td class="address-1"><span id="c3bd"></span>C3BD</td>
 <td class="instruction">LD D,$08</td>
 <td class="comment-1" rowspan="1">Set a counter in <span class="register">D</span> for 08 attempts.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c3bf"></span>
+<div class="comments">
+<div class="paragraph">
+Try each direction in turn, until there is one which isn't blocked.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">HongKong_Character_Turn_Loop</td>
@@ -494,13 +517,13 @@ Drop some rubbish for one step in every sixteen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="c3f8"></span>C3F8</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="c3fc"></span>C3FC</td>
-<td class="instruction">JP <a href="994D.html">CharacterDropsRubbish</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="994D.html">CharacterDropsRubbish</a>.</td>
+<td class="instruction">JP <a href="994D.html">Make_CharacterDropRubbish</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="994D.html">Make_CharacterDropRubbish</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -515,8 +538,8 @@ This character isn't in use, so bring them in from the top.
 <tr>
 <td class="asm-label">HongKong_Character_Enter</td>
 <td class="address-2"><span id="c3ff"></span>C3FF</td>
-<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="9439.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -539,7 +562,7 @@ This character isn't in use, so bring them in from the top.
 <td class="asm-label"></td>
 <td class="address-1"><span id="c408"></span>C408</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -715,6 +738,16 @@ Test if someone is in the way.
 <td class="address-1"><span id="c44b"></span>C44B</td>
 <td class="instruction">LD ($7200),A</td>
 <td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="6000.html#7200">Trashman_State</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c44e"></span>
+<div class="comments">
+<div class="paragraph">
+The caller tests the result, so it has to be put back first.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">HongKong_CheckDirection_Return</td>

@@ -101,6 +101,9 @@ Next: <a href="92C5.html">92C5</a>
 <div class="paragraph">
 Used by the routine at <a href="9052.html">Initialise_SubGame</a>.
 </div>
+<div class="paragraph">
+Runs the current sub-game until it's finished.
+</div>
 </div>
 </td>
 </tr>
@@ -124,7 +127,7 @@ Keep the stack pointer, so that the sub-game can be left from anywhere.
 <td class="asm-label"></td>
 <td class="address-1"><span id="9274"></span>9274</td>
 <td class="instruction">LD A,($99E2)</td>
-<td class="comment-1" rowspan="3">Write *<a href="99C4.html#99e2">ActiveSubGameRubbishTotal</a> to *<a href="99A3.html#99ac">Rubbish_LeftToDrop</a> and *<a href="99A3.html#99ad">Rubbish_LeftToCollect</a>.</td>
+<td class="comment-1" rowspan="3">Write *<a href="99C4.html#99e2">ActiveSubGame_RubbishTotal</a> to *<a href="99A3.html#99ac">Rubbish_LeftToDrop</a> and *<a href="99A3.html#99ad">Rubbish_LeftToCollect</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -140,7 +143,7 @@ Keep the stack pointer, so that the sub-game can be left from anywhere.
 <td class="asm-label"></td>
 <td class="address-1"><span id="927d"></span>927D</td>
 <td class="instruction">LD A,($99EE)</td>
-<td class="comment-1" rowspan="2">Write *<a href="99C4.html#99ee">ActiveSubGameTrashmanAttribute</a> to *<a href="99A3.html#99aa">Sprite_Attribute</a>.</td>
+<td class="comment-1" rowspan="2">Write *<a href="99C4.html#99ee">ActiveSubGame_TrashmanAttribute</a> to *<a href="99A3.html#99aa">Sprite_Attribute</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -210,7 +213,7 @@ Draw Trashman at the starting position.
 <td class="asm-label"></td>
 <td class="address-1"><span id="929a"></span>929A</td>
 <td class="instruction">LD A,($99EF)</td>
-<td class="comment-1" rowspan="2">Write *<a href="99C4.html#99ef">ActiveSubGameTrashmanSpeed</a> to *<a href="6000.html#7207">Trashman_DelayCounter</a>.</td>
+<td class="comment-1" rowspan="2">Write *<a href="99C4.html#99ef">ActiveSubGame_TrashmanSpeed</a> to *<a href="6000.html#7207">Trashman_DelayCounter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -253,7 +256,7 @@ The main loop of every sub-game, which runs once each frame.
 <td class="asm-label"></td>
 <td class="address-1"><span id="92aa"></span>92AA</td>
 <td class="instruction">LD A,($99EF)</td>
-<td class="comment-1" rowspan="2">Write *<a href="99C4.html#99ef">ActiveSubGameTrashmanSpeed</a> to *<a href="6000.html#7207">Trashman_DelayCounter</a>.</td>
+<td class="comment-1" rowspan="2">Write *<a href="99C4.html#99ef">ActiveSubGame_TrashmanSpeed</a> to *<a href="6000.html#7207">Trashman_DelayCounter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

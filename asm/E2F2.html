@@ -166,6 +166,16 @@ Animates the two people who are pounding at the bottom left, by changing the mid
 <td class="comment-1" rowspan="1">Use the graphics for the second frame: <a href="E3D6.html#e3ee">E3EE</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="e309"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">HL</span> now points to the graphics for this frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Animate_Pounding_Draw</td>
 <td class="address-2"><span id="e309"></span>E309</td>
 <td class="instruction">LD B,$03</td>
@@ -182,6 +192,16 @@ Animates the two people who are pounding at the bottom left, by changing the mid
 <td class="address-1"><span id="e30e"></span>E30E</td>
 <td class="instruction">LD IX,$73D8</td>
 <td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the middle column of the sprite.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="e312"></span>
+<div class="comments">
+<div class="paragraph">
+Change one cell at a time.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Animate_Pounding_Loop</td>
@@ -230,8 +250,8 @@ Redraw all three cells.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e320"></span>E320</td>
-<td class="instruction">CALL <a href="9914.html">MarkCellForRedrawing</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9914.html">MarkCellForRedrawing</a>.</td>
+<td class="instruction">CALL <a href="9914.html">Mark_CellForRedrawing</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9914.html">Mark_CellForRedrawing</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -242,8 +262,8 @@ Redraw all three cells.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e326"></span>E326</td>
-<td class="instruction">CALL <a href="9914.html">MarkCellForRedrawing</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9914.html">MarkCellForRedrawing</a>.</td>
+<td class="instruction">CALL <a href="9914.html">Mark_CellForRedrawing</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9914.html">Mark_CellForRedrawing</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -254,8 +274,8 @@ Redraw all three cells.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="e32c"></span>E32C</td>
-<td class="instruction">JP <a href="9914.html">MarkCellForRedrawing</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9914.html">MarkCellForRedrawing</a>.</td>
+<td class="instruction">JP <a href="9914.html">Mark_CellForRedrawing</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9914.html">Mark_CellForRedrawing</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">

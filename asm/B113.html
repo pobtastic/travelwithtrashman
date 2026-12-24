@@ -98,6 +98,9 @@ Next: <a href="B28F.html">B28F</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Moves the characters, who walk to the wall, stay there for a while and then leave again.
+</div>
 </div>
 </td>
 </tr>
@@ -203,7 +206,7 @@ Move to the next character, going back to the start after the last one.
 <td class="asm-label">Jerusalem_Character_Next</td>
 <td class="address-2"><span id="b130"></span>B130</td>
 <td class="instruction">LD HL,($99E3)</td>
-<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the character 0038 bytes after *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="3">Point <span class="register">HL</span> at the character 0038 bytes after *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -238,10 +241,20 @@ Move to the next character, going back to the start after the last one.
 <td class="comment-1" rowspan="1">Go back to the first character: <a href="6000.html#7240">SubGame_Sprites</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="b13f"></span>
+<div class="comments">
+<div class="paragraph">
+Make this the active character, then see what it's doing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Jerusalem_Character_Select</td>
 <td class="address-2"><span id="b13f"></span>B13F</td>
 <td class="instruction">LD ($99E3),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -311,20 +324,20 @@ This character has finished at the wall, so start walking back down.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b158"></span>B158</td>
-<td class="instruction">CALL <a href="994D.html">CharacterDropsRubbish</a></td>
-<td class="comment-1" rowspan="1">Call <a href="994D.html">CharacterDropsRubbish</a>.</td>
+<td class="instruction">CALL <a href="994D.html">Make_CharacterDropRubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="994D.html">Make_CharacterDropRubbish</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b15b"></span>B15B</td>
 <td class="instruction">LD HL,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b15e"></span>B15E</td>
-<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="9439.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -352,7 +365,7 @@ This character has finished at the wall, so start walking back down.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b169"></span>B169</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -396,8 +409,8 @@ Bring in a new character, from a random edge of the playarea.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b178"></span>B178</td>
-<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="9439.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -442,7 +455,7 @@ Choose between the bottom edge and the two sides.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b187"></span>B187</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -564,6 +577,16 @@ Use the left or the right edge instead.
 <td class="address-1"><span id="b1ad"></span>B1AD</td>
 <td class="instruction">LD E,$00</td>
 <td class="comment-1" rowspan="1">Set the direction to right.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b1af"></span>
+<div class="comments">
+<div class="paragraph">
+The edge has been chosen, so now choose how far down to start.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Jerusalem_Character_SideRow</td>
@@ -689,14 +712,14 @@ This character is already in use.
 <tr>
 <td class="asm-label">Jerusalem_Character_Active</td>
 <td class="address-2"><span id="b1d3"></span>B1D3</td>
-<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="9439.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b1d6"></span>B1D6</td>
 <td class="instruction">LD IX,($99E3)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGameActiveCharacter</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active character, using *<a href="99C4.html#99e3">ActiveSubGame_ActiveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -926,8 +949,8 @@ If the character had no room to drop some rubbish earlier (see <a href="9762.htm
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b238"></span>B238</td>
-<td class="instruction">CALL <a href="994D.html">CharacterDropsRubbish</a></td>
-<td class="comment-1" rowspan="1">Call <a href="994D.html">CharacterDropsRubbish</a>.</td>
+<td class="instruction">CALL <a href="994D.html">Make_CharacterDropRubbish</a></td>
+<td class="comment-1" rowspan="1">Call <a href="994D.html">Make_CharacterDropRubbish</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

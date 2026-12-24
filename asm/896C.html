@@ -93,7 +93,7 @@ Next: <a href="899C.html">899C</a>
 </td>
 </tr>
 </table>
-<div class="description">896C: Calculate FlightPath</div>
+<div class="description">896C: Calculate Flight Path</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -101,20 +101,23 @@ Next: <a href="899C.html">899C</a>
 <div class="paragraph">
 Used by the routine at <a href="8749.html">Handler_LocationChoice</a>.
 </div>
+<div class="paragraph">
+Works out how far the flight is along each axis and which way to go, ready for <a href="899C.html">Handler_FlightPath</a>.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">CalculateFlightPath</td>
+<td class="asm-label">Calculate_FlightPath</td>
 <td class="address-2"><span id="896c"></span>896C</td>
 <td class="instruction">LD HL,($7805)</td>
-<td class="comment-1" rowspan="1">Load the current position into <span class="register">HL</span>, from *<a href="7805.html">CurrentLocationCoordinates</a>.</td>
+<td class="comment-1" rowspan="1">Load the current position into <span class="register">HL</span>, from *<a href="7805.html">CurrentLocation_Coordinates</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="896f"></span>896F</td>
 <td class="instruction">LD DE,($7807)</td>
-<td class="comment-1" rowspan="1">Load the destination into <span class="register">DE</span>, from *<a href="7807.html">DestinationLocationCoordinates</a>.</td>
+<td class="comment-1" rowspan="1">Load the destination into <span class="register">DE</span>, from *<a href="7807.html">DestinationLocation_Coordinates</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -146,8 +149,8 @@ Calculate the X distance and direction.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8977"></span>8977</td>
-<td class="instruction">JP P,<a href="896C.html#897e">StoreAbsolute_X_Difference</a></td>
-<td class="comment-1" rowspan="1">If the result is positive, skip negation and jump to <a href="896C.html#897e">StoreAbsolute_X_Difference</a>.</td>
+<td class="instruction">JP P,<a href="896C.html#897e">Store_Absolute_X_Difference</a></td>
+<td class="comment-1" rowspan="1">If the result is positive, skip negation and jump to <a href="896C.html#897e">Store_Absolute_X_Difference</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -162,7 +165,17 @@ Calculate the X distance and direction.
 <td class="comment-1" rowspan="1">Moving right (positive X direction).</td>
 </tr>
 <tr>
-<td class="asm-label">StoreAbsolute_X_Difference</td>
+<td class="routine-comment" colspan="5">
+<span id="897e"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> is now the X distance, whichever way the flight goes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Store_Absolute_X_Difference</td>
 <td class="address-2"><span id="897e"></span>897E</td>
 <td class="instruction">LD C,A</td>
 <td class="comment-1" rowspan="1">Store absolute X difference in <span class="register">C</span>.</td>
@@ -197,8 +210,8 @@ Calculate the Y distance and direction.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8983"></span>8983</td>
-<td class="instruction">JR NC,<a href="896C.html#8989">StoreAbsolute_Y_Difference</a></td>
-<td class="comment-1" rowspan="1">If result is non-negative, skip negation and jump to <a href="896C.html#8989">StoreAbsolute_Y_Difference</a>.</td>
+<td class="instruction">JR NC,<a href="896C.html#8989">Store_Absolute_Y_Difference</a></td>
+<td class="comment-1" rowspan="1">If result is non-negative, skip negation and jump to <a href="896C.html#8989">Store_Absolute_Y_Difference</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -213,7 +226,17 @@ Calculate the Y distance and direction.
 <td class="comment-1" rowspan="1">Moving down (positive Y direction).</td>
 </tr>
 <tr>
-<td class="asm-label">StoreAbsolute_Y_Difference</td>
+<td class="routine-comment" colspan="5">
+<span id="8989"></span>
+<div class="comments">
+<div class="paragraph">
+<span class="register">A</span> is now the Y distance, whichever way the flight goes.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Store_Absolute_Y_Difference</td>
 <td class="address-2"><span id="8989"></span>8989</td>
 <td class="instruction">LD B,A</td>
 <td class="comment-1" rowspan="1">Store absolute Y difference in <span class="register">B</span>.</td>
@@ -232,25 +255,25 @@ Store the calculated distances and directions.
 <td class="asm-label"></td>
 <td class="address-1"><span id="898a"></span>898A</td>
 <td class="instruction">LD ($7801),BC</td>
-<td class="comment-1" rowspan="1">Write <span class="register">BC</span> to *<a href="7801.html">Flightpath_Counters</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">BC</span> to *<a href="7801.html">FlightPath_Counters</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="898e"></span>898E</td>
 <td class="instruction">LD ($7809),BC</td>
-<td class="comment-1" rowspan="1">Write <span class="register">BC</span> to *<a href="7809.html">Flightpath_X_Distance</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">BC</span> to *<a href="7809.html">FlightPath_X_Distance</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8992"></span>8992</td>
 <td class="instruction">LD ($7803),DE</td>
-<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="7801.html#7803">Flightpath_Directions</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="7801.html#7803">FlightPath_Directions</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="8996"></span>8996</td>
 <td class="instruction">LD HL,$EFFB</td>
-<td class="comment-1" rowspan="2">Set bit 1 ("Flightpath In-Progress") of *<a href="EFFB.html">GameState_2</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 1 ("Flight Path In-Progress") of *<a href="EFFB.html">GameState_Flags</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

@@ -93,19 +93,22 @@ Next: <a href="32826.html">32826</a>
 </td>
 </tr>
 </table>
-<div class="description">32771: Game Loop</div>
+<div class="description">32771: Initialise Game</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="23698.html">GameEntryPoint</a>.
+Used by the routine at <a href="23698.html">Start_Game</a>.
+</div>
+<div class="paragraph">
+The start of the game. This shows the world map and the menu, then runs the main loop.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">GameInitialise</td>
+<td class="asm-label">Initialise_Game</td>
 <td class="address-2"><span id="32771"></span>32771</td>
 <td class="instruction">CALL <a href="33094.html">Print_WorldMap</a></td>
 <td class="comment-1" rowspan="1">Call <a href="33094.html">Print_WorldMap</a>.</td>
@@ -140,11 +143,14 @@ Used by the routine at <a href="23698.html">GameEntryPoint</a>.
 <div class="paragraph">
 This entry point is used by the routine at <a href="33084.html">Handler_DebounceSpace</a>.
 </div>
+<div class="paragraph">
+Pressing "SPACE" while the map is on the screen comes back here, so the stack has to be reset.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">RestartGame</td>
+<td class="asm-label">Restart_Game</td>
 <td class="address-2"><span id="32779"></span>32779</td>
 <td class="instruction">LD SP,(23627)</td>
 <td class="comment-1" rowspan="1">Set the stack pointer from *<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/asm/23627.html">VARS</a>.</td>
@@ -163,16 +169,16 @@ Show the menu, for choosing the controls.
 </td>
 </tr>
 <tr>
-<td class="asm-label">ShowMenu</td>
+<td class="asm-label">Show_Menu</td>
 <td class="address-2"><span id="32783"></span>32783</td>
-<td class="instruction">CALL <a href="35425.html">ClearMenuScreenAreas</a></td>
-<td class="comment-1" rowspan="1">Call <a href="35425.html">ClearMenuScreenAreas</a>.</td>
+<td class="instruction">CALL <a href="35425.html">Clear_MenuScreenAreas</a></td>
+<td class="comment-1" rowspan="1">Call <a href="35425.html">Clear_MenuScreenAreas</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="32786"></span>32786</td>
 <td class="instruction">LD HL,(36484)</td>
-<td class="comment-1" rowspan="2">Write *<a href="36482.html#36484">London_MapCoordinates</a> to *<a href="30725.html">CurrentLocationCoordinates</a>.</td>
+<td class="comment-1" rowspan="2">Write *<a href="36482.html#36484">London_MapCoordinates</a> to *<a href="30725.html">CurrentLocation_Coordinates</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -184,8 +190,8 @@ Show the menu, for choosing the controls.
 <td class="address-1"><span id="32792"></span>32792</td>
 <td class="instruction">LD A,0</td>
 <td class="comment-1" rowspan="3">Write 0 to: <ul class="">
-<li>*<a href="61434.html">GameState_1</a></li>
-<li>*<a href="61435.html">GameState_2</a></li>
+<li>*<a href="61434.html">GameState_Events</a></li>
+<li>*<a href="61435.html">GameState_Flags</a></li>
 </ul></td>
 </tr>
 <tr>
@@ -201,14 +207,14 @@ Show the menu, for choosing the controls.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="32800"></span>32800</td>
-<td class="instruction">CALL <a href="33706.html">GameMenu</a></td>
-<td class="comment-1" rowspan="1">Call <a href="33706.html">GameMenu</a>.</td>
+<td class="instruction">CALL <a href="33706.html">Show_GameMenu</a></td>
+<td class="comment-1" rowspan="1">Call <a href="33706.html">Show_GameMenu</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="32803"></span>32803</td>
-<td class="instruction">CALL <a href="34005.html">Select1Or2PlayerGame</a></td>
-<td class="comment-1" rowspan="1">Call <a href="34005.html">Select1Or2PlayerGame</a>.</td>
+<td class="instruction">CALL <a href="34005.html">Select_1Or2PlayerGame</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34005.html">Select_1Or2PlayerGame</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -224,7 +230,7 @@ Start a new game, using the same controls as before.
 </td>
 </tr>
 <tr>
-<td class="asm-label">NewGame</td>
+<td class="asm-label">Start_NewGame</td>
 <td class="address-2"><span id="32806"></span>32806</td>
 <td class="instruction">CALL <a href="33949.html">Initialise_NewGame</a></td>
 <td class="comment-1" rowspan="1">Call <a href="33949.html">Initialise_NewGame</a>.</td>
@@ -249,7 +255,7 @@ The main loop. Each time around is one turn for one player.
 </td>
 </tr>
 <tr>
-<td class="asm-label">GameLoop</td>
+<td class="asm-label">Game_Loop</td>
 <td class="address-2"><span id="32812"></span>32812</td>
 <td class="instruction">CALL <a href="34304.html">Print_Header</a></td>
 <td class="comment-1" rowspan="1">Call <a href="34304.html">Print_Header</a>.</td>
@@ -257,8 +263,8 @@ The main loop. Each time around is one turn for one player.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="32815"></span>32815</td>
-<td class="instruction">CALL <a href="34406.html">ChooseLocationOrTakeJob</a></td>
-<td class="comment-1" rowspan="1">Call <a href="34406.html">ChooseLocationOrTakeJob</a>.</td>
+<td class="instruction">CALL <a href="34406.html">Choose_LocationOrTakeJob</a></td>
+<td class="comment-1" rowspan="1">Call <a href="34406.html">Choose_LocationOrTakeJob</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -275,8 +281,8 @@ The main loop. Each time around is one turn for one player.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="32824"></span>32824</td>
-<td class="instruction">JR <a href="32771.html#32812">GameLoop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="32771.html#32812">GameLoop</a>.</td>
+<td class="instruction">JR <a href="32771.html#32812">Game_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="32771.html#32812">Game_Loop</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">

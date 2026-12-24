@@ -102,7 +102,7 @@ Next: <a href="C753.html">C753</a>
 Used by the routine at <a href="C21A.html">Handler_Dragon</a>.
 </div>
 <div class="paragraph">
-Moves a random part of the dragon's body left or right by one pixel. The table at 7639 holds how far each of the 40 pixel lines has been moved, so that the lines next to each other never get too far apart.
+Moves a random part of the dragon's body left or right by one pixel. The table at <a href="6000.html">7639</a> holds how far each of the 40 pixel lines has been moved, so that the lines next to each other never get too far apart.
 </div>
 </div>
 </td>
@@ -277,6 +277,16 @@ Move to the left, starting with the right column of graphics.
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="c6d5"></span>
+<div class="comments">
+<div class="paragraph">
+Move this line to the left, unless it's already at the edge.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Wriggle_Dragon_Left</td>
 <td class="address-2"><span id="c6d5"></span>C6D5</td>
 <td class="instruction">LD A,(IX+$00)</td>
@@ -355,6 +365,16 @@ Move to the left, starting with the right column of graphics.
 <td class="address-1"><span id="c6ec"></span>C6EC</td>
 <td class="instruction">POP HL</td>
 <td class="comment-1" rowspan="1">Restore the graphics pointer from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c6ed"></span>
+<div class="comments">
+<div class="paragraph">
+Move on, whether or not this line was moved.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Wriggle_Dragon_Left_Next</td>
@@ -498,6 +518,16 @@ Move to the right.
 <td class="comment-1" rowspan="1">Set <span class="register">DE</span> to 0058, the distance to the next column.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="c71a"></span>
+<div class="comments">
+<div class="paragraph">
+Move this line to the right, unless it's already at the edge.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Wriggle_Dragon_Right</td>
 <td class="address-2"><span id="c71a"></span>C71A</td>
 <td class="instruction">LD A,(IX+$00)</td>
@@ -576,6 +606,16 @@ Move to the right.
 <td class="address-1"><span id="c731"></span>C731</td>
 <td class="instruction">POP HL</td>
 <td class="comment-1" rowspan="1">Restore the graphics pointer from the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="c732"></span>
+<div class="comments">
+<div class="paragraph">
+Move on, whether or not this line was moved.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Wriggle_Dragon_Right_Next</td>

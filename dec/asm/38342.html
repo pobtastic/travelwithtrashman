@@ -154,6 +154,16 @@ Fills in the sprite cells for one frame of a sprite. The layout of a sprite cell
 <td class="comment-1" rowspan="1">Start from zero.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="38355"></span>
+<div class="comments">
+<div class="paragraph">
+Multiply the width by the height, by adding.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Build_Sprite_CountCells</td>
 <td class="address-2"><span id="38355"></span>38355</td>
 <td class="instruction">ADD A,C</td>
@@ -209,6 +219,16 @@ Fills in the sprite cells for one frame of a sprite. The layout of a sprite cell
 <td class="address-1"><span id="38375"></span>38375</td>
 <td class="instruction">LD IX,(39352)</td>
 <td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the sprite cells, using *<a href="39331.html#39352">SpriteCells_Pointer</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="38379"></span>
+<div class="comments">
+<div class="paragraph">
+Fill in one sprite cell at a time.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Build_Sprite_Loop</td>

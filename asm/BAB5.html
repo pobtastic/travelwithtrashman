@@ -98,6 +98,9 @@ Next: <a href="BB05.html">BB05</a>
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Sets up the Munich sub-game.
+</div>
 </div>
 </td>
 </tr>
@@ -136,6 +139,16 @@ Set bit 7 of the flags for some of the cells, using a bitmap. This does the same
 <td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the bitmap: <a href="BD4A.html">Munich_CellFlags</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="bac1"></span>
+<div class="comments">
+<div class="paragraph">
+Each byte of the bitmap covers eight cells.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Initialise_Munich_Byte</td>
 <td class="address-2"><span id="bac1"></span>BAC1</td>
 <td class="instruction">LD B,$08</td>
@@ -146,6 +159,16 @@ Set bit 7 of the flags for some of the cells, using a bitmap. This does the same
 <td class="address-1"><span id="bac3"></span>BAC3</td>
 <td class="instruction">LD A,(HL)</td>
 <td class="comment-1" rowspan="1">Fetch the next byte of the bitmap.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bac4"></span>
+<div class="comments">
+<div class="paragraph">
+Each bit is for one cell, going from left to right.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Initialise_Munich_Loop</td>
@@ -164,6 +187,16 @@ Set bit 7 of the flags for some of the cells, using a bitmap. This does the same
 <td class="address-1"><span id="bac7"></span>BAC7</td>
 <td class="instruction">SET 7,(IX+$00)</td>
 <td class="comment-1" rowspan="1">Set bit 7 of the cell's flags.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="bacb"></span>
+<div class="comments">
+<div class="paragraph">
+A cell which has a clear bit comes straight here, so its flags are left alone.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Initialise_Munich_Next</td>
@@ -231,7 +264,7 @@ Draw the scenery.
 <td class="asm-label"></td>
 <td class="address-1"><span id="badf"></span>BADF</td>
 <td class="instruction">LD DE,$0018</td>
-<td class="comment-1" rowspan="2">Write the length of each sprite (0018 bytes) to *<a href="926E.html">ScenerySpriteLength</a>.</td>
+<td class="comment-1" rowspan="2">Write the length of each sprite (0018 bytes) to *<a href="926E.html">ScenerySprite_Length</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -265,7 +298,7 @@ Draw the scenery.
 <td class="asm-label"></td>
 <td class="address-1"><span id="baf2"></span>BAF2</td>
 <td class="instruction">LD DE,$0030</td>
-<td class="comment-1" rowspan="2">Write the length of each sprite (0030 bytes) to *<a href="926E.html">ScenerySpriteLength</a>.</td>
+<td class="comment-1" rowspan="2">Write the length of each sprite (0030 bytes) to *<a href="926E.html">ScenerySprite_Length</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -283,8 +316,8 @@ Draw the scenery.
 <td class="address-1"><span id="bafc"></span>BAFC</td>
 <td class="instruction">LD A,$07</td>
 <td class="comment-1" rowspan="3">Write 07 to: <ul class="">
-<li>*6192</li>
-<li>*6198</li>
+<li>*<a href="6000.html">6192</a></li>
+<li>*<a href="6000.html">6198</a></li>
 </ul></td>
 </tr>
 <tr>

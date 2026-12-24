@@ -99,7 +99,7 @@ Next: <a href="98F2.html">98F2</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="B6A7.html">Handler_Madrid_FallingRubbish</a>, <a href="C7B6.html">Handler_Moscow</a>, <a href="D5AC.html">Handler_Samoa</a>, <a href="DE8B.html">NewOrleans_Initialise</a> and <a href="E194.html">Handler_Kanyu</a>.
+Used by the routines at <a href="B6A7.html">Handler_Madrid_FallingRubbish</a>, <a href="C7B6.html">Handler_Moscow</a>, <a href="D5AC.html">Handler_Samoa</a>, <a href="DE8B.html">Initialise_NewOrleans</a> and <a href="E194.html">Handler_Kanyu</a>.
 </div>
 <div class="paragraph">
 If all of the rubbish has already been dropped, this discards the return address and so returns from the calling routine too.
@@ -162,7 +162,7 @@ If all of the rubbish has already been dropped, this discards the return address
 <td class="asm-label"></td>
 <td class="address-1"><span id="98b9"></span>98B9</td>
 <td class="instruction">LD DE,($99EB)</td>
-<td class="comment-1" rowspan="2">Add it to *<a href="99C4.html#99eb">ActiveSubGameFallingRubbishArea</a> to choose a position.</td>
+<td class="comment-1" rowspan="2">Add it to *<a href="99C4.html#99eb">ActiveSubGame_FallingRubbishArea</a> to choose a position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -378,6 +378,16 @@ The rubbish must not land behind the scenery.
 <td class="asm-label"></td>
 <td class="address-1"><span id="98ef"></span>98EF</td>
 <td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="98f0"></span>
+<div class="comments">
+<div class="paragraph">
+Both ways of reaching here have one value left on the stack.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">Choose_WhereRubbishLands_Return</td>

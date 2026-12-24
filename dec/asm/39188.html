@@ -101,6 +101,9 @@ Next: <a href="39206.html">39206</a>
 <div class="paragraph">
 Used by the routines at <a href="38926.html">Handler_FallingRubbish</a>, <a href="46780.html">Handler_Bull</a>, <a href="47017.html">Handler_Madrid_Crowd</a>, <a href="47877.html">Handler_Munich</a>, <a href="52135.html">Handler_AliceSprings</a>, <a href="57748.html">Handler_Kanyu</a> and <a href="58098.html">Animate_Pounding</a>.
 </div>
+<div class="paragraph">
+Marks the topmost item in a cell as needing to be redrawn, and adds the cell to the redraw list.
+</div>
 </div>
 <table class="input">
 <tr class="asm-input-header">
@@ -114,7 +117,7 @@ Used by the routines at <a href="38926.html">Handler_FallingRubbish</a>, <a href
 </td>
 </tr>
 <tr>
-<td class="asm-label">MarkCellForRedrawing</td>
+<td class="asm-label">Mark_CellForRedrawing</td>
 <td class="address-2"><span id="39188"></span>39188</td>
 <td class="instruction">LD D,(HL)</td>
 <td class="comment-1" rowspan="4">Fetch the address of the topmost item in this cell.</td>

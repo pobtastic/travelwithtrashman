@@ -93,7 +93,7 @@ Next: <a href="5CA0.html">5CA0</a>
 </td>
 </tr>
 </table>
-<div class="description">5C92: Game Entry Point</div>
+<div class="description">5C92: Start Game</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -105,10 +105,10 @@ The loader runs from the last page of memory, so what belongs there is loaded at
 </td>
 </tr>
 <tr>
-<td class="asm-label">GameEntryPoint</td>
+<td class="asm-label">Start_Game</td>
 <td class="address-2"><span id="5c92"></span>5C92</td>
 <td class="instruction">LD HL,$5B00</td>
-<td class="comment-1" rowspan="4">Copy 0100 bytes from 5B00 to FF00.</td>
+<td class="comment-1" rowspan="4">Copy 0100 bytes from 5B00 to <a href="FB18.html#ff00">FF00</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -128,8 +128,8 @@ The loader runs from the last page of memory, so what belongs there is loaded at
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="5c9d"></span>5C9D</td>
-<td class="instruction">JP <a href="8003.html">GameInitialise</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="8003.html">GameInitialise</a>.</td>
+<td class="instruction">JP <a href="8003.html">Initialise_Game</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="8003.html">Initialise_Game</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">

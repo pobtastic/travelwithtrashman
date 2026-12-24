@@ -101,11 +101,14 @@ Next: <a href="90A2.html">90A2</a>
 <div class="paragraph">
 Used by the routine at <a href="9052.html">Initialise_SubGame</a>.
 </div>
+<div class="paragraph">
+Copies the data for the current location's sub-game to <a href="99C4.html">ActiveSubGame_Data</a>, where the rest of the routines expect to find it.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">CopySubGameData</td>
+<td class="asm-label">Copy_SubGameData</td>
 <td class="address-2"><span id="908b"></span>908B</td>
 <td class="instruction">LD IX,($EFF2)</td>
 <td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the active player's data, using *<a href="EFF2.html">Pointer_ActivePlayer</a>.</td>
@@ -146,7 +149,7 @@ Used by the routine at <a href="9052.html">Initialise_SubGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="9099"></span>9099</td>
 <td class="instruction">LD DE,$99C4</td>
-<td class="comment-1" rowspan="3">Copy 002F bytes from *<span class="register">HL</span> to *<a href="99C4.html">ActiveSubGameData</a>.</td>
+<td class="comment-1" rowspan="3">Copy 002F bytes from *<span class="register">HL</span> to *<a href="99C4.html">ActiveSubGame_Data</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

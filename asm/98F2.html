@@ -99,7 +99,10 @@ Next: <a href="9914.html">9914</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="B6A7.html">Handler_Madrid_FallingRubbish</a>, <a href="C7B6.html">Handler_Moscow</a>, <a href="D5AC.html">Handler_Samoa</a>, <a href="DE8B.html">NewOrleans_Initialise</a> and <a href="E194.html">Handler_Kanyu</a>.
+Used by the routines at <a href="B6A7.html">Handler_Madrid_FallingRubbish</a>, <a href="C7B6.html">Handler_Moscow</a>, <a href="D5AC.html">Handler_Samoa</a>, <a href="DE8B.html">Initialise_NewOrleans</a> and <a href="E194.html">Handler_Kanyu</a>.
+</div>
+<div class="paragraph">
+Sets up a new piece of falling rubbish, with a random delay before the next one.
 </div>
 </div>
 <table class="input">
@@ -121,7 +124,7 @@ Used by the routines at <a href="B6A7.html">Handler_Madrid_FallingRubbish</a>, <
 <td class="asm-label">Launch_FallingRubbish</td>
 <td class="address-2"><span id="98f2"></span>98F2</td>
 <td class="instruction">LD IX,($99E7)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish, using *<a href="99C4.html#99e7">ActiveSubGameFallingRubbish</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the falling rubbish, using *<a href="99C4.html#99e7">ActiveSubGame_FallingRubbish</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -150,7 +153,7 @@ Used by the routines at <a href="B6A7.html">Handler_Madrid_FallingRubbish</a>, <
 <td class="asm-label"></td>
 <td class="address-1"><span id="9902"></span>9902</td>
 <td class="instruction">LD HL,$99ED</td>
-<td class="comment-1" rowspan="2">Limit the random number using *<a href="99C4.html#99ed">ActiveSubGameFallingRubbishDelay</a>.</td>
+<td class="comment-1" rowspan="2">Limit the random number using *<a href="99C4.html#99ed">ActiveSubGame_FallingRubbishDelay</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -161,13 +164,13 @@ Used by the routines at <a href="B6A7.html">Handler_Madrid_FallingRubbish</a>, <
 <td class="asm-label"></td>
 <td class="address-1"><span id="9906"></span>9906</td>
 <td class="instruction">LD HL,($99E7)</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the falling rubbish, using *<a href="99C4.html#99e7">ActiveSubGameFallingRubbish</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the falling rubbish, using *<a href="99C4.html#99e7">ActiveSubGame_FallingRubbish</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9909"></span>9909</td>
-<td class="instruction">CALL <a href="9439.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="9439.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="9439.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="9439.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

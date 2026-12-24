@@ -101,14 +101,17 @@ Next: <a href="37261.html">37261</a>
 <div class="paragraph">
 Used by the routine at <a href="36946.html">Initialise_SubGame</a>.
 </div>
+<div class="paragraph">
+Colours everything around the playarea, and sets the border to match.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">PaintHeaderFooter</td>
+<td class="asm-label">Paint_HeaderAndFooter</td>
 <td class="address-2"><span id="37219"></span>37219</td>
 <td class="instruction">LD A,(39372)</td>
-<td class="comment-1" rowspan="1">Fetch the header and footer attribute from *<a href="39364.html#39372">ActiveSubGameHeaderAttribute</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the header and footer attribute from *<a href="39364.html#39372">ActiveSubGame_HeaderAttribute</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -148,7 +151,7 @@ Used by the routine at <a href="36946.html">Initialise_SubGame</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="37230"></span>37230</td>
 <td class="instruction">LD (39372),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="39364.html#39372">ActiveSubGameHeaderAttribute</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="39364.html#39372">ActiveSubGame_HeaderAttribute</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -165,8 +168,8 @@ Used by the routine at <a href="36946.html">Initialise_SubGame</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37237"></span>37237</td>
-<td class="instruction">CALL <a href="37261.html">Handler_PaintHeaderFooter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37261.html">Handler_PaintHeaderFooter</a>.</td>
+<td class="instruction">CALL <a href="37261.html">Handler_PaintHeaderAndFooter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37261.html">Handler_PaintHeaderAndFooter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -177,8 +180,8 @@ Used by the routine at <a href="36946.html">Initialise_SubGame</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37243"></span>37243</td>
-<td class="instruction">CALL <a href="37261.html">Handler_PaintHeaderFooter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37261.html">Handler_PaintHeaderFooter</a>.</td>
+<td class="instruction">CALL <a href="37261.html">Handler_PaintHeaderAndFooter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37261.html">Handler_PaintHeaderAndFooter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -199,7 +202,17 @@ Used by the routine at <a href="36946.html">Initialise_SubGame</a>.
 <td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the first playarea row: 22624 (attribute buffer).</td>
 </tr>
 <tr>
-<td class="asm-label">PaintRightHandSide_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="37254"></span>
+<div class="comments">
+<div class="paragraph">
+The header and footer are done, so only the edges of the playarea are left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Paint_PlayareaEdges_Loop</td>
 <td class="address-2"><span id="37254"></span>37254</td>
 <td class="instruction">LD (HL),A</td>
 <td class="comment-1" rowspan="1">Write the attribute to the leftmost column of this row.</td>
@@ -225,8 +238,8 @@ Used by the routine at <a href="36946.html">Initialise_SubGame</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37258"></span>37258</td>
-<td class="instruction">DJNZ <a href="37219.html#37254">PaintRightHandSide_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="37219.html#37254">PaintRightHandSide_Loop</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="37219.html#37254">Paint_PlayareaEdges_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="37219.html#37254">Paint_PlayareaEdges_Loop</a> until counter is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

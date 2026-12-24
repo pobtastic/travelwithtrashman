@@ -127,7 +127,7 @@ Moves the one character in Kanyu who follows Trashman. They stop and start at ra
 <td class="asm-label"></td>
 <td class="address-1"><span id="57951"></span>57951</td>
 <td class="instruction">LD IX,29920</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the character (29920).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the character (<a href="24576.html#29920">29920</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -150,7 +150,7 @@ Moves the one character in Kanyu who follows Trashman. They stop and start at ra
 <td class="asm-label"></td>
 <td class="address-1"><span id="57963"></span>57963</td>
 <td class="instruction">LD IX,29920</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the character (29920).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the character (<a href="24576.html#29920">29920</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -203,22 +203,32 @@ Are they moving?
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="57983"></span>
+<div class="comments">
+<div class="paragraph">
+They are moving, so get ready to take a step.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Kanyu_Character_Move</td>
 <td class="address-2"><span id="57983"></span>57983</td>
 <td class="instruction">LD HL,29920</td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the character (29920).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the character (<a href="24576.html#29920">29920</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57986"></span>57986</td>
-<td class="instruction">CALL <a href="37945.html">PrepareToMoveCharacter</a></td>
-<td class="comment-1" rowspan="1">Call <a href="37945.html">PrepareToMoveCharacter</a>.</td>
+<td class="instruction">CALL <a href="37945.html">Prepare_ToMoveCharacter</a></td>
+<td class="comment-1" rowspan="1">Call <a href="37945.html">Prepare_ToMoveCharacter</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="57989"></span>57989</td>
 <td class="instruction">LD IX,29920</td>
-<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the character (29920).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at the character (<a href="24576.html#29920">29920</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>

@@ -99,7 +99,10 @@ Next: <a href="34852.html">34852</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="32771.html">GameInitialise</a>.
+Used by the routine at <a href="32771.html">Initialise_Game</a>.
+</div>
+<div class="paragraph">
+Moves the arrow up and down the list of choices, then either pays for a flight or starts the job.
 </div>
 </div>
 </td>
@@ -108,7 +111,7 @@ Used by the routine at <a href="32771.html">GameInitialise</a>.
 <td class="asm-label">Handler_LocationChoice</td>
 <td class="address-2"><span id="34633"></span>34633</td>
 <td class="instruction">LD A,(30737)</td>
-<td class="comment-1" rowspan="1">Fetch the current line from *<a href="30737.html">TemporaryScreenLocation</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the current line from *<a href="30737.html">Temporary_ScreenLocation</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -126,7 +129,7 @@ Used by the routine at <a href="32771.html">GameInitialise</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34639"></span>34639</td>
 <td class="instruction">LD A,136</td>
-<td class="comment-1" rowspan="2">Initialise *<a href="30737.html">TemporaryScreenLocation</a> with 136 (the first choice).</td>
+<td class="comment-1" rowspan="2">Initialise *<a href="30737.html">Temporary_ScreenLocation</a> with 136 (the first choice).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -148,8 +151,8 @@ Used by the routine at <a href="32771.html">GameInitialise</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34648"></span>34648</td>
-<td class="instruction">CALL <a href="33913.html">WaitForKeyRelease</a></td>
-<td class="comment-1" rowspan="1">Call <a href="33913.html">WaitForKeyRelease</a>.</td>
+<td class="instruction">CALL <a href="33913.html">Wait_ForKeyRelease</a></td>
+<td class="comment-1" rowspan="1">Call <a href="33913.html">Wait_ForKeyRelease</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -165,12 +168,12 @@ Loop round until player input is detected.
 <td class="asm-label">Handler_LocationChoice_InputLoop</td>
 <td class="address-2"><span id="34651"></span>34651</td>
 <td class="instruction">LD B,10</td>
-<td class="comment-1" rowspan="2">Call <a href="32853.html">WaitWhileUpdatingMap</a> with a count of 10.</td>
+<td class="comment-1" rowspan="2">Call <a href="32853.html">Wait_WhileUpdatingMap</a> with a count of 10.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34653"></span>34653</td>
-<td class="instruction">CALL <a href="32853.html">WaitWhileUpdatingMap</a></td>
+<td class="instruction">CALL <a href="32853.html">Wait_WhileUpdatingMap</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -182,7 +185,7 @@ Loop round until player input is detected.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34659"></span>34659</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="3">Jump to <a href="34633.html#34808">ProcessLocationChoiceInput_Up</a> if "up" was pressed.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="34633.html#34808">Process_LocationChoiceInput_Up</a> if "up" was pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -192,18 +195,18 @@ Loop round until player input is detected.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34662"></span>34662</td>
-<td class="instruction">JP Z,<a href="34633.html#34808">ProcessLocationChoiceInput_Up</a></td>
+<td class="instruction">JP Z,<a href="34633.html#34808">Process_LocationChoiceInput_Up</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34665"></span>34665</td>
 <td class="instruction">CP 8</td>
-<td class="comment-1" rowspan="2">Jump to <a href="34633.html#34831">ProcessLocationChoiceInput_Down</a> if "down" was pressed.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="34633.html#34831">Process_LocationChoiceInput_Down</a> if "down" was pressed.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34667"></span>34667</td>
-<td class="instruction">JP Z,<a href="34633.html#34831">ProcessLocationChoiceInput_Down</a></td>
+<td class="instruction">JP Z,<a href="34633.html#34831">Process_LocationChoiceInput_Down</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -253,7 +256,7 @@ Process the player pressing "fire".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34687"></span>34687</td>
 <td class="instruction">LD A,(30737)</td>
-<td class="comment-1" rowspan="2">Set the selected position from *<a href="30737.html">TemporaryScreenLocation</a> in <span class="register">E</span>.</td>
+<td class="comment-1" rowspan="2">Set the selected position from *<a href="30737.html">Temporary_ScreenLocation</a> in <span class="register">E</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -267,7 +270,17 @@ Process the player pressing "fire".
 <td class="comment-1" rowspan="1">Set the position of the top destination in <span class="register">A</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">CalculateSelectedDestination_Loop</td>
+<td class="routine-comment" colspan="5">
+<span id="34693"></span>
+<div class="comments">
+<div class="paragraph">
+Count down the list, one line at a time, until it reaches the arrow.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Calculate_SelectedDestination_Loop</td>
 <td class="address-2"><span id="34693"></span>34693</td>
 <td class="instruction">ADD HL,BC</td>
 <td class="comment-1" rowspan="1">Move <span class="register">HL</span> to the next destination.</td>
@@ -276,12 +289,12 @@ Process the player pressing "fire".
 <td class="asm-label"></td>
 <td class="address-1"><span id="34694"></span>34694</td>
 <td class="instruction">CP E</td>
-<td class="comment-1" rowspan="2">Jump to <a href="34633.html#34701">FoundSelectedDestination</a> if this is the selected position.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="34633.html#34701">Calculate_SelectedDestination_Found</a> if this is the selected position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34695"></span>34695</td>
-<td class="instruction">JR Z,<a href="34633.html#34701">FoundSelectedDestination</a></td>
+<td class="instruction">JR Z,<a href="34633.html#34701">Calculate_SelectedDestination_Found</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -292,8 +305,8 @@ Process the player pressing "fire".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34699"></span>34699</td>
-<td class="instruction">JR <a href="34633.html#34693">CalculateSelectedDestination_Loop</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="34633.html#34693">CalculateSelectedDestination_Loop</a>.</td>
+<td class="instruction">JR <a href="34633.html#34693">Calculate_SelectedDestination_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34633.html#34693">Calculate_SelectedDestination_Loop</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -306,7 +319,7 @@ Destination has been found.
 </td>
 </tr>
 <tr>
-<td class="asm-label">FoundSelectedDestination</td>
+<td class="asm-label">Calculate_SelectedDestination_Found</td>
 <td class="address-2"><span id="34701"></span>34701</td>
 <td class="instruction">LD C,(HL)</td>
 <td class="comment-1" rowspan="1">Fetch the low byte of the destination.</td>
@@ -383,7 +396,7 @@ Destination has been found.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34721"></span>34721</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="3">Jump to <a href="34633.html#34783">NotEnoughMoneyToFly</a> if the player's cash balance is lower than the cost of this trip.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="34633.html#34783">Print_NotEnoughMoneyToFly</a> if the player's cash balance is lower than the cost of this trip.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -393,7 +406,7 @@ Destination has been found.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34724"></span>34724</td>
-<td class="instruction">JR C,<a href="34633.html#34783">NotEnoughMoneyToFly</a></td>
+<td class="instruction">JR C,<a href="34633.html#34783">Print_NotEnoughMoneyToFly</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -447,7 +460,7 @@ The player can afford the trip, so continue.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34739"></span>34739</td>
 <td class="instruction">LD (30727),BC</td>
-<td class="comment-1" rowspan="1">Write the map co-ordinates to *<a href="30727.html">DestinationLocationCoordinates</a>.</td>
+<td class="comment-1" rowspan="1">Write the map co-ordinates to *<a href="30727.html">DestinationLocation_Coordinates</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -490,12 +503,12 @@ Spent the money on the air fare.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34752"></span>34752</td>
 <td class="instruction">LD B,2</td>
-<td class="comment-1" rowspan="2">Call <a href="38654.html">SpendMoney</a> with 2 bytes to process.</td>
+<td class="comment-1" rowspan="2">Call <a href="38654.html">Spend_Money</a> with 2 bytes to process.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34754"></span>34754</td>
-<td class="instruction">CALL <a href="38654.html">SpendMoney</a></td>
+<td class="instruction">CALL <a href="38654.html">Spend_Money</a></td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -511,7 +524,7 @@ Print the updated cash balance to the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34757"></span>34757</td>
 <td class="instruction">DEC DE</td>
-<td class="comment-1" rowspan="2">Move the cash balance pointer back to the most significant byte, as <a href="38654.html">SpendMoney</a> left it after the end, and store it in <span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Move the cash balance pointer back to the most significant byte, as <a href="38654.html">Spend_Money</a> left it after the end, and store it in <span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -533,8 +546,8 @@ Print the updated cash balance to the screen.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34765"></span>34765</td>
-<td class="instruction">CALL <a href="38674.html">PrintNumbers</a></td>
-<td class="comment-1" rowspan="1">Call <a href="38674.html">PrintNumbers</a>.</td>
+<td class="instruction">CALL <a href="38674.html">Print_Numbers</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38674.html">Print_Numbers</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -546,7 +559,7 @@ Print the updated cash balance to the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="34769"></span>34769</td>
 <td class="instruction">LD HL,61434</td>
-<td class="comment-1" rowspan="2">Set bit 7 ("Flying To New Destination") of *<a href="61434.html">GameState_1</a>.</td>
+<td class="comment-1" rowspan="2">Set bit 7 ("Flying To New Destination") of *<a href="61434.html">GameState_Events</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -562,14 +575,14 @@ Print the updated cash balance to the screen.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34777"></span>34777</td>
-<td class="instruction">CALL <a href="35425.html">ClearMenuScreenAreas</a></td>
-<td class="comment-1" rowspan="1">Call <a href="35425.html">ClearMenuScreenAreas</a>.</td>
+<td class="instruction">CALL <a href="35425.html">Clear_MenuScreenAreas</a></td>
+<td class="comment-1" rowspan="1">Call <a href="35425.html">Clear_MenuScreenAreas</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34780"></span>34780</td>
-<td class="instruction">JP <a href="35180.html">CalculateFlightPath</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="35180.html">CalculateFlightPath</a>.</td>
+<td class="instruction">JP <a href="35180.html">Calculate_FlightPath</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="35180.html">Calculate_FlightPath</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -582,7 +595,7 @@ Prints "No DiscountsAllowed".
 </td>
 </tr>
 <tr>
-<td class="asm-label">NotEnoughMoneyToFly</td>
+<td class="asm-label">Print_NotEnoughMoneyToFly</td>
 <td class="address-2"><span id="34783"></span>34783</td>
 <td class="instruction">POP DE</td>
 <td class="comment-1" rowspan="1">Discard the pointer to the cost.</td>
@@ -676,7 +689,7 @@ Process the player pressing "up".
 </td>
 </tr>
 <tr>
-<td class="asm-label">ProcessLocationChoiceInput_Up</td>
+<td class="asm-label">Process_LocationChoiceInput_Up</td>
 <td class="address-2"><span id="34808"></span>34808</td>
 <td class="instruction">CALL <a href="34852.html">Erase_ArrowSymbol</a></td>
 <td class="comment-1" rowspan="1">Call <a href="34852.html">Erase_ArrowSymbol</a>.</td>
@@ -720,10 +733,10 @@ Show the arrow beside the new choice.
 </td>
 </tr>
 <tr>
-<td class="asm-label">UpdateDestinationChoice</td>
+<td class="asm-label">Update_DestinationChoice</td>
 <td class="address-2"><span id="34821"></span>34821</td>
 <td class="instruction">LD (30737),A</td>
-<td class="comment-1" rowspan="1">Write the new position to *<a href="30737.html">TemporaryScreenLocation</a>.</td>
+<td class="comment-1" rowspan="1">Write the new position to *<a href="30737.html">Temporary_ScreenLocation</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -754,7 +767,7 @@ Process the player pressing "down".
 </td>
 </tr>
 <tr>
-<td class="asm-label">ProcessLocationChoiceInput_Down</td>
+<td class="asm-label">Process_LocationChoiceInput_Down</td>
 <td class="address-2"><span id="34831"></span>34831</td>
 <td class="instruction">CALL <a href="34852.html">Erase_ArrowSymbol</a></td>
 <td class="comment-1" rowspan="1">Call <a href="34852.html">Erase_ArrowSymbol</a>.</td>
@@ -790,8 +803,8 @@ Process the player pressing "down".
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34843"></span>34843</td>
-<td class="instruction">JR <a href="34633.html#34821">UpdateDestinationChoice</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="34633.html#34821">UpdateDestinationChoice</a>.</td>
+<td class="instruction">JR <a href="34633.html#34821">Update_DestinationChoice</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34633.html#34821">Update_DestinationChoice</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -812,8 +825,8 @@ Set the cursor position back to the initial "top" choice.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34847"></span>34847</td>
-<td class="instruction">JR <a href="34633.html#34821">UpdateDestinationChoice</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="34633.html#34821">UpdateDestinationChoice</a>.</td>
+<td class="instruction">JR <a href="34633.html#34821">Update_DestinationChoice</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34633.html#34821">Update_DestinationChoice</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -834,8 +847,8 @@ Already at the top choice, so wrap around to the bottom one.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="34850"></span>34850</td>
-<td class="instruction">JR <a href="34633.html#34821">UpdateDestinationChoice</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="34633.html#34821">UpdateDestinationChoice</a>.</td>
+<td class="instruction">JR <a href="34633.html#34821">Update_DestinationChoice</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="34633.html#34821">Update_DestinationChoice</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
