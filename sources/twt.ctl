@@ -1772,7 +1772,7 @@ N $89F1 Update position and check if destination reached.
   $89F4,$04 Write the updated counters to *#R$7801.
   $89F8,$07 Compare current position with destination.
   $89FF,$02 Jump to #R$899C until destination is reached.
-  $8A01,$05 Reset bit 1 ("Flight Path Complete") of *#R$EFFB.
+  $8A01,$05 Reset bit 1 ("Flight Path In-Progress") of *#R$EFFB.
   $8A06,$01 Return.
 
 c $8A07 Toggle Map Point
@@ -3381,8 +3381,8 @@ N $9613 Check the leftmost and the rightmost columns.
 
 c $9619 Get Random Number
 @ $9619 label=Get_RandomNumber
-D $9619 Rotates the #N$10-bit value at #R$99A5 left by one bit. The new bit 0 is
-. bit 8 exclusive-ORed with bit 4.
+D $9619 Shifts the lowest nine bits of the value at #R$99A5 left by one bit. The
+. new bit 0 is bit 8 exclusive-ORed with bit 4.
 R $9619 O:A Random number
 R $9619 O:IX Pointer to #R$99A5
   $9619,$04 Point #REGix at the random number: #R$99A5.
@@ -3391,7 +3391,7 @@ R $9619 O:IX Pointer to #R$99A5
   $9627,$01 Invert the carry flag.
 N $9628 The carry flag is now the new bit for the end of the seed.
 @ $9628 label=Get_RandomNumber_Rotate
-  $9628,$08 Rotate the seed left, with the carry flag becoming bit 0.
+  $9628,$08 Shift the lowest nine bits left, with the carry flag becoming bit 0.
   $9630,$03 Fetch the low byte of the seed.
   $9633,$01 Return.
 
@@ -6449,7 +6449,7 @@ N $CA68 Draw two shearers for each of the pens.
   $CA6D,$02 Set a counter in #REGb for the four pens.
   $CA6F,$03 Set the position of the first shearer.
   $CA72,$04 Point #REGix at the first shearer (#R$75C0(#N$75C0)).
-N $CA76 Set up one shearer for each pen.
+N $CA76 Set up two shearers for each pen.
 @ $CA76 label=Initialise_AliceSprings_Shearers
   $CA76,$01 Stash the pen counter on the stack.
   $CA77,$03 Call #R$CAA1.
