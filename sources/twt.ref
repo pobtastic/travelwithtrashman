@@ -17,7 +17,7 @@ HtmlWriterClass=:twt.TravelWithTrashmanHtmlWriter
 [Game]
 Game=Travel With Trashman
 Logo=#LOGO0,0(logo)
-Release=Travel With Trashman RAM disassembly (work in progress) 20261223
+Release=Travel With Trashman RAM disassembly 20261227
 Copyright=&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.
 Repository=https://github.com/pobtastic/travelwithtrashman/
 Canonical=https://skoolkit.arcadegeek.co.uk/twt/
@@ -70,64 +70,10 @@ Locations
 Sounds
 
 [PageHeaders]
-GameIndex=The complete<>RAM disassembly (work in progress)
+GameIndex=The complete<>RAM disassembly
 
 [Expand]
 ; Header logo. publish.ref calls #LOGO1,1(logo-hex) and #LOGO0,1(logo-dec).
 #DEF(#LOGO(dark,trans)(fname)
   #SCR$01,$00,$01,$0D,$07,$4000,$5800({ImagePath}/$fname)
 )
-
-#DEF(#COLOUR(id)
-  #LET(ink=$id&$07)#IF({ink}>=$00)(INK:
-    #MAP({ink})(
-      UNKNOWN,
-      0:BLACK,
-      1:BLUE,
-      2:RED,
-      3:MAGENTA,
-      4:GREEN,
-      5:CYAN,
-      6:YELLOW,
-      7:WHITE)),
-  #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:
-    #MAP({paper})(
-      UNKNOWN,
-      0:BLACK,
-      1:BLUE,
-      2:RED,
-      3:MAGENTA,
-      4:GREEN,
-      5:CYAN,
-      6:YELLOW,
-      7:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( FLASH: ON))
-
-#DEF(#INK(id)
-  #LET(bright=$id&$40)
-  #LET(flash=$id&$80)
-  #LET(ink=$id&$07)#IF({ink}>=$00)(
-    #MAP({ink})(
-      UNKNOWN,
-      0:BLACK,
-      1:BLUE,
-      2:RED,
-      3:MAGENTA,
-      4:GREEN,
-      5:CYAN,
-      6:YELLOW,
-      7:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
-
-#DEF(#LOCATION(addr,scale=$02)
-  #POKES($8C30,$addr&$FF);($8C31,($addr>>$08)&$FF);($EFF2,$28);($EFF3,$8C)
-  #POKES($8C35,$50);($8C36,$02)
-  #SIM(start=$8600,stop=$8665)#SIM(start=$9052,stop=$9088)
-  #SCR$scale)
-
-#DEF(#MONEY
-  #LET(amount=(#PEEK(#PC+$01)*$0100)+#PEEK(#PC))#FORMAT$00(£{amount:X}))
-
-#DEF(#STATE(id)
-  #MAP($id)(
-  UNKNOWN,
-  0:Not visited,
-  3:Completed))

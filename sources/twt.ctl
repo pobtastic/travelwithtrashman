@@ -1,13 +1,18 @@
 ; Copyright New Generation Software 1984, 2026 ArcadeGeek LTD.
-; NOTE: Disassembly is Work-In-Progress.
 ; Label naming is loosely based on Action_ActionName_SubAction e.g. Print_HighScore_Loop.
 
 > $4000 @rom
 > $4000 @start
 > $4000 @expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
 > $4000 @expand=#DEF(#POKE()(anchor,text) #LINK(Pokes#$anchor)($text))
+> $4000 @expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
+> $4000 @expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
+> $4000 @expand=#DEF(#LOCATION(addr,scale=$02)#POKES($8C30,$addr&$FF);($8C31,($addr>>$08)&$FF);($EFF2,$28);($EFF3,$8C)#POKES($8C35,$50);($8C36,$02)#SIM(start=$8600,stop=$8665)#SIM(start=$9052,stop=$9088)#SCR$scale)
+> $4000 @expand=#DEF(#MONEY #LET(amount=(#PEEK(#PC+$01)*$0100)+#PEEK(#PC))#FORMAT$00(£{amount:X}))
+> $4000 @expand=#DEF(#STATE(id)#MAP($id)(UNKNOWN,0:Not visited,3:Completed))
 > $4000 @set-handle-unsupported-macros=1
 b $4000 Loading Screen
+@ $4000 org=$4000
 @ $4000 label=Loading
 D $4000 The screen shown while the game loads, and the memory which follows it.
 N $4000 #UDGTABLE
@@ -456,15 +461,15 @@ N $8124 This works like the tone above, but the delay is random each time.
   $8138,$02 Send it to the speaker (and the border).
   $813A,$02 Jump to #R$8124.
 
-c $813C Handler: Debounce Space
-@ $813C label=Handler_DebounceSpace
+c $813C Test Return To Menu
+@ $813C label=Test_ReturnToMenu
 D $813C Goes back to the menu if "SPACE" is pressed. This is checked once every
 . frame while the map is on the screen.
   $813C,$04 Read from the keyboard;
 . #TABLE(default,centre,centre,centre,centre,centre,centre)
 . { =h,r2 Port Number | =h,c5 Bit }
 . { =h 0 | =h 1 | =h 2 | =h 3 | =h 4 }
-. { #N$7F | SPACE | FULL-STOP | M | N | B }
+. { #N$7F | SPACE | SYMBOL SHIFT | M | N | B }
 . TABLE#
   $8140,$03 Return if "SPACE" is not being pressed.
   $8143,$03 Jump to #R$800B.
@@ -930,7 +935,7 @@ N $8424 Prints "#STR($8B88)".
   $8424,$03 Point #REGhl at the message: #R$8B88.
   $8427,$03 Point #REGde at where to print it: #N$50A7 (screen buffer).
   $842A,$03 Call #R$8A3D.
-N $842D Cycle through each key/ key messaging to collect the user input.
+N $842D Cycle through each key/ key messaging to collect the player's input.
 N $842D Using #FOREACH($8B96,$8B9F,$8BA8,$8BB1,$8BBA)||n|"#STR(n,$01)"|, | and
 . || strings.
   $842D,$03 Point #REGhl at the first message: #R$8B96.
@@ -962,7 +967,7 @@ N $844B Check each of the eight half-rows of the keyboard.
 . { #N$EF | 0 | 9 | 8 | 7 | 6 }
 . { #N$DF | P | O | I | U | Y }
 . { #N$BF | ENTER | L | K | J | H }
-. { #N$7F | SPACE | FULL-STOP | M | N | B }
+. { #N$7F | SPACE | SYMBOL SHIFT | M | N | B }
 . TABLE#
   $844D,$02,b$01 Set bits 5-7 (to fill in the extra bits).
   $844F,$04 Jump to #R$8459 if any of the keys have been pressed.
@@ -1018,7 +1023,7 @@ N $8491 Check each of the eight half-rows of the keyboard.
 . { #N$EF | 0 | 9 | 8 | 7 | 6 }
 . { #N$DF | P | O | I | U | Y }
 . { #N$BF | ENTER | L | K | J | H }
-. { #N$7F | SPACE | FULL-STOP | M | N | B }
+. { #N$7F | SPACE | SYMBOL SHIFT | M | N | B }
 . TABLE#
   $8493,$02,b$01 Keep only bits 0-4.
   $8495,$03 Return if any key in this half-row is being pressed
@@ -1672,8 +1677,8 @@ N $893D Prints "#STR($8E45)".
   $8949,$03 Jump to #R$800F if "Yes" was selected.
   $894C,$03 Jump to #R$8026.
 
-c $894F Check Afford To Fly
-@ $894F label=Check_AffordToFly
+c $894F Check Flight Affordability
+@ $894F label=Check_FlightAffordability
 D $894F Tests if the player has enough cash for the first destination in the
 . list for their current location.
 R $894F IX The active player; either #R$8C28 or #R$8C38
@@ -3484,12 +3489,12 @@ R $96FE B Number of bytes
 R $96FE DE Pointer to the player's cash
 R $96FE HL Pointer to cost to deduct
 R $96FE O:F Carry flag set if there wasn't enough cash
-N $96FE See #POKE(dont_spend_money,Don't Spend Money) and
-. #POKE(dont_spend_money_alt,Don't Spend Money (alt)).
   $96FE,$01 Clear the carry flag ready for the subtraction.
 N $96FF Subtract two digits at a time, starting with the lowest.
 @ $96FF label=Spend_Money_Loop
   $96FF,$01 Fetch the next two digits of the player's cash.
+N $9700 See #POKE(dont_spend_money,Don't Spend Money) and
+. #POKE(dont_spend_money_alt,Don't Spend Money (alt)).
   $9700,$01 Subtract the two digits of the cost (with the carry flag).
   $9701,$01 Decimal adjust the result, as the cash is stored as BCD.
   $9702,$01 Write the result back to the player's cash.
@@ -3820,7 +3825,7 @@ t $9969 Messaging: Unused Header
 D $9969 Nothing in the code refers to this text directly.
   $9969,$20,$1F:$01
 . #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(unused-header)
-  $9989,$1A
+  $9989,$1A Spaces, followed by a pound symbol.
 
 g $99A3 Sub-Game Variables
 @ $99A3 label=SubGame_MessageTimer
@@ -3952,7 +3957,7 @@ N $9A32 Trashman standing, taking a step and bending down.
 W $9A32,$02 Graphics address.
   $9A34,$02 Width and height.
 W $9A36,$04,$02 Flags and priority address, and the offset.
-L $9A32,$08,$0C
+L $9A32,$08,$0C,$02
 N $9A92 The version which is only used in Munich.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
@@ -3973,12 +3978,12 @@ N $9A92 The version which is only used in Munich.
 W $9A92,$02 Graphics address.
   $9A94,$02 Width and height.
 W $9A96,$04,$02 Flags and priority address, and the offset.
-L $9A92,$08,$0C
+L $9A92,$08,$0C,$02
 N $9AF2 Flags and priorities.
   $9AF2,$46
 N $9B38 Tiles.
   $9B38,$08 #UDG(#PC)
-L $9B38,$08,$3A
+L $9B38,$08,$3A,$02
 
 b $9D08 Graphics: Paris Character Tiles
 @ $9D08 label=Graphics_Paris_CharacterTiles
@@ -3996,7 +4001,7 @@ N $9D08 The assembled sprites, from the definitions at #R$9F48.
 . | #UDGARRAY1,$38($9DE8-$9E00-$08)(paris-character-8) }
 . UDGTABLE#
   $9D08,$08 #UDG(#PC)
-L $9D08,$08,$20
+L $9D08,$08,$20,$02
 
 b $9E08 Graphics: Tourist Tiles
 @ $9E08 label=Graphics_Tourist_Tiles
@@ -4014,12 +4019,12 @@ N $9E08 The assembled sprites, from the definitions at #R$9F08.
 . | #UDGARRAY1,$38($9EE8-$9F00-$08)(tourist-8) }
 . UDGTABLE#
   $9E08,$08 #UDG(#PC)
-L $9E08,$08,$20
+L $9E08,$08,$20,$02
 
 b $9F08 Tourist Sprites
 @ $9F08 label=Tourist_Sprites
-D $9F08 The sprite definitions for the tourists in Chichen Itza. The tiles are
-. at #R$9E08.
+D $9F08 The sprite definitions for the tourists in Chichen Itza and New
+. Orleans. The tiles are at #R$9E08.
 W $9F08,$02 Graphics address.
   $9F0A,$02 Width and height.
 W $9F0C,$04,$02 Flags and priority address, and the offset.
@@ -4028,7 +4033,7 @@ L $9F08,$08,$08
 b $9F48 Paris Character Sprites
 @ $9F48 label=Paris_CharacterSprites
 D $9F48 The sprite definitions for the characters in Paris, which also appear in
-. Chichen Itza. The tiles are at #R$9D08.
+. Chichen Itza and New Orleans. The tiles are at #R$9D08.
 W $9F48,$02 Graphics address.
   $9F4A,$02 Width and height.
 W $9F4C,$04,$02 Flags and priority address, and the offset.
@@ -4073,7 +4078,7 @@ N $A039 The assembled sprites, from the definitions at #R$9FE8.
 . | #UDGARRAY1,$38($A119-$A131-$08)(moscow-character-8) }
 . UDGTABLE#
   $A039,$08 #UDG(#PC)
-L $A039,$08,$20
+L $A039,$08,$20,$02
 
 b $A139 Graphics: Munich Character Tiles
 @ $A139 label=Graphics_Munich_CharacterTiles
@@ -4095,7 +4100,7 @@ N $A139 The assembled sprites, from the definitions at #R$9F88.
 . | #UDGARRAY1,$38($A2DD-$A2ED-$08)(munich-character-12) }
 . UDGTABLE#
   $A139,$08 #UDG(#PC)
-L $A139,$08,$18
+L $A139,$08,$18,$02
   $A1F9,$04
   $A1FD,$08 #UDG(#PC)
 L $A1FD,$08,$1F
@@ -4123,10 +4128,10 @@ N $A309 The assembled sprites.
 W $A309,$02 Graphics address.
   $A30B,$02 Width and height.
 W $A30D,$04,$02 Flags and priority address, and the offset.
-L $A309,$08,$08
+L $A309,$08,$08,$02
 N $A349 Tiles.
   $A349,$08 #UDG(#PC)
-L $A349,$08,$20
+L $A349,$08,$20,$02
 
 b $A449 Graphics: Kanyu Characters
 @ $A449 label=Graphics_Kanyu_Characters
@@ -4147,10 +4152,10 @@ N $A449 The assembled sprites.
 W $A449,$02 Graphics address.
   $A44B,$02 Width and height.
 W $A44D,$04,$02 Flags and priority address, and the offset.
-L $A449,$08,$08
+L $A449,$08,$08,$02
 N $A489 Tiles.
   $A489,$08 #UDG(#PC)
-L $A489,$08,$20
+L $A489,$08,$20,$02
 
 b $A589 Graphics: Jerusalem And Chichen Itza Characters
 @ $A589 label=Graphics_JerusalemAndChichenItza_Characters
@@ -4170,12 +4175,12 @@ N $A589 The assembled sprites.
 W $A589,$02 Graphics address.
   $A58B,$02 Width and height.
 W $A58D,$04,$02 Flags and priority address, and the offset.
-L $A589,$08,$08
+L $A589,$08,$08,$02
 N $A5C9 Flags and priorities.
   $A5C9,$26
 N $A5EF Tiles.
   $A5EF,$08 #UDG(#PC)
-L $A5EF,$08,$26
+L $A5EF,$08,$26,$02
 
 b $A71F Graphics: Benares Characters
 @ $A71F label=Graphics_Benares_Characters
@@ -4198,10 +4203,10 @@ N $A71F The assembled sprites.
 W $A71F,$02 Graphics address.
   $A721,$02 Width and height.
 W $A723,$04,$02 Flags and priority address, and the offset.
-L $A71F,$08,$09
+L $A71F,$08,$09,$02
 N $A767 Tiles.
   $A767,$08 #UDG(#PC)
-L $A767,$08,$23
+L $A767,$08,$23,$02
 
 b $A87F Graphics: New Orleans Characters
 @ $A87F label=Graphics_NewOrleans_Characters
@@ -4222,12 +4227,12 @@ N $A87F The assembled sprites.
 W $A87F,$02 Graphics address.
   $A881,$02 Width and height.
 W $A883,$04,$02 Flags and priority address, and the offset.
-L $A87F,$08,$08
+L $A87F,$08,$08,$02
 N $A8BF Flags and priorities.
   $A8BF,$09
 N $A8C8 Tiles.
   $A8C8,$08 #UDG(#PC)
-L $A8C8,$08,$30
+L $A8C8,$08,$30,$02
 
 b $AA48 Graphics: Hong Kong And New Orleans Rubbish
 @ $AA48 label=Graphics_HongKongAndNewOrleans_Rubbish
@@ -4250,7 +4255,7 @@ W $AA6E,$04,$02 Flags and priority address, and the offset.
   $AA72,$01 Flags and priority.
 
 b $AA73 Graphics: Jerusalem, Moscow And Chichen Itza Rubbish
-@ $AA73 label=Graphics_Jerusalem_Rubbish
+@ $AA73 label=Graphics_JerusalemMoscowAndChichenItza_Rubbish
 D $AA73 The rubbish for the Jerusalem, Moscow and Chichen Itza sub-games. Only
 . Moscow uses the falling version.
 N $AA73 The version for falling rubbish is two cells tall, so that it can be
@@ -4573,7 +4578,7 @@ N $AE4A #UDGTABLE(default,centre,centre,centre)
 . | #UDGARRAY2,$38($AE6A;$AE7A;$AE72;$AE82)(paris-03) }
 . UDGTABLE#
   $AE4A,$08 #UDG(#PC)
-L $AE4A,$08,$08
+L $AE4A,$08,$08,$02
 
 b $AE8A Paris Scenery Flags And Priorities
 @ $AE8A label=Paris_SceneryFlagsAndPriorities
@@ -5032,7 +5037,7 @@ N $B668 #UDGTABLE(default,centre,centre,centre)
 . | #UDGARRAY1,$38($B690)(madrid-scenery-03) }
 . UDGTABLE#
   $B668,$08 #UDG(#PC)
-L $B668,$08,$06
+L $B668,$08,$06,$02
 
 b $B698 Madrid Scenery Flags And Priorities
 @ $B698 label=Madrid_SceneryFlagsAndPriorities
@@ -5064,7 +5069,6 @@ c $B6BC Handler: Bull
 @ $B6BC label=Handler_Bull
 D $B6BC Moves the bull towards Trashman. The game is over for the player if it
 . hits them.
-N $B6BC See #POKE(the_bull_doesnt_kill,The Bull Doesn't Kill).
   $B6BC,$07 Jump to #R$B6C8 if the player has not been hit by the bull.
   $B6C3,$04 Restore the stack pointer from *#R$99AE, to leave the sub-game.
   $B6C7,$01 Return.
@@ -5237,10 +5241,10 @@ N $B83A The bull standing, and taking a step.
 W $B83A,$02 Graphics address.
   $B83C,$02 Width and height.
 W $B83E,$04,$02 Flags and priority address, and the offset.
-L $B83A,$08,$08
+L $B83A,$08,$08,$02
 N $B87A Tiles.
   $B87A,$08 #UDG(#PC)
-L $B87A,$08,$34
+L $B87A,$08,$34,$02
 N $BA1A Flags and priorities.
   $BA1A,$34
 
@@ -5619,7 +5623,7 @@ N $BF49 #UDGTABLE(default,centre,centre,centre)
 . | #UDGARRAY1,$38($BFA9-$BFB9-$08)(munich-scenery-03) }
 . UDGTABLE#
   $BF49,$08 #UDG(#PC)
-L $BF49,$08,$12
+L $BF49,$08,$12,$02
 
 b $BFD9 Munich Tile Map
 @ $BFD9 label=Munich_TileMap
@@ -6062,7 +6066,7 @@ D $C4EF The tiles for the head of the dragon, and the flags and priorities for
 N $C4EF The head of the dragon. The body is made by the routine at #R$C172.
 . #UDGARRAY3,$38($C4EF;$C4FF;$C50F;$C4F7;$C507;$C517)(dragon-head)
   $C4EF,$08 #UDG(#PC)
-L $C4EF,$08,$06
+L $C4EF,$08,$06,$02
 N $C51F The flags and priorities for a cell without any of the dragon in it.
   $C51F,$02
 N $C521 The flags and priorities for a cell with some of the dragon in it.
@@ -6898,7 +6902,7 @@ N $D09F The assembled sprites, from the definitions at #R$CFC0.
 . | #UDGARRAY2,$38($D197;$D1B7;$D19F;$D1BF;$D1A7;$D1C7;$D1AF;$D1CF)(shearer-8) }
 . UDGTABLE#
   $D09F,$08 #UDG(#PC)
-L $D09F,$08,$27
+L $D09F,$08,$27,$02
 
 b $D1D7 Graphics: Alice Springs Rubbish
 @ $D1D7 label=Graphics_AliceSprings_Rubbish
@@ -8081,7 +8085,7 @@ N $E3D6 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
 . | #UDGARRAY2,$38($E436;$E44E;$E43E;$E456;$E446;$E45E)(kanyu-6) }
 . UDGTABLE#
   $E3D6,$08 #UDG(#PC)
-L $E3D6,$08,$14
+L $E3D6,$08,$14,$02
 
 t $E476 Messaging: Kanyu Greeting
 @ $E476 label=Messaging_Kanyu_Greeting
@@ -8404,12 +8408,12 @@ N $EA94 The assembled sprites.
 W $EA94,$02 Graphics address.
   $EA96,$02 Width and height.
 W $EA98,$04,$02 Flags and priority address, and the offset.
-L $EA94,$08,$08
+L $EA94,$08,$08,$02
 N $EAD4 Flags and priorities.
   $EAD4,$0E
 N $EAE2 Tiles.
   $EAE2,$08 #UDG(#PC)
-L $EAE2,$08,$27
+L $EAE2,$08,$27,$02
 
 u $EC1A
   $EC1A,$03C3
@@ -8543,13 +8547,11 @@ L $F840,$08,$5B
 u $FB18
   $FB18,$0400
 
-u $FF18 Leftover Stack
-@ $FF18 label=Leftover_Stack
+u $FF18
 D $FF18 What's left of the stack which was in use until #R$8003 moves it.
 B $FF18,$40,$08
 
-u $FF58 Default UDGs
-@ $FF58 label=Default_UDGs
+u $FF58
 D $FF58 The letters "A" to "U", which the ROM copies here when the computer
 . starts. The game doesn't use them.
 B $FF58,$08 #UDG(#PC)

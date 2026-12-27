@@ -19,6 +19,10 @@ To build the current development version of the disassembly, first obtain
 
 This builds the hexadecimal version. For decimal, use `-D` instead of `-H`.
 
+To build an assembly language source file that can be fed to an assembler:
+
+    $ skool2asm.py -H sources/twt.skool > twt.asm
+
 Disclaimer
 ----------
 

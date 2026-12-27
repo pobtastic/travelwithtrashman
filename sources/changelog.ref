@@ -3,6 +3,13 @@
 [Page:Changelog]
 SectionType=BulletPoints
 
+[Changelog:20261227]
+-
+
+- Fixed the assembly language version, which couldn't be built.
+- Corrected the SYMBOL SHIFT key in the keyboard tables.
+- Improved some of the titles, labels and descriptions.
+
 [Changelog:20261223]
 -
 
