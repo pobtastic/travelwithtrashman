@@ -4366,7 +4366,7 @@ c$899C LD B,$01      ; Wait for one frame at a time.
  $89F9 LD DE,($7807) ;
  $89FD SBC HL,DE     ; }
  $89FF JR NZ,$899C   ; Jump to #R$899C until destination is reached.
- $8A01 LD HL,$EFFB   ; {Reset bit 1 ("Flight Path Complete") of *#R$EFFB.
+ $8A01 LD HL,$EFFB   ; {Reset bit 1 ("Flight Path In-Progress") of *#R$EFFB.
  $8A04 RES 1,(HL)    ; }
  $8A06 RET           ; Return.
 
@@ -6613,8 +6613,8 @@ c$9604 LD A,L        ; {Jump to #R$960F if the position could be on the bottom
 ; #R$B5A7, #R$B6BC, #R$B7A9, #R$BB05, #R$C21A, #R$C36B, #R$C69D, #R$C7B6,
 ; #R$CAD7, #R$D6E2, #R$DAE2, #R$DEB2, #R$E259 and #R$E7C3.
 ; .
-; Rotates the #N$10-bit value at #R$99A5 left by one bit. The new bit 0 is
-; bit 8 exclusive-ORed with bit 4.
+; Shifts the lowest nine bits of the value at #R$99A5 left by one bit. The
+; new bit 0 is bit 8 exclusive-ORed with bit 4.
 ;
 ; O:A Random number
 ; O:IX Pointer to #R$99A5
@@ -6626,8 +6626,8 @@ c$9619 LD IX,$99A5    ; Point #REGix at the random number: #R$99A5.
  $9627 CCF            ; Invert the carry flag.
 ; The carry flag is now the new bit for the end of the seed.
 @label=Get_RandomNumber_Rotate
-*$9628 RL (IX+$00)    ; {Rotate the seed left, with the carry flag becoming bit
- $962C RL (IX+$01)    ; 0.}
+*$9628 RL (IX+$00)    ; {Shift the lowest nine bits left, with the carry flag
+ $962C RL (IX+$01)    ; becoming bit 0.}
  $9630 LD A,(IX+$00)  ; Fetch the low byte of the seed.
  $9633 RET            ; Return.
 
@@ -11093,8 +11093,8 @@ c$C172 LD HL,$6241     ; Point #REGhl at the priority of the first playarea
  $C189 LD B,$0A        ; Set a counter in #REGb for the ten cells in each
                        ; column.
  $C18B LD HL,$7530     ; Point #REGhl at the graphics for the left column.
- $C18E LD A,$FE        ; The number of pixels until the tail has left the
-                       ; playarea.
+ $C18E LD A,$FE        ; Set the tail's counter, which goes down by two each
+                       ; time it moves.
  $C190 LD DE,$C51F     ; Use the flags for no dragon: #R$C51F.
  $C193 CALL $C1EF      ; Call #R$C1EF.
  $C196 LD IX,$7338     ; Move to the sprites for the middle column.
@@ -11179,8 +11179,8 @@ c$C21A LD HL,($7239)   ; {Point #REGhl at the row #N($0018,$04,$04) bytes after
 ; The head and the body are different colours.
 @label=Handler_Dragon_Row
 *$C22C LD ($7239),HL   ; Write #REGhl to *#R$7239.
- $C22F LD A,$20        ; {Is this the head?
- $C231 CP L            ; }
+ $C22F LD A,$20        ; {Is this the last sprite, which holds most of the
+ $C231 CP L            ; head?}
  $C232 LD A,$02        ; Use #INK$02 for the body.
  $C234 JR NZ,$C238     ; Jump to #R$C238 if this is the body.
  $C236 LD A,$06        ; Use #INK$06 for the head.
@@ -12176,7 +12176,7 @@ c$CA09 LD HL,$6B40     ; {Make the first cell solid to everyone.
  $CA6D LD B,$04        ; Set a counter in #REGb for the four pens.
  $CA6F LD HL,$79C6     ; Set the position of the first shearer.
  $CA72 LD IX,$75C0     ; Point #REGix at the first shearer (#R$75C0(#N$75C0)).
-; Set up one shearer for each pen.
+; Set up two shearers for each pen.
 @label=Initialise_AliceSprings_Shearers
 *$CA76 PUSH BC         ; Stash the pen counter on the stack.
  $CA77 CALL $CAA1      ; Call #R$CAA1.
@@ -15033,7 +15033,7 @@ c$E755 LD IX,$E8A4     ; Point #REGix at the list of cells: #R$E8A4.
  $E76D DJNZ $E75E      ; Decrease the counter by one and loop back to #R$E75E until it is
                        ; zero.
 ; Make the row above the playarea (the right-hand half) and the rightmost
-; column solid to everyone.
+; column (except for its last two rows) solid to everyone.
  $E76F LD HL,$61DA     ; Point #REGhl at the cell before the first one.
  $E772 LD DE,$0006     ; Set #REGde to #N($0006,$04,$04), to move right by one
                        ; cell.

@@ -5700,7 +5700,7 @@ N $C185 Build the left, the middle and the right column of the dragon.
   $C185,$04 Point #REGix at the sprites for the left column: #R$7240.
   $C189,$02 Set a counter in #REGb for the ten cells in each column.
   $C18B,$03 Point #REGhl at the graphics for the left column.
-  $C18E,$02 The number of pixels until the tail has left the playarea.
+  $C18E,$02 Set the tail's counter, which goes down by two each time it moves.
   $C190,$03 Use the flags for no dragon: #R$C51F.
   $C193,$03 Call #R$C1EF.
   $C196,$04 Move to the sprites for the middle column.
@@ -5769,7 +5769,7 @@ D $C21A Moves one row of the dragon down by two pixels each frame. Once all of
 N $C22C The head and the body are different colours.
 @ $C22C label=Handler_Dragon_Row
   $C22C,$03 Write #REGhl to *#R$7239.
-  $C22F,$03 Is this the head?
+  $C22F,$03 Is this the last sprite, which holds most of the head?
   $C232,$02 Use #INK$02 for the body.
   $C234,$02 Jump to #R$C238 if this is the body.
   $C236,$02 Use #INK$06 for the head.
@@ -8199,7 +8199,7 @@ N $E75E Stop the characters from using these cells.
   $E76D,$02 Decrease the counter by one and loop back to #R$E75E until it is
 . zero.
 N $E76F Make the row above the playarea (the right-hand half) and the rightmost
-. column solid to everyone.
+. column (except for its last two rows) solid to everyone.
   $E76F,$03 Point #REGhl at the cell before the first one.
   $E772,$03 Set #REGde to #N($0006,$04,$04), to move right by one cell.
   $E775,$03 Call #R$E7BB.

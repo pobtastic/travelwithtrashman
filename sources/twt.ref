@@ -74,6 +74,10 @@ GameIndex=The complete<>RAM disassembly
 
 [Expand]
 ; Header logo. publish.ref calls #LOGO1,1(logo-hex) and #LOGO0,1(logo-dec).
+; The rest of the loading screen overlaps the logo, so it's blanked out first.
 #DEF(#LOGO(dark,trans)(fname)
+  #PUSHS
+  #FOR$4000,$4700,$100||n|#POKES(n+$AC,$00);(n+$C6,$00,$07);(n+$E3,$00,$0A)||
   #SCR$01,$00,$01,$0D,$07,$4000,$5800({ImagePath}/$fname)
+  #POPS
 )
