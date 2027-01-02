@@ -1,4 +1,4 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 [Graphics:trashman:Trashman]
 The sprites at #R$9A32: standing, taking a step and bending down.
@@ -103,7 +103,7 @@ LIST#
 { #UDGARRAY2,$38($D0CF;$D0E7;$D0D7;$D0EF;$D0DF;$D0F7)(shearer-5)
 | #UDGARRAY1,$38($D117-$D12F-$08)(shearer-6)
 | #UDGARRAY2,$38($D137;$D14F;$D13F;$D157;$D147;$D15F)(shearer-7)
-| #UDGARRAY2,$38($D197;$D1B7;$D19F;$D1BF;$D1A7;$D1C7;$D1AF;$D1CF)(shearer-8) }
+| #UDGARRAY2,$38($D197;$D1B7;$D19F;$D1BF;$D1A7;$D1C7;$D1AF;$D1CF)(shear-8) }
 UDGTABLE#
 
 [Graphics:paris-character:Paris Characters]

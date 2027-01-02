@@ -1,4 +1,4 @@
-# Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+# Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 """HtmlWriter for Travel With Trashman.
 
 Title-case headers on the game index, and working links between the hexadecimal

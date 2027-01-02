@@ -1,15 +1,15 @@
-; Copyright New Generation Software 1984, 2026 ArcadeGeek LTD.
+; Copyright New Generation Software 1984, 2027 ArcadeGeek LTD.
 ; Label naming is loosely based on Action_ActionName_SubAction e.g. Print_HighScore_Loop.
 
 > $4000 @rom
 > $4000 @start
 > $4000 @expand=#DEF1(#SKOOLKID(addr,anchor=0)(name)#HTML(<a rel="noopener nofollow" href="https://skoolkit.ca/disassemblies/rom/#IF({{mode[base]}}==16)(hex/)asm/#IF({{mode[base]}}==16)(#EVAL({addr},16,4),#EVAL({addr})).html#IF({anchor})(#CHR(35)#IF({{mode[base]}}==16)(#EVAL({anchor},16,4),#EVAL({anchor})))">){name}#HTML(</a>))
 > $4000 @expand=#DEF(#POKE()(anchor,text) #LINK(Pokes#$anchor)($text))
-> $4000 @expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
-> $4000 @expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,0:BLACK,1:BLUE,2:RED,3:MAGENTA,4:GREEN,5:CYAN,6:YELLOW,7:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
+> $4000 @expand=#DEF(#COLOUR(id)#LET(ink=$id&$07)#IF({ink}>=$00)(INK:#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE)), #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:#MAP({paper})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#LET(bright=$id&$40)#IF({bright}>$00)( (BRIGHT))#LET(flash=$id&$80)#IF({flash}>$00)( (FLASH: ON)))
+> $4000 @expand=#DEF(#INK(id)#LET(bright=$id&$40)#LET(flash=$id&$80)#LET(ink=$id&$07)#IF({ink}>=$00)(#MAP({ink})(UNKNOWN,$00:BLACK,$01:BLUE,$02:RED,$03:MAGENTA,$04:GREEN,$05:CYAN,$06:YELLOW,$07:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
 > $4000 @expand=#DEF(#LOCATION(addr,scale=$02)#POKES($8C30,$addr&$FF);($8C31,($addr>>$08)&$FF);($EFF2,$28);($EFF3,$8C)#POKES($8C35,$50);($8C36,$02)#SIM(start=$8600,stop=$8665)#SIM(start=$9052,stop=$9088)#SCR$scale)
 > $4000 @expand=#DEF(#MONEY #LET(amount=(#PEEK(#PC+$01)*$0100)+#PEEK(#PC))#FORMAT$00(£{amount:X}))
-> $4000 @expand=#DEF(#STATE(id)#MAP($id)(UNKNOWN,0:Not visited,3:Completed))
+> $4000 @expand=#DEF(#STATE(id)#MAP($id)(UNKNOWN,$00:Not visited,$03:Completed))
 > $4000 @set-handle-unsupported-macros=1
 b $4000 Loading Screen
 @ $4000 org=$4000
@@ -28,8 +28,8 @@ N $4000 #UDGTABLE
 c $5C92 Start Game
 @ $5C92 label=Start_Game
 D $5C92 The loader runs from the last page of memory, so what belongs there is
-. loaded at #N$5B00 instead. This copies it into place, over the loader.
-  $5C92,$0B Copy #N$0100 bytes from #N$5B00 to #R$FF00(#N$FF00).
+. loaded at #R$5B00 instead. This copies it into place, over the loader.
+  $5C92,$0B Copy #N$0100 bytes from #R$5B00 to #R$FF00(#N$FF00).
   $5C9D,$03 Jump to #R$8003.
 
 u $5CA0
@@ -668,7 +668,7 @@ N $823B Note, this isn't a complete list - as some vary with the bonus points
 . #PUSHS #POKES$8C30,$82;$8C31,$8E;$EFF8,$01
 . #UDGTABLE(default,centre,centre)
 . { =h Bit | =h Message }
-. #FOR$01,$07//x/{ #Nx | #POKES($EFFA,$01<<x)#SIM(start=$823B,stop=$839E)#FONT#($F840,attr=$4E,chars=0(#STR($7820,$01,$A0)))(ticker-#Nx) }//
+. #FOR$01,$07//x/{ #Nx | #POKES($EFFA,$01<<x)#SIM(start=$823B,stop=$839E)#FONT#($F840,attr=$4E,chars=$00(#STR($7820,$01,$A0)))(ticker-#Nx) }//
 . UDGTABLE# #POPS
   $823B,$03 Call #R$835F.
 N $823E Check the game state bits in turn, until one of them needs a message.
@@ -1256,7 +1256,7 @@ N $85EC Each entry holds the port to read, followed by the bit to test.
   $85F1,$01 Move to the next control in the list.
   $85F2,$02 Read from the port for this control.
 N $85F4 Self-modifying code; see #R$840A, #R$840C and #R$8418.
-@ $85F4 label=Handle_ControlBits
+@ $85F4 label=Handler_ControlBits
   $85F4,$01 Will be either "no operation" or "invert the bits".
   $85F5,$01 Keep only the bit for this control.
   $85F6,$01 Return if this control is being pressed.
@@ -1386,10 +1386,9 @@ N $86F9 Now deduce if the current location has a playable game or not.
   $86F9,$01 Restore the current location into #REGhl (from the stack).
   $86FA,$05 Move #REGhl to this location's "state" and load the state into
 . #REGa.
-  $86FF,$0B Jump to #R$870B if *#R$EFF2 is pointing to #R$8C28 (is this player
-. one?).
-N $870A This is player two, so shift the location state right through two
-. positions.
+  $86FF,$0B Jump to #R$870B if *#R$EFF2 is pointing to #R$8C28 (is this
+. 1UP?).
+N $870A This is 2UP, so shift the location state right through two positions.
   $870A,$01 Move 2UP's bit down into bit 0.
 N $870B Bit 0 is now the one for the active player, whichever player that is.
 @ $870B label=Shift_LocationState
@@ -1997,80 +1996,80 @@ t $8B31 Messaging: Menu
 @ $8B31 label=Messaging_SelectControls
 D $8B31 Printed by #R$83AA.
 N $8B31 The options for choosing a game; see #R$83AA.
-  $8B31,$0F,$0E:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(select-01)
+  $8B31,$0F,$0E:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(select-01)
 @ $8B40 label=Messaging_UserDefinedKeys
-  $8B40,$13,$12:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(select-02)
+  $8B40,$13,$12:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(select-02)
 @ $8B53 label=Messaging_KempstonJoystick
-  $8B53,$13,$12:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(select-03)
+  $8B53,$13,$12:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(select-03)
 @ $8B66 label=Messaging_Interface2
-  $8B66,$0D,$0C:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(select-04)
+  $8B66,$0D,$0C:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(select-04)
 @ $8B73 label=Messaging_CursorKeys
-  $8B73,$15,$14:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(select-05)
+  $8B73,$15,$14:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(select-05)
 
 t $8B88 Messaging: Redefine Keys
 @ $8B88 label=Messaging_PleaseSelectKeys
 D $8B88 Printed by #R$83AA, when the player chooses their own keys.
 N $8B88 The prompts for redefining the keys; see #R$83AA.
-  $8B88,$0E,$0D:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(redefine-keys-01)
+  $8B88,$0E,$0D:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(redefine-keys-01)
 @ $8B96 label=Messaging_RedefineKeys_Right
-  $8B96,$09,$08:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(redefine-keys-02)
+  $8B96,$09,$08:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(redefine-keys-02)
 @ $8B9F label=Messaging_RedefineKeys_Down
-  $8B9F,$09,$08:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(redefine-keys-03)
+  $8B9F,$09,$08:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(redefine-keys-03)
 @ $8BA8 label=Messaging_RedefineKeys_Left
-  $8BA8,$09,$08:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(redefine-keys-04)
+  $8BA8,$09,$08:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(redefine-keys-04)
 @ $8BB1 label=Messaging_RedefineKeys_Up
-  $8BB1,$09,$08:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(redefine-keys-05)
+  $8BB1,$09,$08:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(redefine-keys-05)
 @ $8BBA label=Messaging_RedefineKeys_Fire
-  $8BBA,$09,$08:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(redefine-keys-06)
+  $8BBA,$09,$08:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(redefine-keys-06)
 
 t $8BC3 Messaging: Visa Application
 @ $8BC3 label=Messaging_VisaApplication
 D $8BC3 Printed by #R$84D5 and #R$8548.
 N $8BC3 The first visa application; see #R$84D5.
   $8BC3,$10,$0F:$01
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(visa-application-01)
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(visa-application-01)
 @ $8BD3 label=Messaging_FormNo
   $8BD3,$15,$14:$01
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(visa-application-02)
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(visa-application-02)
 N $8BE8 The prompt for the player's name; see #R$8548.
 @ $8BE8 label=Messaging_Name
   $8BE8,$16,$15:$01
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(visa-application-03)
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(visa-application-03)
 N $8BFE Asks if there is a second player; see #R$84D5.
 @ $8BFE label=Messaging_AnotherForm
   $8BFE,$12,$11:$01
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(visa-application-04)
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(visa-application-04)
 
 t $8C10 Messaging: No
 @ $8C10 label=Messaging_No
 D $8C10 Printed by #R$8519. It is also the first word of the message which
 . #R$8749 prints when the player can't afford a flight.
-  $8C10,$03,$02:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(no)
+  $8C10,$03,$02:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(no)
 
 t $8C13 Messaging: Discounts
 @ $8C13 label=Messaging_Discounts
 D $8C13 Printed by #R$8749 after #R$8C10, when the player can't afford a flight.
-  $8C13,$09,$08:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(discounts)
+  $8C13,$09,$08:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(discounts)
 
 t $8C1C Messaging: Allowed
 @ $8C1C label=Messaging_Allowed
 D $8C1C Printed by #R$8749 after #R$8C13, when the player can't afford a flight.
-  $8C1C,$07,$06:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(allowed)
+  $8C1C,$07,$06:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(allowed)
 
 t $8C23 Messaging: Yes
 @ $8C23 label=Messaging_Yes
 D $8C23 Printed by #R$8519.
-  $8C23,$03,$02:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(yes)
+  $8C23,$03,$02:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(yes)
 
 t $8C26 Messaging: Pound Symbol
 @ $8C26 label=Messaging_PoundSymbol
 D $8C26 Printed by #R$8600 and #R$8666, in front of an amount of cash.
-  $8C26,$01 #FONT$F840,attr=$4E,chars=0(`)(pound)
+  $8C26,$01 #FONT$F840,attr=$4E,chars=$00(`)(pound)
 
 t $8C27 Messaging: Arrow Symbol
 @ $8C27 label=Messaging_Arrow
 D $8C27 Printed by #R$8830.
-  $8C27,$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(arrow)
+  $8C27,$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(arrow)
 
 t $8C28 1UP/ 2UP Player Details
 @ $8C28 label=1UP_Name
@@ -2078,7 +2077,7 @@ D $8C28 The details of both players. *#R$EFF2 points to the one whose turn it
 . is.
 N $8C28 1UP variables.
   $8C28,$08,$07:$01 1UP Player name:
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(1up-name).
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(1up-name).
 @ $8C30 label=1UP_Location
 W $8C30,$02 1UP Location pointer.
 @ $8C32 label=1UP_Score
@@ -2091,7 +2090,7 @@ B $8C37,$01 1UP State.
 N $8C38 2UP variables.
 @ $8C38 label=2UP_Name
   $8C38,$08,$07:$01 2UP Player name:
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(2up-name).
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(2up-name).
 @ $8C40 label=2UP_Location
 W $8C40,$02 2UP Location pointer.
 @ $8C42 label=2UP_Score
@@ -2104,119 +2103,119 @@ B $8C47,$01 2UP State.
 t $8C48 Messaging: Header
 @ $8C48 label=Messaging_Header
 D $8C48 Printed by #R$8600.
-  $8C48,$1E,$1D:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(header)
+  $8C48,$1E,$1D:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(header)
 
 t $8C66 Messaging: In
 @ $8C66 label=Messaging_In
 D $8C66 Printed by #R$8600, before the name of the location.
-  $8C66,$02,$01:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(in)
+  $8C66,$02,$01:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(in)
 
 t $8C68 Messaging: Travel Header
 @ $8C68 label=Messaging_TravelHeader
 D $8C68 Printed by #R$8666, above the list of destinations.
-  $8C68,$12,$11:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(travel-header)
+  $8C68,$12,$11:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(travel-header)
 
 t $8C7A Messaging: Job Complete
 @ $8C7A label=Messaging_JobComplete
 D $8C7A Printed by #R$8666, if the job at this location has been done.
-  $8C7A,$0D,$0C:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(job-complete)
+  $8C7A,$0D,$0C:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(job-complete)
 
 t $8C87 Messaging: Accept Job Offered
 @ $8C87 label=Messaging_AcceptJobOffered
 D $8C87 Printed by #R$8666, if the job at this location hasn't been done.
-  $8C87,$12,$11:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(accept-job)
+  $8C87,$12,$11:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(accept-job)
 
 t $8C99 Messaging: Stop Press
 @ $8C99 label=Messaging_StopPress
 D $8C99 The start of every ticker message; see #R$835F.
-  $8C99,$21,$20:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(stop-press)
+  $8C99,$21,$20:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(stop-press)
 
 t $8CBA Messaging: Flies To
 @ $8CBA label=Messaging_FliesTo
 D $8CBA Added to the ticker by #R$823B, when the player flies to a new
 . destination.
-  $8CBA,$09,$08:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(flies-to)
+  $8CBA,$09,$08:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(flies-to)
 
 t $8CC3 Messaging: Stranded In
 @ $8CC3 label=Messaging_StrandedIn
 D $8CC3 Added to the ticker by #R$823B, when the player can't leave the
 . location.
-  $8CC3,$0D,$0C:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(stranded-in)
+  $8CC3,$0D,$0C:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(stranded-in)
 
 t $8CD0 Messaging: Penniless
 @ $8CD0 label=Messaging_Penniless
 D $8CD0 Added to the ticker by #R$823B after the name of the location, when the
 . player has run out of money.
-  $8CD0,$0C,$0B:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(penniless)
+  $8CD0,$0C,$0B:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(penniless)
 
 t $8CDC Messaging: Without Fare Home
 @ $8CDC label=Messaging_WithoutFareHome
 D $8CDC Added to the ticker by #R$823B after the name of the location, when the
 . player can't afford to fly.
-  $8CDC,$14,$13:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(without-fare-home)
+  $8CDC,$14,$13:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(without-fare-home)
 
 t $8CF0 Messaging: Deported Russia
 @ $8CF0 label=Messaging_DeportedRussia
 D $8CF0 Added to the ticker by #R$823B, when the player is deported from Moscow.
-  $8CF0,$27,$26:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(deported-russia)
+  $8CF0,$27,$26:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(deported-russia)
 
 t $8D17 Messaging: Denies Smuggling
 @ $8D17 label=Messaging_DeniesSmuggling
 D $8D17 Added to the ticker by #R$823B after #R$8CF0, if the player has any
 . bonus points.
-  $8D17,$19,$18:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(denies-smuggling)
+  $8D17,$19,$18:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(denies-smuggling)
 
 t $8D30 Messaging: Killed In Spain
 @ $8D30 label=Messaging_KilledInSpain
 D $8D30 Added to the ticker by #R$823B, when the player is hit by the bull in
 . Madrid.
-  $8D30,$25,$24:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(killed-in-spain)
+  $8D30,$25,$24:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(killed-in-spain)
 
 t $8D55 Messaging: His
 @ $8D55 label=Messaging_His
 D $8D55 Added to the ticker by #R$823B after #R$8D30, if the player has any
 . bonus points.
-  $8D55,$05,$04:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(his)
+  $8D55,$05,$04:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(his)
 
 t $8D5A Messaging: Flown Back To UK
 @ $8D5A label=Messaging_FlownBackToUK
 D $8D5A Added to the ticker by #R$823B after the bonus points, when the player
 . is hit by the bull in Madrid.
-  $8D5A,$31,$30:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(flown-back-to-uk)
+  $8D5A,$31,$30:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(flown-back-to-uk)
 
 t $8D8B Messaging: Successful Clean Up
 @ $8D8B label=Messaging_SuccessfulCleanUp
 D $8D8B Added to the ticker by #R$823B, before the name of the location.
   $8D8B,$18,$17:$01
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(successful-clean-up)
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(successful-clean-up)
 
 t $8DA3 Messaging: Full Stop
 @ $8DA3 label=Messaging_FullStop
 D $8DA3 Added to the ticker by #R$823B after the name of the location, if there
 . are no bonus points to mention.
-  $8DA3,$02,$01:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(full-stop)
+  $8DA3,$02,$01:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(full-stop)
 
 t $8DA5 Messaging: And Gains
 @ $8DA5 label=Messaging_AndGains
 D $8DA5 Added to the ticker by #R$823B after the name of the location, if the
 . player has any bonus points.
-  $8DA5,$0C,$0B:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(and-gains)
+  $8DA5,$0C,$0B:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(and-gains)
 
 t $8DB1 Messaging: Bonus Pts
 @ $8DB1 label=Messaging_BonusPts
 D $8DB1 Added to the ticker by #R$823B, after the number of bonus points.
-  $8DB1,$0B,$0A:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(bonus-pts)
+  $8DB1,$0B,$0A:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(bonus-pts)
 
 t $8DBC Messaging: Game Complete
 @ $8DBC label=Messaging_GameComplete
 D $8DBC Added to the ticker by #R$823B, when the player has completed every
 . location.
-  $8DBC,$3D,$3C:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(game-complete)
+  $8DBC,$3D,$3C:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(game-complete)
 
 t $8DF9 Messaging: Famous Trashmen
 @ $8DF9 label=Messaging_FamousTrashmen
 D $8DF9 Printed by #R$8A84, above the high scores.
-  $8DF9,$0F,$0E:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(famous-trashmen)
+  $8DF9,$0F,$0E:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(famous-trashmen)
 
 t $8E08 Messaging: High Scores
 @ $8E08 label=Messaging_HighScores
@@ -2224,30 +2223,30 @@ D $8E08 The four highest scores, starting with the best. The names are blank
 . until somebody is added by #R$8A84.
 N $8E08 High score position: #N$01.
   $8E08,$08,$07:$01 Name:
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(high-score-1).
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(high-score-1).
 B $8E10,$03 Score.
 N $8E13 High score position: #N$02.
   $8E13,$08,$07:$01 Name:
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(high-score-2).
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(high-score-2).
 B $8E1B,$03 Score.
 N $8E1E High score position: #N$03.
   $8E1E,$08,$07:$01 Name:
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(high-score-3).
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(high-score-3).
 B $8E26,$03 Score.
 N $8E29 High score position: #N$04.
   $8E29,$08,$07:$01 Name:
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(high-score-4).
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(high-score-4).
 B $8E31,$03 Score.
 
 t $8E34 Messaging: Change Controls
 @ $8E34 label=Messaging_ChangeControls
 D $8E34 Printed by #R$883C, at the end of the game.
-  $8E34,$11,$10:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(change-controls)
+  $8E34,$11,$10:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(change-controls)
 
 t $8E45 Messaging: Change Players
 @ $8E45 label=Messaging_ChangePlayers
 D $8E45 Printed by #R$883C, at the end of the game.
-  $8E45,$10,$0F:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(change-players)
+  $8E45,$10,$0F:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(change-players)
 
 b $8E55 Key Map: Kempston Joystick
 @ $8E55 label=KeyMap_Kempston
@@ -2257,8 +2256,7 @@ N $8E58 Down.
 N $8E5B Left.
 N $8E5E Up.
 N $8E61 Fire.
-  $8E55,$01 Low byte of the port.
-  $8E56,$01 High byte of the port.
+W $8E55,$02 Port.
   $8E57,$01 The bit for this control.
 L $8E55,$03,$05,$02
 
@@ -2270,8 +2268,7 @@ N $8E67 Down.
 N $8E6A Left.
 N $8E6D Up.
 N $8E70 Fire.
-  $8E64,$01 Low byte of the port.
-  $8E65,$01 High byte of the port.
+W $8E64,$02 Port.
   $8E66,$01 The bit for this control.
 L $8E64,$03,$05,$02
 
@@ -2283,8 +2280,7 @@ N $8E76 Down.
 N $8E79 Left.
 N $8E7C Up.
 N $8E7F Fire.
-  $8E73,$01 Low byte of the port.
-  $8E74,$01 High byte of the port.
+W $8E73,$02 Port.
   $8E75,$01 The bit for this control.
 L $8E73,$03,$05,$02
 
@@ -2308,7 +2304,7 @@ W $8E8E,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8E92 label=London_State
   $8E92,$01 State: #STATE(#PEEK(#PC)).
 @ $8E93 label=London_Name
-T $8E93,$07,$06:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(location-london)
+T $8E93,$07,$06:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(location-london)
 N $8E9A Location #N$02: Madrid.
 @ $8E9A label=Madrid_Location
 W $8E9A,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
@@ -2326,7 +2322,7 @@ W $8EA6,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8EAA label=Madrid_State
   $8EAA,$01 State: #STATE(#PEEK(#PC)).
 @ $8EAB label=Madrid_Name
-T $8EAB,$07,$06:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(location-madrid)
+T $8EAB,$07,$06:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(location-madrid)
 N $8EB2 Location #N$03: Paris.
 @ $8EB2 label=Paris_Location
 W $8EB2,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
@@ -2344,7 +2340,7 @@ W $8EBE,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8EC2 label=Paris_State
   $8EC2,$01 State: #STATE(#PEEK(#PC)).
 @ $8EC3 label=Paris_Name
-T $8EC3,$06,$05:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(location-paris)
+T $8EC3,$06,$05:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(location-paris)
 N $8EC9 Location #N$04: Munich.
 @ $8EC9 label=Munich_Location
 W $8EC9,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
@@ -2362,7 +2358,7 @@ W $8ED5,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8ED9 label=Munich_State
   $8ED9,$01 State: #STATE(#PEEK(#PC)).
 @ $8EDA label=Munich_Name
-T $8EDA,$07,$06:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(location-munich)
+T $8EDA,$07,$06:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(location-munich)
 N $8EE1 Location #N$05: Moscow.
 @ $8EE1 label=Moscow_Location
 W $8EE1,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
@@ -2380,7 +2376,7 @@ W $8EED,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8EF1 label=Moscow_State
   $8EF1,$01 State: #STATE(#PEEK(#PC)).
 @ $8EF2 label=Moscow_Name
-T $8EF2,$07,$06:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(location-moscow)
+T $8EF2,$07,$06:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(location-moscow)
 N $8EF9 Location #N$06: Jerusalem.
 @ $8EF9 label=Jerusalem_Location
 W $8EF9,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
@@ -2399,7 +2395,7 @@ W $8F05,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F09,$01 State: #STATE(#PEEK(#PC)).
 @ $8F0A label=Jerusalem_Name
 T $8F0A,$0A,$09:$01
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(location-jerusalem)
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(location-jerusalem)
 N $8F14 Location #N$07: Benares.
 @ $8F14 label=Benares_Location
 W $8F14,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
@@ -2417,7 +2413,7 @@ W $8F20,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8F24 label=Benares_State
   $8F24,$01 State: #STATE(#PEEK(#PC)).
 @ $8F25 label=Benares_Name
-T $8F25,$08,$07:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(location-benares)
+T $8F25,$08,$07:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(location-benares)
 N $8F2D Location #N$08: Hong Kong.
 @ $8F2D label=HongKong_Location
 W $8F2D,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
@@ -2436,7 +2432,7 @@ W $8F39,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F3D,$01 State: #STATE(#PEEK(#PC)).
 @ $8F3E label=HongKong_Name
 T $8F3E,$0A,$09:$01
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(location-hong-kong)
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(location-hong-kong)
 N $8F48 Location #N$09: Alice Springs.
 @ $8F48 label=AliceSprings_Location
 W $8F48,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
@@ -2455,7 +2451,7 @@ W $8F54,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F58,$01 State: #STATE(#PEEK(#PC)).
 @ $8F59 label=AliceSprings_Name
 T $8F59,$0E,$0D:$01
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(location-alice-springs)
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(location-alice-springs)
 N $8F67 Location #N$0A: Samoa.
 @ $8F67 label=Samoa_Location
 W $8F67,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
@@ -2473,7 +2469,7 @@ W $8F73,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8F77 label=Samoa_State
   $8F77,$01 State: #STATE(#PEEK(#PC)).
 @ $8F78 label=Samoa_Name
-T $8F78,$06,$05:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(location-samoa)
+T $8F78,$06,$05:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(location-samoa)
 N $8F7E Location #N$0B: Chichen Itza.
 @ $8F7E label=ChichenItza_Location
 W $8F7E,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
@@ -2492,7 +2488,7 @@ W $8F8A,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8F8E,$01 State: #STATE(#PEEK(#PC)).
 @ $8F8F label=ChichenItza_Name
 T $8F8F,$0D,$0C:$01
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(location-chichen-itza)
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(location-chichen-itza)
 N $8F9C Location #N$0C: New Orleans.
 @ $8F9C label=NewOrleans_Location
 W $8F9C,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
@@ -2511,7 +2507,7 @@ W $8FA8,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8FAC,$01 State: #STATE(#PEEK(#PC)).
 @ $8FAD label=NewOrleans_Name
 T $8FAD,$0C,$0B:$01
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(location-new-orleans)
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(location-new-orleans)
 N $8FB9 Location #N$0D: Kanyu.
 @ $8FB9 label=Kanyu_Location
 W $8FB9,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
@@ -2529,7 +2525,7 @@ W $8FC5,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
 @ $8FC9 label=Kanyu_State
   $8FC9,$01 State: #STATE(#PEEK(#PC)).
 @ $8FCA label=Kanyu_Name
-T $8FCA,$06,$05:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(location-kanyu)
+T $8FCA,$06,$05:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(location-kanyu)
 N $8FD0 Location #N$0E: Sao Paulo.
 @ $8FD0 label=SaoPaulo_Location
 W $8FD0,$02 Data: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
@@ -2548,7 +2544,7 @@ W $8FDC,$02 Location: #R((#PEEK(#PC+$01)*$0100)+#PEEK(#PC)).
   $8FE0,$01 State: #STATE(#PEEK(#PC)).
 @ $8FE1 label=SaoPaulo_Name
 T $8FE1,$0A,$09:$01
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(location-sao-paulo)
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(location-sao-paulo)
 
 b $8FEB Tune Data
 @ $8FEB label=Tune_Data
@@ -2628,10 +2624,9 @@ N $90D7 The background is the only thing in each cell so far.
   $90E2,$05 Decrease the cell counter by one and loop back to #R$90D7 until it
 . is zero.
   $90E7,$01 Return.
-N $90E8 Write the tile graphic address to one cell.
+N $90E8 Write the tile graphic address to one cell. #REGa holds the tile offset,
+. and #REGix points to the cell.
 @ $90E8 label=Build_PlayareaTile
-R $90E8 A Tile offset
-R $90E8 IX Cell address
   $90E8,$08 Add the tile offset to *#R$99C6 (its low byte is in #REGa).
 N $90F0 The low byte of the address is in #REGa, and #REGd has any carry added.
 @ $90F0 label=Build_PlayareaTile_Write
@@ -2841,13 +2836,10 @@ N $9213 Increase the priority, up to a maximum of #N$06.
   $9213,$04 Jump to #R$9200 if the priority is already #N$06.
   $9217,$02 Increase the priority by one.
   $9219,$02 Jump to #R$9200.
-N $921B Write the same flags and priority to a run of cells.
+N $921B Write the same flags and priority to a run of cells. #REGix points to
+. the first cell, #REGb holds the number of cells and #REGde is the length of
+. each one. The flags are in #REGa, and the priority is in #REGc.
 @ $921B label=Fill_Cells
-R $921B A Cell flags
-R $921B B Number of cells
-R $921B C Priority
-R $921B DE Length of one cell
-R $921B IX Cell address
   $921B,$03 Write the flags to the cell.
   $921E,$03 Write the priority to the cell.
   $9221,$02 Move to the next cell.
@@ -3005,9 +2997,9 @@ N $935C Pick up the rubbish.
   $9360,$03 Call #R$939D.
   $9363,$07 Write #R$7208 to *#R$99B8.
   $936A,$02 Jump to #R$933B.
-N $936C Read the controls, and leave Trashman alone if nothing is pressed.
+N $936C Read the controls, and leave Trashman alone if nothing is pressed. #REGe
+. holds the control code when this returns.
 @ $936C label=Read_TrashmanControls
-R $936C O:E The control code
   $936C,$03 Call #R$85E7.
   $936F,$04 Return if there was any input.
   $9373,$01 Discard the return address, to return from #R$92C5 instead.
@@ -3617,9 +3609,8 @@ N $97A2 The rubbish can't go here, so remember to try again.
 @ $97A2 label=Drop_Rubbish_Failed
   $97A2,$04 Set bit 3 of the character's state.
   $97A6,$01 Return.
-N $97A7 Draw a piece of rubbish.
+N $97A7 Draw a piece of rubbish. #REGix points to its entry in the rubbish list.
 @ $97A7 label=Draw_Rubbish
-R $97A7 IX Pointer to the entry in the rubbish list
   $97A7,$02 Stash the entry pointer on the stack.
   $97A9,$09 Point *#R$99B8 at the sprite cell in this entry.
   $97B2,$02 Use the first frame.
@@ -3824,7 +3815,7 @@ t $9969 Messaging: Unused Header
 @ $9969 label=Messaging_UnusedHeader
 D $9969 Nothing in the code refers to this text directly.
   $9969,$20,$1F:$01
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(unused-header)
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(unused-header)
   $9989,$1A Spaces, followed by a pound symbol.
 
 g $99A3 Sub-Game Variables
@@ -3941,18 +3932,18 @@ D $9A32 The sprite definitions for Trashman, followed by the tiles which they
 N $9A32 Trashman standing, taking a step and bending down.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
-. { #UDGARRAY1,$38($9B38-$9B48-$08)(trashman-1)
-. | #UDGARRAY1,$38($9B80-$9B90-$08)(trashman-2)
-. | #UDGARRAY1,$38($9BB8-$9BC8-$08)(trashman-3)
-. | #UDGARRAY1,$38($9C00-$9C10-$08)(trashman-4) }
-. { #UDGARRAY2,$38($9B50;$9B68;$9B58;$9B70;$9B60;$9B78)(trashman-5)
-. | #UDGARRAY1,$38($9B98-$9BB0-$08)(trashman-6)
-. | #UDGARRAY2,$38($9BD0;$9BE8;$9BD8;$9BF0;$9BE0;$9BF8)(trashman-7)
-. | #UDGARRAY1,$38($9C18-$9C30-$08)(trashman-8) }
-. { #UDGARRAY2,$38($9C38;$9C48;$9C40;$9C50)(trashman-9)
-. | #UDGARRAY1,$38($9C58-$9C60-$08)(trashman-10)
-. | #UDGARRAY2,$38($9C78;$9C88;$9C80;$9C90)(trashman-11)
-. | #UDGARRAY1,$38($9C68-$9C70-$08)(trashman-12) }
+. { #UDGARRAY$01,$38($9B38-$9B48-$08)(trashman-1)
+. | #UDGARRAY$01,$38($9B80-$9B90-$08)(trashman-2)
+. | #UDGARRAY$01,$38($9BB8-$9BC8-$08)(trashman-3)
+. | #UDGARRAY$01,$38($9C00-$9C10-$08)(trashman-4) }
+. { #UDGARRAY$02,$38($9B50;$9B68;$9B58;$9B70;$9B60;$9B78)(trashman-5)
+. | #UDGARRAY$01,$38($9B98-$9BB0-$08)(trashman-6)
+. | #UDGARRAY$02,$38($9BD0;$9BE8;$9BD8;$9BF0;$9BE0;$9BF8)(trashman-7)
+. | #UDGARRAY$01,$38($9C18-$9C30-$08)(trashman-8) }
+. { #UDGARRAY$02,$38($9C38;$9C48;$9C40;$9C50)(trashman-9)
+. | #UDGARRAY$01,$38($9C58-$9C60-$08)(trashman-10)
+. | #UDGARRAY$02,$38($9C78;$9C88;$9C80;$9C90)(trashman-11)
+. | #UDGARRAY$01,$38($9C68-$9C70-$08)(trashman-12) }
 . UDGTABLE#
 W $9A32,$02 Graphics address.
   $9A34,$02 Width and height.
@@ -3961,18 +3952,18 @@ L $9A32,$08,$0C,$02
 N $9A92 The version which is only used in Munich.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
-. { #UDGARRAY1,$38($9B38-$9B48-$08)(trashman-munich-1)
-. | #UDGARRAY1,$38($9B80-$9B90-$08)(trashman-munich-2)
-. | #UDGARRAY1,$38($9BB8-$9BC8-$08)(trashman-munich-3)
-. | #UDGARRAY1,$38($9C00-$9C10-$08)(trashman-munich-4) }
-. { #UDGARRAY2,$38($9B50;$9B68;$9B58;$9B70;$9B60;$9B78)(trashman-munich-5)
-. | #UDGARRAY1,$38($9B98-$9BB0-$08)(trashman-munich-6)
-. | #UDGARRAY2,$38($9BD0;$9BE8;$9BD8;$9BF0;$9BE0;$9BF8)(trashman-munich-7)
-. | #UDGARRAY1,$38($9C18-$9C30-$08)(trashman-munich-8) }
-. { #UDGARRAY2,$38($9C98;$9CB0;$9CA0;$9CB8;$9CA8;$9CC0)(trashman-munich-9)
-. | #UDGARRAY1,$38($9CC8-$9CD0-$08)(trashman-munich-10)
-. | #UDGARRAY2,$38($9CD8;$9CF0;$9CE0;$9CF8;$9CE8;$9D00)(trashman-munich-11)
-. | #UDGARRAY1,$38($9C00-$9C10-$08)(trashman-munich-12) }
+. { #UDGARRAY$01,$38($9B38-$9B48-$08)(trashman-munich-1)
+. | #UDGARRAY$01,$38($9B80-$9B90-$08)(trashman-munich-2)
+. | #UDGARRAY$01,$38($9BB8-$9BC8-$08)(trashman-munich-3)
+. | #UDGARRAY$01,$38($9C00-$9C10-$08)(trashman-munich-4) }
+. { #UDGARRAY$02,$38($9B50;$9B68;$9B58;$9B70;$9B60;$9B78)(trashman-munich-5)
+. | #UDGARRAY$01,$38($9B98-$9BB0-$08)(trashman-munich-6)
+. | #UDGARRAY$02,$38($9BD0;$9BE8;$9BD8;$9BF0;$9BE0;$9BF8)(trashman-munich-7)
+. | #UDGARRAY$01,$38($9C18-$9C30-$08)(trashman-munich-8) }
+. { #UDGARRAY$02,$38($9C98;$9CB0;$9CA0;$9CB8;$9CA8;$9CC0)(trashman-munich-9)
+. | #UDGARRAY$01,$38($9CC8-$9CD0-$08)(trashman-munich-10)
+. | #UDGARRAY$02,$38($9CD8;$9CF0;$9CE0;$9CF8;$9CE8;$9D00)(trashman-munich-11)
+. | #UDGARRAY$01,$38($9C00-$9C10-$08)(trashman-munich-12) }
 . UDGTABLE#
 @ $9A92 label=Trashman_Sprites_Munich
 W $9A92,$02 Graphics address.
@@ -3991,14 +3982,14 @@ D $9D08 Used in Paris, Chichen Itza and New Orleans.
 N $9D08 The assembled sprites, from the definitions at #R$9F48.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
-. { #UDGARRAY1,$38($9D08-$9D18-$08)(paris-character-1)
-. | #UDGARRAY1,$38($9D50-$9D60-$08)(paris-character-2)
-. | #UDGARRAY1,$38($9D88-$9D98-$08)(paris-character-3)
-. | #UDGARRAY1,$38($9DD0-$9DE0-$08)(paris-character-4) }
-. { #UDGARRAY2,$38($9D20;$9D38;$9D28;$9D40;$9D30;$9D48)(paris-character-5)
-. | #UDGARRAY1,$38($9D68-$9D80-$08)(paris-character-6)
-. | #UDGARRAY2,$38($9DA0;$9DB8;$9DA8;$9DC0;$9DB0;$9DC8)(paris-character-7)
-. | #UDGARRAY1,$38($9DE8-$9E00-$08)(paris-character-8) }
+. { #UDGARRAY$01,$38($9D08-$9D18-$08)(paris-character-1)
+. | #UDGARRAY$01,$38($9D50-$9D60-$08)(paris-character-2)
+. | #UDGARRAY$01,$38($9D88-$9D98-$08)(paris-character-3)
+. | #UDGARRAY$01,$38($9DD0-$9DE0-$08)(paris-character-4) }
+. { #UDGARRAY$02,$38($9D20;$9D38;$9D28;$9D40;$9D30;$9D48)(paris-character-5)
+. | #UDGARRAY$01,$38($9D68-$9D80-$08)(paris-character-6)
+. | #UDGARRAY$02,$38($9DA0;$9DB8;$9DA8;$9DC0;$9DB0;$9DC8)(paris-character-7)
+. | #UDGARRAY$01,$38($9DE8-$9E00-$08)(paris-character-8) }
 . UDGTABLE#
   $9D08,$08 #UDG(#PC)
 L $9D08,$08,$20,$02
@@ -4009,14 +4000,14 @@ D $9E08 Used in Chichen Itza and in New Orleans.
 N $9E08 The assembled sprites, from the definitions at #R$9F08.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
-. { #UDGARRAY1,$38($9E08-$9E18-$08)(tourist-1)
-. | #UDGARRAY1,$38($9E50-$9E60-$08)(tourist-2)
-. | #UDGARRAY1,$38($9E88-$9E98-$08)(tourist-3)
-. | #UDGARRAY1,$38($9ED0-$9EE0-$08)(tourist-4) }
-. { #UDGARRAY2,$38($9E20;$9E38;$9E28;$9E40;$9E30;$9E48)(tourist-5)
-. | #UDGARRAY1,$38($9E68-$9E80-$08)(tourist-6)
-. | #UDGARRAY2,$38($9EA0;$9EB8;$9EA8;$9EC0;$9EB0;$9EC8)(tourist-7)
-. | #UDGARRAY1,$38($9EE8-$9F00-$08)(tourist-8) }
+. { #UDGARRAY$01,$38($9E08-$9E18-$08)(tourist-1)
+. | #UDGARRAY$01,$38($9E50-$9E60-$08)(tourist-2)
+. | #UDGARRAY$01,$38($9E88-$9E98-$08)(tourist-3)
+. | #UDGARRAY$01,$38($9ED0-$9EE0-$08)(tourist-4) }
+. { #UDGARRAY$02,$38($9E20;$9E38;$9E28;$9E40;$9E30;$9E48)(tourist-5)
+. | #UDGARRAY$01,$38($9E68-$9E80-$08)(tourist-6)
+. | #UDGARRAY$02,$38($9EA0;$9EB8;$9EA8;$9EC0;$9EB0;$9EC8)(tourist-7)
+. | #UDGARRAY$01,$38($9EE8-$9F00-$08)(tourist-8) }
 . UDGTABLE#
   $9E08,$08 #UDG(#PC)
 L $9E08,$08,$20,$02
@@ -4068,14 +4059,14 @@ D $A039 The tiles for the characters in Moscow.
 N $A039 The assembled sprites, from the definitions at #R$9FE8.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
-. { #UDGARRAY1,$38($A039-$A049-$08)(moscow-character-1)
-. | #UDGARRAY1,$38($A081-$A091-$08)(moscow-character-2)
-. | #UDGARRAY1,$38($A0B9-$A0C9-$08)(moscow-character-3)
-. | #UDGARRAY1,$38($A101-$A111-$08)(moscow-character-4) }
-. { #UDGARRAY2,$38($A051;$A069;$A059;$A071;$A061;$A079)(moscow-character-5)
-. | #UDGARRAY1,$38($A099-$A0B1-$08)(moscow-character-6)
-. | #UDGARRAY2,$38($A0D1;$A0E9;$A0D9;$A0F1;$A0E1;$A0F9)(moscow-character-7)
-. | #UDGARRAY1,$38($A119-$A131-$08)(moscow-character-8) }
+. { #UDGARRAY$01,$38($A039-$A049-$08)(moscow-character-1)
+. | #UDGARRAY$01,$38($A081-$A091-$08)(moscow-character-2)
+. | #UDGARRAY$01,$38($A0B9-$A0C9-$08)(moscow-character-3)
+. | #UDGARRAY$01,$38($A101-$A111-$08)(moscow-character-4) }
+. { #UDGARRAY$02,$38($A051;$A069;$A059;$A071;$A061;$A079)(moscow-character-5)
+. | #UDGARRAY$01,$38($A099-$A0B1-$08)(moscow-character-6)
+. | #UDGARRAY$02,$38($A0D1;$A0E9;$A0D9;$A0F1;$A0E1;$A0F9)(moscow-character-7)
+. | #UDGARRAY$01,$38($A119-$A131-$08)(moscow-character-8) }
 . UDGTABLE#
   $A039,$08 #UDG(#PC)
 L $A039,$08,$20,$02
@@ -4086,18 +4077,18 @@ D $A139 The tiles for the waitresses in Munich.
 N $A139 The assembled sprites, from the definitions at #R$9F88.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
-. { #UDGARRAY2,$38($A139;$A151;$A141;$A159;$A149;$A161)(munich-character-1)
-. | #UDGARRAY1,$38($A1C9-$A1D9-$08)(munich-character-2)
-. | #UDGARRAY2,$38($A215;$A22D;$A21D;$A235;$A225;$A23D)(munich-character-3)
-. | #UDGARRAY1,$38($A2A5-$A2B5-$08)(munich-character-4) }
-. { #UDGARRAY2,$38($A169;$A181;$A171;$A189;$A179;$A191)(munich-character-5)
-. | #UDGARRAY1,$38($A1E1-$A1F9-$08)(munich-character-6)
-. | #UDGARRAY2,$38($A245;$A25D;$A24D;$A265;$A255;$A26D)(munich-character-7)
-. | #UDGARRAY1,$38($A2BD-$A2D5-$08)(munich-character-8) }
-. { #UDGARRAY2,$38($A199;$A1B1;$A1A1;$A1B9;$A1A9;$A1C1)(munich-character-9)
-. | #UDGARRAY1,$38($A1FD-$A20D-$08)(munich-character-10)
-. | #UDGARRAY2,$38($A275;$A28D;$A27D;$A295;$A285;$A29D)(munich-character-11)
-. | #UDGARRAY1,$38($A2DD-$A2ED-$08)(munich-character-12) }
+. { #UDGARRAY$02,$38($A139;$A151;$A141;$A159;$A149;$A161)(munich-character-1)
+. | #UDGARRAY$01,$38($A1C9-$A1D9-$08)(munich-character-2)
+. | #UDGARRAY$02,$38($A215;$A22D;$A21D;$A235;$A225;$A23D)(munich-character-3)
+. | #UDGARRAY$01,$38($A2A5-$A2B5-$08)(munich-character-4) }
+. { #UDGARRAY$02,$38($A169;$A181;$A171;$A189;$A179;$A191)(munich-character-5)
+. | #UDGARRAY$01,$38($A1E1-$A1F9-$08)(munich-character-6)
+. | #UDGARRAY$02,$38($A245;$A25D;$A24D;$A265;$A255;$A26D)(munich-character-7)
+. | #UDGARRAY$01,$38($A2BD-$A2D5-$08)(munich-character-8) }
+. { #UDGARRAY$02,$38($A199;$A1B1;$A1A1;$A1B9;$A1A9;$A1C1)(munich-character-9)
+. | #UDGARRAY$01,$38($A1FD-$A20D-$08)(munich-character-10)
+. | #UDGARRAY$02,$38($A275;$A28D;$A27D;$A295;$A285;$A29D)(munich-character-11)
+. | #UDGARRAY$01,$38($A2DD-$A2ED-$08)(munich-character-12) }
 . UDGTABLE#
   $A139,$08 #UDG(#PC)
 L $A139,$08,$18,$02
@@ -4116,14 +4107,14 @@ D $A309 Used in Hong Kong, Chichen Itza and New Orleans.
 N $A309 The assembled sprites.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
-. { #UDGARRAY1,$38($A349-$A359-$08)(hong-kong-character-1)
-. | #UDGARRAY1,$38($A391-$A3A1-$08)(hong-kong-character-2)
-. | #UDGARRAY1,$38($A3C9-$A3D9-$08)(hong-kong-character-3)
-. | #UDGARRAY1,$38($A411-$A421-$08)(hong-kong-character-4) }
-. { #UDGARRAY2,$38($A361;$A379;$A369;$A381;$A371;$A389)(hong-5)
-. | #UDGARRAY1,$38($A3A9-$A3C1-$08)(hong-kong-character-6)
-. | #UDGARRAY2,$38($A3E1;$A3F9;$A3E9;$A401;$A3F1;$A409)(hong-7)
-. | #UDGARRAY1,$38($A429-$A441-$08)(hong-kong-character-8) }
+. { #UDGARRAY$01,$38($A349-$A359-$08)(hong-kong-character-1)
+. | #UDGARRAY$01,$38($A391-$A3A1-$08)(hong-kong-character-2)
+. | #UDGARRAY$01,$38($A3C9-$A3D9-$08)(hong-kong-character-3)
+. | #UDGARRAY$01,$38($A411-$A421-$08)(hong-kong-character-4) }
+. { #UDGARRAY$02,$38($A361;$A379;$A369;$A381;$A371;$A389)(hong-5)
+. | #UDGARRAY$01,$38($A3A9-$A3C1-$08)(hong-kong-character-6)
+. | #UDGARRAY$02,$38($A3E1;$A3F9;$A3E9;$A401;$A3F1;$A409)(hong-7)
+. | #UDGARRAY$01,$38($A429-$A441-$08)(hong-kong-character-8) }
 . UDGTABLE#
 W $A309,$02 Graphics address.
   $A30B,$02 Width and height.
@@ -4140,14 +4131,14 @@ D $A449 The sprite definitions for the character in Kanyu, followed by the tiles
 N $A449 The assembled sprites.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
-. { #UDGARRAY1,$38($A489-$A499-$08)(kanyu-character-1)
-. | #UDGARRAY1,$38($A4D1-$A4E1-$08)(kanyu-character-2)
-. | #UDGARRAY1,$38($A509-$A519-$08)(kanyu-character-3)
-. | #UDGARRAY1,$38($A551-$A561-$08)(kanyu-character-4) }
-. { #UDGARRAY2,$38($A4A1;$A4B9;$A4A9;$A4C1;$A4B1;$A4C9)(kanyu-character-5)
-. | #UDGARRAY1,$38($A4E9-$A501-$08)(kanyu-character-6)
-. | #UDGARRAY2,$38($A521;$A539;$A529;$A541;$A531;$A549)(kanyu-character-7)
-. | #UDGARRAY1,$38($A569-$A581-$08)(kanyu-character-8) }
+. { #UDGARRAY$01,$38($A489-$A499-$08)(kanyu-character-1)
+. | #UDGARRAY$01,$38($A4D1-$A4E1-$08)(kanyu-character-2)
+. | #UDGARRAY$01,$38($A509-$A519-$08)(kanyu-character-3)
+. | #UDGARRAY$01,$38($A551-$A561-$08)(kanyu-character-4) }
+. { #UDGARRAY$02,$38($A4A1;$A4B9;$A4A9;$A4C1;$A4B1;$A4C9)(kanyu-character-5)
+. | #UDGARRAY$01,$38($A4E9-$A501-$08)(kanyu-character-6)
+. | #UDGARRAY$02,$38($A521;$A539;$A529;$A541;$A531;$A549)(kanyu-character-7)
+. | #UDGARRAY$01,$38($A569-$A581-$08)(kanyu-character-8) }
 . UDGTABLE#
 W $A449,$02 Graphics address.
   $A44B,$02 Width and height.
@@ -4163,14 +4154,14 @@ D $A589 Used in Jerusalem, Chichen Itza and New Orleans.
 N $A589 The assembled sprites.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
-. { #UDGARRAY2,$38($A5EF;$A607;$A5F7;$A60F;$A5FF;$A617)(jerusalem-1)
-. | #UDGARRAY1,$38($A64F-$A65F-$08)(jerusalem-character-2)
-. | #UDGARRAY2,$38($A687;$A69F;$A68F;$A6A7;$A697;$A6AF)(jerusalem-3)
-. | #UDGARRAY1,$38($A6E7-$A6F7-$08)(jerusalem-character-4) }
-. { #UDGARRAY2,$38($A61F;$A637;$A627;$A63F;$A62F;$A647)(jerusalem-5)
-. | #UDGARRAY1,$38($A667-$A67F-$08)(jerusalem-character-6)
-. | #UDGARRAY2,$38($A6B7;$A6CF;$A6BF;$A6D7;$A6C7;$A6DF)(jerusalem-7)
-. | #UDGARRAY1,$38($A6FF-$A717-$08)(jerusalem-character-8) }
+. { #UDGARRAY$02,$38($A5EF;$A607;$A5F7;$A60F;$A5FF;$A617)(jerusalem-1)
+. | #UDGARRAY$01,$38($A64F-$A65F-$08)(jerusalem-character-2)
+. | #UDGARRAY$02,$38($A687;$A69F;$A68F;$A6A7;$A697;$A6AF)(jerusalem-3)
+. | #UDGARRAY$01,$38($A6E7-$A6F7-$08)(jerusalem-character-4) }
+. { #UDGARRAY$02,$38($A61F;$A637;$A627;$A63F;$A62F;$A647)(jerusalem-5)
+. | #UDGARRAY$01,$38($A667-$A67F-$08)(jerusalem-character-6)
+. | #UDGARRAY$02,$38($A6B7;$A6CF;$A6BF;$A6D7;$A6C7;$A6DF)(jerusalem-7)
+. | #UDGARRAY$01,$38($A6FF-$A717-$08)(jerusalem-character-8) }
 . UDGTABLE#
 W $A589,$02 Graphics address.
   $A58B,$02 Width and height.
@@ -4189,16 +4180,16 @@ D $A71F The sprite definitions for the bathers in Benares, followed by the tiles
 N $A71F The assembled sprites.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
-. { #UDGARRAY1,$38($A767-$A777-$08)(benares-character-1)
-. | #UDGARRAY1,$38($A7AF-$A7BF-$08)(benares-character-2)
-. | #UDGARRAY1,$38($A7E7-$A7F7-$08)(benares-character-3)
-. | #UDGARRAY1,$38($A82F-$A83F-$08)(benares-character-4) }
-. { #UDGARRAY2,$38($A77F;$A797;$A787;$A79F;$A78F;$A7A7)(benares-character-5)
-. | #UDGARRAY1,$38($A7C7-$A7DF-$08)(benares-character-6)
-. | #UDGARRAY2,$38($A7FF;$A817;$A807;$A81F;$A80F;$A827)(benares-character-7)
-. | #UDGARRAY1,$38($A847-$A85F-$08)(benares-character-8) }
+. { #UDGARRAY$01,$38($A767-$A777-$08)(benares-character-1)
+. | #UDGARRAY$01,$38($A7AF-$A7BF-$08)(benares-character-2)
+. | #UDGARRAY$01,$38($A7E7-$A7F7-$08)(benares-character-3)
+. | #UDGARRAY$01,$38($A82F-$A83F-$08)(benares-character-4) }
+. { #UDGARRAY$02,$38($A77F;$A797;$A787;$A79F;$A78F;$A7A7)(benares-character-5)
+. | #UDGARRAY$01,$38($A7C7-$A7DF-$08)(benares-character-6)
+. | #UDGARRAY$02,$38($A7FF;$A817;$A807;$A81F;$A80F;$A827)(benares-character-7)
+. | #UDGARRAY$01,$38($A847-$A85F-$08)(benares-character-8) }
 . { =h,c4 Getting Dressed Or Undressed }
-. { =c4 #UDGARRAY1,$38($A867-$A877-$08)(benares-character-9) }
+. { =c4 #UDGARRAY$01,$38($A867-$A877-$08)(benares-character-9) }
 . UDGTABLE#
 W $A71F,$02 Graphics address.
   $A721,$02 Width and height.
@@ -4215,14 +4206,14 @@ D $A87F The sprite definitions for the musicians in New Orleans, followed by the
 N $A87F The assembled sprites.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
-. { #UDGARRAY2,$38($A8C8;$A8E0;$A8D0;$A8E8;$A8D8;$A8F0)(orleans-character-1)
-. | #UDGARRAY2,$38($A928;$A940;$A930;$A948;$A938;$A950)(orleans-character-2)
-. | #UDGARRAY2,$38($A988;$A9A0;$A990;$A9A8;$A998;$A9B0)(orleans-character-3)
-. | #UDGARRAY2,$38($A9E8;$AA00;$A9F0;$AA08;$A9F8;$AA10)(orleans-character-4) }
-. { #UDGARRAY2,$38($A8F8;$A910;$A900;$A918;$A908;$A920)(orleans-character-5)
-. | #UDGARRAY2,$38($A958;$A970;$A960;$A978;$A968;$A980)(orleans-character-6)
-. | #UDGARRAY2,$38($A9B8;$A9D0;$A9C0;$A9D8;$A9C8;$A9E0)(orleans-character-7)
-. | #UDGARRAY2,$38($AA18;$AA30;$AA20;$AA38;$AA28;$AA40)(orleans-character-8) }
+. { #UDGARRAY$02,$38($A8C8;$A8E0;$A8D0;$A8E8;$A8D8;$A8F0)(orleans-character-1)
+. | #UDGARRAY$02,$38($A928;$A940;$A930;$A948;$A938;$A950)(orleans-character-2)
+. | #UDGARRAY$02,$38($A988;$A9A0;$A990;$A9A8;$A998;$A9B0)(orleans-character-3)
+. | #UDGARRAY$02,$38($A9E8;$AA00;$A9F0;$AA08;$A9F8;$AA10)(orleans-character-4) }
+. { #UDGARRAY$02,$38($A8F8;$A910;$A900;$A918;$A908;$A920)(orleans-character-5)
+. | #UDGARRAY$02,$38($A958;$A970;$A960;$A978;$A968;$A980)(orleans-character-6)
+. | #UDGARRAY$02,$38($A9B8;$A9D0;$A9C0;$A9D8;$A9C8;$A9E0)(orleans-character-7)
+. | #UDGARRAY$02,$38($AA18;$AA30;$AA20;$AA38;$AA28;$AA40)(orleans-character-8) }
 . UDGTABLE#
 W $A87F,$02 Graphics address.
   $A881,$02 Width and height.
@@ -4244,7 +4235,7 @@ W $AA48,$02 Graphics address.
   $AA4A,$02 Width and height.
 W $AA4C,$04,$02 Flags and priority address, and the offset.
   $AA50,$08 #UDG(#PC)
-  $AA58,$08 #UDGARRAY1,$38($AA58)(rubbish-hong-kong)
+  $AA58,$08 #UDGARRAY$01,$38($AA58)(rubbish-hong-kong)
   $AA60,$08 #UDG(#PC)
   $AA68,$02 Flags and priorities.
 N $AA6A The version for rubbish on the ground is a single cell.
@@ -4271,7 +4262,7 @@ W $AA7D,$02 Graphics address.
 W $AA81,$04,$02 Flags and priority address, and the offset.
   $AA85,$01 Flags and priority.
   $AA86,$08 #UDG(#PC)
-  $AA8E,$08 #UDGARRAY1,$38($AA8E)(rubbish-jerusalem)
+  $AA8E,$08 #UDGARRAY$01,$38($AA8E)(rubbish-jerusalem)
   $AA96,$08 #UDG(#PC)
 
 b $AA9E Graphics: Benares Rubbish
@@ -4280,11 +4271,12 @@ D $AA9E The rubbish for the Benares sub-game.
 W $AA9E,$02 Graphics address.
   $AAA0,$02 Width and height.
 W $AAA2,$04,$02 Flags and priority address, and the offset.
-  $AAA6,$08 #UDGARRAY1,$38($AAA6)(rubbish-benares)
+  $AAA6,$08 #UDGARRAY$01,$38($AAA6)(rubbish-benares)
 
 b $AAAE Sub-Game Data: Paris
 @ $AAAE label=Paris_Data
-D $AAAE #PUSHS #UDGTABLE { #LOCATION($8EB2)(paris) } UDGTABLE# #POPS
+D $AAAE The settings for the Paris sub-game. Copied by #R$908B.
+N $AAAE #PUSHS #UDGTABLE { #LOCATION($8EB2)(paris) } UDGTABLE# #POPS
 W $AAAE,$02 Tile map: #R$B031.
 W $AAB0,$02 Tile graphics: #R$AF29.
 W $AAB2,$02 Attribute map: #R$AFB2.
@@ -4573,9 +4565,9 @@ b $AE4A Graphics: Paris Scenery Tiles
 D $AE4A The tiles for the scenery in Paris. The first picture uses the tiles at
 . #R$AF29 instead.
 N $AE4A #UDGTABLE(default,centre,centre,centre)
-. { #UDGARRAY4,$38($AF29-$AF71-$18;$AF31-$AF79-$18;$AF39-$AF81-$18)(paris-01)
-. | #UDGARRAY2,$38($AE4A;$AE5A;$AE52;$AE62)(paris-02)
-. | #UDGARRAY2,$38($AE6A;$AE7A;$AE72;$AE82)(paris-03) }
+. { #UDGARRAY$04,$38($AF29-$AF71-$18;$AF31-$AF79-$18;$AF39-$AF81-$18)(paris-01)
+. | #UDGARRAY$02,$38($AE4A;$AE5A;$AE52;$AE62)(paris-02)
+. | #UDGARRAY$02,$38($AE6A;$AE7A;$AE72;$AE82)(paris-03) }
 . UDGTABLE#
   $AE4A,$08 #UDG(#PC)
 L $AE4A,$08,$08,$02
@@ -4588,7 +4580,7 @@ D $AE8A Used by the sprite definitions at #R$AE32.
 t $AE9A Messaging: Paris Greeting
 @ $AE9A label=Messaging_Paris_Greeting
 D $AE9A Displayed for a short while in the Paris sub-game, by #R$9634.
-  $AE9A,$11,$10:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(greeting-paris)
+  $AE9A,$11,$10:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(greeting-paris)
 
 b $AEAB Paris Cell Flags
 @ $AEAB label=Paris_CellFlags
@@ -4655,7 +4647,8 @@ N $B0C1 A cell which has a clear bit comes straight here, so its flags are left
 
 b $B0CA Sub-Game Data: Jerusalem
 @ $B0CA label=Jerusalem_Data
-D $B0CA #PUSHS #UDGTABLE { #LOCATION($8EF9)(jerusalem) } UDGTABLE# #POPS
+D $B0CA The settings for the Jerusalem sub-game. Copied by #R$908B.
+N $B0CA #PUSHS #UDGTABLE { #LOCATION($8EF9)(jerusalem) } UDGTABLE# #POPS
 W $B0CA,$02 Tile map: #R$B28F.
 W $B0CC,$02 Tile graphics: #R$B416.
 W $B0CE,$02 Attribute map: #R$B3A9.
@@ -4687,7 +4680,7 @@ t $B0F6 Messaging: Jerusalem Greeting
 @ $B0F6 label=Messaging_Jerusalem_Greeting
 D $B0F6 Displayed for a short while in the Jerusalem sub-game, by #R$9634.
   $B0F6,$1C,$1B:$01
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(greeting-jerusalem)
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(greeting-jerusalem)
 
 c $B112 Initialise: Jerusalem
 @ $B112 label=Initialise_Jerusalem
@@ -4892,7 +4885,8 @@ L $B416,$08,$10
 
 b $B496 Sub-Game Data: Madrid
 @ $B496 label=Madrid_Data
-D $B496 #PUSHS #UDGTABLE { #LOCATION($8E9A)(madrid) } UDGTABLE# #POPS
+D $B496 The settings for the Madrid sub-game. Copied by #R$908B.
+N $B496 #PUSHS #UDGTABLE { #LOCATION($8E9A)(madrid) } UDGTABLE# #POPS
 W $B496,$02 Tile map: #R$B512.
 W $B498,$02 Tile graphics: #R$B4C2.
 W $B49A,$02 Attribute map: #R$B575.
@@ -5032,9 +5026,9 @@ b $B668 Graphics: Madrid Scenery Tiles
 @ $B668 label=Graphics_Madrid_SceneryTiles
 D $B668 The tiles for the scenery in Madrid.
 N $B668 #UDGTABLE(default,centre,centre,centre)
-. { #UDGARRAY2,$38($B668;$B678;$B670;$B680)(madrid-scenery-01)
-. | #UDGARRAY1,$38($B688)(madrid-scenery-02)
-. | #UDGARRAY1,$38($B690)(madrid-scenery-03) }
+. { #UDGARRAY$02,$38($B668;$B678;$B670;$B680)(madrid-scenery-01)
+. | #UDGARRAY$01,$38($B688)(madrid-scenery-02)
+. | #UDGARRAY$01,$38($B690)(madrid-scenery-03) }
 . UDGTABLE#
   $B668,$08 #UDG(#PC)
 L $B668,$08,$06,$02
@@ -5218,7 +5212,7 @@ W $B818,$02 Graphics address.
   $B81A,$02 Width and height.
 W $B81C,$04,$02 Flags and priority address, and the offset.
   $B820,$08 #UDG(#PC)
-  $B828,$08 #UDGARRAY1,$38($B828)(rubbish-madrid)
+  $B828,$08 #UDGARRAY$01,$38($B828)(rubbish-madrid)
   $B830,$08 #UDG(#PC)
   $B838,$02 Flags and priorities.
 
@@ -5229,14 +5223,14 @@ D $B83A The sprite definitions for the bull, followed by the tiles which they
 N $B83A The bull standing, and taking a step.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
-. { #UDGARRAY4,$38($B87A-$B8AA-$10;$B882-$B8B2-$10)(bull-1)
-. | #UDGARRAY1,$38($B90A-$B922-$08)(bull-2)
-. | #UDGARRAY4,$38($B94A-$B97A-$10;$B952-$B982-$10)(bull-3)
-. | #UDGARRAY1,$38($B9DA-$B9F2-$08)(bull-4) }
-. { #UDGARRAY5,$38($B8BA-$B8FA-$10;$B8C2-$B902-$10)(bull-5)
-. | #UDGARRAY1,$38($B92A-$B942-$08)(bull-6)
-. | #UDGARRAY5,$38($B98A-$B9CA-$10;$B992-$B9D2-$10)(bull-7)
-. | #UDGARRAY1,$38($B9FA-$BA12-$08)(bull-8) }
+. { #UDGARRAY$04,$38($B87A-$B8AA-$10;$B882-$B8B2-$10)(bull-1)
+. | #UDGARRAY$01,$38($B90A-$B922-$08)(bull-2)
+. | #UDGARRAY$04,$38($B94A-$B97A-$10;$B952-$B982-$10)(bull-3)
+. | #UDGARRAY$01,$38($B9DA-$B9F2-$08)(bull-4) }
+. { #UDGARRAY$05,$38($B8BA-$B8FA-$10;$B8C2-$B902-$10)(bull-5)
+. | #UDGARRAY$01,$38($B92A-$B942-$08)(bull-6)
+. | #UDGARRAY$05,$38($B98A-$B9CA-$10;$B992-$B9D2-$10)(bull-7)
+. | #UDGARRAY$01,$38($B9FA-$BA12-$08)(bull-8) }
 . UDGTABLE#
 W $B83A,$02 Graphics address.
   $B83C,$02 Width and height.
@@ -5259,7 +5253,8 @@ L $BA5E,$08,$03
 
 b $BA76 Sub-Game Data: Munich
 @ $BA76 label=Munich_Data
-D $BA76 #PUSHS #UDGTABLE { #LOCATION($8EC9)(munich) } UDGTABLE# #POPS
+D $BA76 The settings for the Munich sub-game. Copied by #R$908B.
+N $BA76 #PUSHS #UDGTABLE { #LOCATION($8EC9)(munich) } UDGTABLE# #POPS
 W $BA76,$02 Tile map: #R$BFD9.
 W $BA78,$02 Tile graphics: #R$BF09.
 W $BA7A,$02 Attribute map: #R$BE97.
@@ -5290,7 +5285,7 @@ W $BA9D,$02 First position where falling rubbish can land (not used).
 t $BAA2 Messaging: Munich Greeting
 @ $BAA2 label=Messaging_Munich_Greeting
 D $BAA2 Displayed for a short while in the Munich sub-game, by #R$9634.
-  $BAA2,$13,$12:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(greeting-munich)
+  $BAA2,$13,$12:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(greeting-munich)
 
 c $BAB5 Initialise: Munich
 @ $BAB5 label=Initialise_Munich
@@ -5387,10 +5382,9 @@ N $BB6D Choose one of the four groups at random, and make them drink.
   $BB89,$05 Write #N$01 to *#R$723A.
   $BB8E,$05 Write #N$1E to *#R$7239.
   $BB93,$01 Return.
-N $BB94 Change the graphics for a group of drinkers.
+N $BB94 Change the graphics for a group of drinkers. #REGhl points to the
+. graphics to use, and #REGix points to the group.
 @ $BB94 label=Munich_Drinkers_Draw
-R $BB94 HL Pointer to the graphics
-R $BB94 IX Pointer to the group
   $BB94,$06 Fetch the address of the group's sprite cells.
   $BB9A,$03 Fetch the number of drinkers in the group.
   $BB9D,$03 Copy the sprite cell address to #REGix (using the stack).
@@ -5532,10 +5526,9 @@ N $BCF4 Try to bring the waitress in here.
   $BCF7,$05 Try the doorway on the right-hand side instead, facing left.
   $BCFC,$03 Call #R$BD00.
   $BCFF,$01 Return.
-N $BD00 Bring her in at this position, if it's empty.
+N $BD00 Bring her in at this position, if it's empty. #REGhl holds the starting
+. position, and #REGb holds the direction.
 @ $BD00 label=Munich_Waitress_Place
-R $BD00 B Direction
-R $BD00 HL Starting position
   $BD00,$06 Write the direction to both of the frames.
   $BD06,$03 Call #R$9375.
   $BD09,$02,b$01 Keep only bits 1 and 5-6.
@@ -5618,9 +5611,9 @@ b $BF49 Graphics: Munich Scenery Tiles
 @ $BF49 label=Graphics_Munich_SceneryTiles
 D $BF49 The tiles for the scenery in Munich.
 N $BF49 #UDGTABLE(default,centre,centre,centre)
-. { #UDGARRAY2,$38($BF49;$BF61;$BF51;$BF69;$BF59;$BF71)(munich-scenery-01)
-. | #UDGARRAY2,$38($BF79;$BF91;$BF81;$BF99;$BF89;$BFA1)(munich-scenery-02)
-. | #UDGARRAY1,$38($BFA9-$BFB9-$08)(munich-scenery-03) }
+. { #UDGARRAY$02,$38($BF49;$BF61;$BF51;$BF69;$BF59;$BF71)(munich-scenery-01)
+. | #UDGARRAY$02,$38($BF79;$BF91;$BF81;$BF99;$BF89;$BFA1)(munich-scenery-02)
+. | #UDGARRAY$01,$38($BFA9-$BFB9-$08)(munich-scenery-03) }
 . UDGTABLE#
   $BF49,$08 #UDG(#PC)
 L $BF49,$08,$12,$02
@@ -5642,7 +5635,7 @@ b $C13D Munich Rubbish Sprite
 @ $C13D label=Munich_RubbishSprite
 D $C13D The sprite definition for the rubbish in Munich. The tile is the first
 . one at #R$BF09.
-N $C13D #UDGARRAY1,$38($BF09)(rubbish-munich)
+N $C13D #UDGARRAY$01,$38($BF09)(rubbish-munich)
 W $C13D,$02 Graphics address.
   $C13F,$02 Width and height.
 W $C141,$04,$02 Flags and priority address, and the offset.
@@ -5650,7 +5643,8 @@ W $C141,$04,$02 Flags and priority address, and the offset.
 
 b $C146 Sub-Game Data: Hong Kong
 @ $C146 label=HongKong_Data
-D $C146 #PUSHS #UDGTABLE { #LOCATION($8F2D)(hong-kong) } UDGTABLE# #POPS
+D $C146 The settings for the Hong Kong sub-game. Copied by #R$908B.
+N $C146 #PUSHS #UDGTABLE { #LOCATION($8F2D)(hong-kong) } UDGTABLE# #POPS
 W $C146,$02 Tile map: #R$C523.
 W $C148,$02 Tile graphics: #R$C46F.
 W $C14A,$02 Attribute map: #R$C612.
@@ -5737,13 +5731,11 @@ N $C1E9 Copy the graphics for one column of the head.
 @ $C1E9 label=HongKong_CopyHead
   $C1E9,$05 Copy #N($0010,$04,$04) bytes (two tiles).
   $C1EE,$01 Return.
-N $C1EF Build the sprites for one column of the dragon.
+N $C1EF Build the sprites for one column of the dragon. #REGix points to the
+. first cell, #REGb holds the number of cells and #REGa holds how many pixels
+. the first one has left to move. #REGhl points to the graphics, and #REGde
+. points to the flags and priority bytes.
 @ $C1EF label=HongKong_BuildColumn
-R $C1EF A Number of pixels left to move for the first cell
-R $C1EF B Number of cells
-R $C1EF DE Address of the flags and priority bytes
-R $C1EF HL Address of the graphics
-R $C1EF IX Pointer to the first cell
   $C1EF,$01 Stash the cell counter on the stack.
   $C1F0,$03 Write the number of pixels left to move.
   $C1F3,$06 Write the graphics address.
@@ -6021,11 +6013,10 @@ N $C3FF This character isn't in use, so bring them in from the top.
   $C42D,$02,b$01 Keep only bits 0 and 3.
   $C42F,$03 Write the starting index for the table of directions.
   $C432,$03 Jump to #R$9929.
-N $C435 Test if someone is in the way.
+N $C435 Test if someone is in the way. #REGa holds the direction to test. This
+. returns the neighbouring position in #REGhl, with the zero flag set if nobody
+. is there.
 @ $C435 label=HongKong_CheckDirection
-R $C435 A Direction
-R $C435 O:F Zero flag set if nobody is in the way
-R $C435 O:HL The neighbouring position
   $C435,$06 Fetch the previous position.
   $C43B,$03 Call #R$9378.
   $C43E,$02,b$01 Keep only bits 5-6.
@@ -6051,7 +6042,7 @@ t $C460 Messaging: Hong Kong Greeting
 @ $C460 label=Messaging_HongKong_Greeting
 D $C460 Displayed for a short while in the Hong Kong sub-game, by #R$9634.
   $C460,$0F,$0E:$01
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(greeting-hong-kong)
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(greeting-hong-kong)
 
 b $C46F Graphics: Hong Kong Tiles
 @ $C46F label=Graphics_HongKong_Tiles
@@ -6064,7 +6055,7 @@ b $C4EF Graphics: Dragon
 D $C4EF The tiles for the head of the dragon, and the flags and priorities for
 . all of its cells.
 N $C4EF The head of the dragon. The body is made by the routine at #R$C172.
-. #UDGARRAY3,$38($C4EF;$C4FF;$C50F;$C4F7;$C507;$C517)(dragon-head)
+. #UDGARRAY$03,$38($C4EF;$C4FF;$C50F;$C4F7;$C507;$C517)(dragon-head)
   $C4EF,$08 #UDG(#PC)
 L $C4EF,$08,$06,$02
 N $C51F The flags and priorities for a cell without any of the dragon in it.
@@ -6169,7 +6160,8 @@ N $C749 The next lines are the head, which has to move as one piece.
 
 b $C753 Sub-Game Data: Moscow
 @ $C753 label=Moscow_Data
-D $C753 #PUSHS #UDGTABLE { #LOCATION($8EE1)(moscow) } UDGTABLE# #POPS
+D $C753 The settings for the Moscow sub-game. Copied by #R$908B.
+N $C753 #PUSHS #UDGTABLE { #LOCATION($8EE1)(moscow) } UDGTABLE# #POPS
 W $C753,$02 Tile map: #R$C8EA.
 W $C755,$02 Tile graphics: #R$C86A.
 W $C757,$02 Attribute map: #R$C96F.
@@ -6347,7 +6339,8 @@ L $C9D4,$01,$09
 
 b $C9DD Sub-Game Data: Alice Springs
 @ $C9DD label=AliceSprings_Data
-D $C9DD #PUSHS #UDGTABLE { #LOCATION($8F48)(alice-springs) } UDGTABLE# #POPS
+D $C9DD The settings for the Alice Springs sub-game. Copied by #R$908B.
+N $C9DD #PUSHS #UDGTABLE { #LOCATION($8F48)(alice-springs) } UDGTABLE# #POPS
 W $C9DD,$02 Tile map: #R$CE4E.
 W $C9DF,$02 Tile graphics: #R$CE16.
 W $C9E1,$02 Attribute map: #R$CF12.
@@ -6464,10 +6457,9 @@ N $CA76 Set up two shearers for each pen.
   $CA92,$07 Write #R$7240 (the first sheep) to *#R$723B.
   $CA99,$07 Write #R$75C0(#N$75C0) (the first shearer) to *#R$7239.
   $CAA0,$01 Return.
-N $CAA1 Set up one shearer.
+N $CAA1 Set up one shearer. #REGhl holds the position, and #REGix points to the
+. shearer.
 @ $CAA1 label=AliceSprings_PlaceShearer
-R $CAA1 HL Position
-R $CAA1 IX Pointer to the shearer
   $CAA1,$06 Write the position.
   $CAA7,$04 Write the frame: facing down.
   $CAAB,$04 Set the state to "walking to the pen".
@@ -6483,7 +6475,7 @@ t $CAC6 Messaging: Alice Springs Greeting
 @ $CAC6 label=Messaging_AliceSprings_Greeting
 D $CAC6 Displayed for a short while in the Alice Springs sub-game, by #R$9634.
   $CAC6,$11,$10:$01
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(greeting-alice-springs)
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(greeting-alice-springs)
 
 c $CAD7 Handler: Sheep
 @ $CAD7 label=Handler_Sheep
@@ -6562,9 +6554,9 @@ N $CB72 Choose a random direction instead.
   $CB79,$02,b$01 Keep only bits 3-4, for a random direction.
   $CB7B,$03 Call #R$CB7F.
   $CB7E,$01 Return.
-N $CB7F Move the sheep in this direction, if there is nothing in the way.
+N $CB7F Move the sheep in this direction, if there is nothing in the way. #REGa
+. holds the direction.
 @ $CB7F label=Sheep_TryDirection
-R $CB7F A Direction
   $CB7F,$01 Stash the direction on the stack.
   $CB80,$06 Fetch the position.
   $CB86,$03 Call #R$9378.
@@ -6789,27 +6781,23 @@ N $CDD4 Go back for another sheep.
   $CDD4,$04 Set the state to "walking to the pen".
   $CDD8,$04 Write the frame: facing down.
   $CDDC,$02 Jump to #R$CDEC.
-N $CDDE Move a sheep.
+N $CDDE Move a sheep. #REGix points to the sheep.
 @ $CDDE label=Redraw_Sheep
-R $CDDE IX Pointer to the sheep
   $CDDE,$04 Make the sheep the active character, using *#R$99E3.
   $CDE2,$07 Write #R$CF79 to *#R$99E5.
   $CDE9,$03 Jump to #R$9926.
-N $CDEC Move a shearer.
+N $CDEC Move a shearer. #REGix points to the shearer.
 @ $CDEC label=Redraw_Shearer
-R $CDEC IX Pointer to the shearer
   $CDEC,$04 Make the shearer the active character, using *#R$99E3.
   $CDF0,$07 Write #R$CFC0 to *#R$99E5.
   $CDF7,$03 Jump to #R$9926.
-N $CDFA Draw a sheep which isn't on the screen yet.
+N $CDFA Draw a sheep which isn't on the screen yet. #REGix points to the sheep.
 @ $CDFA label=Draw_Sheep
-R $CDFA IX Pointer to the sheep
   $CDFA,$04 Make the sheep the active character, using *#R$99E3.
   $CDFE,$07 Write #R$CF79 to *#R$99E5.
   $CE05,$03 Jump to #R$9929.
-N $CE08 Erase a sheep.
+N $CE08 Erase a sheep. #REGix points to the sheep.
 @ $CE08 label=Erase_Sheep
-R $CE08 IX Pointer to the sheep
   $CE08,$04 Make the sheep the active character, using *#R$99E3.
   $CE0C,$07 Write #R$CF79 to *#R$99E5.
   $CE13,$03 Jump to #R$9942.
@@ -6870,21 +6858,21 @@ b $D00F Graphics: Sheep
 D $D00F The tiles for the sheep, from the definitions at #R$CF79. They are moved
 . by #R$CAD7.
 N $D00F Facing right.
-  $D00F,$10,$08 #UDGARRAY2,$38($D00F-$D017-$08)(sheep-1)
+  $D00F,$10,$08 #UDGARRAY$02,$38($D00F-$D017-$08)(sheep-1)
 N $D01F Facing right, taking a step.
-  $D01F,$10,$08 #UDGARRAY2,$38($D01F-$D027-$08)(sheep-5)
+  $D01F,$10,$08 #UDGARRAY$02,$38($D01F-$D027-$08)(sheep-5)
 N $D02F Facing down.
-  $D02F,$18,$08 #UDGARRAY1,$38($D02F-$D03F-$08)(sheep-2)
+  $D02F,$18,$08 #UDGARRAY$01,$38($D02F-$D03F-$08)(sheep-2)
 N $D047 Facing down, taking a step.
-  $D047,$10,$08 #UDGARRAY1,$38($D047-$D04F-$08)(sheep-6)
+  $D047,$10,$08 #UDGARRAY$01,$38($D047-$D04F-$08)(sheep-6)
 N $D057 Facing left.
-  $D057,$10,$08 #UDGARRAY2,$38($D057-$D05F-$08)(sheep-3)
+  $D057,$10,$08 #UDGARRAY$02,$38($D057-$D05F-$08)(sheep-3)
 N $D067 Facing left, taking a step.
-  $D067,$10,$08 #UDGARRAY2,$38($D067-$D06F-$08)(sheep-7)
+  $D067,$10,$08 #UDGARRAY$02,$38($D067-$D06F-$08)(sheep-7)
 N $D077 Facing up.
-  $D077,$18,$08 #UDGARRAY1,$38($D077-$D087-$08)(sheep-4)
+  $D077,$18,$08 #UDGARRAY$01,$38($D077-$D087-$08)(sheep-4)
 N $D08F Facing up, taking a step.
-  $D08F,$10,$08 #UDGARRAY1,$38($D08F-$D097-$08)(sheep-8)
+  $D08F,$10,$08 #UDGARRAY$01,$38($D08F-$D097-$08)(sheep-8)
 
 b $D09F Graphics: Shearers
 @ $D09F label=Graphics_Shearers
@@ -6892,14 +6880,14 @@ D $D09F The tiles for the shearers in Alice Springs.
 N $D09F The assembled sprites, from the definitions at #R$CFC0.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Shearing | =h Walking | =h Finished | =h With Sheep }
-. { #UDGARRAY2,$38($D09F;$D0B7;$D0A7;$D0BF;$D0AF;$D0C7)(shearer-1)
-. | #UDGARRAY1,$38($D0FF-$D10F-$08)(shearer-2)
-. | #UDGARRAY2,$38($D167;$D17F;$D16F;$D187;$D177;$D18F)(shearer-3)
-. | #UDGARRAY2,$38($D167;$D17F;$D16F;$D187;$D177;$D18F)(shearer-4) }
-. { #UDGARRAY2,$38($D0CF;$D0E7;$D0D7;$D0EF;$D0DF;$D0F7)(shearer-5)
-. | #UDGARRAY1,$38($D117-$D12F-$08)(shearer-6)
-. | #UDGARRAY2,$38($D137;$D14F;$D13F;$D157;$D147;$D15F)(shearer-7)
-. | #UDGARRAY2,$38($D197;$D1B7;$D19F;$D1BF;$D1A7;$D1C7;$D1AF;$D1CF)(shearer-8) }
+. { #UDGARRAY$02,$38($D09F;$D0B7;$D0A7;$D0BF;$D0AF;$D0C7)(shearer-1)
+. | #UDGARRAY$01,$38($D0FF-$D10F-$08)(shearer-2)
+. | #UDGARRAY$02,$38($D167;$D17F;$D16F;$D187;$D177;$D18F)(shearer-3)
+. | #UDGARRAY$02,$38($D167;$D17F;$D16F;$D187;$D177;$D18F)(shearer-4) }
+. { #UDGARRAY$02,$38($D0CF;$D0E7;$D0D7;$D0EF;$D0DF;$D0F7)(shearer-5)
+. | #UDGARRAY$01,$38($D117-$D12F-$08)(shearer-6)
+. | #UDGARRAY$02,$38($D137;$D14F;$D13F;$D157;$D147;$D15F)(shearer-7)
+. | #UDGARRAY$02,$38($D197;$D1B7;$D19F;$D1BF;$D1A7;$D1C7;$D1AF;$D1CF)(shear-8) }
 . UDGTABLE#
   $D09F,$08 #UDG(#PC)
 L $D09F,$08,$27,$02
@@ -6911,11 +6899,12 @@ W $D1D7,$02 Graphics address.
   $D1D9,$02 Width and height.
 W $D1DB,$04,$02 Flags and priority address, and the offset.
   $D1DF,$01 Flags and priority.
-  $D1E0,$08 #UDGARRAY1,$38($D1E0)(rubbish-alice-springs)
+  $D1E0,$08 #UDGARRAY$01,$38($D1E0)(rubbish-alice-springs)
 
 b $D1E8 Sub-Game Data: Samoa
 @ $D1E8 label=Samoa_Data
-D $D1E8 #PUSHS #UDGTABLE { #LOCATION($8F67)(samoa) } UDGTABLE# #POPS
+D $D1E8 The settings for the Samoa sub-game. Copied by #R$908B.
+N $D1E8 #PUSHS #UDGTABLE { #LOCATION($8F67)(samoa) } UDGTABLE# #POPS
 W $D1E8,$02 Tile map: #R$D312.
 W $D1EA,$02 Tile graphics: #R$D2C2.
 W $D1EC,$02 Attribute map: #R$D45C.
@@ -6953,7 +6942,7 @@ t $D215 Messaging: Samoa Greeting
 D $D215 Displayed when a coconut lands on Trashman in the Samoa sub-game, by
 . #R$9634.
   $D215,$0E,$0D:$01
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(greeting-samoa)
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(greeting-samoa)
 
 b $D223 Samoa Collision Map
 @ $D223 label=Samoa_CollisionMap
@@ -7056,7 +7045,7 @@ W $D64A,$02 Graphics address.
   $D64C,$02 Width and height.
 W $D64E,$04,$02 Flags and priority address, and the offset.
   $D652,$08 #UDG(#PC)
-  $D65A,$08 #UDGARRAY1,$38($D65A)(rubbish-samoa)
+  $D65A,$08 #UDGARRAY$01,$38($D65A)(rubbish-samoa)
   $D662,$08 #UDG(#PC)
   $D66A,$02 Flags and priorities.
 N $D66C The version for rubbish on the ground is a single cell.
@@ -7074,7 +7063,8 @@ W $D675,$08,$02
 
 b $D67D Sub-Game Data: Benares
 @ $D67D label=Benares_Data
-D $D67D #PUSHS #UDGTABLE { #LOCATION($8F14)(benares) } UDGTABLE# #POPS
+D $D67D The settings for the Benares sub-game. Copied by #R$908B.
+N $D67D #PUSHS #UDGTABLE { #LOCATION($8F14)(benares) } UDGTABLE# #POPS
 W $D67D,$02 Tile map: #R$D99F.
 W $D67F,$02 Tile graphics: #R$D91F.
 W $D681,$02 Attribute map: #R$DA16.
@@ -7138,7 +7128,7 @@ N $D6C1 Either the same priority as the cell below, or one lower.
 t $D6CE Messaging: Benares Greeting
 @ $D6CE label=Messaging_Benares_Greeting
 D $D6CE Displayed for a short while in the Benares sub-game, by #R$9634.
-  $D6CE,$14,$13:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(greeting-benares)
+  $D6CE,$14,$13:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(greeting-benares)
 
 c $D6E2 Handler: Benares
 @ $D6E2 label=Handler_Benares
@@ -7339,11 +7329,11 @@ N $D8AC This should never happen.
 @ $D8AC label=Benares_Bather_Unknown
   $D8AC,$01 Discard the return address.
   $D8AD,$01 Return.
-N $D8AE Take a step in this direction, if there is nothing in the way.
+N $D8AE Take a step in this direction, if there is nothing in the way. #REGa
+. holds the frame, which includes the direction. If this returns, either #REGa
+. holds what was in the way, or the carry flag is set as they have walked far
+. enough.
 @ $D8AE label=Benares_TryDirection
-R $D8AE A Frame (including the direction)
-R $D8AE O:A What was in the way
-R $D8AE O:F Carry flag set if they have walked far enough
   $D8AE,$01 Stash the frame on the stack.
   $D8AF,$06 Fetch the position.
   $D8B5,$03 Call #R$9378.
@@ -7362,9 +7352,9 @@ N $D8CB Nothing is in the way.
 . set if it is now zero.
   $D8D3,$01 Discard the return address.
   $D8D4,$02 Jump to #R$D8F7.
-N $D8D6 Find a way around something.
+N $D8D6 Find a way around something. #REGa holds the frame for the direction
+. they want to go in.
 @ $D8D6 label=Benares_GoAround
-R $D8D6 A The frame for the direction they want to go in
   $D8D6,$03 Are they facing this way already?
   $D8D9,$03 Fetch the current frame.
   $D8DC,$02 Jump to #R$D8E9 if not, as they are already going around it.
@@ -7435,7 +7425,8 @@ W $DA88,$08,$02
 
 b $DA90 Sub-Game Data: Chichen Itza
 @ $DA90 label=ChichenItza_Data
-D $DA90 #PUSHS #UDGTABLE { #LOCATION($8F7E)(chichen-itza) } UDGTABLE# #POPS
+D $DA90 The settings for the Chichen Itza sub-game. Copied by #R$908B.
+N $DA90 #PUSHS #UDGTABLE { #LOCATION($8F7E)(chichen-itza) } UDGTABLE# #POPS
 W $DA90,$02 Tile map: #R$DC78.
 W $DA92,$02 Tile graphics: #R$DC28.
 W $DA94,$02 Attribute map: #R$DD31.
@@ -7479,7 +7470,7 @@ t $DACB Messaging: Chichen Itza Greeting
 @ $DACB label=Messaging_ChichenItza_Greeting
 D $DACB Displayed for a short while in the Chichen Itza sub-game, by #R$9634.
   $DACB,$17,$16:$01
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(greeting-chichen-itza)
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(greeting-chichen-itza)
 
 c $DAE2 Handler: Chichen Itza
 @ $DAE2 label=Handler_ChichenItza
@@ -7599,9 +7590,8 @@ N $DC04 Use a random row on the chosen edge.
   $DC04,$02,b$01 Keep only bits 4-7 (the row).
   $DC06,$04 Multiply it by four and add it to the position.
   $DC0A,$02 Jump to #R$DBC4.
-N $DC0C Set what the tourist looks like.
+N $DC0C Set what the tourist looks like. #REGix points to the tourist.
 @ $DC0C label=Tourist_SetSprites
-R $DC0C IX Pointer to the tourist
   $DC0C,$04 Fetch the delay byte, and keep a copy in #REGc.
   $DC10,$02,b$01 Keep only bit 0.
   $DC12,$04 Set the attribute to either #INK$01 or #INK($02), using *#R$99AA.
@@ -7642,7 +7632,8 @@ D $DDCA Unpacked by #R$9194.
 
 b $DE4C Sub-Game Data: New Orleans
 @ $DE4C label=NewOrleans_Data
-D $DE4C #PUSHS #UDGTABLE { #LOCATION($8F9C)(new-orleans) } UDGTABLE# #POPS
+D $DE4C The settings for the New Orleans sub-game. Copied by #R$908B.
+N $DE4C #PUSHS #UDGTABLE { #LOCATION($8F9C)(new-orleans) } UDGTABLE# #POPS
 W $DE4C,$02 Tile map: #R$DFE8.
 W $DE4E,$02 Tile graphics: #R$DF68.
 W $DE50,$02 Attribute map: #R$E076.
@@ -7674,7 +7665,7 @@ t $DE78 Messaging: New Orleans Greeting
 @ $DE78 label=Messaging_NewOrleans_Greeting
 D $DE78 Displayed for a short while in the New Orleans sub-game, by #R$9634.
   $DE78,$13,$12:$01
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(greeting-new-orleans)
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(greeting-new-orleans)
 
 c $DE8B Initialise: New Orleans
 @ $DE8B label=Initialise_NewOrleans
@@ -7805,7 +7796,8 @@ L $E0ED,$05,$06
 
 b $E10B Sub-Game Data: Kanyu
 @ $E10B label=Kanyu_Data
-D $E10B #PUSHS #UDGTABLE { #LOCATION($8FB9)(kanyu) } UDGTABLE# #POPS
+D $E10B The settings for the Kanyu sub-game. Copied by #R$908B.
+N $E10B #PUSHS #UDGTABLE { #LOCATION($8FB9)(kanyu) } UDGTABLE# #POPS
 W $E10B,$02 Tile map: #R$E5D5.
 W $E10D,$02 Tile graphics: #R$E51D.
 W $E10F,$02 Attribute map: #R$E67C.
@@ -7935,12 +7927,11 @@ N $E234 Try again on the next frame.
 @ $E234 label=Kanyu_FallingRubbish_Retry
   $E234,$05 Write #N$01 as the delay.
   $E239,$01 Return.
-N $E23A Change the graphics for a person's arms.
+N $E23A Change the graphics for a person's arms. #REGix points to the person,
+. and #REGde holds the position of their arms. #REGhl points to the graphic for
+. the left arm, and #REGbc holds the distance from there to the one for the
+. right arm.
 @ $E23A label=Kanyu_DrawArms
-R $E23A BC Distance between the two graphics
-R $E23A DE Position of the arms
-R $E23A HL Address of the graphics
-R $E23A IX Pointer to the person
   $E23A,$07 Switch the "arms raised" marker, which is an unused byte in the
 . first sprite cell.
   $E241,$06 Write the graphic address for the left arm.
@@ -7991,9 +7982,9 @@ N $E2AA Go up or down.
   $E2AA,$04 Call #R$E2B4 if they are already facing this way.
   $E2AE,$03 Turn to face the vertical direction.
   $E2B1,$03 Jump to #R$9926.
-N $E2B4 Take a step forward, if there is nothing in the way.
+N $E2B4 Take a step forward, if there is nothing in the way. #REGa holds the
+. direction.
 @ $E2B4 label=Kanyu_Character_Step
-R $E2B4 A Direction
   $E2B4,$01 Stash the directions on the stack.
   $E2B5,$03 Fetch the position of the character.
   $E2B8,$03 Call #R$9378.
@@ -8077,12 +8068,12 @@ b $E3D6 Graphics: Kanyu Scenery Tiles
 @ $E3D6 label=Graphics_Kanyu_SceneryTiles
 D $E3D6 Some of the tiles are at #R$E58D instead.
 N $E3D6 #UDGTABLE(default,centre,centre,centre,centre,centre,centre)
-. { #UDGARRAY1,$38($E55D-$E565-$08)(kanyu-1)
-. | #UDGARRAY1,$38($E5C5-$E5CD-$08)(kanyu-2)
-. | #UDGARRAY4,$38($E585-$E5B5-$10;$E58D-$E5BD-$10)(kanyu-3)
-. | #UDGARRAY1,$38($E585)(kanyu-4)
-. | #UDGARRAY3,$38($E3D6-$E406-$18;$E3DE-$E40E-$18;$E3E6-$E416-$18)(kanyu-5)
-. | #UDGARRAY2,$38($E436;$E44E;$E43E;$E456;$E446;$E45E)(kanyu-6) }
+. { #UDGARRAY$01,$38($E55D-$E565-$08)(kanyu-1)
+. | #UDGARRAY$01,$38($E5C5-$E5CD-$08)(kanyu-2)
+. | #UDGARRAY$04,$38($E585-$E5B5-$10;$E58D-$E5BD-$10)(kanyu-3)
+. | #UDGARRAY$01,$38($E585)(kanyu-4)
+. | #UDGARRAY$03,$38($E3D6-$E406-$18;$E3DE-$E40E-$18;$E3E6-$E416-$18)(kanyu-5)
+. | #UDGARRAY$02,$38($E436;$E44E;$E43E;$E456;$E446;$E45E)(kanyu-6) }
 . UDGTABLE#
   $E3D6,$08 #UDG(#PC)
 L $E3D6,$08,$14,$02
@@ -8090,7 +8081,7 @@ L $E3D6,$08,$14,$02
 t $E476 Messaging: Kanyu Greeting
 @ $E476 label=Messaging_Kanyu_Greeting
 D $E476 Displayed for a short while in the Kanyu sub-game, by #R$9634.
-  $E476,$19,$18:$01 #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(greeting-kanyu)
+  $E476,$19,$18:$01 #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(greeting-kanyu)
 
 b $E48F Graphics: Kanyu Rubbish
 @ $E48F label=Graphics_Kanyu_Rubbish
@@ -8106,7 +8097,7 @@ W $E498,$02 Graphics address.
 W $E49C,$04,$02 Flags and priority address, and the offset.
   $E4A0,$02 Flags and priorities.
   $E4A2,$08 #UDG(#PC)
-  $E4AA,$08 #UDGARRAY1,$38($E4AA)(rubbish-kanyu)
+  $E4AA,$08 #UDGARRAY$01,$38($E4AA)(rubbish-kanyu)
   $E4B2,$08 #UDG(#PC)
 
 b $E4BA Kanyu Collision Map
@@ -8149,7 +8140,8 @@ D $E67C Unpacked by #R$90FC.
 
 b $E716 Sub-Game Data: Sao Paulo
 @ $E716 label=SaoPaulo_Data
-D $E716 #PUSHS #UDGTABLE { #LOCATION($8FD0)(sao-paulo) } UDGTABLE# #POPS
+D $E716 The settings for the Sao Paulo sub-game. Copied by #R$908B.
+N $E716 #PUSHS #UDGTABLE { #LOCATION($8FD0)(sao-paulo) } UDGTABLE# #POPS
 W $E716,$02 Tile map: #R$E91A.
 W $E718,$02 Tile graphics: #R$E8C2.
 W $E71A,$02 Attribute map: #R$E9CB.
@@ -8181,7 +8173,7 @@ t $E742 Messaging: Sao Paulo Greeting
 @ $E742 label=Messaging_SaoPaulo_Greeting
 D $E742 Displayed for a short while in the Sao Paulo sub-game, by #R$9634.
   $E742,$13,$12:$01
-. #FONT#($F840,attr=$4E,chars=0(#STR(#PC)))(greeting-sao-paulo)
+. #FONT#($F840,attr=$4E,chars=$00(#STR(#PC)))(greeting-sao-paulo)
 
 c $E755 Initialise: Sao Paulo
 @ $E755 label=Initialise_SaoPaulo
@@ -8225,10 +8217,10 @@ N $E787 Put each of the characters at their starting position.
 . it is zero.
   $E7B4,$06 Write #R$7240 to *#R$99E3.
   $E7BA,$01 Return.
-N $E7BB Make a run of #N$10 cells solid to everyone.
+N $E7BB Make a run of #N$10 cells solid to everyone. #REGhl points to the cell
+. before the first one, and #REGde holds the distance from each cell to the
+. next.
 @ $E7BB label=SaoPaulo_FillCells
-R $E7BB DE Distance to the next cell
-R $E7BB HL The cell before the first one
   $E7BB,$02 Set a counter in #REGb for #N$10 cells.
 N $E7BD Set the flags of one cell at a time.
 @ $E7BD label=SaoPaulo_FillCells_Loop
@@ -8329,12 +8321,10 @@ N $E876 Drop some rubbish for one step in every #N$20.
   $E883,$03 Call #R$994D.
   $E886,$05 Set the attribute to #INK($00), using *#R$99AA.
   $E88B,$03 Jump to #R$9926.
-N $E88E Test if something is in the way.
+N $E88E Test if something is in the way. #REGa holds the direction to test. This
+. returns the neighbouring position in #REGhl and the flags for that cell in
+. #REGd, with the zero flag set if nothing is in the way.
 @ $E88E label=SaoPaulo_CheckDirection
-R $E88E A Direction
-R $E88E O:D Flags for the neighbouring cell
-R $E88E O:F Zero flag set if nothing is in the way
-R $E88E O:HL The neighbouring position
   $E88E,$06 Fetch the position.
   $E894,$03 Call #R$9378.
   $E897,$01 Store the flags in #REGd.
@@ -8345,7 +8335,7 @@ b $E89B Sao Paulo Rubbish Sprite
 @ $E89B label=SaoPaulo_RubbishSprite
 D $E89B The sprite definition for the rubbish in Sao Paulo. The tile is one of
 . those at #R$E8C2, and it's blank.
-N $E89B #UDGARRAY1,$38($E902)(rubbish-sao-paulo)
+N $E89B #UDGARRAY$01,$38($E902)(rubbish-sao-paulo)
 W $E89B,$02 Graphics address.
   $E89D,$02 Width and height.
 W $E89F,$04,$02 Flags and priority address, and the offset.
@@ -8396,14 +8386,14 @@ D $EA94 The sprite definitions for the characters in Sao Paulo, followed by the
 N $EA94 The assembled sprites.
 . #UDGTABLE(default,centre,centre,centre,centre)
 . { =h Right | =h Down | =h Left | =h Up }
-. { #UDGARRAY2,$38($EAE2;$EAFA;$EAEA;$EB02;$EAF2;$EB0A)(sao-1)
-. | #UDGARRAY1,$38($EB42-$EB52-$08)(sao-paulo-character-2)
-. | #UDGARRAY2,$38($EB7A;$EB92;$EB82;$EB9A;$EB8A;$EBA2)(sao-3)
-. | #UDGARRAY1,$38($EBDA-$EBF2-$08)(sao-paulo-character-4) }
-. { #UDGARRAY2,$38($EB12;$EB2A;$EB1A;$EB32;$EB22;$EB3A)(sao-5)
-. | #UDGARRAY1,$38($EB5A-$EB72-$08)(sao-paulo-character-6)
-. | #UDGARRAY2,$38($EBAA;$EBC2;$EBB2;$EBCA;$EBBA;$EBD2)(sao-7)
-. | #UDGARRAY1,$38($EBFA-$EC12-$08)(sao-paulo-character-8) }
+. { #UDGARRAY$02,$38($EAE2;$EAFA;$EAEA;$EB02;$EAF2;$EB0A)(sao-1)
+. | #UDGARRAY$01,$38($EB42-$EB52-$08)(sao-paulo-character-2)
+. | #UDGARRAY$02,$38($EB7A;$EB92;$EB82;$EB9A;$EB8A;$EBA2)(sao-3)
+. | #UDGARRAY$01,$38($EBDA-$EBF2-$08)(sao-paulo-character-4) }
+. { #UDGARRAY$02,$38($EB12;$EB2A;$EB1A;$EB32;$EB22;$EB3A)(sao-5)
+. | #UDGARRAY$01,$38($EB5A-$EB72-$08)(sao-paulo-character-6)
+. | #UDGARRAY$02,$38($EBAA;$EBC2;$EBB2;$EBCA;$EBBA;$EBD2)(sao-7)
+. | #UDGARRAY$01,$38($EBFA-$EC12-$08)(sao-paulo-character-8) }
 . UDGTABLE#
 W $EA94,$02 Graphics address.
   $EA96,$02 Width and height.
@@ -8437,8 +8427,7 @@ N $EFE3 Down.
 N $EFE6 Left.
 N $EFE9 Up.
 N $EFEC Fire.
-B $EFE0,$01 Low byte of the port.
-B $EFE1,$01 High byte of the port.
+W $EFE0,$02 Port.
 B $EFE2,$01 The bit for this control.
 L $EFE0,$03,$05,$02
 
@@ -8465,7 +8454,10 @@ B $EFF7,$01
 @ $EFF8 label=ActivePlayer_Cash_HighDigits
 B $EFF8,$01
 
-u $EFF9
+g $EFF9 Active Player Cash Padding
+@ $EFF9 label=ActivePlayer_Cash_Padding
+D $EFF9 Always zero. The profit at #R$EFF7 is only two bytes long, but three are
+. added to the score, so this is the last one. Used by the routine at #R$883C.
 B $EFF9,$01
 
 g $EFFA Game State: Events
@@ -8541,7 +8533,7 @@ D $F000 The world map, stored as the lengths of alternate runs of clear and set
 b $F840 Font
 @ $F840 label=Font
 D $F840 The game's own font, in ASCII order starting with the space.
-  $F840,$08 #UDG(#PC,attr=56)
+  $F840,$08 #UDG(#PC,attr=$38)
 L $F840,$08,$5B
 
 u $FB18

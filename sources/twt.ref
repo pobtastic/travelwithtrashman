@@ -1,4 +1,4 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 ;
 ; SkoolKit ref file for Travel With Trashman
@@ -17,8 +17,8 @@ HtmlWriterClass=:twt.TravelWithTrashmanHtmlWriter
 [Game]
 Game=Travel With Trashman
 Logo=#LOGO0,0(logo)
-Release=Travel With Trashman RAM disassembly 20261227
-Copyright=&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.
+Release=Travel With Trashman RAM disassembly 20270102
+Copyright=&#169; 1984 New Generation Software<br />&#169; 2027 ArcadeGeek LTD.
 Repository=https://github.com/pobtastic/travelwithtrashman/
 Canonical=https://skoolkit.arcadegeek.co.uk/twt/
 GameIndexUrl=https://skoolkit.arcadegeek.co.uk/twt/
@@ -26,8 +26,11 @@ OgImage=https://skoolkit.arcadegeek.co.uk/twt/images/logo.png
 LinkInternalOperands=1
 AddressAnchor={address#IF({base}==16)(:04x)}
 
-[Titles]
+[Titles+]
+Asm-g=Game Status Buffer entry at {entry[address]}
 GameStatusBuffer=Game Status Buffer
+GraphicGlitches=Graphic Glitches
+MemoryMap=Memory Map
 sourcecode-Index=Source Code Remnants
 UnusedMap=Unused Addresses
 
@@ -69,7 +72,8 @@ Graphics
 Locations
 Sounds
 
-[PageHeaders]
+[PageHeaders+]
+Asm-g=Game Status Buffer
 GameIndex=The complete<>RAM disassembly
 
 [Expand]

@@ -1,7 +1,15 @@
-; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+; Copyright 2027 Paul Maddern (paul@arcadegeek.co.uk)
 
 [Page:Changelog]
 SectionType=BulletPoints
+
+[Changelog:20270102]
+-
+
+- Added the register details for routines which are inside other routines.
+- Added descriptions for the sub-game data.
+- Documented the last byte of the profit, which was marked as unused.
+- Corrected the key maps, so that the ports are shown as words.
 
 [Changelog:20261227]
 -
