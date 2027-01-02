@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Travel With Trashman: Unused RAM at 61433</title>
+<title>Travel With Trashman: Game Status Buffer entry at 61433</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Travel With Trashman: Unused RAM at 61433. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="Travel With Trashman: Unused RAM at 61433" />
-<meta property="og:description" content="Travel With Trashman: Unused RAM at 61433. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="Travel With Trashman: Game Status Buffer entry at 61433. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Game Status Buffer entry at 61433" />
+<meta property="og:description" content="Travel With Trashman: Game Status Buffer entry at 61433. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
-<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/61433.html" />
-<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/61433.html" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/EFF9.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/EFF9.html" />
 <meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "Travel With Trashman: Unused RAM at 61433",
-"name": "Travel With Trashman: Unused RAM at 61433",
-"description": "Travel With Trashman: Unused RAM at 61433. Complete ZX Spectrum RAM disassembly.",
+"headline": "Travel With Trashman: Game Status Buffer entry at 61433",
+"name": "Travel With Trashman: Game Status Buffer entry at 61433",
+"description": "Travel With Trashman: Game Status Buffer entry at 61433. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -40,7 +40,7 @@
 "name": "Travel With Trashman",
 "gamePlatform": "ZX Spectrum"
 }
-,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/61433.html"
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/EFF9.html"
 ,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
 },
 {
@@ -61,8 +61,8 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Unused RAM at 61433"
-,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/61433.html"
+"name": "Game Status Buffer entry at 61433"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/EFF9.html"
 }
 ]
 }
@@ -75,11 +75,11 @@
 <!-- Google Analytics, loaded only after cookie consent -->
 <script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
-<body class="Asm-u">
+<body class="Asm-g">
 <table class="header">
 <tr>
 <td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
-<td class="page-header">Unused</td>
+<td class="page-header">Game Status Buffer</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -93,15 +93,19 @@ Next: <a href="61434.html">61434</a>
 </td>
 </tr>
 </table>
-<div class="description">61433: Unused</div>
+<div class="description">61433: Active Player Cash Padding</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Always zero. The profit at <a href="61431.html">ActivePlayer_Cash</a> is only two bytes long, but three are added to the score, so this is the last one. Used by the routine at <a href="34876.html">Handler_SubGame</a>.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">ActivePlayer_Cash_Padding</td>
 <td class="address-1"><span id="61433"></span>61433</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-0" rowspan="1"></td>
@@ -119,8 +123,8 @@ Next: <a href="61434.html">61434</a>
 </tr>
 </table>
 <footer>
-<div class="release">Travel With Trashman RAM disassembly 20261227</div>
-<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly 20270102</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2027 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/EFF9.html">Switch to hexadecimal</a>.</div>

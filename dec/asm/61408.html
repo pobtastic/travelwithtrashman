@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Travel With Trashman: Game status buffer entry at 61408</title>
+<title>Travel With Trashman: Game Status Buffer entry at 61408</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Travel With Trashman: Game status buffer entry at 61408. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="Travel With Trashman: Game status buffer entry at 61408" />
-<meta property="og:description" content="Travel With Trashman: Game status buffer entry at 61408. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="Travel With Trashman: Game Status Buffer entry at 61408. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="Travel With Trashman: Game Status Buffer entry at 61408" />
+<meta property="og:description" content="Travel With Trashman: Game Status Buffer entry at 61408. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
-<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/61408.html" />
-<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/61408.html" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/EFE0.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/EFE0.html" />
 <meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "Travel With Trashman: Game status buffer entry at 61408",
-"name": "Travel With Trashman: Game status buffer entry at 61408",
-"description": "Travel With Trashman: Game status buffer entry at 61408. Complete ZX Spectrum RAM disassembly.",
+"headline": "Travel With Trashman: Game Status Buffer entry at 61408",
+"name": "Travel With Trashman: Game Status Buffer entry at 61408",
+"description": "Travel With Trashman: Game Status Buffer entry at 61408. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -40,7 +40,7 @@
 "name": "Travel With Trashman",
 "gamePlatform": "ZX Spectrum"
 }
-,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/61408.html"
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/EFE0.html"
 ,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
 },
 {
@@ -61,8 +61,8 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Game status buffer entry at 61408"
-,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/61408.html"
+"name": "Game Status Buffer entry at 61408"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/EFE0.html"
 }
 ]
 }
@@ -79,7 +79,7 @@
 <table class="header">
 <tr>
 <td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
-<td class="page-header">Game status buffer</td>
+<td class="page-header">Game Status Buffer</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -117,14 +117,8 @@ Right.
 <tr>
 <td class="asm-label">Active_KeyMap</td>
 <td class="address-1"><span id="61408"></span>61408</td>
-<td class="instruction">DEFB 0</td>
-<td class="comment-1" rowspan="1">Low byte of the port.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="61409"></span>61409</td>
-<td class="instruction">DEFB 0</td>
-<td class="comment-1" rowspan="1">High byte of the port.</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Port.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -145,14 +139,8 @@ Down.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61411"></span>61411</td>
-<td class="instruction">DEFB 0</td>
-<td class="comment-1" rowspan="1">Low byte of the port.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="61412"></span>61412</td>
-<td class="instruction">DEFB 0</td>
-<td class="comment-1" rowspan="1">High byte of the port.</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Port.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -173,14 +161,8 @@ Left.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61414"></span>61414</td>
-<td class="instruction">DEFB 0</td>
-<td class="comment-1" rowspan="1">Low byte of the port.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="61415"></span>61415</td>
-<td class="instruction">DEFB 0</td>
-<td class="comment-1" rowspan="1">High byte of the port.</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Port.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -201,14 +183,8 @@ Up.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61417"></span>61417</td>
-<td class="instruction">DEFB 0</td>
-<td class="comment-1" rowspan="1">Low byte of the port.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="61418"></span>61418</td>
-<td class="instruction">DEFB 0</td>
-<td class="comment-1" rowspan="1">High byte of the port.</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Port.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -229,14 +205,8 @@ Fire.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="61420"></span>61420</td>
-<td class="instruction">DEFB 0</td>
-<td class="comment-1" rowspan="1">Low byte of the port.</td>
-</tr>
-<tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="61421"></span>61421</td>
-<td class="instruction">DEFB 0</td>
-<td class="comment-1" rowspan="1">High byte of the port.</td>
+<td class="instruction">DEFW 0</td>
+<td class="comment-1" rowspan="1">Port.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -257,8 +227,8 @@ Next: <a href="61423.html">61423</a>
 </tr>
 </table>
 <footer>
-<div class="release">Travel With Trashman RAM disassembly 20261227</div>
-<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly 20270102</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2027 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/EFE0.html">Switch to hexadecimal</a>.</div>

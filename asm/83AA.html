@@ -453,7 +453,7 @@ Was the Cursor joystick selected?
 <span id="840a"></span>
 <div class="comments">
 <div class="paragraph">
-Self-modifying code; see <a href="85E7.html#85f4">Handle_ControlBits</a>.
+Self-modifying code; see <a href="85E7.html#85f4">Handler_ControlBits</a>.
 </div>
 </div>
 </td>
@@ -462,7 +462,7 @@ Self-modifying code; see <a href="85E7.html#85f4">Handle_ControlBits</a>.
 <td class="asm-label">Set_NoOperation</td>
 <td class="address-2"><span id="840a"></span>840A</td>
 <td class="instruction">LD A,$00</td>
-<td class="comment-1" rowspan="1">Use 00 (NOP) as the instruction to write to *<a href="85E7.html#85f4">Handle_ControlBits</a>.</td>
+<td class="comment-1" rowspan="1">Use 00 (NOP) as the instruction to write to *<a href="85E7.html#85f4">Handler_ControlBits</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -478,7 +478,7 @@ Use this instruction, and copy the keys for this type of control.
 <td class="asm-label">Set_ActiveKeyMap</td>
 <td class="address-2"><span id="840c"></span>840C</td>
 <td class="instruction">LD ($85F4),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="85E7.html#85f4">Handle_ControlBits</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="85E7.html#85f4">Handler_ControlBits</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -507,7 +507,7 @@ Use this instruction, and copy the keys for this type of control.
 <span id="8418"></span>
 <div class="comments">
 <div class="paragraph">
-Self-modifying code; see <a href="85E7.html#85f4">Handle_ControlBits</a>.
+Self-modifying code; see <a href="85E7.html#85f4">Handler_ControlBits</a>.
 </div>
 <div class="paragraph">
 Invert the bits in the controls routine.
@@ -519,7 +519,7 @@ Invert the bits in the controls routine.
 <td class="asm-label">Set_KempstonJoystick</td>
 <td class="address-2"><span id="8418"></span>8418</td>
 <td class="instruction">LD A,$2F</td>
-<td class="comment-1" rowspan="1">Use 2F (CPL) as the instruction to write to *<a href="85E7.html#85f4">Handle_ControlBits</a>.</td>
+<td class="comment-1" rowspan="1">Use 2F (CPL) as the instruction to write to *<a href="85E7.html#85f4">Handler_ControlBits</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -532,7 +532,7 @@ Invert the bits in the controls routine.
 <span id="841c"></span>
 <div class="comments">
 <div class="paragraph">
-Self-modifying code; see <a href="85E7.html#85f4">Handle_ControlBits</a>.
+Self-modifying code; see <a href="85E7.html#85f4">Handler_ControlBits</a>.
 </div>
 </div>
 </td>
@@ -541,7 +541,7 @@ Self-modifying code; see <a href="85E7.html#85f4">Handle_ControlBits</a>.
 <td class="asm-label">Set_UserDefinedKeys</td>
 <td class="address-2"><span id="841c"></span>841C</td>
 <td class="instruction">LD A,$00</td>
-<td class="comment-1" rowspan="2">Write 00 (NOP) to *<a href="85E7.html#85f4">Handle_ControlBits</a>.</td>
+<td class="comment-1" rowspan="2">Write 00 (NOP) to *<a href="85E7.html#85f4">Handler_ControlBits</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -952,8 +952,8 @@ Next: <a href="8479.html">8479</a>
 </tr>
 </table>
 <footer>
-<div class="release">Travel With Trashman RAM disassembly 20261227</div>
-<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly 20270102</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2027 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../dec/asm/33706.html">Switch to decimal</a>.</div>

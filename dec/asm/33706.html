@@ -9,8 +9,8 @@
 <meta property="og:description" content="Travel With Trashman: Routine at 33706. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
-<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/33706.html" />
-<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/33706.html" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/twt/asm/83AA.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/twt/asm/83AA.html" />
 <meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/twt/images/logo.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">
@@ -40,7 +40,7 @@
 "name": "Travel With Trashman",
 "gamePlatform": "ZX Spectrum"
 }
-,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/33706.html"
+,"url": "https://skoolkit.arcadegeek.co.uk/twt/asm/83AA.html"
 ,"image": "https://skoolkit.arcadegeek.co.uk/twt/images/logo.png"
 },
 {
@@ -62,7 +62,7 @@
 "@type": "ListItem",
 "position": 3,
 "name": "Routine at 33706"
-,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/33706.html"
+,"item": "https://skoolkit.arcadegeek.co.uk/twt/asm/83AA.html"
 }
 ]
 }
@@ -453,7 +453,7 @@ Was the Cursor joystick selected?
 <span id="33802"></span>
 <div class="comments">
 <div class="paragraph">
-Self-modifying code; see <a href="34279.html#34292">Handle_ControlBits</a>.
+Self-modifying code; see <a href="34279.html#34292">Handler_ControlBits</a>.
 </div>
 </div>
 </td>
@@ -462,7 +462,7 @@ Self-modifying code; see <a href="34279.html#34292">Handle_ControlBits</a>.
 <td class="asm-label">Set_NoOperation</td>
 <td class="address-2"><span id="33802"></span>33802</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="1">Use 0 (NOP) as the instruction to write to *<a href="34279.html#34292">Handle_ControlBits</a>.</td>
+<td class="comment-1" rowspan="1">Use 0 (NOP) as the instruction to write to *<a href="34279.html#34292">Handler_ControlBits</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -478,7 +478,7 @@ Use this instruction, and copy the keys for this type of control.
 <td class="asm-label">Set_ActiveKeyMap</td>
 <td class="address-2"><span id="33804"></span>33804</td>
 <td class="instruction">LD (34292),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="34279.html#34292">Handle_ControlBits</a>.</td>
+<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="34279.html#34292">Handler_ControlBits</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -507,7 +507,7 @@ Use this instruction, and copy the keys for this type of control.
 <span id="33816"></span>
 <div class="comments">
 <div class="paragraph">
-Self-modifying code; see <a href="34279.html#34292">Handle_ControlBits</a>.
+Self-modifying code; see <a href="34279.html#34292">Handler_ControlBits</a>.
 </div>
 <div class="paragraph">
 Invert the bits in the controls routine.
@@ -519,7 +519,7 @@ Invert the bits in the controls routine.
 <td class="asm-label">Set_KempstonJoystick</td>
 <td class="address-2"><span id="33816"></span>33816</td>
 <td class="instruction">LD A,47</td>
-<td class="comment-1" rowspan="1">Use 47 (CPL) as the instruction to write to *<a href="34279.html#34292">Handle_ControlBits</a>.</td>
+<td class="comment-1" rowspan="1">Use 47 (CPL) as the instruction to write to *<a href="34279.html#34292">Handler_ControlBits</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -532,7 +532,7 @@ Invert the bits in the controls routine.
 <span id="33820"></span>
 <div class="comments">
 <div class="paragraph">
-Self-modifying code; see <a href="34279.html#34292">Handle_ControlBits</a>.
+Self-modifying code; see <a href="34279.html#34292">Handler_ControlBits</a>.
 </div>
 </div>
 </td>
@@ -541,7 +541,7 @@ Self-modifying code; see <a href="34279.html#34292">Handle_ControlBits</a>.
 <td class="asm-label">Set_UserDefinedKeys</td>
 <td class="address-2"><span id="33820"></span>33820</td>
 <td class="instruction">LD A,0</td>
-<td class="comment-1" rowspan="2">Write 0 (NOP) to *<a href="34279.html#34292">Handle_ControlBits</a>.</td>
+<td class="comment-1" rowspan="2">Write 0 (NOP) to *<a href="34279.html#34292">Handler_ControlBits</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -952,8 +952,8 @@ Next: <a href="33913.html">33913</a>
 </tr>
 </table>
 <footer>
-<div class="release">Travel With Trashman RAM disassembly 20261227</div>
-<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="release">Travel With Trashman RAM disassembly 20270102</div>
+<div class="copyright">&#169; 1984 New Generation Software<br />&#169; 2027 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/travelwithtrashman/">Source code</a>.</div>
 <div><a href="../../asm/83AA.html">Switch to hexadecimal</a>.</div>
